@@ -22,8 +22,9 @@ from torchvision import models, transforms
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
 
-# Small, fast backbones that run in real time on a laptop / Jetson-class device.
-ARCHS = ("mobilenet_v3_large", "efficientnet_b0", "resnet50")
+# mobilenet_v3_large / efficientnet_b0 run in real time on a CPU laptop.
+# efficientnet_b2 / convnext_tiny are stronger but slower: use them with a GPU.
+ARCHS = ("mobilenet_v3_large", "efficientnet_b0", "efficientnet_b2", "convnext_tiny", "resnet50")
 
 
 def build_model(arch, num_classes, pretrained=True):
@@ -33,12 +34,36 @@ def build_model(arch, num_classes, pretrained=True):
     elif arch == "efficientnet_b0":
         m = models.efficientnet_b0(weights="IMAGENET1K_V1" if pretrained else None)
         m.classifier[1] = nn.Linear(m.classifier[1].in_features, num_classes)
+    elif arch == "efficientnet_b2":
+        m = models.efficientnet_b2(weights="IMAGENET1K_V1" if pretrained else None)
+        m.classifier[1] = nn.Linear(m.classifier[1].in_features, num_classes)
+    elif arch == "convnext_tiny":
+        m = models.convnext_tiny(weights="IMAGENET1K_V1" if pretrained else None)
+        m.classifier[2] = nn.Linear(m.classifier[2].in_features, num_classes)
     elif arch == "resnet50":
         m = models.resnet50(weights="IMAGENET1K_V2" if pretrained else None)
         m.fc = nn.Linear(m.fc.in_features, num_classes)
     else:
         raise ValueError(f"Unknown arch {arch!r}, choose from {ARCHS}")
     return m
+
+
+def head_of(model):
+    """The final (new) layers, trained alone during the first stage of two-stage training."""
+    return model.fc if hasattr(model, "fc") else model.classifier
+
+
+class Ensemble(nn.Module):
+    """Averages the softmax of several models. Returns log-probabilities, so
+    softmax(output) gives the averaged probabilities (same use as one model)."""
+
+    def __init__(self, members):
+        super().__init__()
+        self.members = nn.ModuleList(members)
+
+    def forward(self, x):
+        p = torch.stack([torch.softmax(m(x), 1) for m in self.members]).mean(0)
+        return torch.log(p.clamp_min(1e-8))
 
 
 # --------------------------------------------------------------- endoscope look
@@ -137,9 +162,19 @@ def pick_device(name="auto"):
     return torch.device("cpu")
 
 
-def load_checkpoint(path, device="cpu"):
+def load_checkpoint(path, device="cpu", max_members=0):
+    """Loads one model or an ensemble (best.pt with "members"). max_members > 0
+    keeps only the first N ensemble members (faster live video)."""
     ck = torch.load(path, map_location=device)
-    model = build_model(ck["arch"], len(ck["classes"]), pretrained=False)
-    model.load_state_dict(ck["model"])
+    states = ck["members"] if "members" in ck else [ck["model"]]
+    if max_members > 0:
+        states = states[:max_members]
+    nets = []
+    for sd in states:
+        m = build_model(ck["arch"], len(ck["classes"]), pretrained=False)
+        m.load_state_dict(sd)
+        nets.append(m)
+    model = nets[0] if len(nets) == 1 else Ensemble(nets)
     model.to(device).eval()
+    ck["n_members"] = len(nets)
     return model, ck

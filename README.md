@@ -107,6 +107,22 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   Note: ultralytics/YOLO is AGPL-3.0.
 - **Live demo with both**: `python src\mouth\live_demo.py --model models\mouth_mod_v2_cancer_merged\best.pt --bleed-model models\bleeding_v1\best.pt`
 
+### Improved models and the model log
+
+`run_mouth.bat` also trains improved versions in new folders, so older models are never overwritten:
+
+- **Disease v3** (`models\mouth_mod_v3_ensemble`): a 5-model ensemble (`--folds 5`), EfficientNet-B0 at 320 px,
+  two-stage training (`--freeze-epochs 2`), MixUp/CutMix (`--mix 0.5`) and flip test-time augmentation (`--tta`).
+  `test_report.txt` shows what each part adds and gives 95% intervals.
+- **Bleeding v2** (`models\bleeding_v2`): 60 more epochs starting from v1. The alarm threshold is tuned on the
+  validation split and saved in `alarm.json`; the live demo reads it automatically.
+- **Results table:** `python scripts\model_results.py --pick` writes `docs\model_results.md` (every model's numbers)
+  and picks the best disease and bleeding models for the live demo.
+- **docs/MODEL_LOG.md:** what each model is, when it was trained, why it was changed and whether it improved.
+  Add an entry for every new model.
+
+Live demo on a slow CPU with an ensemble: add `--members 2` to use only the first 2 models of the ensemble.
+
 MOD has no "healthy" class, so the model always names a disease. Treat live output as a
 pipeline test until the model is retrained with our own endoscope frames. See
 `docs/mouth_dataset_survey.md` for better datasets.

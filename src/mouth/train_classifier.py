@@ -3,25 +3,38 @@ train_classifier.py - Train a real-time mouth disease classifier from split.csv
 (made by scripts/make_group_split.py).
 
 Usage (Windows, from the repo root):
+    # one model (as v1 / v2):
     python src\\mouth\\train_classifier.py --data data\\mouth\\mod --split data\\mouth\\mod\\split_v1\\split.csv ^
         --out models\\mouth_mod_v1
+
+    # improved (v3): 5-model ensemble, EfficientNet-B0 at 320 px, two-stage training,
+    # MixUp/CutMix and flip test-time augmentation:
+    python src\\mouth\\train_classifier.py --data ... --split ... --out models\\mouth_mod_v3 ^
+        --merge MC,OC=cancer --arch efficientnet_b0 --img 320 --folds 5 --freeze-epochs 2 --mix 0.5 --tta
 
     # faster smoke test:
     python src\\mouth\\train_classifier.py --data ... --split ... --out models\\tmp --epochs 1 --limit 64
 
 Main options:
-    --arch mobilenet_v3_large | efficientnet_b0 | resnet50   (default mobilenet_v3_large: fastest live)
-    --no-endoscope-aug   turn off the endoscope-look augmentation
-    --merge "MC,OC=cancer"   train on merged classes (repeat the option for more merges)
-    --epochs 30 --img 224 --bs 32 --lr 3e-4
+    --arch mobilenet_v3_large | efficientnet_b0 | efficientnet_b2 | convnext_tiny | resnet50
+    --img 224                 input size (320 sees more detail, ~2x slower)
+    --folds K                 K>1: pool train+val, train K models on K group-folds, ensemble them.
+                              The TEST split is never touched, so results stay comparable with v1/v2.
+    --freeze-epochs N         two-stage training: first N epochs train only the new last layer
+    --mix P                   use MixUp or CutMix on a fraction P of the training batches
+    --tta                     test-time augmentation: average predictions over 4 flips
+    --no-endoscope-aug        turn off the endoscope-look augmentation
+    --merge "MC,OC=cancer"    train on merged classes (repeat the option for more merges)
+    --note "text"             why this model was trained (saved in metrics.json, shown in docs/model_results.md)
 
 Outputs in --out:
-    best.pt            weights + class names + settings (use with live_demo.py)
+    best.pt            weights (one model, or all ensemble members) + class names + settings
     model.onnx         same model in ONNX (for deployment)
-    history.csv        loss / accuracy / macro-F1 per epoch
-    test_report.txt    per-class precision / recall / F1 on the TEST split
+    history.csv        loss / accuracy / macro-F1 per epoch (fold*/history.csv with --folds)
+    test_report.txt    per-class precision / recall / F1 on the TEST split, with 95% intervals
+                       and an ablation table (one model vs ensemble, with / without TTA)
     confusion_test.png confusion matrix on the TEST split
-    metrics.json       summary numbers
+    metrics.json       summary numbers (read by scripts/model_results.py)
 """
 
 import argparse
@@ -29,9 +42,10 @@ import csv
 import json
 import os
 import random
+import subprocess
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 
 import numpy as np
 import torch
@@ -40,7 +54,7 @@ from PIL import Image, ImageOps
 from torch.utils.data import DataLoader, Dataset
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ARCHS, build_model, eval_transform, pick_device, train_transform  # noqa: E402
+from common import ARCHS, Ensemble, build_model, eval_transform, head_of, pick_device, train_transform  # noqa: E402
 
 
 class CsvImages(Dataset):
@@ -62,6 +76,7 @@ def read_split(csv_path, root):
         rows = list(csv.DictReader(f))
     for r in rows:  # split.csv may have been made on another OS
         r["path"] = r["path"].replace("\\", os.sep).replace("/", os.sep)
+        r.setdefault("group", r["path"])
     missing = [r["path"] for r in rows if not os.path.exists(os.path.join(root, r["path"]))]
     if missing:
         sys.exit(f"{len(missing)} images in {csv_path} not found under {root}, e.g. {missing[0]}\n"
@@ -83,12 +98,52 @@ def parse_merges(specs):
     return m
 
 
+def group_folds(rows, k, seed):
+    """Split rows into k folds. Near-duplicate groups stay together (no leakage);
+    each group goes to the fold that has the fewest images of its class."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["group"]].append(r)
+    items = list(groups.items())
+    random.Random(seed).shuffle(items)
+    items.sort(key=lambda kv: -len(kv[1]))
+    cnt, tot, fold_of = [Counter() for _ in range(k)], [0] * k, {}
+    for g, rs in items:
+        c = Counter(r["class"] for r in rs).most_common(1)[0][0]
+        f = min(range(k), key=lambda i: (cnt[i][c], tot[i]))
+        fold_of[g] = f
+        cnt[f][c] += len(rs)
+        tot[f] += len(rs)
+    return [[r for g, rs in groups.items() if fold_of[g] == i for r in rs] for i in range(k)]
+
+
+def confusion(y_true, y_pred, n):
+    cm = np.zeros((n, n), dtype=np.int64)
+    for t, p in zip(y_true, y_pred):
+        cm[t, p] += 1
+    return cm
+
+
 def macro_f1(cm):
     tp = np.diag(cm).astype(float)
     prec = tp / np.maximum(cm.sum(0), 1)
     rec = tp / np.maximum(cm.sum(1), 1)
     f1 = 2 * prec * rec / np.maximum(prec + rec, 1e-9)
     return float(f1.mean()), prec, rec, f1
+
+
+def bootstrap_ci(y_true, y_pred, n_cls, reps=2000, seed=0):
+    """95% interval of accuracy and macro-F1 by resampling the test images."""
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    accs, f1s = [], []
+    for _ in range(reps):
+        i = rng.integers(0, n, n)
+        cm = confusion(y_true[i], y_pred[i], n_cls)
+        accs.append(np.trace(cm) / n)
+        f1s.append(macro_f1(cm)[0])
+    q = lambda a: [round(float(np.percentile(a, 2.5)), 4), round(float(np.percentile(a, 97.5)), 4)]  # noqa: E731
+    return q(accs), q(f1s)
 
 
 @torch.no_grad()
@@ -105,6 +160,135 @@ def evaluate(model, loader, device, n_cls):
         for t, p in zip(y.cpu().numpy(), out.argmax(1).cpu().numpy()):
             cm[t, p] += 1
     return loss_sum / max(n, 1), cm
+
+
+@torch.no_grad()
+def predict(models, loader, device, tta):
+    """Average softmax over models (ensemble) and, with tta, over 4 flips."""
+    for m in models:
+        m.eval()
+    P, Y = [], []
+    for x, y in loader:
+        x = x.to(device)
+        views = [x, x.flip(3), x.flip(2), x.flip(2).flip(3)] if tta else [x]
+        p = sum(torch.softmax(m(v), 1) for m in models for v in views) / (len(models) * len(views))
+        P.append(p.cpu())
+        Y.append(y)
+    return torch.cat(P).numpy(), torch.cat(Y).numpy()
+
+
+def mix_batch(x, y, alpha=0.4):
+    """MixUp (blend two images) or CutMix (paste a patch of one image into another)."""
+    lam = float(np.random.beta(alpha, alpha))
+    idx = torch.randperm(x.size(0), device=x.device)
+    if random.random() < 0.5:
+        x = lam * x + (1 - lam) * x[idx]
+    else:
+        x = x.clone()
+        H, W = x.shape[2:]
+        r = np.sqrt(1 - lam)
+        h, w = int(H * r), int(W * r)
+        cy, cx = random.randint(0, H - 1), random.randint(0, W - 1)
+        y1, y2 = max(cy - h // 2, 0), min(cy + h // 2, H)
+        x1, x2 = max(cx - w // 2, 0), min(cx + w // 2, W)
+        x[:, :, y1:y2, x1:x2] = x[idx, :, y1:y2, x1:x2]
+        lam = 1 - (y2 - y1) * (x2 - x1) / (H * W)
+    return x, y, y[idx], lam
+
+
+def make_optimizer(params, lr, wd, n_steps):
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=wd)
+    warm = min(max(n_steps // 10, 1), n_steps)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: (s + 1) / warm if s < warm
+        else 0.5 * (1 + np.cos(np.pi * (s - warm) / max(n_steps - warm, 1))))
+    return opt, sched
+
+
+def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
+    """Train one model; returns it with the best-validation weights loaded."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    os.makedirs(out_dir, exist_ok=True)
+    c2i = {c: i for i, c in enumerate(classes)}
+    pin = device.type == "cuda"
+    dl_kw = dict(num_workers=args.workers, pin_memory=pin, persistent_workers=args.workers > 0)
+    train_dl = DataLoader(CsvImages(root, train_rows, c2i, train_transform(args.img, not args.no_endoscope_aug)),
+                          batch_size=args.bs, shuffle=True, drop_last=len(train_rows) > args.bs, **dl_kw)
+    val_dl = DataLoader(CsvImages(root, val_rows, c2i, eval_transform(args.img)), batch_size=args.bs, **dl_kw)
+
+    # class weights against imbalance (inverse frequency, mean 1)
+    cnt = Counter(r["class"] for r in train_rows)
+    w = torch.tensor([len(train_rows) / (len(classes) * max(cnt[c], 1)) for c in classes], dtype=torch.float32)
+    crit = nn.CrossEntropyLoss(weight=w.to(device), label_smoothing=0.1)
+
+    model = build_model(args.arch, len(classes), pretrained=not args.no_pretrained).to(device)
+    per_ep = max(len(train_dl), 1)
+    freeze = min(args.freeze_epochs, args.epochs - 1)
+    if freeze > 0:   # stage 1: only the new last layer learns, the pretrained body is kept as is
+        for p in model.parameters():
+            p.requires_grad = False
+        for p in head_of(model).parameters():
+            p.requires_grad = True
+        opt, sched = make_optimizer(head_of(model).parameters(), args.lr * 3, args.wd, freeze * per_ep)
+    else:
+        opt, sched = make_optimizer(model.parameters(), args.lr, args.wd, args.epochs * per_ep)
+    use_amp = device.type == "cuda"
+    scaler = (torch.amp.GradScaler("cuda", enabled=use_amp) if hasattr(torch, "amp") and hasattr(torch.amp, "GradScaler")
+              else torch.cuda.amp.GradScaler(enabled=use_amp))
+
+    hist_path = os.path.join(out_dir, "history.csv")
+    with open(hist_path, "w", newline="") as f:
+        csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc", "val_macro_f1", "lr", "sec"])
+
+    best_f1, best_ep, bad = -1.0, 0, 0
+    ckpt_path = os.path.join(out_dir, "best.pt")
+    for ep in range(1, args.epochs + 1):
+        if freeze > 0 and ep == freeze + 1:   # stage 2: everything learns
+            for p in model.parameters():
+                p.requires_grad = True
+            opt, sched = make_optimizer(model.parameters(), args.lr, args.wd, (args.epochs - freeze) * per_ep)
+            print("  -- stage 2: training the whole network")
+        model.train()
+        t0, tl, tc, tn = time.time(), 0.0, 0, 0
+        for x, y in train_dl:
+            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+            mixed = args.mix > 0 and random.random() < args.mix
+            if mixed:
+                x, ya, yb, lam = mix_batch(x, y)
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast(device_type="cuda", enabled=use_amp):
+                out = model(x)
+                loss = lam * crit(out, ya) + (1 - lam) * crit(out, yb) if mixed else crit(out, y)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+            sched.step()
+            tl += loss.item() * len(y)
+            tc += (out.argmax(1) == y).sum().item()
+            tn += len(y)
+        vl, cm = evaluate(model, val_dl, device, len(classes))
+        vf1 = macro_f1(cm)[0]
+        vacc = np.trace(cm) / max(cm.sum(), 1)
+        sec = time.time() - t0
+        print(f"ep {ep:3d}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
+              f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s")
+        with open(hist_path, "a", newline="") as f:
+            csv.writer(f).writerow([ep, round(tl / tn, 4), round(tc / tn, 4), round(vl, 4), round(vacc, 4),
+                                    round(vf1, 4), opt.param_groups[0]["lr"], round(sec, 1)])
+        if vf1 > best_f1:
+            best_f1, best_ep, bad = vf1, ep, 0
+            torch.save({"model": model.state_dict(), "arch": args.arch, "classes": classes, "img": args.img,
+                        "epoch": ep, "val_macro_f1": vf1, "args": vars(args)}, ckpt_path)
+        elif ep > freeze:
+            bad += 1
+            if bad >= args.patience:
+                print(f"early stop: no val macro-F1 gain for {args.patience} epochs")
+                break
+    ck = torch.load(ckpt_path, map_location=device)
+    model.load_state_dict(ck["model"])
+    return model.eval(), best_f1, best_ep
 
 
 def save_confusion(cm, classes, path, title):
@@ -131,6 +315,14 @@ def save_confusion(cm, classes, path, title):
     plt.close(fig)
 
 
+def git_commit():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL,
+                                       cwd=os.path.dirname(os.path.abspath(__file__))).decode().strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def main():
     ap = argparse.ArgumentParser(description="Train a mouth disease classifier from split.csv")
     ap.add_argument("--data", required=True, help="Dataset folder that split.csv paths are relative to")
@@ -144,9 +336,14 @@ def main():
     ap.add_argument("--wd", type=float, default=0.05)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
+    ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
+    ap.add_argument("--freeze-epochs", type=int, default=0, help="Two-stage: train only the last layer first")
+    ap.add_argument("--mix", type=float, default=0.0, help="Fraction of batches with MixUp/CutMix (e.g. 0.5)")
+    ap.add_argument("--tta", action="store_true", help="Average test predictions over 4 flips")
     ap.add_argument("--no-endoscope-aug", action="store_true")
     ap.add_argument("--merge", action="append", default=[], metavar="A,B=NEW",
                     help="Merge classes, e.g. --merge MC,OC=cancer (can repeat)")
+    ap.add_argument("--note", default="", help="Why this model was trained (goes into metrics.json)")
     ap.add_argument("--no-pretrained", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="Use only N images per split (smoke test)")
     ap.add_argument("--device", default="auto")
@@ -158,6 +355,7 @@ def main():
     torch.manual_seed(args.seed)
     os.makedirs(args.out, exist_ok=True)
     device = pick_device(args.device)
+    t_start = time.time()
 
     root = os.path.abspath(args.data)
     by = read_split(args.split, root)
@@ -175,114 +373,116 @@ def main():
         by = {s: random.Random(args.seed).sample(r, min(args.limit, len(r))) for s, r in by.items()}
     classes = sorted({r["class"] for rows in by.values() for r in rows})
     c2i = {c: i for i, c in enumerate(classes)}
+    n_cls = len(classes)
     for s in ("train", "val", "test"):
         print(f"{s:5s}: {len(by[s]):5d}  {dict(sorted(Counter(r['class'] for r in by[s]).items()))}")
     if not by["train"] or not by["val"]:
         sys.exit("split.csv needs train and val rows")
-    print(f"device: {device}   arch: {args.arch}   endoscope aug: {not args.no_endoscope_aug}")
+    print(f"device: {device}   arch: {args.arch}   img: {args.img}   endoscope aug: {not args.no_endoscope_aug}   "
+          f"folds: {args.folds or 1}   two-stage: {args.freeze_epochs}   mix: {args.mix}   tta: {args.tta}")
 
-    pin = device.type == "cuda"
-    dl_kw = dict(num_workers=args.workers, pin_memory=pin, persistent_workers=args.workers > 0)
-    train_dl = DataLoader(CsvImages(root, by["train"], c2i, train_transform(args.img, not args.no_endoscope_aug)),
-                          batch_size=args.bs, shuffle=True, drop_last=len(by["train"]) > args.bs, **dl_kw)
-    val_dl = DataLoader(CsvImages(root, by["val"], c2i, eval_transform(args.img)), batch_size=args.bs, **dl_kw)
-    test_dl = (DataLoader(CsvImages(root, by["test"], c2i, eval_transform(args.img)), batch_size=args.bs, **dl_kw)
-               if by["test"] else None)
+    # ---- train one model, or K models on group folds of train+val
+    members, oof_p, oof_y, fold_info = [], [], [], []
+    if args.folds > 1:
+        folds = group_folds(by["train"] + by["val"], args.folds, args.seed)
+        for k in range(args.folds):
+            val_rows = folds[k]
+            train_rows = [r for j, f in enumerate(folds) if j != k for r in f]
+            print(f"\n===== fold {k + 1}/{args.folds}: train {len(train_rows)}  val {len(val_rows)} =====")
+            m, f1, ep = train_one(args, root, train_rows, val_rows, classes,
+                                  os.path.join(args.out, f"fold{k + 1}"), device, args.seed + k)
+            members.append(m)
+            fold_info.append({"fold": k + 1, "val_macro_f1": round(f1, 4), "best_epoch": ep})
+            dl = DataLoader(CsvImages(root, val_rows, c2i, eval_transform(args.img)), batch_size=args.bs,
+                            num_workers=args.workers)
+            p, y = predict([m], dl, device, args.tta)   # out-of-fold predictions
+            oof_p.append(p)
+            oof_y.append(y)
+    else:
+        m, f1, ep = train_one(args, root, by["train"], by["val"], classes, args.out, device, args.seed)
+        members.append(m)
+        fold_info.append({"fold": 1, "val_macro_f1": round(f1, 4), "best_epoch": ep})
 
-    # class weights against imbalance (inverse frequency, mean 1)
-    cnt = Counter(r["class"] for r in by["train"])
-    w = torch.tensor([len(by["train"]) / (len(classes) * max(cnt[c], 1)) for c in classes], dtype=torch.float32)
-    crit = nn.CrossEntropyLoss(weight=w.to(device), label_smoothing=0.1)
+    ckpt = {"arch": args.arch, "classes": classes, "img": args.img, "args": vars(args), "merges": merges}
+    if len(members) > 1:
+        ckpt["members"] = [m.state_dict() for m in members]
+    else:
+        ckpt["model"] = members[0].state_dict()
+    torch.save(ckpt, os.path.join(args.out, "best.pt"))
 
-    model = build_model(args.arch, len(classes), pretrained=not args.no_pretrained).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
-    steps = args.epochs * max(len(train_dl), 1)
-    warm = min(len(train_dl), steps // 10)
-    sched = torch.optim.lr_scheduler.LambdaLR(
-        opt, lambda s: (s + 1) / max(warm, 1) if s < warm
-        else 0.5 * (1 + np.cos(np.pi * (s - warm) / max(steps - warm, 1))))
-    use_amp = device.type == "cuda"
-    scaler = (torch.amp.GradScaler("cuda", enabled=use_amp) if hasattr(torch, "amp") and hasattr(torch.amp, "GradScaler")
-              else torch.cuda.amp.GradScaler(enabled=use_amp))
-
-    hist_path = os.path.join(args.out, "history.csv")
-    with open(hist_path, "w", newline="") as f:
-        csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc", "val_macro_f1", "lr", "sec"])
-
-    best_f1, best_ep, bad = -1.0, 0, 0
-    ckpt_path = os.path.join(args.out, "best.pt")
-    for ep in range(1, args.epochs + 1):
-        model.train()
-        t0, tl, tc, tn = time.time(), 0.0, 0, 0
-        for x, y in train_dl:
-            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
-            opt.zero_grad(set_to_none=True)
-            with torch.autocast(device_type="cuda", enabled=use_amp):
-                out = model(x)
-                loss = crit(out, y)
-            scaler.scale(loss).backward()
-            scaler.step(opt)
-            scaler.update()
-            sched.step()
-            tl += loss.item() * len(y)
-            tc += (out.argmax(1) == y).sum().item()
-            tn += len(y)
-        vl, cm = evaluate(model, val_dl, device, len(classes))
-        vf1 = macro_f1(cm)[0]
-        vacc = np.trace(cm) / max(cm.sum(), 1)
-        sec = time.time() - t0
-        print(f"ep {ep:3d}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
-              f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s")
-        with open(hist_path, "a", newline="") as f:
-            csv.writer(f).writerow([ep, round(tl / tn, 4), round(tc / tn, 4), round(vl, 4), round(vacc, 4),
-                                    round(vf1, 4), opt.param_groups[0]["lr"], round(sec, 1)])
-        if vf1 > best_f1:
-            best_f1, best_ep, bad = vf1, ep, 0
-            torch.save({"model": model.state_dict(), "arch": args.arch, "classes": classes, "img": args.img,
-                        "epoch": ep, "val_macro_f1": vf1, "args": vars(args)}, ckpt_path)
-        else:
-            bad += 1
-            if bad >= args.patience:
-                print(f"early stop: no val macro-F1 gain for {args.patience} epochs")
-                break
-
-    # ---- test the best checkpoint
-    ck = torch.load(ckpt_path, map_location=device)
-    model.load_state_dict(ck["model"])
-    metrics = {"arch": args.arch, "classes": classes, "best_epoch": best_ep, "val_macro_f1": round(best_f1, 4),
-               "endoscope_aug": not args.no_endoscope_aug, "merges": merges,
+    metrics = {"version": os.path.basename(os.path.normpath(args.out)), "kind": "disease_classifier",
+               "trained_at": time.strftime("%Y-%m-%d %H:%M"), "git_commit": git_commit(), "note": args.note,
+               "arch": args.arch, "img": args.img, "classes": classes, "merges": merges,
+               "folds": max(args.folds, 1), "freeze_epochs": args.freeze_epochs, "mix": args.mix, "tta": args.tta,
+               "endoscope_aug": not args.no_endoscope_aug, "epochs": args.epochs, "lr": args.lr,
+               "folds_detail": fold_info, "val_macro_f1": round(float(np.mean([f["val_macro_f1"] for f in fold_info])), 4),
+               "best_epoch": fold_info[0]["best_epoch"],
                "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"])}
-    if test_dl is not None:
-        _, cm = evaluate(model, test_dl, device, len(classes))
+    if oof_p:   # cross-validation score over all train+val images (more reliable than 74 test images)
+        cm = confusion(np.concatenate(oof_y), np.concatenate(oof_p).argmax(1), n_cls)
+        metrics["cv_macro_f1"] = round(macro_f1(cm)[0], 4)
+        metrics["cv_accuracy"] = round(float(np.trace(cm) / cm.sum()), 4)
+        print(f"\ncross-validation (out-of-fold, {cm.sum()} images): accuracy {metrics['cv_accuracy']:.3f}  "
+              f"macro F1 {metrics['cv_macro_f1']:.3f}")
+
+    # ---- test
+    if by["test"]:
+        test_dl = DataLoader(CsvImages(root, by["test"], c2i, eval_transform(args.img)), batch_size=args.bs,
+                             num_workers=args.workers)
+        # ablation: what each trick adds, all on the same test images
+        rows_ab, final = [], None
+        variants = [("one model", members[:1], False), ("one model + flip TTA", members[:1], True)]
+        if len(members) > 1:
+            variants += [(f"{len(members)}-model ensemble", members, False),
+                         (f"{len(members)}-model ensemble + flip TTA", members, True)]
+        for name, ms, tta in variants:
+            p, y = predict(ms, test_dl, device, tta)
+            cm_v = confusion(y, p.argmax(1), n_cls)
+            rows_ab.append((name, float(np.trace(cm_v) / cm_v.sum()), macro_f1(cm_v)[0]))
+            if len(ms) == len(members) and tta == args.tta:
+                final = (y, p.argmax(1), cm_v)
+        y, pred, cm = final
         f1m, prec, rec, f1 = macro_f1(cm)
         acc = np.trace(cm) / max(cm.sum(), 1)
-        lines = [f"TEST  ({len(by['test'])} images, best epoch {best_ep})", "",
-                 f"{'class':<14}{'precision':>10}{'recall':>10}{'f1':>8}{'n':>6}"]
+        ci_acc, ci_f1 = bootstrap_ci(y, pred, n_cls)
+        used = f"{len(members)}-model ensemble" if len(members) > 1 else "one model"
+        lines = [f"TEST  ({len(by['test'])} images; {used}{' + flip TTA' if args.tta else ''}; {args.arch} @ {args.img}px)",
+                 "", f"{'class':<14}{'precision':>10}{'recall':>10}{'f1':>8}{'n':>6}"]
         for i, c in enumerate(classes):
             lines.append(f"{c:<14}{prec[i]:>10.3f}{rec[i]:>10.3f}{f1[i]:>8.3f}{cm[i].sum():>6}")
-        lines += ["", f"accuracy  {acc:.3f}", f"macro F1  {f1m:.3f}", "",
-                  "confusion matrix (rows = true, cols = predicted):", "  " + " ".join(classes)]
+        lines += ["", f"accuracy  {acc:.3f}   (95% interval {ci_acc[0]:.2f}-{ci_acc[1]:.2f})",
+                  f"macro F1  {f1m:.3f}   (95% interval {ci_f1[0]:.2f}-{ci_f1[1]:.2f})"]
+        if "cv_macro_f1" in metrics:
+            lines.append(f"cross-validation on train+val ({sum(len(o) for o in oof_y)} images): "
+                         f"accuracy {metrics['cv_accuracy']:.3f}  macro F1 {metrics['cv_macro_f1']:.3f}")
+        lines += ["", "what each part adds (same test images):", f"  {'variant':<34}{'accuracy':>9}{'macro F1':>10}"]
+        lines += [f"  {n:<34}{a:>9.3f}{f:>10.3f}" for n, a, f in rows_ab]
+        lines += ["", "confusion matrix (rows = true, cols = predicted):", "  " + " ".join(classes)]
         lines += [f"  {c:<10} {' '.join(str(v) for v in cm[i])}" for i, c in enumerate(classes)]
         report = "\n".join(lines)
         print("\n" + report)
         with open(os.path.join(args.out, "test_report.txt"), "w", encoding="utf-8") as f:
             f.write(report + "\n")
         save_confusion(cm, classes, os.path.join(args.out, "confusion_test.png"),
-                       f"{args.arch} test (macro F1 {f1m:.2f})")
+                       f"{metrics['version']} test (macro F1 {f1m:.2f})")
         metrics.update({"test_accuracy": round(float(acc), 4), "test_macro_f1": round(f1m, 4),
-                        "test_recall_per_class": {c: round(float(rec[i]), 4) for i, c in enumerate(classes)}})
+                        "test_accuracy_ci95": ci_acc, "test_macro_f1_ci95": ci_f1,
+                        "test_recall_per_class": {c: round(float(rec[i]), 4) for i, c in enumerate(classes)},
+                        "ablation": [{"variant": n, "accuracy": round(a, 4), "macro_f1": round(f, 4)}
+                                     for n, a, f in rows_ab]})
 
-    # ---- ONNX export for deployment
+    # ---- ONNX export for deployment (ensemble = one graph that averages its members)
     try:
-        model.eval().to("cpu")
+        net = (Ensemble(members) if len(members) > 1 else members[0]).eval().to("cpu")
         dummy = torch.randn(1, 3, args.img, args.img)
-        torch.onnx.export(model, dummy, os.path.join(args.out, "model.onnx"), input_names=["image"],
+        torch.onnx.export(net, dummy, os.path.join(args.out, "model.onnx"), input_names=["image"],
                           output_names=["logits"], dynamic_axes={"image": {0: "batch"}, "logits": {0: "batch"}},
-                          opset_version=17)
+                          opset_version=18)
         print(f"exported {os.path.join(args.out, 'model.onnx')}")
     except Exception as e:  # noqa: BLE001
         print(f"ONNX export skipped: {e}")
 
+    metrics["train_minutes"] = round((time.time() - t_start) / 60, 1)
     with open(os.path.join(args.out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
     print(f"\nSaved to {args.out}")

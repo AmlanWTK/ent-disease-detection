@@ -99,12 +99,15 @@ def main():
     ap.add_argument("--height", type=int, default=720)
     ap.add_argument("--smooth", type=int, default=10, help="Average predictions over N good frames")
     ap.add_argument("--min-conf", type=float, default=0.6)
+    ap.add_argument("--members", type=int, default=0,
+                    help="Use only the first N models of an ensemble (faster on CPU; 0 = all)")
     ap.add_argument("--blur-min", type=float, default=40.0, help="Min Laplacian variance (lower = allow blurrier)")
     ap.add_argument("--dark-max", type=float, default=35.0)
     ap.add_argument("--bright-min", type=float, default=235.0)
     ap.add_argument("--glare-max", type=float, default=0.08, help="Max fraction of saturated pixels")
     ap.add_argument("--bleed-model", help="best.pt from src/bleeding/train_detector.py (optional)")
-    ap.add_argument("--bleed-conf", type=float, default=0.35)
+    ap.add_argument("--bleed-conf", type=float, default=None,
+                    help="Box confidence for the alarm (default: alarm.json next to the model, else 0.35)")
     ap.add_argument("--bleed-imgsz", type=int, default=320)
     ap.add_argument("--bleed-window", type=int, default=10)
     ap.add_argument("--bleed-min-hits", type=int, default=4)
@@ -123,10 +126,10 @@ def main():
         from PIL import Image
         from common import eval_transform, load_checkpoint, pick_device
         device = pick_device(args.device)
-        model, ck = load_checkpoint(args.model, device)
+        model, ck = load_checkpoint(args.model, device, args.members)
         classes = ck["classes"]
         tf = eval_transform(ck["img"])
-        print(f"model: {ck['arch']}  classes: {classes}  device: {device}")
+        print(f"model: {ck['arch']} @ {ck['img']}px x {ck['n_members']} member(s)  classes: {classes}  device: {device}")
 
     bleed = None
     if args.bleed_model:
@@ -135,7 +138,14 @@ def main():
         except ImportError:
             sys.exit("--bleed-model needs:  pip install ultralytics")
         bleed = YOLO(args.bleed_model)
-        print(f"bleeding detector: {args.bleed_model}")
+        if args.bleed_conf is None:
+            alarm = os.path.join(os.path.dirname(os.path.abspath(args.bleed_model)), "alarm.json")
+            args.bleed_conf = 0.35
+            if os.path.exists(alarm):
+                import json
+                with open(alarm) as f:
+                    args.bleed_conf = float(json.load(f)["conf"])
+        print(f"bleeding detector: {args.bleed_model}  (alarm conf {args.bleed_conf})")
     bleed_hist = collections.deque(maxlen=args.bleed_window)
 
     cap = open_camera(args.camera, args.width, args.height, args.backend)
