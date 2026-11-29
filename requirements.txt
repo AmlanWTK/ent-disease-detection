@@ -1,3 +1,8 @@
 pillow
 numpy
 matplotlib
+# mouth models (src/mouth). For an NVIDIA GPU install torch from https://pytorch.org/get-started/locally/ first
+torch
+torchvision
+opencv-python
+onnx

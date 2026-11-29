@@ -45,3 +45,49 @@ python scripts/make_group_split.py data/ear/chile/Datos --out data/ear/chile/spl
 
 Outputs `split.csv` (path, class, group, split), `split_summary.txt` and
 `cross_class_pairs.png` (near-duplicates with different labels to check by eye).
+
+## Mouth: MOD dataset → model → live endoscope
+
+Put the Kaggle MOD download in `data\mouth\mod\` (keep its own sub-folders; the
+class is taken from each image's parent folder, existing Training/Testing folders are pooled).
+
+**All steps with one command:** `run_mouth.bat` (Windows) or `bash run_mouth.sh` (Linux/macOS).
+Steps 1-4 below run in order, and the live demo starts at the end. Edit the settings at the top of the file to change paths, epochs or camera.
+
+**1. Inspect**
+
+```bash
+python scripts\inspect_dataset.py data\mouth\mod --out reports\mouth_mod
+```
+
+**2. Leakage-free split.** MOD ships augmented copies (flips / rotations of the same
+photo). `--invariant` groups those copies so they never end up in both train and test.
+Check `split_summary.txt`: "Leaking pairs" must be 0, and the number of groups should be close
+to the number of original photos (~517). If one group is huge, lower `--threshold`.
+
+```bash
+python scripts\make_group_split.py data\mouth\mod --out data\mouth\mod\split_v1 --invariant --crop 0.8
+```
+
+**3. Train** (MobileNetV3 by default, fast enough for live video; uses the GPU automatically).
+Training adds an "endoscope look" (low resolution, JPEG, vignette, LED glare, blur, lens distortion).
+
+```bash
+python src\mouth\train_classifier.py --data data\mouth\mod --split data\mouth\mod\split_v1\split.csv --out models\mouth_mod_v1
+```
+
+Results: `models\mouth_mod_v1\test_report.txt`, `confusion_test.png`, `best.pt`, `model.onnx`.
+
+**4. Live endoscope**
+
+```bash
+python src\mouth\live_demo.py --list-cameras
+python src\mouth\live_demo.py --model models\mouth_mod_v1\best.pt --camera 1
+```
+
+Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` quit. Without
+`--model` it only checks frame quality and records, which is how we collect our own endoscope data.
+
+MOD has no "healthy" class, so the model always names a disease. Treat live output as a
+pipeline test until the model is retrained with our own endoscope frames. See
+`docs/mouth_dataset_survey.md` for better datasets.

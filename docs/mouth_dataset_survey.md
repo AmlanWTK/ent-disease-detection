@@ -1,0 +1,93 @@
+# Mouth datasets for live disease detection: survey (2026-11-29)
+
+Goal: run detection live on our device's camera. That requires:
+
+1. **Domain match.** Training photos should look like our camera's frames: smartphone-style, flash or ring light, whole mouth in frame, some blur. Web images and DSLR macro shots transfer badly.
+2. **Localisation labels.** Live detection needs boxes or masks so the model can say where the lesion is and handle frames with no lesion. Image-level labels only train a classifier.
+3. **A large "normal / no lesion" class.** Most live frames show healthy tissue. If the model has never seen normal mucosa, it will report disease in every frame.
+4. **Patient-level splits.** Several images per patient must never be split across train and test. This is the same leakage problem we found in the Chile ear set.
+
+## Our camera: mini USB endoscope (5.5 / 7 mm), and what it changes
+
+These are UVC borescope cameras. Typical specs (check ours): 640×480 to 1280×720, fixed focus around 3–8 cm, a ring of 6–8 white LEDs at the tip, and a field of view of roughly 60–70°. In the mouth this means:
+
+- **Each frame shows a small patch** (one tooth, a few cm² of cheek or tongue), not the whole mouth. All the public mucosa datasets are whole-mouth phone shots, so their lesions appear much smaller in the frame than ours will.
+- **The image looks different.** Point-source LED glare on wet mucosa, strong vignetting, a colour cast, blur outside the focus range, barrel distortion, low resolution and JPEG/MJPEG artefacts.
+- **Distance changes everything.** Moving the probe changes framing, brightness and focus from frame to frame, so the model has to work across scales.
+
+Consequences for data:
+
+1. **Outlines or boxes matter more than raw size.** With polygons (Sri Lanka, SMART-OM, BDJ) we can crop around lesions and normal tissue to **simulate close-up endoscope framing**. MeMoSA's image-level labels can't be cropped this way. It is still valuable for whole-image pretraining and for its huge normal class, but it ranks below the polygon sets for this camera.
+2. **Close-up dental datasets match the framing better.** AlphaDent (macro) and the caries set, plus the gingivitis sets below, look closer to what our probe sees for teeth and gums.
+3. **No public dataset of mucosal lesions taken with an intraoral camera or endoscope exists** (as of this search). [BMC Oral Health 2024](https://link.springer.com/article/10.1186/s12903-024-05195-5) built a portable oral endoscope for oral cancer, but its data is not public, and it only reached F1 = 0.58. That shows how hard the domain gap is. **We must collect our own endoscope frames.**
+4. **Simulate the camera during training.** Augment with resizing down to 640×480, JPEG quality 30–70, radial vignetting, synthetic specular highlights, colour-temperature jitter, defocus and motion blur, barrel distortion, and random zoom and crop (scale 0.1–0.5 of the original).
+
+Extra close-up teeth and gums datasets found for this camera:
+
+| Dataset | Size | Labels | Notes |
+|---|---|---|---|
+| Gingivitis captioning (Data in Brief 2024, [link](https://www.sciencedirect.com/science/article/pii/S2352340924009223)) | 1,096 intraoral images | Gingivitis + captions | Public (Mendeley) |
+| GingivitisSeg ([arXiv 2611.15184](https://arxiv.org/pdf/2611.15184)) | 961 | Gingivitis segmentation (MGI) | Public benchmark |
+| MIO ([Zenodo 21140854](https://zenodo.org/records/21140854)) | 765 | Healthy / gingivitis / periodontitis | Open |
+| AIRC-LABDEN ([PMC13224366](https://pmc.ncbi.nlm.nih.gov/articles/PMC13224366/)) | 10,450, 148 patients | Plaque (orthodontic patients) | Check access |
+
+> **Side note on nose:** the repo's nose dataset (NasalPolyp-CT) is CT scans. An RGB endoscope camera can never produce CT images, so that dataset can't train a live model for this device. The nose needs nasal *endoscopy* image datasets instead. The ear otoscopy sets (Chile, Turkey) do match this camera type reasonably well.
+
+## What we currently have
+
+| Dataset | Images | Labels | Problem for live detection |
+|---|---|---|---|
+| MOD (Kaggle) | ~517 originals, 7 classes (canker sore, cold sore, gingivostomatitis, mouth cancer, oral cancer, lichen planus, thrush). Sometimes distributed with augmented copies (~5k) | Image-level only | Very small. Mixed, partly web-sourced images. If augmented copies are split randomly, the published 99% accuracy figures are inflated. No normal class. **Demote to supplementary.** |
+| Sri Lanka (Piyarathne et al., Zenodo 10664056) | 3,000 from 714 patients, phone cameras | Healthy / benign / OPMD / cancer + **COCO polygons** for lesion and oral cavity | Good fit. Keep it. CC BY-NC-ND, access on request with an institutional email. |
+
+## Better / additional datasets found
+
+### A. Oral mucosal lesions (cancer, OPMD, benign): the core task
+
+| Dataset | Size | Capture | Annotations | Access / licence | Verdict |
+|---|---|---|---|---|---|
+| **MeMoSA** (Sci Data 2026, doi 10.1038/s41597-026-06998-7) | **30,039 images, 6,426 people**, 5 countries (MY, IN, ID, LK, NP) | Phones ≥13 MP, **flash on**, MeMoSA app or default camera. Some taken by patients themselves | Image-level: 122 diagnoses mapped to 6 types. No lesion 20,253 · OPMD 5,076 · benign 3,054 · cancer 619 · normal variant 721 · developmental 314. Biopsy available for 323 | Register at workbench.memosa.my, then request access and sign the DUA. CC BY or CC BY-NC depending on source | **Best new find.** 10× larger than anything else, with a huge no-lesion class and the closest match to a live camera. Use it for the classifier and for pretraining. No boxes |
+| **SMART-OM** (Sci Data 2026, doi 10.1038/s41597-026-06954-5) | 2,469 images, 331 subjects, 8 intraoral regions | Android + iOS, clinical setting | Healthy / normal variant / OPMD / cancer. **Region and lesion polygons** (VIA) | See the paper's data availability section | **Add.** Same style as Sri Lanka and has lesion masks, so it is good for training the detector |
+| BDJ 2025 dataset (doi 10.1038/s41415-025-9007-6, Zenodo 14571990) | ? | Clinical photos | Normal / low-risk / high-risk, LabelMe JSON | Restricted, request on Zenodo | Optional extra detector data |
+| CODE (figshare 30550889) | 5,386 normal + 180 abnormal | Smartphone, India | Normative mucosa features | figshare | Useful as extra **normal** frames to cut false positives |
+
+### B. Teeth and gums (if the device should also flag caries, gingivitis, calculus)
+
+| Dataset | Size | Annotations | Access | Verdict |
+|---|---|---|---|---|
+| **Caries detection** (Zenodo 14827784, Sci Data doi 10.1038/s41597-025-05647-9) | 6,313 intraoral images | **Bounding boxes in YOLO / COCO / VOC / LabelMe** | Open, CC BY 4.0, 3.1 GB | Ready for YOLO today. One capture device only |
+| **AlphaDent** (arXiv 2507.22512, github.com/ZFTurbo/AlphaDent) | 1,320 photos, 295 patients, 9 classes (caries types, abrasion, filling, crown…) | Instance masks, YOLO-seg layout | Open licence | High quality, but DSLR macro with a mirror, so it will look different from our camera |
+| Roboflow Universe sets ("oral-diseases", "Detecting Oral Diseaese", OralCure…) | Small, varied | Boxes: caries, gingivitis, ulcer, calculus, discoloration | Mostly CC BY | Only for prototyping. Quality unknown and often scraped. Check for duplicates before use |
+
+## Recommendation (updated for the mini USB endoscope)
+
+**Priority order for the mouth:**
+
+1. **Sri Lanka + SMART-OM (+ BDJ)**: polygons, so we can make close-up crops. These form the core of the lesion detector. Request access now.
+2. **MeMoSA**: request access now. Use it to pretrain the backbone on oral photos and as a large source of normal and lesion images (scale-augmented).
+3. **Teeth and gums**: the caries Zenodo set (open, YOLO boxes, ready today), AlphaDent, and the gingivitis sets (captioning set, GingivitisSeg, MIO).
+4. **MOD**: last. Use only the originals for classes nobody else has, deduped and group-split.
+
+**Pipeline:**
+- Stage A, frame quality gate (cheap classifier): blurry / too dark / glare / not mouth → skip. Without it, live predictions flicker on bad frames.
+- Stage B, real-time detector (YOLO-seg or similar) on 640×480 frames: lesion vs normal mucosa, plus caries/gingivitis if in scope. Train it on close-up crops plus the endoscope augmentations above, then fine-tune on our own frames.
+- Stage C, smoothing over time: only report a finding if it persists across N frames.
+
+**Own data (essential, start now):**
+- Record short videos with the actual probe on volunteers: normal mucosa from all regions, teeth, gums, and any visible lesions (ulcers, gingivitis, caries are common and easy to find).
+- Then, in clinics with ethics approval: OPMD and cancer cases with clinician (ideally biopsy) labels.
+- Extract frames, label boxes in CVAT or Label Studio, and **split by person/video**, never by frame.
+- Even 300–1,000 labelled frames from our camera matter more than any public set for live accuracy.
+
+Report per-patient sensitivity and specificity, especially for OPMD/cancer, measured on our own endoscope frames rather than public test sets.
+
+## Sources
+- MeMoSA: https://pmc.ncbi.nlm.nih.gov/articles/PMC13284209/ · https://workbench.memosa.my
+- SMART-OM: https://www.nature.com/articles/s41597-026-06954-5 · https://www.researchsquare.com/article/rs-7828390/v1
+- Sri Lanka: https://zenodo.org/records/10664056 · https://pubmed.ncbi.nlm.nih.gov/39002299/
+- BDJ 2025: https://www.nature.com/articles/s41415-025-9007-6 · https://zenodo.org/records/14571990
+- CODE: https://figshare.com/articles/dataset/_b_CODE_-_b_i_Comprehensive_Oral_mucosa_Database_with_Explanations_i_/30550889
+- Caries: https://zenodo.org/records/14827784
+- AlphaDent: https://arxiv.org/abs/2507.22512
+- Roboflow: https://universe.roboflow.com/oraldisease/oral-diseases · https://universe.roboflow.com/sample-data-training/detecting-oral-diseaese
+- MOD paper: https://link.springer.com/article/10.1007/s11042-023-16776-x
