@@ -20,6 +20,8 @@ How it decides what to show:
      LED glare are skipped (shown as "BAD FRAME: reason").
   2. The model runs on good frames. Probabilities are averaged over the last
      --smooth good frames, so one odd frame does not flip the answer.
+     If cancer_boost.json (from tune_cancer.py) is next to the model, the cancer
+     probability is multiplied by its weight first, so fewer cancers are missed.
   3. If the averaged top probability is below --min-conf it shows "uncertain".
   4. With --bleed-model, a YOLO detector draws red boxes around blood. The
      "BLEEDING" alarm turns on only when blood was found in at least
@@ -101,6 +103,8 @@ def main():
     ap.add_argument("--min-conf", type=float, default=0.6)
     ap.add_argument("--members", type=int, default=0,
                     help="Use only the first N models of an ensemble (faster on CPU; 0 = all)")
+    ap.add_argument("--cancer-boost", type=float, default=None,
+                    help="Multiply the cancer probability (default: cancer_boost.json next to the model; 1 = off)")
     ap.add_argument("--blur-min", type=float, default=40.0, help="Min Laplacian variance (lower = allow blurrier)")
     ap.add_argument("--dark-max", type=float, default=35.0)
     ap.add_argument("--bright-min", type=float, default=235.0)
@@ -130,6 +134,18 @@ def main():
         classes = ck["classes"]
         tf = eval_transform(ck["img"])
         print(f"model: {ck['arch']} @ {ck['img']}px x {ck['n_members']} member(s)  classes: {classes}  device: {device}")
+        boost_w = np.ones(len(classes), dtype=np.float32)
+        boost_file = os.path.join(os.path.dirname(os.path.abspath(args.model)), "cancer_boost.json")
+        if args.cancer_boost is None and os.path.exists(boost_file):
+            import json
+            with open(boost_file) as f:
+                b = json.load(f)
+            args.cancer_boost, boost_cls = float(b["weight"]), b["class"]
+        else:
+            boost_cls = "cancer"
+        if args.cancer_boost and boost_cls in classes:
+            boost_w[classes.index(boost_cls)] = args.cancer_boost
+            print(f"{boost_cls} probability x {args.cancer_boost} (catches more {boost_cls}; see cancer_boost_report.txt)")
 
     bleed = None
     if args.bleed_model:
@@ -170,7 +186,8 @@ def main():
             if model is not None and good:
                 rgb = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                 with torch.no_grad():
-                    p = torch.softmax(model(tf(rgb)[None].to(device)), 1)[0].cpu().numpy()
+                    p = torch.softmax(model(tf(rgb)[None].to(device)), 1)[0].cpu().numpy() * boost_w
+                    p = p / p.sum()
                 probs_hist.append(p)
             boxes = []
             if bleed is not None and good:

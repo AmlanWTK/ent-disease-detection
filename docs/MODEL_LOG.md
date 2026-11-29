@@ -32,6 +32,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v3_ensemble | 2026-11-29 | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | acc 68.9%, macro F1 0.672 (CV 0.718) | **not better**, v2 kept |
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
 | mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
+| cancer boost (v2, v4) | pending | disease | cancer probability x tuned weight, no retraining | pending | pending |
 
 ---
 
@@ -171,6 +172,24 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - **Training tricks have reached their limit** on ~430 photos. More data is the next real step.
 - **Verdict:** not better on test, so **v2 stays in the live demo** (picked automatically). v4 is probably the more reliable model
   (5 models, best CV score), but 74 test images cannot show it.
+
+## Cancer boost for v2 and v4: miss fewer cancers
+
+- **Date:** pending (run `run_mouth.bat`, step 8, a few minutes; no retraining)
+- **Change:** no new model. `src/mouth/tune_cancer.py` multiplies the "cancer" probability by a weight before the top class is
+  picked. The weight is saved in `cancer_boost.json` next to `best.pt`; the live demo applies it automatically
+  (`--cancer-boost 1` turns it off).
+- **Why:** v4 caught only 11 of 20 test cancers (55%), v2 13 of 20 (65%). Their cancer *precision* is high (92–93%), so the
+  models are too cautious about saying "cancer". For a screening device a missed cancer is worse than a false alarm, which
+  only leads to a closer look.
+- **How the weight is chosen (never on the test images):** the smallest weight that reaches 80% cancer recall, as long as
+  macro F1 drops by at most 0.03.
+  - v4: on its out-of-fold predictions over train+val (427 images, 115 cancers). Checked: these reproduce v4's saved CV score exactly.
+  - v2: on the val split (76 images, 20 cancers), so its weight is less reliable.
+- **What to compare:** `cancer_boost_report.txt` in each model folder: cancer recall, precision, false cancer alarms and
+  macro F1 before and after, on the tuning set and on test. Also in `docs/model_results.md`.
+- **Result:** pending
+- **Verdict:** pending
 
 ---
 

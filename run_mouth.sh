@@ -31,53 +31,58 @@ todo() { [ "$FORCE" = 1 ] || [ ! -e "$1" ] || { echo "  already done, skipping";
 
 [ -d "$DATA" ] || { echo "ERROR: dataset folder $DATA not found. Put the MOD dataset there first."; exit 1; }
 
-echo; echo "[1/12] Installing packages..."
+echo; echo "[1/13] Installing packages..."
 [ "${SKIP_INSTALL:-0}" = 1 ] || "$PY" -m pip install -r requirements.txt
 
-echo; echo "[2/12] Inspecting the MOD dataset..."
+echo; echo "[2/13] Inspecting the MOD dataset..."
 if todo "$REPORT/report.txt"; then "$PY" scripts/inspect_dataset.py "$DATA" --out "$REPORT"; fi
 
-echo; echo "[3/12] Making the leakage-free split..."
+echo; echo "[3/13] Making the leakage-free split..."
 if todo "$SPLIT/split.csv"; then "$PY" scripts/make_group_split.py "$DATA" --out "$SPLIT" --invariant --crop 0.8; fi
 
-echo; echo "[4/12] Disease model v1 (7 classes, baseline)..."
+echo; echo "[4/13] Disease model v1 (7 classes, baseline)..."
 if todo "$MODEL7/best.pt"; then
   "$PY" src/mouth/train_classifier.py --data "$DATA" --split "$SPLIT/split.csv" --out "$MODEL7" --epochs "$EPOCHS" \
     --note "7-class baseline"; fi
 
-echo; echo "[5/12] Disease model v2 (MC + OC merged into cancer)..."
+echo; echo "[5/13] Disease model v2 (MC + OC merged into cancer)..."
 if todo "$MODELC/best.pt"; then
   "$PY" src/mouth/train_classifier.py --data "$DATA" --split "$SPLIT/split.csv" --out "$MODELC" --epochs "$EPOCHS" \
     --merge MC,OC=cancer --note "MC+OC merged into cancer"; fi
 
-echo; echo "[6/12] Disease model v3 (ensemble, EfficientNet-B0 320px, two-stage, MixUp/CutMix, flip TTA)..."
+echo; echo "[6/13] Disease model v3 (ensemble, EfficientNet-B0 320px, two-stage, MixUp/CutMix, flip TTA)..."
 # shellcheck disable=SC2086
 if todo "$MODEL3/best.pt"; then
   "$PY" src/mouth/train_classifier.py --data "$DATA" --split "$SPLIT/split.csv" --out "$MODEL3" --epochs "$EPOCHS" \
     --merge MC,OC=cancer $V3_ARGS --note "ensemble + B0@320 + two-stage + mix + TTA against overfitting"; fi
 
-echo; echo "[7/12] Disease model v4 (v2 recipe as a 5-model ensemble + flip TTA)..."
+echo; echo "[7/13] Disease model v4 (v2 recipe as a 5-model ensemble + flip TTA)..."
 # shellcheck disable=SC2086
 if todo "$MODEL4/best.pt"; then
   "$PY" src/mouth/train_classifier.py --data "$DATA" --split "$SPLIT/split.csv" --out "$MODEL4" --epochs "$EPOCHS" \
     --merge MC,OC=cancer $V4_ARGS --note "v2 recipe + 5-model ensemble + TTA (keep only what helped in v3)"; fi
 
-echo; echo "[8/12] Building the bleeding dataset (WCEBleedGen)..."
+echo; echo "[8/13] Cancer boost for v2 and v4 (fewer missed cancers, no retraining)..."
+if todo "$MODEL4/cancer_boost.json"; then
+  "$PY" src/mouth/tune_cancer.py --model "$MODELC/best.pt"
+  "$PY" src/mouth/tune_cancer.py --model "$MODEL4/best.pt"; fi
+
+echo; echo "[9/13] Building the bleeding dataset (WCEBleedGen)..."
 # shellcheck disable=SC2086
 if todo "$BLEED_DATA/data.yaml"; then "$PY" scripts/prepare_bleeding_data.py $WCE_ARGS --out "$BLEED_DATA"; fi
 
-echo; echo "[9/12] Bleeding detector v1 (YOLO11n)..."
+echo; echo "[10/13] Bleeding detector v1 (YOLO11n)..."
 if todo "$BLEED_MODEL/best.pt"; then
   "$PY" src/bleeding/train_detector.py --data "$BLEED_DATA/data.yaml" --out "$BLEED_MODEL" --epochs "$BLEED_EPOCHS" \
     --note "first detector"; fi
 
-echo; echo "[10/12] Bleeding detector v2 (more epochs from v1 + tuned alarm)..."
+echo; echo "[11/13] Bleeding detector v2 (more epochs from v1 + tuned alarm)..."
 if todo "$BLEED_MODEL2/best.pt"; then
   "$PY" src/bleeding/train_detector.py --data "$BLEED_DATA/data.yaml" --out "$BLEED_MODEL2" --model "$BLEED_MODEL/best.pt" \
     --epochs "$BLEED2_EPOCHS" --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 \
     --note "continued from v1 (mAP still rising) + tuned alarm"; fi
 
-echo; echo "[11/12] Collecting results into docs/model_results.md and picking the best models..."
+echo; echo "[12/13] Collecting results into docs/model_results.md and picking the best models..."
 "$PY" scripts/model_results.py --pick
 LIVE_DISEASE="$MODELC/best.pt"; LIVE_BLEED="$BLEED_MODEL/best.pt"
 [ -f models/live_disease.txt ] && LIVE_DISEASE=$(cat models/live_disease.txt)
@@ -88,9 +93,10 @@ echo "Done. Results:"
 echo "  all models     : docs/model_results.md   (why each model exists: docs/MODEL_LOG.md)"
 echo "  disease v3     : $MODEL3/test_report.txt"
 echo "  disease v4     : $MODEL4/test_report.txt"
+echo "  cancer boost   : $MODELC/cancer_boost_report.txt and $MODEL4/cancer_boost_report.txt"
 echo "  bleeding v2    : $BLEED_MODEL2/test_report.txt"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 
 [ "${SKIP_LIVE:-0}" = 1 ] && exit 0
-echo; read -r -p "[12/12] Plug in the endoscope and press Enter for the live demo (Ctrl+C to skip)... "
+echo; read -r -p "[13/13] Plug in the endoscope and press Enter for the live demo (Ctrl+C to skip)... "
 "$PY" src/mouth/live_demo.py --model "$LIVE_DISEASE" --bleed-model "$LIVE_BLEED" --camera "$CAMERA"

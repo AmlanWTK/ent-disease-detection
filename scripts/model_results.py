@@ -108,6 +108,20 @@ def main():
     lines += disease_rows(dis) + ["", "## Bleeding detectors", "",
                                   "Same 369 test frames (WCEBleedGen) for every version.", ""]
     lines += bleeding_rows(ble) + [""]
+    boosted = [m for m in dis if m.get("cancer_boost")]
+    if boosted:
+        lines += ["## Cancer boost (tune_cancer.py)", "",
+                  "Cancer probability x weight, so fewer cancers are missed. Weight chosen without the test images;"
+                  " test numbers before -> after.", "",
+                  "| Version | Weight | Chosen on | Test cancer recall | Cancer precision | Non-cancer called cancer | Test macro F1 |",
+                  "|---|---|---|---|---|---|---|"]
+        for m in boosted:
+            b, t0, t1 = m["cancer_boost"], m["cancer_boost"]["test_before"], m["cancer_boost"]["test_after"]
+            lines.append(f"| {m['version']} | {b['weight']} | {b['tuned_on']} | {pct(t0['cancer_recall'])} -> "
+                         f"**{pct(t1['cancer_recall'])}** ({t1['cancer_caught']}/{t1['cancer_total']}) | "
+                         f"{pct(t0['cancer_precision'])} -> {pct(t1['cancer_precision'])} | "
+                         f"{t0['false_cancer']} -> {t1['false_cancer']} | {pct(t0['macro_f1'])} -> {pct(t1['macro_f1'])} |")
+        lines.append("")
     for m in dis:
         if m.get("ablation"):
             lines += [f"### What each part adds: {m['version']}", "", "| Variant | Accuracy | Macro F1 |", "|---|---|---|"]

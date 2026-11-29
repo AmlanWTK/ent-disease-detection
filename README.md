@@ -116,6 +116,9 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   `test_report.txt` shows what each part adds and gives 95% intervals.
 - **Disease v4** (`models\mouth_mod_v4_ensemble`): the v2 recipe as a 5-model ensemble with flip TTA. It keeps only
   the parts of v3 that helped (see docs/MODEL_LOG.md).
+- **Cancer boost** (`src\mouth\tune_cancer.py`, no retraining): multiplies the cancer probability by a weight tuned
+  (without the test images) to reach 80% cancer recall. Saved in `cancer_boost.json`; the live demo applies it
+  automatically (`--cancer-boost 1` turns it off). Before/after: `cancer_boost_report.txt`.
 - **Bleeding v2** (`models\bleeding_v2`): 60 more epochs starting from v1. The alarm threshold is tuned on the
   validation split and saved in `alarm.json`; the live demo reads it automatically.
 - **Results table:** `python scripts\model_results.py --pick` writes `docs\model_results.md` (every model's numbers)
