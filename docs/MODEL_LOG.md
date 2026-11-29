@@ -16,7 +16,7 @@ on the **same 369 test frames**.
 
 | Task | Model | Since | Why this one |
 |---|---|---|---|
-| Disease | `models/mouth_mod_v2_cancer_merged` | 2026-11-29 | Still best on test (73.0%, macro F1 0.725); v3 did not beat it |
+| Disease | `models/mouth_mod_v2_cancer_merged` | 2026-11-29 | Still best on test (73.0%, macro F1 0.725); v3 and v4 did not beat it |
 | Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
@@ -31,7 +31,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | bleeding_v1 | 2026-11-29 | bleeding | first YOLO11n detector, 40 epochs | mAP@0.5 0.499; catches 62% of bleeding frames, 99% of clean frames OK | baseline |
 | mouth_mod_v3_ensemble | 2026-11-29 | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | acc 68.9%, macro F1 0.672 (CV 0.718) | **not better**, v2 kept |
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
-| mouth_mod_v4_ensemble | pending | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | pending | pending |
+| mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
 
 ---
 
@@ -141,17 +141,36 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## mouth_mod_v4_ensemble: keep only what helped in v3
 
-- **Date:** pending (run `run_mouth.bat`, step 7, about 40 min on CPU)
+- **Date:** 2026-11-29 (5 folds, stopped at epoch 25–30, about 45 min on CPU)
 - **Classes:** same 6 as v2. **Test images:** same 74.
 - **Change from v2:** only `--folds 5 --tta`. Same network (MobileNetV3-Large at 224 px), no two-stage training, no MixUp/CutMix.
 - **Why:** in v3 the ensemble (+2.3 macro-F1 points) and flip TTA (+~1 point) helped. The other changes (EfficientNet-B0 at 320,
   two-stage training, MixUp/CutMix) made a single model worse. v4 adds only the helpful parts to the best recipe so far (v2).
   It also tests one idea at a time: any difference from v2 comes from the ensemble + TTA.
-- **What to compare:** the "what each part adds" table in `test_report.txt`. The "one model" line should be close to v2
-  (same recipe, slightly different training images per fold). The ensemble lines show the gain.
-- **Expected:** macro F1 about 0.74–0.77 on test, if the ensemble gain from v3 carries over.
-- **Result:** pending
-- **Verdict:** pending
+- **Expected (before training):** macro F1 about 0.74–0.77 on test, if the ensemble gain from v3 carries over.
+- **Result (74 test images):** accuracy 70.3% (95% interval 59–80%), macro F1 0.696 (0.58–0.79).
+  Cross-validation over 427 images: accuracy 72.6%, macro F1 **0.730** (v3: 0.718).
+  Per class recall: CaS 92%, CoS 100%, Gum 67%, OLP 64%, OT 56%, cancer 55% (v2: 65%; precision 92%).
+
+  | Variant (same test images) | Accuracy | Macro F1 |
+  |---|---|---|
+  | v2 for comparison (one model, trained on train 351) | 73.0% | 0.725 |
+  | v4 one model (same recipe, one fold: 341 images) | 67.6% | 0.674 |
+  | v4 one model + flip TTA | 66.2% | 0.655 |
+  | v4 5-model ensemble | 68.9% | 0.685 |
+  | v4 5-model ensemble + flip TTA | 70.3% | 0.696 |
+- **What we learned:**
+  - **The ensemble and TTA helped again**, by the same amount as in v3: +1.1 points (ensemble) and +1.1 (TTA) over one model.
+  - **v2's 0.725 was a lucky draw.** v4's single models use the exact v2 recipe on almost the same number of images, but score
+    0.674 on the same test images. The 5 folds' validation macro F1 ranged from 0.66 to 0.80 with the same recipe: the score
+    swings ±7 points depending on which photos a model sees. v2 landed near the top of that range.
+  - **The fair comparison is cross-validation (427 images), not the 74 test images.** On CV, v4 (0.730) is slightly better than
+    v3 (0.718). v2 has no CV score, because it is one model.
+  - **Cancer recall dropped to 55%** (9 of 20 cancers called something else, mostly Gum and OLP). For a screening device this
+    matters more than the macro F1. A lower threshold for "cancer" could trade some precision (92%) for recall.
+  - **Training tricks have reached their limit** on ~430 photos. More data is the next real step.
+- **Verdict:** not better on test, so **v2 stays in the live demo** (picked automatically). v4 is probably the more reliable model
+  (5 models, best CV score), but 74 test images cannot show it.
 
 ---
 
