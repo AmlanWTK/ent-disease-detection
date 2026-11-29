@@ -31,6 +31,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | bleeding_v1 | 2026-11-29 | bleeding | first YOLO11n detector, 40 epochs | mAP@0.5 0.499; catches 62% of bleeding frames, 99% of clean frames OK | baseline |
 | mouth_mod_v3_ensemble | 2026-11-29 | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | acc 68.9%, macro F1 0.672 (CV 0.718) | **not better**, v2 kept |
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
+| mouth_mod_v4_ensemble | pending | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | pending | pending |
 
 ---
 
@@ -105,8 +106,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - **The difference from v2 is within the noise:** the 95% intervals overlap a lot, and cancer recall went up (65% → 75%). But nothing here
     shows that v3 is better.
   - **Data is the real limit:** with ~430 training photos, training changes move the score by a few points at most.
-- **Verdict:** not better. **v2 stays in the live demo** (picked automatically by `model_results.py`). Next idea: the v2 recipe
-  (MobileNetV3 224, no mix) as a 5-fold ensemble + TTA. That keeps the parts that helped and drops the ones that didn't.
+- **Verdict:** not better. **v2 stays in the live demo** (picked automatically by `model_results.py`). Next: mouth_mod_v4_ensemble.
 
 ## bleeding_v2: longer training + tuned alarm
 
@@ -139,11 +139,24 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - On test, specificity is 93%, just under the 95% target set on val: normal variation between splits.
 - **Verdict:** much better. **In use** (picked automatically). Still trained only on gut (capsule) images; it needs mouth images next.
 
+## mouth_mod_v4_ensemble: keep only what helped in v3
+
+- **Date:** pending (run `run_mouth.bat`, step 7, about 40 min on CPU)
+- **Classes:** same 6 as v2. **Test images:** same 74.
+- **Change from v2:** only `--folds 5 --tta`. Same network (MobileNetV3-Large at 224 px), no two-stage training, no MixUp/CutMix.
+- **Why:** in v3 the ensemble (+2.3 macro-F1 points) and flip TTA (+~1 point) helped. The other changes (EfficientNet-B0 at 320,
+  two-stage training, MixUp/CutMix) made a single model worse. v4 adds only the helpful parts to the best recipe so far (v2).
+  It also tests one idea at a time: any difference from v2 comes from the ensemble + TTA.
+- **What to compare:** the "what each part adds" table in `test_report.txt`. The "one model" line should be close to v2
+  (same recipe, slightly different training images per fold). The ensemble lines show the gain.
+- **Expected:** macro F1 about 0.74–0.77 on test, if the ensemble gain from v3 carries over.
+- **Result:** pending
+- **Verdict:** pending
+
 ---
 
 ## Ideas not tried yet (biggest expected gain first)
 
-0. **v4 (cheap, ~40 min on CPU):** v2 recipe (MobileNetV3 224, no mix, no two-stage) as a 5-fold ensemble + flip TTA.
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
