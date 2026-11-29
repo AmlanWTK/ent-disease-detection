@@ -16,8 +16,8 @@ on the **same 369 test frames**.
 
 | Task | Model | Since | Why this one |
 |---|---|---|---|
-| Disease | `models/mouth_mod_v2_cancer_merged` | 2026-11-29 | Best so far (73.0% accuracy, macro F1 0.725) |
-| Bleeding | `models/bleeding_v1` | 2026-11-29 | Only detector so far |
+| Disease | `models/mouth_mod_v2_cancer_merged` | 2026-11-29 | Still best on test (73.0%, macro F1 0.725); v3 did not beat it |
+| Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
 `models/live_bleeding.txt`). Update this table after each run.
@@ -28,9 +28,9 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 |---|---|---|---|---|---|
 | mouth_mod_v1 | 2026-11 | disease, 7 classes | first leakage-free baseline | acc 62.2%, macro F1 0.604 | baseline |
 | mouth_mod_v2_cancer_merged | 2026-11-29 | disease, 6 classes | MC + OC merged into "cancer" | acc 73.0%, macro F1 0.725 | **better, in use** |
-| bleeding_v1 | 2026-11-29 | bleeding | first YOLO11n detector, 40 epochs | mAP@0.5 0.499; catches 62% of bleeding frames, 99% of clean frames OK | baseline, in use |
-| mouth_mod_v3_ensemble | pending | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | pending | pending |
-| bleeding_v2 | pending | bleeding | 60 more epochs from v1 + alarm threshold tuned on val | pending | pending |
+| bleeding_v1 | 2026-11-29 | bleeding | first YOLO11n detector, 40 epochs | mAP@0.5 0.499; catches 62% of bleeding frames, 99% of clean frames OK | baseline |
+| mouth_mod_v3_ensemble | 2026-11-29 | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | acc 68.9%, macro F1 0.672 (CV 0.718) | **not better**, v2 kept |
+| bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
 
 ---
 
@@ -70,7 +70,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## mouth_mod_v3_ensemble: fight overfitting, use all data
 
-- **Date:** pending (run `run_mouth.bat`, step 6, about 2 h on CPU)
+- **Date:** 2026-11-29 (5 folds, each stopped early at epoch 25–30, about 2 h on CPU)
 - **Classes:** same 6 as v2. **Test images:** same 74.
 - **Changes from v2 and the reason for each:**
   1. **5-model ensemble (`--folds 5`).** Train + val (427 photos) are split into 5 group-folds. 5 models are each trained
@@ -86,12 +86,31 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   5. **Flip test-time augmentation (`--tta`).** Each test image is classified 4 times (flipped) and the results averaged.
 - **How we will know which change helped:** `test_report.txt` has a "what each part adds" table (one model, + TTA,
   ensemble, ensemble + TTA). The "one model" line vs v2 shows the effect of changes 2–4 together.
-- **Result:** pending
-- **Verdict:** pending
+- **Result (74 test images):** accuracy 68.9% (95% interval 58–80%), macro F1 0.672 (0.55–0.77).
+  Cross-validation over 427 images: accuracy 71.2%, macro F1 0.718.
+  Per class recall: CaS 75%, CoS 100%, Gum 44%, OLP 57%, OT 56%, cancer 75% (v2: 65%).
+
+  | Variant (same test images) | Accuracy | Macro F1 |
+  |---|---|---|
+  | v2 for comparison (MobileNetV3 224, one model) | 73.0% | 0.725 |
+  | v3 one model (B0 320 + two-stage + mix) | 64.9% | 0.641 |
+  | v3 one model + flip TTA | 64.9% | 0.635 |
+  | v3 5-model ensemble | 67.6% | 0.664 |
+  | v3 5-model ensemble + flip TTA | 68.9% | 0.672 |
+- **What we learned:**
+  - **The ensemble helps:** +2.3 macro-F1 points over one model. **Flip TTA:** about +1 point with the ensemble, nothing for one model.
+  - **Changes 2–4 (B0 at 320 + two-stage + MixUp/CutMix) made one model worse:** 0.641 vs v2's 0.725. With mix on half the batches,
+    training accuracy jumped around between 50% and 85% and the folds stopped early. The model was held back too much (underfitting)
+    rather than helped. We cannot tell which of the three changes caused it, because they were changed together (lesson: one change at a time).
+  - **The difference from v2 is within the noise:** the 95% intervals overlap a lot, and cancer recall went up (65% → 75%). But nothing here
+    shows that v3 is better.
+  - **Data is the real limit:** with ~430 training photos, training changes move the score by a few points at most.
+- **Verdict:** not better. **v2 stays in the live demo** (picked automatically by `model_results.py`). Next idea: the v2 recipe
+  (MobileNetV3 224, no mix) as a 5-fold ensemble + TTA. That keeps the parts that helped and drops the ones that didn't.
 
 ## bleeding_v2: longer training + tuned alarm
 
-- **Date:** pending (run `run_mouth.bat`, step 9, about 2 h on CPU)
+- **Date:** 2026-11-29 (60 epochs, 1.7 h on CPU; best epoch 38)
 - **Changes from v1 and the reason for each:**
   1. **Start from bleeding_v1 weights and train 60 more epochs** (patience 25). Reason: mAP was still rising at epoch 40.
   2. **Alarm threshold tuned on the validation split.** It is the threshold that catches the most bleeding frames while
@@ -105,13 +124,26 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     after 2 epochs, with no collapse.
   - The tuned threshold alone (0.24 instead of 0.35) on a 15-epoch model raised bleeding frames caught from 48% to 72%.
     Clean frames without an alarm went from 99% to 96%.
-- **Result:** pending
-- **Verdict:** pending
+- **Result (369 test frames):**
+
+  | | v1 (conf 0.35) | v2, same conf 0.35 | v2, tuned conf 0.13 |
+  |---|---|---|---|
+  | mAP@0.5 | 0.499 | 0.524 | 0.524 |
+  | Bleeding frames caught | 62% (120/194) | 72% (139/194) | **92% (178/194)** |
+  | Clean frames without alarm | 99% (173/175) | 100% (175/175) | 93% (163/175) |
+  | Accuracy | 79.4% | 85.1% | **92.4%** |
+- **What we learned:**
+  - **The extra training alone (same 0.35 threshold)** raised bleeding frames caught from 62% to 72%, with no extra false alarms.
+  - **The tuned threshold** then raised it to 92%, at the cost of 12 false-alarm frames out of 175. In the live demo, the alarm needs
+    blood in 4 of 10 frames, so single false frames should rarely trigger it.
+  - On test, specificity is 93%, just under the 95% target set on val: normal variation between splits.
+- **Verdict:** much better. **In use** (picked automatically). Still trained only on gut (capsule) images; it needs mouth images next.
 
 ---
 
 ## Ideas not tried yet (biggest expected gain first)
 
+0. **v4 (cheap, ~40 min on CPU):** v2 recipe (MobileNetV3 224, no mix, no two-stage) as a 5-fold ensemble + flip TTA.
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
