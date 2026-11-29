@@ -1,0 +1,280 @@
+"""
+prepare_bleeding_data.py - Build a YOLO dataset for the bleeding detector.
+
+Sources:
+  * WCEBleedGen (capsule endoscopy, 1,309 bleeding + 1,309 non-bleeding frames,
+    boxes; CC BY 4.0; https://zenodo.org/records/10156571). Downloaded with --download.
+  * Optional extra YOLO datasets (e.g. a Roboflow export with a "BleedingGum"
+    class, or our own labelled endoscope frames): --add-yolo DIR --bleed-classes A,B
+    Boxes of the listed classes become "bleeding"; images without them are kept
+    as negatives (no-bleeding examples), which helps against false alarms.
+
+All images are pooled, near-duplicate frames (same video) are grouped, and
+groups are split train/val/test so that no near-copy crosses splits
+(same method as make_group_split.py).
+
+Usage (Windows, repo root):
+    python scripts\\prepare_bleeding_data.py --download
+    python scripts\\prepare_bleeding_data.py --add-yolo data\\bleeding\\roboflow_gum --bleed-classes BleedingGum
+
+Output (default data\\bleeding\\yolo):
+    images\\{train,val,test}\\*.png   labels\\{train,val,test}\\*.txt
+    data.yaml           (for YOLO training)
+    split.csv           source file -> new name, split, group
+    summary.txt
+"""
+
+import argparse
+import csv
+import hashlib
+import os
+import shutil
+import sys
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+
+import numpy as np
+from PIL import Image, ImageOps
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from make_group_split import UnionFind, assign_splits, center_dhash, near_duplicate_pairs  # noqa: E402
+
+WCE_URL = "https://zenodo.org/api/records/10156571/files/WCEBleedGen%20(updated).zip/content"
+WCE_MD5 = "da2f7c1add1095679b6c45cba7f106bb"
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
+
+
+def md5_of(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def download_wce(raw_dir):
+    os.makedirs(raw_dir, exist_ok=True)
+    zpath = os.path.join(raw_dir, "WCEBleedGen.zip")
+    if not (os.path.exists(zpath) and md5_of(zpath) == WCE_MD5):
+        print(f"Downloading WCEBleedGen (166 MB) from Zenodo to {zpath} ...")
+        tmp = zpath + ".part"
+
+        def hook(n, bs, total):
+            if total > 0 and n % 200 == 0:
+                print(f"  {min(n * bs, total) / 1e6:.0f} / {total / 1e6:.0f} MB", end="\r")
+        urllib.request.urlretrieve(WCE_URL, tmp, hook)
+        print()
+        if md5_of(tmp) != WCE_MD5:
+            os.remove(tmp)
+            sys.exit("Download corrupted (MD5 mismatch). Run again.")
+        os.replace(tmp, zpath)
+    else:
+        print(f"WCEBleedGen zip already downloaded: {zpath}")
+    out = os.path.join(raw_dir, "WCEBleedGen")
+    if not os.path.isdir(out):
+        print("Extracting ...")
+        with zipfile.ZipFile(zpath) as z:
+            z.extractall(out)
+    return out
+
+
+def find_dir(root, *names):
+    """First folder under root whose path ends with the given folder names (case-insensitive)."""
+    want = [n.lower() for n in names]
+    for dirpath, _, _ in os.walk(root):
+        parts = [p.lower() for p in os.path.normpath(dirpath).split(os.sep)]
+        if parts[-len(want):] == want:
+            return dirpath
+    return None
+
+
+def collect_wce(wce_root):
+    b_img = find_dir(wce_root, "bleeding", "images")
+    b_lab = find_dir(wce_root, "bleeding", "bounding boxes", "yolo_txt")
+    n_img = find_dir(wce_root, "non-bleeding", "images")
+    if not (b_img and b_lab and n_img):
+        sys.exit(f"Unexpected WCEBleedGen layout under {wce_root}")
+    items = []
+    for f in sorted(os.listdir(b_img)):
+        if os.path.splitext(f)[1].lower() not in IMAGE_EXTS:
+            continue
+        lab = os.path.join(b_lab, os.path.splitext(f)[0] + ".txt")
+        lines = []
+        if os.path.exists(lab):
+            lines = [ln.split() for ln in open(lab) if ln.strip()]
+            lines = [["0"] + ln[1:5] for ln in lines if len(ln) >= 5]
+        items.append({"src": os.path.join(b_img, f), "source": "wce", "lines": lines})
+    for f in sorted(os.listdir(n_img)):
+        if os.path.splitext(f)[1].lower() in IMAGE_EXTS:
+            items.append({"src": os.path.join(n_img, f), "source": "wce", "lines": []})
+    return items
+
+
+def read_names(yolo_root):
+    """Class names from a YOLO / Roboflow data.yaml (simple parser, no PyYAML needed)."""
+    for name in ("data.yaml", "data.yml"):
+        p = os.path.join(yolo_root, name)
+        if not os.path.exists(p):
+            continue
+        try:
+            import yaml
+            names = yaml.safe_load(open(p, encoding="utf-8")).get("names")
+            if isinstance(names, dict):
+                return [names[k] for k in sorted(names)]
+            if names:
+                return list(names)
+        except ImportError:
+            names = _parse_names(open(p, encoding="utf-8").read())
+            if names:
+                return names
+    sys.exit(f"No data.yaml with class names in {yolo_root}")
+
+
+def _parse_names(text):
+    """Minimal parser for `names: ['a', 'b']` or a block of `  0: a` / `  - a` lines."""
+    import ast
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if not ln.strip().startswith("names:"):
+            continue
+        rest = ln.split(":", 1)[1].strip()
+        if rest.startswith("["):
+            return [str(x) for x in ast.literal_eval(rest)]
+        out = []
+        for nxt in lines[i + 1:]:
+            s = nxt.strip()
+            if not nxt.startswith((" ", "\t")) or not s:
+                break
+            out.append(s[1:].strip() if s.startswith("-") else s.split(":", 1)[1].strip())
+        return [o.strip("'\"") for o in out]
+    return None
+
+
+def collect_yolo(root, bleed_classes, tag):
+    names = read_names(root)
+    keep = {i for i, n in enumerate(names) if n.lower() in {b.lower() for b in bleed_classes}}
+    if not keep:
+        sys.exit(f"{root}: none of {bleed_classes} in its classes {names}")
+    print(f"  {tag}: classes {names} -> bleeding = {[names[i] for i in sorted(keep)]}")
+    items = []
+    for dirpath, _, files in os.walk(root):
+        if os.path.basename(dirpath).lower() != "images":
+            continue
+        lab_dir = os.path.join(os.path.dirname(dirpath), "labels")
+        for f in sorted(files):
+            if os.path.splitext(f)[1].lower() not in IMAGE_EXTS:
+                continue
+            lab = os.path.join(lab_dir, os.path.splitext(f)[0] + ".txt")
+            lines = []
+            if os.path.exists(lab):
+                for ln in open(lab):
+                    p = ln.split()
+                    if len(p) == 5 and p[0].isdigit() and int(p[0]) in keep:  # boxes only (skip polygons)
+                        lines.append(["0"] + p[1:5])
+            items.append({"src": os.path.join(dirpath, f), "source": tag, "lines": lines})
+    return items
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build the YOLO bleeding dataset")
+    ap.add_argument("--download", action="store_true", help="Download WCEBleedGen from Zenodo")
+    ap.add_argument("--wce", default=None, help="Already-extracted WCEBleedGen folder")
+    ap.add_argument("--raw", default=os.path.join("data", "bleeding", "raw"))
+    ap.add_argument("--add-yolo", action="append", default=[], metavar="DIR",
+                    help="Extra YOLO dataset folder (can repeat)")
+    ap.add_argument("--bleed-classes", default="bleeding,BleedingGum,blood",
+                    help="Comma-separated class names in --add-yolo sets that mean bleeding")
+    ap.add_argument("--out", default=os.path.join("data", "bleeding", "yolo"))
+    ap.add_argument("--train", type=float, default=0.70)
+    ap.add_argument("--val", type=float, default=0.15)
+    ap.add_argument("--test", type=float, default=0.15)
+    ap.add_argument("--threshold", type=int, default=6)
+    ap.add_argument("--seed", type=int, default=42)
+    args = ap.parse_args()
+
+    wce_root = args.wce
+    if args.download:
+        wce_root = download_wce(args.raw)
+    elif wce_root is None and os.path.isdir(os.path.join(args.raw, "WCEBleedGen")):
+        wce_root = os.path.join(args.raw, "WCEBleedGen")
+
+    items = []
+    if wce_root:
+        items += collect_wce(wce_root)
+    for d in args.add_yolo:
+        items += collect_yolo(d, args.bleed_classes.split(","), os.path.basename(os.path.normpath(d)))
+    if not items:
+        sys.exit("No data. Use --download (WCEBleedGen) and/or --add-yolo DIR.")
+
+    print(f"Hashing {len(items)} images ...")
+    seen, kept = {}, []
+    for it in items:
+        m = md5_of(it["src"])
+        if m in seen:
+            continue
+        seen[m] = True
+        with Image.open(it["src"]) as im:
+            it["hash"] = center_dhash(ImageOps.exif_transpose(im).convert("RGB"))
+        it["class"] = "bleeding" if it["lines"] else "none"
+        kept.append(it)
+    hashes = np.array([[it["hash"]] for it in kept], dtype=np.uint64)
+    pairs = near_duplicate_pairs(hashes, args.threshold)
+    uf = UnionFind(len(kept))
+    for a, b, _ in pairs:
+        uf.union(a, b)
+    comp = defaultdict(list)
+    for i, it in enumerate(kept):
+        comp[uf.find(i)].append(it)
+    groups = list(comp.values())
+    tot = args.train + args.val + args.test
+    ratios = {k: v / tot for k, v in (("train", args.train), ("val", args.val), ("test", args.test)) if v > 0}
+    gsplit = assign_splits(groups, ratios, args.seed)
+
+    if os.path.isdir(args.out):
+        shutil.rmtree(args.out)
+    counters = Counter()
+    rows = []
+    for gi, g in enumerate(groups):
+        s = gsplit[gi]
+        for it in g:
+            counters[(it["source"], it["class"])] += 1
+            new = f"{it['source']}_{it['class']}_{counters[(it['source'], it['class'])]:05d}"
+            ext = os.path.splitext(it["src"])[1].lower()
+            for sub in ("images", "labels"):
+                os.makedirs(os.path.join(args.out, sub, s), exist_ok=True)
+            shutil.copy2(it["src"], os.path.join(args.out, "images", s, new + ext))
+            with open(os.path.join(args.out, "labels", s, new + ".txt"), "w") as f:
+                f.writelines(" ".join(ln) + "\n" for ln in it["lines"])
+            rows.append([it["src"], new + ext, it["source"], it["class"], gi, s])
+
+    out_abs = os.path.abspath(args.out).replace("\\", "/")
+    with open(os.path.join(args.out, "data.yaml"), "w") as f:
+        f.write(f"path: {out_abs}\ntrain: images/train\nval: images/val\ntest: images/test\n"
+                f"names:\n  0: bleeding\n")
+    with open(os.path.join(args.out, "split.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["source_path", "new_name", "source", "class", "group", "split"])
+        w.writerows(rows)
+
+    sizes = sorted((len(g) for g in groups), reverse=True)
+    L = ["BLEEDING DATASET (YOLO)", "=" * 60,
+         f"images kept      : {len(kept)}  (exact duplicates removed: {len(items) - len(kept)})",
+         f"near-dup groups  : {len(groups)}  (largest {sizes[0]}, singletons {sizes.count(1)})", "",
+         f"{'source/class':<28}{'train':>8}{'val':>8}{'test':>8}"]
+    for key in sorted({(r[2], r[3]) for r in rows}):
+        cnt = [sum(1 for r in rows if (r[2], r[3]) == key and r[5] == s) for s in ("train", "val", "test")]
+        L.append(f"{key[0] + ' / ' + key[1]:<28}" + "".join(f"{v:>8}" for v in cnt))
+    nbox = sum(len(it["lines"]) for it in kept)
+    L += ["", f"bleeding boxes   : {nbox}", f"data.yaml        : {os.path.join(args.out, 'data.yaml')}"]
+    if sizes[0] > 0.2 * len(kept):
+        L.append(f"WARNING: one group holds {sizes[0]} images; try a lower --threshold")
+    rep = "\n".join(L)
+    print(rep)
+    with open(os.path.join(args.out, "summary.txt"), "w", encoding="utf-8") as f:
+        f.write(rep + "\n")
+
+
+if __name__ == "__main__":
+    main()

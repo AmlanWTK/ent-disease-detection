@@ -12,6 +12,7 @@ Usage (Windows, from the repo root):
 Main options:
     --arch mobilenet_v3_large | efficientnet_b0 | resnet50   (default mobilenet_v3_large: fastest live)
     --no-endoscope-aug   turn off the endoscope-look augmentation
+    --merge "MC,OC=cancer"   train on merged classes (repeat the option for more merges)
     --epochs 30 --img 224 --bs 32 --lr 3e-4
 
 Outputs in --out:
@@ -67,6 +68,19 @@ def read_split(csv_path, root):
                  f"--data must be the same folder that was given to make_group_split.py")
     by = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test")}
     return by
+
+
+def parse_merges(specs):
+    """["MC,OC=cancer"] -> {"MC": "cancer", "OC": "cancer"}"""
+    m = {}
+    for spec in specs or []:
+        if "=" not in spec:
+            sys.exit(f"--merge must look like 'A,B=new_name', got {spec!r}")
+        src, dst = spec.split("=", 1)
+        for c in src.split(","):
+            if c.strip():
+                m[c.strip()] = dst.strip()
+    return m
 
 
 def macro_f1(cm):
@@ -131,6 +145,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
     ap.add_argument("--no-endoscope-aug", action="store_true")
+    ap.add_argument("--merge", action="append", default=[], metavar="A,B=NEW",
+                    help="Merge classes, e.g. --merge MC,OC=cancer (can repeat)")
     ap.add_argument("--no-pretrained", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="Use only N images per split (smoke test)")
     ap.add_argument("--device", default="auto")
@@ -145,6 +161,16 @@ def main():
 
     root = os.path.abspath(args.data)
     by = read_split(args.split, root)
+    merges = parse_merges(args.merge)
+    if merges:
+        found = {r["class"] for rows in by.values() for r in rows}
+        unknown = sorted(set(merges) - found)
+        if unknown:
+            sys.exit(f"--merge: class(es) {unknown} not in split.csv (classes: {sorted(found)})")
+        for rows in by.values():
+            for r in rows:
+                r["class"] = merges.get(r["class"], r["class"])
+        print(f"merged classes: {merges}")
     if args.limit:
         by = {s: random.Random(args.seed).sample(r, min(args.limit, len(r))) for s, r in by.items()}
     classes = sorted({r["class"] for rows in by.values() for r in rows})
@@ -224,7 +250,7 @@ def main():
     ck = torch.load(ckpt_path, map_location=device)
     model.load_state_dict(ck["model"])
     metrics = {"arch": args.arch, "classes": classes, "best_epoch": best_ep, "val_macro_f1": round(best_f1, 4),
-               "endoscope_aug": not args.no_endoscope_aug,
+               "endoscope_aug": not args.no_endoscope_aug, "merges": merges,
                "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"])}
     if test_dl is not None:
         _, cm = evaluate(model, test_dl, device, len(classes))

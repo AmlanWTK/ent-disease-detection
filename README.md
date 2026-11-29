@@ -88,6 +88,25 @@ python src\mouth\live_demo.py --model models\mouth_mod_v1\best.pt --camera 1
 Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` quit. Without
 `--model` it only checks frame quality and records, which is how we collect our own endoscope data.
 
+### Merged classes and the bleeding detector
+
+`run_mouth.bat` also does these steps (steps already done are skipped on re-runs):
+
+- **6-class model**: MC and OC are both cancer and were confused with each other, so they are merged:
+  `python src\mouth\train_classifier.py ... --out models\mouth_mod_v2_cancer_merged --merge MC,OC=cancer`
+- **Bleeding detector (separate YOLO model)**: bleeding can appear together with any disease, so it is
+  a detector that draws boxes, not one more class.
+  ```bash
+  python scripts\prepare_bleeding_data.py --download
+  python src\bleeding\train_detector.py --data data\bleeding\yolo\data.yaml --out models\bleeding_v1
+  ```
+  Data: WCEBleedGen (capsule endoscopy, CC BY 4.0, https://zenodo.org/records/10156571). To add mouth
+  bleeding images later (Roboflow export or our own labelled frames), add `--add-yolo <folder> --bleed-classes BleedingGum`
+  and retrain starting from `--model models\bleeding_v1\best.pt`.
+  `test_report.txt` gives box mAP and frame-level sensitivity/specificity (how often the alarm is right).
+  Note: ultralytics/YOLO is AGPL-3.0.
+- **Live demo with both**: `python src\mouth\live_demo.py --model models\mouth_mod_v2_cancer_merged\best.pt --bleed-model models\bleeding_v1\best.pt`
+
 MOD has no "healthy" class, so the model always names a disease. Treat live output as a
 pipeline test until the model is retrained with our own endoscope frames. See
 `docs/mouth_dataset_survey.md` for better datasets.

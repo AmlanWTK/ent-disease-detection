@@ -26,3 +26,8 @@ Thumbs.db
 
 # Downloaded papers (copyrighted PDFs stay local)
 papers/**/*.pdf
+
+# YOLO start weights downloaded by ultralytics
+yolo*.pt
+runs/
+captures/

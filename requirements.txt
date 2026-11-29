@@ -6,3 +6,6 @@ torch
 torchvision
 opencv-python
 onnx
+onnxscript
+# bleeding detector (YOLO). Note: ultralytics is AGPL-3.0 licensed
+ultralytics

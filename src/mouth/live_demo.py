@@ -6,6 +6,7 @@ Usage (Windows, from the repo root):
     python src\\mouth\\live_demo.py --model models\\mouth_mod_v1\\best.pt
     python src\\mouth\\live_demo.py --model ... --camera 1          # if 0 is the laptop webcam
     python src\\mouth\\live_demo.py --list-cameras                   # find the endoscope index
+    python src\\mouth\\live_demo.py --model ... --bleed-model models\\bleeding_v1\\best.pt   # + bleeding boxes
     python src\\mouth\\live_demo.py                                  # no model: quality check + recording only
 
 Keys:
@@ -20,6 +21,9 @@ How it decides what to show:
   2. The model runs on good frames. Probabilities are averaged over the last
      --smooth good frames, so one odd frame does not flip the answer.
   3. If the averaged top probability is below --min-conf it shows "uncertain".
+  4. With --bleed-model, a YOLO detector draws red boxes around blood. The
+     "BLEEDING" alarm turns on only when blood was found in at least
+     --bleed-min-hits of the last --bleed-window good frames.
 
 IMPORTANT: a model trained only on MOD (web/clinic photos, 7 diseases, no
 "healthy" class) WILL give a disease name for healthy tissue. Treat this demo
@@ -99,6 +103,11 @@ def main():
     ap.add_argument("--dark-max", type=float, default=35.0)
     ap.add_argument("--bright-min", type=float, default=235.0)
     ap.add_argument("--glare-max", type=float, default=0.08, help="Max fraction of saturated pixels")
+    ap.add_argument("--bleed-model", help="best.pt from src/bleeding/train_detector.py (optional)")
+    ap.add_argument("--bleed-conf", type=float, default=0.35)
+    ap.add_argument("--bleed-imgsz", type=int, default=320)
+    ap.add_argument("--bleed-window", type=int, default=10)
+    ap.add_argument("--bleed-min-hits", type=int, default=4)
     ap.add_argument("--save-dir", default="captures")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--list-cameras", action="store_true")
@@ -118,6 +127,16 @@ def main():
         classes = ck["classes"]
         tf = eval_transform(ck["img"])
         print(f"model: {ck['arch']}  classes: {classes}  device: {device}")
+
+    bleed = None
+    if args.bleed_model:
+        try:
+            from ultralytics import YOLO
+        except ImportError:
+            sys.exit("--bleed-model needs:  pip install ultralytics")
+        bleed = YOLO(args.bleed_model)
+        print(f"bleeding detector: {args.bleed_model}")
+    bleed_hist = collections.deque(maxlen=args.bleed_window)
 
     cap = open_camera(args.camera, args.width, args.height, args.backend)
     if cap is None:
@@ -143,10 +162,19 @@ def main():
                 with torch.no_grad():
                     p = torch.softmax(model(tf(rgb)[None].to(device)), 1)[0].cpu().numpy()
                 probs_hist.append(p)
+            boxes = []
+            if bleed is not None and good:
+                r = bleed.predict(frame, conf=args.bleed_conf, imgsz=args.bleed_imgsz, verbose=False)[0]
+                boxes = [(b.xyxy[0].tolist(), float(b.conf[0])) for b in r.boxes]
+                bleed_hist.append(len(boxes) > 0)
             now = time.time()
             fps = 0.9 * fps + 0.1 / max(now - t_last, 1e-6)
             t_last = now
 
+            for (x1, y1, x2, y2), c in boxes:
+                cv2.rectangle(view, (int(x1), int(y1)), (int(x2), int(y2)), (0, 0, 255), 2)
+                cv2.putText(view, f"blood {c:.2f}", (int(x1), max(int(y1) - 5, 12)),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1, cv2.LINE_AA)
             y = 25
             if not good:
                 put(view, f"BAD FRAME: {reason}", y, (0, 0, 255))
@@ -164,6 +192,13 @@ def main():
                 for k in order[1:3]:
                     y += 22
                     put(view, f"{classes[k]}  {avg[k] * 100:.0f}%", y, scale=0.5)
+            if bleed is not None:
+                hits = sum(bleed_hist)
+                y += 30
+                if hits >= args.bleed_min_hits:
+                    put(view, f"BLEEDING DETECTED ({hits}/{len(bleed_hist)} frames)", y, (0, 0, 255), 0.8)
+                else:
+                    put(view, f"no bleeding ({hits}/{len(bleed_hist)} frames)", y, (0, 200, 0), 0.6)
             h = view.shape[0]
             put(view, f"sharp {st['sharp']:.0f}  bright {st['bright']:.0f}  glare {st['glare'] * 100:.1f}%  "
                       f"{fps:.0f} fps", h - 35, scale=0.45)

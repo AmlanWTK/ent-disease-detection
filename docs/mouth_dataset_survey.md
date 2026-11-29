@@ -91,3 +91,35 @@ Report per-patient sensitivity and specificity, especially for OPMD/cancer, meas
 - AlphaDent: https://arxiv.org/abs/2507.22512
 - Roboflow: https://universe.roboflow.com/oraldisease/oral-diseases · https://universe.roboflow.com/sample-data-training/detecting-oral-diseaese
 - MOD paper: https://link.springer.com/article/10.1007/s11042-023-16776-x
+
+---
+
+## Adding a "Hemorrhage" (bleeding) class (searched 2026-11-29)
+
+**Main result: no public dataset labels oral hemorrhage as such.** In the mouth, bleeding usually appears as one of four things:
+
+- gingival bleeding (gingivitis/periodontitis)
+- active bleeding (blood visible after trauma, extraction or biopsy)
+- petechiae, ecchymosis or haematoma (bleeding into tissue: low platelets, anticoagulants, trauma)
+- blood blisters (angina bullosa haemorrhagica)
+
+Datasets exist only for the first two, and only partly.
+
+| Source | What it has | Size | Labels | Access | Use for us |
+|---|---|---|---|---|---|
+| **AIRC-LABDEN** (Mendeley [Part 1](https://data.mendeley.com/datasets/g8yhdvgjy2/3) / Part 2 doi 10.17632/xjs4bfgzj5.3) + [Zenodo 23138199](https://zenodo.org/records/23138199) bleeding models | Intraoral photos of orthodontic patients with **probing-based gingival bleeding (Sulcus Bleeding Index) for 28 teeth/patient** | ~10,450 images, 148 patients | Per-tooth bleeding score (clinical, not drawn on the image). Zenodo adds tooth boxes, a crop manifest and 15 trained DINOv2 models | Open, CC BY 4.0 | **Best "gum bleeding" source.** Labels are "bleeds on probing", which is not always visible blood in the photo |
+| Gingivitis captioning ([Mendeley 3253gj88rr](https://data.mendeley.com/datasets/3253gj88rr/1)) | Anterior gums. The "severe" grade includes spontaneous bleeding | 1,096 | MGI grade + captions | Open | Gum inflammation and bleeding severity |
+| Roboflow: [DentalDiseaseDetection](https://universe.roboflow.com/dental-project-6emos/dentaldiseasedetection) | **BleedingGum** class (+ Decay, Ulcer, …) | small, unverified | Boxes | Check the page | Quick prototype of a box detector |
+| Roboflow: [training-bleeding](https://universe.roboflow.com/mbs2/training-bleeding), [bleeding](https://universe.roboflow.com/jnu-xgu0q/bleeding-aqw8s) | "Bleeding" class. Not clearly oral; one lists teeth/bleeding/no-blood counts (~40 bleeding images) | tiny | Boxes | Check | Look at the images before using |
+| **WCEBleedGen** ([Zenodo 10156571](https://zenodo.org/records/10156571), [arXiv 2408.12466](https://arxiv.org/abs/2408.12466)) | **Capsule-endoscopy** frames of the GI tract: bleeding vs non-bleeding | 2,618 (1,309 / 1,309) | **Masks + boxes (YOLO / XML)** | Open | Not mouth, but **endoscope + LED + fresh blood on wet mucosa**, close to what our probe sees. Good for pretraining an "active blood" detector |
+| Kvasir-Capsule (Simula) | GI capsule endoscopy, has a fresh-blood class | a few hundred blood frames | Image labels (some boxes) | Open | Same idea as WCEBleedGen |
+| MeMoSA (30k, on request) | 122 diagnoses. May include vascular or traumatic lesions; the list was not visible | ? | Image-level | Request | Check its diagnosis list after access is granted |
+| BDJ / Cairo set ([Zenodo 14571990](https://zenodo.org/records/14571990)) | ~9,201 phone + DSLR oral images, normal / low / high risk | 9,201 | LabelMe | Restricted | No bleeding class |
+
+Nothing public was found for **petechiae, haematoma/ecchymosis or blood blisters**. Only scattered case-report photos exist.
+
+### Recommendation for the hemorrhage class
+1. **Define it narrowly first: "visible blood / active bleeding".** It is visually distinctive (bright red, glossy, often with specular glare), so it is realistic for a live detector.
+2. **Pretrain on WCEBleedGen** (endoscope blood, boxes and masks), then **fine-tune on oral data**: AIRC-LABDEN crops with SBI ≥ 2, Roboflow BleedingGum, and **our own endoscope frames**. Gingival bleeding after brushing or probing, and post-extraction sites in a dental clinic, are easy to film with the `live_demo.py` recorder.
+3. Treat **gingival bleeding** as a separate label from **active haemorrhage**. Later add petechiae/haematoma only if a clinic partner can supply labelled cases.
+4. Make it a **detector (boxes)**, not one more class in the 7-class MOD classifier. A frame can show bleeding together with any other disease.
