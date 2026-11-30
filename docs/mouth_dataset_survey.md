@@ -123,3 +123,45 @@ Nothing public was found for **petechiae, haematoma/ecchymosis or blood blisters
 2. **Pretrain on WCEBleedGen** (endoscope blood, boxes and masks), then **fine-tune on oral data**: AIRC-LABDEN crops with SBI ≥ 2, Roboflow BleedingGum, and **our own endoscope frames**. Gingival bleeding after brushing or probing, and post-extraction sites in a dental clinic, are easy to film with the `live_demo.py` recorder.
 3. Treat **gingival bleeding** as a separate label from **active haemorrhage**. Later add petechiae/haematoma only if a clinic partner can supply labelled cases.
 4. Make it a **detector (boxes)**, not one more class in the 7-class MOD classifier. A frame can show bleeding together with any other disease.
+
+---
+
+## More data for our 6 disease classes (searched 2026-11-30)
+
+**Why:** v4 + cancer boost reaches 75.7% test accuracy, but OLP, Gum and OT are stuck at 56–57% recall. They have only
+43–65 training photos each. Training changes (v3, v4) moved the score by only a few points; more photos of the weak
+classes is the biggest remaining lever. Our classes: CaS = canker sore (aphthous ulcer), CoS = cold sore (herpes
+labialis), Gum = gingivostomatitis, OLP = oral lichen planus, OT = oral thrush (candidiasis), cancer = MC + OC.
+
+| For class | Dataset | Images for that class | Licence / access | Notes / verdict |
+|---|---|---|---|---|
+| **OLP** (weak) | Rangsit OLP set, [Mendeley n97nsmnrm9](https://data.mendeley.com/datasets/n97nsmnrm9) | 747 OLP + 599 non-OLP clinical photos | CC BY 4.0, open download | **Biggest win if the raw photos are in the zip.** The page lists pre-extracted `.npy` features and code; check the zip. If photos are missing, email the authors (Rangsit University) |
+| OLP | Roboflow [lichenplanus](https://universe.roboflow.com/lichenplanus) | ~25 | check page | Tiny; only after deduplication |
+| **OT** (weak) | Roboflow [PANGIL DATASETS](https://universe.roboflow.com/kerl-ubv9k/pangil-datasets) | "Oral Candidiasis" class, count not shown | CC BY 4.0, Roboflow login | Only public thrush source found. Also has aphthous ulcer and gingivitis classes. Detection boxes, so crop or use whole images |
+| **CaS** | Roboflow [ulcer_detection-12cr0](https://universe.roboflow.com/aadith/ulcer_detection-12cr0) | 382 aphthous ulcers | check page (Roboflow) | Used by OralGPT (arXiv 2510.13911) as recurrent aphthous ulcer images |
+| CaS | Kaggle [salmansajid05/oral-diseases](https://www.kaggle.com/datasets/salmansajid05/oral-diseases) | ~265 mouth ulcers (+ caries, calculus, gingivitis, discoloration, hypodontia) | Kaggle login, check licence | Its "Gingivitis" is gum inflammation, **not** gingivostomatitis: do not map it to Gum |
+| CaS / CoS | Autooral, [GitHub wurenkai/HF-UNet-and-Autooral-dataset](https://github.com/wurenkai/HF-UNet-and-Autooral-dataset) | 420 ulcer images, 5 types incl. herpes-like and aphthous ulcers, with masks | CC BY-NC (research only) | 256×256 crops. Herpes-like ulcers are intraoral, not lip cold sores; check before mapping to CoS |
+| **cancer** | Oral Images Dataset, [Mendeley mhjyrn35p4](https://data.mendeley.com/datasets/mhjyrn35p4/2) | 158 malignant (+165 benign, types not named) | CC BY 4.0, open | Phone + intraoral camera. Use only the malignant folder |
+| cancer | Kaggle "Oral cancer (lips and tongue) images" (shivam17299) | ~87 cancer / ~44 non-cancer | Kaggle, check licence | Small, web-scraped, may overlap with MOD |
+| cancer, healthy | MeMoSA (see above) | 619 cancer, 20,253 no-lesion | request + DUA | Still the best large source; request access |
+| **healthy** (new class) | CODE, [figshare 30550889](https://figshare.com/articles/dataset/_b_CODE_-_b_i_Comprehensive_Oral_mucosa_Database_with_Explanations_i_/30550889) | 5,386 normal smartphone photos | figshare (check licence) | Lets the model say "no disease" instead of always naming one |
+| healthy | SMART intraoral, [AIKosh](https://aikosh.indiaai.gov.in/home/datasets/details/smart_intraoral_images_dataset_1.html) | 1,850 (normal / variation / OPMD), 235 patients | licence "NA", ask | Same group as SMART-OM |
+| CaS / CoS / Gum | Roboflow ["Augmentation"](https://universe.roboflow.com/research-projects-sbr3f/augmentation-8wqvc) | canker sore, cold sore, gingivostomatitis | CC BY 4.0 | **Probably a re-upload of MOD itself. Do not add** without deduplication: copies of our test photos would leak |
+
+**Gaps:** no public set was found for **gingivostomatitis** or **lip cold sores** beyond MOD. These need clinic partners or
+our own endoscope frames. Image libraries such as DermNet are copyrighted and not licensed for training.
+
+### How to add external data safely (so results stay comparable)
+1. **Deduplicate against MOD and between sources.** Many of these sets are scraped from the same web images as MOD. Any copy of a
+   MOD test photo in training would inflate the score. `make_group_split.py --invariant` already finds flipped/rotated
+   near-duplicates; run it over MOD + new data together.
+2. **External photos go into training (and the CV folds) only.** The 74 MOD test photos stay the test set, so v6 can be compared
+   with v1–v5.
+3. **Watch for source shortcuts.** If all OT photos come from one Roboflow set, the model can learn "this camera = thrush".
+   Check recall per source, and mix sources within each class where possible.
+4. **One change at a time:** v6 = best recipe so far + the new data, nothing else.
+5. **Licences:** CC BY and CC BY-NC are fine for research; a commercial device needs CC BY (or permission) for every source.
+
+**Next action:** download the open ones (Rangsit OLP zip, Mendeley oral images, Roboflow ulcer and PANGIL exports) into
+`data/external/<source>/<class>/`. Then add an import step that dedupes against MOD and writes `split_v2` with external
+photos in train only.

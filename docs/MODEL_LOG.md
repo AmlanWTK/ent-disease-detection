@@ -33,6 +33,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
 | mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
 | cancer boost (v2, v4) | 2026-11-30 | disease | cancer probability x tuned weight (4.62), no retraining | v4: cancer recall 55% → 85%, acc 75.7%, macro F1 0.749; v2: recall 65% → 85%, macro F1 0.684 | **v4 + boost better, in use** |
+| mouth_mod_v5_dinov2 | pending | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost) | pending | pending |
 
 ---
 
@@ -209,6 +210,27 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Verdict:** better. **v4 + cancer boost is now in the live demo** (picked automatically). On a slow CPU, `--members 2`
   uses 2 of the 5 models (the boost still applies).
 
+## mouth_mod_v5_dinov2: stronger pretrained features
+
+- **Date:** pending (run `run_mouth.bat`, step 8; on the NVIDIA GPU, roughly 15–30 min)
+- **Classes:** same 6. **Test images:** same 74. Then step 9 tunes its cancer boost the same way as v4 (out-of-fold, 427 images).
+- **Change from v4:** only the network: **DINOv2-small** (ViT-S/14, 22M parameters, Meta, Apache-2.0) instead of MobileNetV3.
+  It is loaded with Hugging Face `transformers`; the classifier is one linear layer on [CLS token, mean of patch tokens].
+  For fine-tuning a vision transformer, the pretrained body learns 10× slower than the new layer
+  (`--lr 3e-4 --backbone-lr-mult 0.1`). This is part of using the network, not a separate trick.
+  Everything else is as in v4: 224 px, 5-model ensemble, flip TTA, endoscope-look augmentation, no MixUp, no two-stage training.
+- **Why:** DINOv2 was pretrained on 142M images without labels and is known to transfer much better than ImageNet CNNs to
+  small medical datasets. Our weak classes (OLP, Gum, OT, 43–65 photos each) need better features more than more training tricks.
+  Training changes alone (v3, v4) only moved the score a few points.
+- **Checked on a Mac before the remote run (2026-11-30, fake data):** the full step runs (training, CV, test, ONNX export,
+  cancer boost). On the CPU, DINOv2 learned faster than MobileNetV3 with the same 4 epochs. **Training on Apple MPS is broken**
+  (forward pass correct, but it does not learn), so on a Mac it falls back to the CPU. CUDA is not affected.
+- **What to compare:** v5 vs v4 on CV macro F1 (427 images, the fairer score) and on test, both before and after the cancer
+  boost. Per-class recall for OLP, Gum and OT.
+- **Live demo:** 5 × ViT-S per frame is fine on the GPU. On a CPU laptop use `--members 1` or `2`.
+- **Result:** pending
+- **Verdict:** pending
+
 ---
 
 ## Ideas not tried yet (biggest expected gain first)
@@ -217,4 +239,5 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
-4. **Bigger networks on a GPU** (Kaggle or Colab are free): `--arch convnext_tiny` for disease, `--model yolo11s.pt` for bleeding.
+4. **Bigger networks on the GPU:** `--arch dinov2_base` (if v5 helps), `--model yolo11s.pt` for bleeding.
+5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.

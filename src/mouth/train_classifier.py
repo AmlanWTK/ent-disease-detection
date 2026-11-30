@@ -16,7 +16,9 @@ Usage (Windows, from the repo root):
     python src\\mouth\\train_classifier.py --data ... --split ... --out models\\tmp --epochs 1 --limit 64
 
 Main options:
-    --arch mobilenet_v3_large | efficientnet_b0 | efficientnet_b2 | convnext_tiny | resnet50
+    --arch mobilenet_v3_large | efficientnet_b0 | efficientnet_b2 | convnext_tiny | resnet50 |
+           dinov2_small | dinov2_base   (DINOv2: pip install transformers; use a GPU)
+    --backbone-lr-mult 0.1    pretrained body learns 10x slower than the new last layer (for DINOv2)
     --img 224                 input size (320 sees more detail, ~2x slower)
     --folds K                 K>1: pool train+val, train K models on K group-folds, ensemble them.
                               The TEST split is never touched, so results stay comparable with v1/v2.
@@ -197,12 +199,22 @@ def mix_batch(x, y, alpha=0.4):
 
 
 def make_optimizer(params, lr, wd, n_steps):
-    opt = torch.optim.AdamW(params, lr=lr, weight_decay=wd)
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=wd)   # params may be groups with their own lr
     warm = min(max(n_steps // 10, 1), n_steps)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: (s + 1) / warm if s < warm
         else 0.5 * (1 + np.cos(np.pi * (s - warm) / max(n_steps - warm, 1))))
     return opt, sched
+
+
+def param_groups(model, lr, mult):
+    """With --backbone-lr-mult < 1 the pretrained body learns slower than the new last layer
+    (standard for fine-tuning vision transformers such as DINOv2)."""
+    if mult == 1.0:
+        return model.parameters()
+    head = set(id(p) for p in head_of(model).parameters())
+    return [{"params": [p for p in model.parameters() if id(p) not in head], "lr": lr * mult},
+            {"params": list(head_of(model).parameters()), "lr": lr}]
 
 
 def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
@@ -233,7 +245,8 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
             p.requires_grad = True
         opt, sched = make_optimizer(head_of(model).parameters(), args.lr * 3, args.wd, freeze * per_ep)
     else:
-        opt, sched = make_optimizer(model.parameters(), args.lr, args.wd, args.epochs * per_ep)
+        opt, sched = make_optimizer(param_groups(model, args.lr, args.backbone_lr_mult), args.lr, args.wd,
+                                    args.epochs * per_ep)
     use_amp = device.type == "cuda"
     scaler = (torch.amp.GradScaler("cuda", enabled=use_amp) if hasattr(torch, "amp") and hasattr(torch.amp, "GradScaler")
               else torch.cuda.amp.GradScaler(enabled=use_amp))
@@ -248,7 +261,8 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
         if freeze > 0 and ep == freeze + 1:   # stage 2: everything learns
             for p in model.parameters():
                 p.requires_grad = True
-            opt, sched = make_optimizer(model.parameters(), args.lr, args.wd, (args.epochs - freeze) * per_ep)
+            opt, sched = make_optimizer(param_groups(model, args.lr, args.backbone_lr_mult), args.lr, args.wd,
+                                        (args.epochs - freeze) * per_ep)
             print("  -- stage 2: training the whole network")
         model.train()
         t0, tl, tc, tn = time.time(), 0.0, 0, 0
@@ -334,6 +348,8 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--wd", type=float, default=0.05)
+    ap.add_argument("--backbone-lr-mult", type=float, default=1.0,
+                    help="Learning rate of the pretrained body = lr x this (e.g. 0.1 for DINOv2)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
     ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
@@ -355,6 +371,11 @@ def main():
     torch.manual_seed(args.seed)
     os.makedirs(args.out, exist_ok=True)
     device = pick_device(args.device)
+    if args.arch.startswith("dinov2") and device.type == "mps" and args.device == "auto":
+        # tested 2026-11-30: DINOv2 forward on Apple MPS is correct, but training on MPS does not learn
+        # (train acc 90%, val stuck at chance). CUDA and CPU are fine.
+        print("note: DINOv2 training is broken on Apple MPS, using the CPU instead")
+        device = torch.device("cpu")
     t_start = time.time()
 
     root = os.path.abspath(args.data)
@@ -415,6 +436,7 @@ def main():
                "arch": args.arch, "img": args.img, "classes": classes, "merges": merges,
                "folds": max(args.folds, 1), "freeze_epochs": args.freeze_epochs, "mix": args.mix, "tta": args.tta,
                "endoscope_aug": not args.no_endoscope_aug, "epochs": args.epochs, "lr": args.lr,
+               "backbone_lr_mult": args.backbone_lr_mult, "device": str(device),
                "folds_detail": fold_info, "val_macro_f1": round(float(np.mean([f["val_macro_f1"] for f in fold_info])), 4),
                "best_epoch": fold_info[0]["best_epoch"],
                "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"])}

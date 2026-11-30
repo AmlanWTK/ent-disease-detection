@@ -24,7 +24,30 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 
 # mobilenet_v3_large / efficientnet_b0 run in real time on a CPU laptop.
 # efficientnet_b2 / convnext_tiny are stronger but slower: use them with a GPU.
-ARCHS = ("mobilenet_v3_large", "efficientnet_b0", "efficientnet_b2", "convnext_tiny", "resnet50")
+# dinov2_small / dinov2_base: DINOv2 vision transformers (Meta, Apache-2.0) pretrained on 142M images
+# without labels. Known to transfer well to small medical datasets. Need `pip install transformers`
+# and a GPU for training; weights are downloaded once from Hugging Face.
+ARCHS = ("mobilenet_v3_large", "efficientnet_b0", "efficientnet_b2", "convnext_tiny", "resnet50",
+         "dinov2_small", "dinov2_base")
+DINOV2 = {"dinov2_small": "facebook/dinov2-small", "dinov2_base": "facebook/dinov2-base"}
+
+
+class DinoV2Classifier(nn.Module):
+    """DINOv2 backbone + one linear layer on [CLS token, mean of patch tokens] (as in the DINOv2 paper)."""
+
+    def __init__(self, name, num_classes, pretrained=True):
+        super().__init__()
+        try:
+            from transformers import Dinov2Config, Dinov2Model
+        except ImportError as e:
+            raise SystemExit("DINOv2 needs:  pip install transformers") from e
+        self.backbone = (Dinov2Model.from_pretrained(name) if pretrained
+                         else Dinov2Model(Dinov2Config.from_pretrained(name)))
+        self.fc = nn.Linear(2 * self.backbone.config.hidden_size, num_classes)
+
+    def forward(self, x):
+        h = self.backbone(pixel_values=x).last_hidden_state
+        return self.fc(torch.cat([h[:, 0], h[:, 1:].mean(1)], dim=1))
 
 
 def build_model(arch, num_classes, pretrained=True):
@@ -40,6 +63,8 @@ def build_model(arch, num_classes, pretrained=True):
     elif arch == "convnext_tiny":
         m = models.convnext_tiny(weights="IMAGENET1K_V1" if pretrained else None)
         m.classifier[2] = nn.Linear(m.classifier[2].in_features, num_classes)
+    elif arch in DINOV2:
+        m = DinoV2Classifier(DINOV2[arch], num_classes, pretrained)
     elif arch == "resnet50":
         m = models.resnet50(weights="IMAGENET1K_V2" if pretrained else None)
         m.fc = nn.Linear(m.fc.in_features, num_classes)

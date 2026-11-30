@@ -4,6 +4,7 @@ matplotlib
 # mouth models (src/mouth). For an NVIDIA GPU install torch from https://pytorch.org/get-started/locally/ first
 torch
 torchvision
+transformers   # DINOv2 (v5); weights download from Hugging Face on first use
 opencv-python
 onnx
 onnxscript

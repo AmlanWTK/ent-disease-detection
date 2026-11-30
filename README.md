@@ -116,6 +116,8 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   `test_report.txt` shows what each part adds and gives 95% intervals.
 - **Disease v4** (`models\mouth_mod_v4_ensemble`): the v2 recipe as a 5-model ensemble with flip TTA. It keeps only
   the parts of v3 that helped (see docs/MODEL_LOG.md).
+- **Disease v5** (`models\mouth_mod_v5_dinov2`): the v4 recipe with a DINOv2-small network (stronger pretrained
+  features, needs `transformers`; train it on the GPU).
 - **Cancer boost** (`src\mouth\tune_cancer.py`, no retraining): multiplies the cancer probability by a weight tuned
   (without the test images) to reach 80% cancer recall. Saved in `cancer_boost.json`; the live demo applies it
   automatically (`--cancer-boost 1` turns it off). Before/after: `cancer_boost_report.txt`.
@@ -125,6 +127,10 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   and picks the best disease and bleeding models for the live demo.
 - **docs/MODEL_LOG.md:** what each model is, when it was trained, why it was changed and whether it improved.
   Add an entry for every new model.
+
+**Using the NVIDIA GPU:** `pip install torch` installs a CPU-only build on Windows. Step 1 of `run_mouth.bat` prints
+`GPU: NONE` in that case. Install the CUDA build once (pick the command for your CUDA version at
+https://pytorch.org/get-started/locally/), e.g. `pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu128`.
 
 Live demo on a slow CPU with an ensemble: add `--members 2` to use only the first 2 models of the ensemble.
 
