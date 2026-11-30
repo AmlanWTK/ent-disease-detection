@@ -239,6 +239,10 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
     crit = nn.CrossEntropyLoss(weight=w.to(device), label_smoothing=0.1)
 
     model = build_model(args.arch, len(classes), pretrained=not args.no_pretrained).to(device)
+    if args.grad_checkpoint:   # recompute activations in the backward pass: much less GPU memory, ~30% slower
+        if not hasattr(getattr(model, "backbone", None), "gradient_checkpointing_enable"):
+            sys.exit("--grad-checkpoint is only supported for the dinov2_* networks")
+        model.backbone.gradient_checkpointing_enable()
     per_ep = max(len(train_dl), 1)
     freeze = min(args.freeze_epochs, args.epochs - 1)
     if freeze > 0:   # stage 1: only the new last layer learns, the pretrained body is kept as is
@@ -351,6 +355,8 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--wd", type=float, default=0.05)
+    ap.add_argument("--grad-checkpoint", action="store_true",
+                    help="Save GPU memory (DINOv2 only), e.g. for --img 336 on a 10 GB GPU; same results, slower")
     ap.add_argument("--backbone-lr-mult", type=float, default=1.0,
                     help="Learning rate of the pretrained body = lr x this (e.g. 0.1 for DINOv2)")
     ap.add_argument("--workers", type=int, default=4)
@@ -441,7 +447,7 @@ def main():
                "arch": args.arch, "img": args.img, "classes": classes, "merges": merges,
                "folds": max(args.folds, 1), "freeze_epochs": args.freeze_epochs, "mix": args.mix, "tta": args.tta,
                "endoscope_aug": not args.no_endoscope_aug, "epochs": args.epochs, "lr": args.lr,
-               "backbone_lr_mult": args.backbone_lr_mult, "device": str(device),
+               "backbone_lr_mult": args.backbone_lr_mult, "grad_checkpoint": args.grad_checkpoint, "device": str(device),
                "folds_detail": fold_info, "val_macro_f1": round(float(np.mean([f["val_macro_f1"] for f in fold_info])), 4),
                "best_epoch": fold_info[0]["best_epoch"],
                "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"]),

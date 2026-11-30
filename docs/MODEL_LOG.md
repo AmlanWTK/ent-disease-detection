@@ -36,6 +36,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v5_dinov2 | 2026-11-30 | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost x1.19) | acc 78.4%, macro F1 0.777, cancer recall 80% (CV 0.774) | **better, in use** |
 | mouth_mod_v6_external | 2026-11-30 | disease, 6 classes | v5 recipe + 628 external photos (471 thrush crops, 157 cancer), train only | acc 74.3%, macro F1 0.706, OT recall 22% (CV 0.685) | **worse**, not used |
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
+| mouth_mod_v8_dinov2_base_336 | pending | disease, 6 classes | v7 recipe at 336 px instead of 224 px | pending | pending |
 
 ---
 
@@ -346,6 +347,26 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Verdict:** better. **v7 + cancer boost is now in the live demo** (picked automatically). Needs the GPU for 5 models per frame; on a
   CPU laptop use `--members 1` or `2`.
 
+## mouth_mod_v8_dinov2_base_336: more detail
+
+- **Date:** pending (`run_mouth.bat` step 12; RTX 3080, roughly 20–30 min)
+- **Classes:** same 6. **Test images:** same 74. **CV:** same 427 images and 5 folds as v4–v7.
+- **Change from v7:** only the input size: **336 px instead of 224 px**. DINOv2 cuts the image into 14-px patches, so the network sees
+  24×24 = 576 patches instead of 16×16 = 256: about 2.25× more detail. Same network (DINOv2-base), learning rates, ensemble, TTA
+  and cancer boost.
+  `--grad-checkpoint` is added so the larger images fit in the 3080's 10 GB at the same batch size (32). It recomputes activations
+  instead of storing them: slower, but **the same gradients** (checked on a Mac 2026-11-30: max difference 0.0), so it is not a
+  second change.
+- **Why:** v7's gains came in the fine-texture classes (OT 56% → 78%, Gum 56% → 67%). The remaining errors (Gum vs OT, OLP vs cancer)
+  are also texture: white streaks (OLP) vs patches (OT) vs ulcerated tissue (cancer). Many MOD photos are larger than 224 px, so
+  detail is currently thrown away.
+- **Checked on a Mac before the remote run (2026-11-30, fake data):** the step runs (training at 336 px, CV, test, ONNX export,
+  cancer boost, results table).
+- **Live demo:** about 2.25× slower per frame than v7. Fine on the GPU; on a CPU laptop use `--members 1`.
+- **What to compare:** v8 vs v7 on CV macro F1 (0.800), test, and per-class recall for Gum, OT, OLP and cancer.
+- **Result:** pending
+- **Verdict:** pending
+
 ---
 
 ## Ideas not tried yet (biggest expected gain first)
@@ -354,6 +375,6 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
-4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; next: higher resolution (`--img 336`) or `dinov2_large`.
+4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (`--img 336`) is v8; then `dinov2_large`, or 2 seeds × 5 folds = 10-model ensemble.
 6. **External data, carefully (lesson from v6):** at most about as many external photos per class as MOD has, a lower weight, or only as a first training stage., `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.
