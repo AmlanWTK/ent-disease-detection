@@ -1,0 +1,63 @@
+# Published results on the MOD dataset (checked 2026-11-30)
+
+Goal: see whether a paper on "MOD results are inflated by leakage; here are honest numbers" is possible.
+
+**MOD:** Mouth and Oral Diseases (Kaggle), from Rashid et al. 2024. It has 517 original photos in 7 classes. The authors
+augmented them (flips, rotations, shear) to about 5,143–5,170 images, and the Kaggle download ships those copies in
+Training / Validation / Testing folders. Our grouping (`make_group_split.py --invariant`) folds the copies back into about
+500 groups.
+
+## Papers that report accuracy on MOD
+
+| Paper | Model | Reported on MOD | How they split (as far as the paper says) | Leak risk |
+|---|---|---|---|---|
+| Rashid et al. 2024, *Multimedia Tools and Applications* 83:33903 (the MOD paper), [doi](https://doi.org/10.1007/s11042-023-16776-x) | InceptionResNetV2 | **99.51%** accuracy | Split the ~5,143 augmented images (about 3,087 train / 1,028 val / test). The augmented copies appear to be split, not the 517 originals. Full text not reachable here; **confirm in the PDF.** | **High** |
+| Yadav et al. 2025, *Sci Rep* 15:6391, [PMC11845714](https://pmc.ncbi.nlm.nih.gov/articles/PMC11845714/) | LWENet (lightweight + axial transformer) | **97.86%** accuracy (folds 94.4–98.9%) | 5-fold CV on the **5,170 augmented** images ("5170 images were kept for training and validation"). Nothing says copies of one photo were kept in the same fold. No separate test set. The averages in Table 2 do not match the per-fold numbers. | **High** (augmented before CV) |
+| Asif et al. 2025, *Eng Appl Artif Intell* 159:111609, [link](https://www.sciencedirect.com/science/article/abs/pii/S0952197625016112) | OralTransNet (MobileNet + transformer) | **99.03%** accuracy | Uses MOD as "5,143 images, 7 classes", i.e. the augmented set. Split not visible (paywall). | **High** (likely) |
+| Sulochana & Sumathi 2026, *Acta Polytechnica* 66(1):98, [link](https://www.ojs.cvut.cz/ojs/index.php/ap/article/view/10652) | SV-OnionNet | **99.94%** accuracy | Not stated in the abstract. | Unknown, likely high |
+| Meta-SAM 2025, *Biomed Signal Process Control*, [link](https://www.sciencedirect.com/science/article/abs/pii/S174680942500970X) | Meta-SAM | **99.7%** headline; **91.15%** acc / 91.20% F1 on a held-out test | Paywalled. The gap between the two numbers is itself a sign of leakage in the headline figure. **Confirm in the full text.** | **High** (headline) |
+| GitHub ITDSIU20094/Classification-of-MOD (not peer reviewed), [link](https://github.com/ITDSIU20094/Classification-of-MOD) | InceptionResNetV2 | 96.89% test (996/1,028), macro F1 0.97 | Shipped Training/Validation/Testing folders of the augmented set (60/20/20). | **High** |
+
+**Ours (leakage-free, near-duplicate groups, same 74 test photos every version):** v7 DINOv2-base, 5-model ensemble:
+**81.1%** accuracy, macro F1 0.818 (95% interval 0.71–0.91); cross-validation on 427 photos: macro F1 0.800. These are 6
+classes (MC + OC merged). For the paper we also need the 7-class number (v1 baseline was 62.2% with MobileNetV3).
+
+## Papers that look relevant but are not MOD
+
+- George et al. 2025, arXiv 2509.23100, "Benchmarking ViT, DeiT, BEiT, ConvNeXt, Swin": the **salmansajid05 "Oral
+  Diseases"** Kaggle set (teeth: caries, calculus, gingivitis, ...), 80/20 random split, 81% val. Different dataset.
+- PMC12458719 (ViT-CNN ensemble, 6 oral mucosal classes): own collection of 442 images, 8:2 split, no test set. Not MOD.
+- Subramanian et al. 2025, *Sci Rep* (UlcerNet, PMC12344009): Roboflow ulcer set; mentions MOD only in related work.
+
+## Prior work on leakage (we must cite these, and they limit what is "new")
+
+- **Mutawa et al. 2026, *Computers* 15(11):830**, "Leakage-Aware and Reproducible Evaluation ... Multi-Class Oral Disease
+  Image Classification", [link](https://www.mdpi.com/2073-431X/15/11/830). The closest prior work: a pHash duplicate audit and a
+  duplicate-aware split, but on the **salmansajid05 Oral Diseases** set (3 classes, 667 photos), **not MOD**.
+- **SN Computer Science 2026**, "Data Leakage Concerns in Training and Evaluation Protocols for Oral Cancer Image
+  Classification", [doi](https://doi.org/10.1007/s42979-026-05141-y). Augmentation-before-split leakage in oral cancer
+  (histopathology). Dataset list not reachable here; check whether MOD is included.
+- Yadav, Pramanick & Swetapadma, "Data Leakage in Oral Cancer Image Classification: a pre-specified matched-arm study"
+  (submitted to IEEE JBHI), [code](https://github.com/Prajwal-Pratap-Yadav/oral-cancer-data-leakage). Histopathology and lip/tongue
+  photos, **no MOD**.
+
+## Verdict: is the paper possible?
+
+**Yes, with a narrower claim than "leakage is a problem":**
+
+1. **The gap is real.** At least 5 published MOD papers report 97.9–99.9%, and the ones whose method we could read
+   evaluate on augmented copies. Our honest number is about 80%. A 20-point gap on a dataset that is still being used
+   (papers in 2025 and 2026) is worth publishing.
+2. **No one has audited MOD yet** (as far as this search found). The leakage papers above use other oral datasets. That
+   makes "MOD-specific audit + honest benchmark" new. "Leakage exists in oral imaging" alone is **not** new, so cite them.
+3. **What we must add before writing:**
+   - Measure the leak directly: count how many Testing-folder images have a flipped/rotated copy in Training (our
+     duplicate finder can do this).
+   - Run the **same model** with the shipped folders / a random split vs our group split. That table is the core of the
+     paper; a search summary of the SN Computer Science 2026 paper puts the inflation at up to +18 points (mean +14) on oral histopathology; confirm in the full text.
+   - 7-class results (as in all published MOD papers), not only our 6-class merge.
+   - Get the full text of Rashid 2024, OralTransNet, Meta-SAM and SV-OnionNet to confirm how each one split (several
+     are paywalled, so use a university login).
+
+Search notes: Google Scholar, Europe PMC ("MOD dataset" AND oral/mouth), Crossref, publisher pages. Paywalled pages
+could not be read; their entries are marked "confirm".
