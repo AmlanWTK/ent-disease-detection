@@ -16,7 +16,7 @@ on the **same 369 test frames**.
 
 | Task | Model | Since | Why this one |
 |---|---|---|---|
-| Disease | `models/mouth_mod_v4_ensemble` + cancer boost x4.62 | 2026-11-30 | Best on test (75.7%, macro F1 0.749) and catches 85% of cancers (v2: 65%); also best on cross-validation |
+| Disease | `models/mouth_mod_v5_dinov2` + cancer boost x1.19 | 2026-11-30 | Best on cross-validation by far (macro F1 0.774 vs v4 0.730) and on test (78.4%, macro F1 0.777); OLP recall 57% → 79% |
 | Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
@@ -33,8 +33,8 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
 | mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
 | cancer boost (v2, v4) | 2026-11-30 | disease | cancer probability x tuned weight (4.62), no retraining | v4: cancer recall 55% → 85%, acc 75.7%, macro F1 0.749; v2: recall 65% → 85%, macro F1 0.684 | **v4 + boost better, in use** |
-| mouth_mod_v5_dinov2 | pending | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost) | pending | pending |
-| mouth_mod_v6_external | pending | disease, 6 classes | v4 recipe + external photos (train only, MOD copies removed) | pending | pending |
+| mouth_mod_v5_dinov2 | 2026-11-30 | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost x1.19) | acc 78.4%, macro F1 0.777, cancer recall 80% (CV 0.774) | **better, in use** |
+| mouth_mod_v6_external | pending | disease, 6 classes | v5 recipe + external photos (train only, MOD copies removed) | pending | pending |
 
 ---
 
@@ -213,7 +213,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## mouth_mod_v5_dinov2: stronger pretrained features
 
-- **Date:** pending (run `run_mouth.bat`, step 8; on the NVIDIA GPU, roughly 15–30 min)
+- **Date:** 2026-11-30 (RTX 3080, about 6 min for all 5 folds; first run on the GPU)
 - **Classes:** same 6. **Test images:** same 74. Then step 9 tunes its cancer boost the same way as v4 (out-of-fold, 427 images).
 - **Change from v4:** only the network: **DINOv2-small** (ViT-S/14, 22M parameters, Meta, Apache-2.0) instead of MobileNetV3.
   It is loaded with Hugging Face `transformers`; the classifier is one linear layer on [CLS token, mean of patch tokens].
@@ -229,16 +229,46 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **What to compare:** v5 vs v4 on CV macro F1 (427 images, the fairer score) and on test, both before and after the cancer
   boost. Per-class recall for OLP, Gum and OT.
 - **Live demo:** 5 × ViT-S per frame is fine on the GPU. On a CPU laptop use `--members 1` or `2`.
-- **Result:** pending
-- **Verdict:** pending
+- **Result (74 test images):** accuracy **78.4%** (95% interval 69–88%), macro F1 **0.774** (0.66–0.86).
+  Cross-validation over 427 images: accuracy 77.3%, macro F1 **0.774** (v4: 0.730, v3: 0.718).
+  With the cancer boost (weight 1.19, tuned on CV): test accuracy 78.4%, macro F1 0.777, cancer caught 16/20 (80%).
+
+  | Test recall per class | v4 + boost | v5 + boost |
+  |---|---|---|
+  | CaS | 92% | 92% |
+  | CoS | 100% | 100% |
+  | Gum | 56% | 56% |
+  | OLP | 57% | **79%** |
+  | OT | 56% | 56% |
+  | cancer | 85% (17/20) | 80% (16/20) |
+  | non-cancer called cancer | 9 | 8 |
+
+  | Variant (same test images) | Accuracy | Macro F1 |
+  |---|---|---|
+  | v5 one model | 67.6% | 0.648 |
+  | v5 one model + flip TTA | 68.9% | 0.672 |
+  | v5 5-model ensemble | 77.0% | 0.748 |
+  | v5 5-model ensemble + flip TTA | 78.4% | 0.774 |
+- **What we learned:**
+  - **Better pretrained features helped more than any training trick.** On the 427 cross-validation photos (the fair comparison,
+    same folds as v4), macro F1 rose from 0.730 to 0.774: +4.4 points, larger than everything since v2 combined.
+  - **The ensemble matters even more with DINOv2:** one model scores 0.648 on test, the 5-model ensemble 0.748 (+10 points). Single
+    DINOv2 models vary a lot on ~340 photos; averaging 5 removes most of that.
+  - **OLP improved most** (57% → 79%). Gum and OT stayed at 56%: they have the fewest photos (43–44), so they need data, not a better
+    network.
+  - **v5 is less cautious about cancer by itself:** on CV it catches 78% of cancers without a boost (v4: 54%), so it only needed weight
+    1.19 to reach 80%. v4 + boost caught one more test cancer (17 vs 16 of 20). That is within noise; on CV both are ~80%.
+  - **The GPU changes what is practical:** a 5-fold DINOv2 ensemble took ~6 min, against ~45 min for v4 on the CPU. Bigger networks
+    (`dinov2_base`) are now cheap to try.
+- **Verdict:** better. **v5 + cancer boost is now in the live demo** (picked automatically). v6 (external data) now builds on the v5 recipe.
 
 ## mouth_mod_v6_external: more photos for the weak classes
 
 - **Date:** pending (needs downloaded data and `data/external/sources.csv`; steps 9 and 10 of `run_mouth.bat`)
 - **Classes:** same 6. **Test images:** same 74. **CV images:** same 427 and same 5 folds as v4.
-- **Change from v4:** only the training data. External photos (see "More data for our 6 disease classes" in
-  `docs/mouth_dataset_survey.md`) are added to the training side of every fold. Same network and settings as v4 (`V6_ARGS`).
-  If v5 (DINOv2) beats v4, switch `V6_ARGS` to v5's settings and retrain, so v6 builds on the best recipe.
+- **Change from v5:** only the training data. External photos (see "More data for our 6 disease classes" in
+  `docs/mouth_dataset_survey.md`) are added to the training side of every fold. Same network and settings as v5 (`V6_ARGS`),
+  because v5 won (decided 2026-11-30).
 - **Why:** OLP, Gum and OT have 43–65 training photos and 56–57% recall. Training changes (v3, v4) moved the score a few points;
   data is the remaining lever.
 - **Safety checks (scripts/import_external.py):** external photos that are copies of any MOD photo are dropped. Several web
@@ -247,10 +277,40 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Checked on a Mac before the remote run (2026-11-30, fake data):** 12 flipped/resized copies of MOD test photos were all caught
   and matched to their originals. Near-duplicate copies were merged. YOLO boxes were cropped (only the chosen class). Folds and
   CV images were identical to v4, and the cancer boost and results table worked.
-- **What to compare:** v6 vs v4 on CV macro F1 and on test, per-class recall for OLP / OT / CaS (the classes that got data),
+- **What to compare:** v6 vs v5 on CV macro F1 and on test, per-class recall for OLP / OT / CaS (the classes that got data),
   before and after the cancer boost.
-- **Result:** pending
-- **Verdict:** pending
+- **Result (74 test images):** accuracy **78.4%** (95% interval 69–88%), macro F1 **0.774** (0.66–0.86).
+  Cross-validation over 427 images: accuracy 77.3%, macro F1 **0.774** (v4: 0.730, v3: 0.718).
+  With the cancer boost (weight 1.19, tuned on CV): test accuracy 78.4%, macro F1 0.777, cancer caught 16/20 (80%).
+
+  | Test recall per class | v4 + boost | v5 + boost |
+  |---|---|---|
+  | CaS | 92% | 92% |
+  | CoS | 100% | 100% |
+  | Gum | 56% | 56% |
+  | OLP | 57% | **79%** |
+  | OT | 56% | 56% |
+  | cancer | 85% (17/20) | 80% (16/20) |
+  | non-cancer called cancer | 9 | 8 |
+
+  | Variant (same test images) | Accuracy | Macro F1 |
+  |---|---|---|
+  | v5 one model | 67.6% | 0.648 |
+  | v5 one model + flip TTA | 68.9% | 0.672 |
+  | v5 5-model ensemble | 77.0% | 0.748 |
+  | v5 5-model ensemble + flip TTA | 78.4% | 0.774 |
+- **What we learned:**
+  - **Better pretrained features helped more than any training trick.** On the 427 cross-validation photos (the fair comparison,
+    same folds as v4), macro F1 rose from 0.730 to 0.774: +4.4 points, larger than everything since v2 combined.
+  - **The ensemble matters even more with DINOv2:** one model scores 0.648 on test, the 5-model ensemble 0.748 (+10 points). Single
+    DINOv2 models vary a lot on ~340 photos; averaging 5 removes most of that.
+  - **OLP improved most** (57% → 79%). Gum and OT stayed at 56%: they have the fewest photos (43–44), so they need data, not a better
+    network.
+  - **v5 is less cautious about cancer by itself:** on CV it catches 78% of cancers without a boost (v4: 54%), so it only needed weight
+    1.19 to reach 80%. v4 + boost caught one more test cancer (17 vs 16 of 20). That is within noise; on CV both are ~80%.
+  - **The GPU changes what is practical:** a 5-fold DINOv2 ensemble took ~6 min, against ~45 min for v4 on the CPU. Bigger networks
+    (`dinov2_base`) are now cheap to try.
+- **Verdict:** better. **v5 + cancer boost is now in the live demo** (picked automatically). v6 (external data) now builds on the v5 recipe.
 
 ---
 
@@ -260,5 +320,5 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
-4. **Bigger networks on the GPU:** `--arch dinov2_base` (if v5 helps), `--model yolo11s.pt` for bleeding.
+4. **Bigger networks on the GPU:** `--arch dinov2_base` (v5 helped a lot; ViT-B is the next size up), `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.

@@ -20,8 +20,9 @@ set MODEL4=models\mouth_mod_v4_ensemble
 set MODEL5=models\mouth_mod_v5_dinov2
 set MODEL6=models\mouth_mod_v6_external
 set EXTERNAL=data\external
-REM v6 = v4 recipe + external photos. If v5 (DINOv2) wins, use instead: --arch dinov2_small --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta
-set V6_ARGS=--folds 5 --tta
+REM v6 = v5 recipe (DINOv2, the best so far) + external photos
+set V6_ARGS=--arch dinov2_small --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta
+set HF_HUB_DISABLE_SYMLINKS_WARNING=1
 set BLEED_DATA=data\bleeding\yolo
 set BLEED_MODEL=models\bleeding_v1
 set BLEED_MODEL2=models\bleeding_v2
@@ -93,10 +94,10 @@ python scripts\import_external.py --data "%DATA%" --split "%SPLIT%\split.csv" --
 :done9
 
 echo.
-echo [10/16] Disease model v6 (v4 recipe + external photos for training only)...
+echo [10/16] Disease model v6 (v5 recipe + external photos for training only)...
 if not exist "%DATA%\split_v2\split.csv" (echo   no imported data - skipping & goto :done10)
 if not "%FORCE%"=="1" if exist "%MODEL6%\best.pt" (echo   already done, skipping. Delete %MODEL6% to retrain with new data & goto :done10)
-python src\mouth\train_classifier.py --data "%DATA%" --split "%DATA%\split_v2\split.csv" --out "%MODEL6%" --epochs %EPOCHS% --merge MC,OC=cancer %V6_ARGS% --note "v4 recipe + external photos (train only)" || goto :fail
+python src\mouth\train_classifier.py --data "%DATA%" --split "%DATA%\split_v2\split.csv" --out "%MODEL6%" --epochs %EPOCHS% --merge MC,OC=cancer %V6_ARGS% --note "v5 recipe (DINOv2) + external photos (train only)" || goto :fail
 :done10
 
 echo.

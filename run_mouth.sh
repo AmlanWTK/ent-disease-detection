@@ -26,7 +26,7 @@ BLEED2_EPOCHS=${BLEED2_EPOCHS:-60}
 V3_ARGS=${V3_ARGS:---arch efficientnet_b0 --img 320 --folds 5 --freeze-epochs 2 --mix 0.5 --tta}
 V4_ARGS=${V4_ARGS:---folds 5 --tta}
 V5_ARGS=${V5_ARGS:---arch dinov2_small --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta}
-V6_ARGS=${V6_ARGS:---folds 5 --tta}   # v4 recipe; use V5_ARGS if v5 wins
+V6_ARGS=${V6_ARGS:-$V5_ARGS}   # v6 = v5 recipe (the best so far) + external photos
 CAMERA=${CAMERA:-0}
 FORCE=${FORCE:-0}
 PY=${PY:-python3}
@@ -79,12 +79,12 @@ if [ -f "$EXTERNAL/sources.csv" ]; then
   "$PY" scripts/import_external.py --data "$DATA" --split "$SPLIT/split.csv" --external "$EXTERNAL" --out "$DATA/split_v2"
 else echo "  no $EXTERNAL/sources.csv yet - skipping"; fi
 
-echo; echo "[10/16] Disease model v6 (v4 recipe + external photos for training only)..."
+echo; echo "[10/16] Disease model v6 (v5 recipe + external photos for training only)..."
 # shellcheck disable=SC2086
 if [ ! -f "$DATA/split_v2/split.csv" ]; then echo "  no imported data - skipping"
 elif todo "$MODEL6/best.pt"; then
   "$PY" src/mouth/train_classifier.py --data "$DATA" --split "$DATA/split_v2/split.csv" --out "$MODEL6" --epochs "$EPOCHS" \
-    --merge MC,OC=cancer $V6_ARGS --note "v4 recipe + external photos (train only)"; fi
+    --merge MC,OC=cancer $V6_ARGS --note "v5 recipe (DINOv2) + external photos (train only)"; fi
 
 echo; echo "[11/16] Cancer boost for v2, v4, v5 and v6 (fewer missed cancers, no retraining)..."
 for M in "$MODELC" "$MODEL4" "$MODEL5" "$MODEL6"; do

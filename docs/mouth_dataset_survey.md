@@ -174,7 +174,7 @@ our own endoscope frames. Image libraries such as DermNet are copyrighted and no
    - It writes `data\mouth\mod\split_v2\split.csv`: split v1 unchanged, plus the external photos marked `extra`.
    - The report is `split_v2\import_summary.txt`, with counts per source and class and the MOD copies found.
      **If one source is mostly MOD copies, it is a re-upload: remove it from sources.csv.**
-4. Step 10 trains v6 (v4 recipe + `extra` photos). `extra` photos are used for training only (every fold). The CV and test
+4. Step 10 trains v6 (v5 recipe + `extra` photos). `extra` photos are used for training only (every fold). The CV and test
    photos are exactly split v1's, so v6 is directly comparable with v1–v5.
 5. After adding more data, delete `models\mouth_mod_v6_external` to retrain (or make it v7 in a new folder).
 
