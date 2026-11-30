@@ -36,7 +36,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import build_model, eval_transform, pick_device  # noqa: E402
-from train_classifier import CsvImages, confusion, group_folds, macro_f1, predict, read_split  # noqa: E402
+from train_classifier import CsvImages, confusion, group_folds, macro_f1, parse_merges, predict, read_split  # noqa: E402
 
 WEIGHTS = [round(float(w), 3) for w in np.geomspace(1, 30, 41)]
 
@@ -104,9 +104,14 @@ def main():
     if not root or not split:
         sys.exit("give --data and --split (not stored in this checkpoint)")
     by = read_split(split, root)
+    # older checkpoints (v1, v2) have no "merges" key, only the --merge option in "args"
+    merges = ck.get("merges") or parse_merges(ta.get("merge"))
     for rows in by.values():
         for r in rows:
-            r["class"] = ck.get("merges", {}).get(r["class"], r["class"])
+            r["class"] = merges.get(r["class"], r["class"])
+    unknown = sorted({r["class"] for rows in by.values() for r in rows} - set(classes))
+    if unknown:
+        sys.exit(f"classes {unknown} in split.csv are not model classes {classes}; was the model trained with --merge?")
     tta, img, seed, k = bool(ta.get("tta")), ck["img"], ta.get("seed", 42), ta.get("folds", 0)
     members = load_members(ck, device)
     tf = eval_transform(img)
