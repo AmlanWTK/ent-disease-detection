@@ -35,6 +35,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | cancer boost (v2, v4) | 2026-11-30 | disease | cancer probability x tuned weight (4.62), no retraining | v4: cancer recall 55% → 85%, acc 75.7%, macro F1 0.749; v2: recall 65% → 85%, macro F1 0.684 | **v4 + boost better, in use** |
 | mouth_mod_v5_dinov2 | 2026-11-30 | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost x1.19) | acc 78.4%, macro F1 0.777, cancer recall 80% (CV 0.774) | **better, in use** |
 | mouth_mod_v6_external | pending | disease, 6 classes | v5 recipe + external photos (train only, MOD copies removed) | pending | pending |
+| mouth_mod_v7_dinov2_base | pending | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | pending | pending |
 
 ---
 
@@ -312,6 +313,25 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     (`dinov2_base`) are now cheap to try.
 - **Verdict:** better. **v5 + cancer boost is now in the live demo** (picked automatically). v6 (external data) now builds on the v5 recipe.
 
+## mouth_mod_v7_dinov2_base: bigger DINOv2
+
+- **Date:** pending (`run_mouth.bat` step 11; RTX 3080, roughly 15 min)
+- **Classes:** same 6. **Test images:** same 74. **CV:** same 427 images and 5 folds as v4/v5. MOD data only (split v1), so it
+  is compared with v5 directly; the external data is tested separately in v6.
+- **Change from v5:** only the network size: **DINOv2-base** (ViT-B/14, 86M parameters, 768 features) instead of DINOv2-small
+  (22M, 384 features). Same learning rates (`--lr 3e-4 --backbone-lr-mult 0.1`), 224 px, 5-model ensemble, flip TTA, cancer boost.
+- **Why:** going from ImageNet MobileNetV3 to DINOv2-small gave +4.4 CV macro-F1 points. In the DINOv2 paper, base features are
+  clearly stronger than small ones on fine-grained tasks, and our hardest classes (Gum, OT, cancer vs OLP) differ in fine texture.
+  The GPU makes it cheap to try.
+- **Risk:** 4× more parameters on ~340 photos per fold can overfit more. The CV score will show it.
+- **Checked on a Mac before the remote run (2026-11-30, fake data):** the step runs (training, CV, test, ONNX export, cancer boost,
+  results table).
+- **Live demo:** 5 × ViT-B per frame needs the GPU. On a CPU laptop use `--members 1`.
+- **What to compare:** v7 vs v5 on CV macro F1 (0.774) and test, per-class recall (Gum, OT, cancer), after the cancer boost.
+  If v7 wins, v6 (external data) should be retrained with v7's settings.
+- **Result:** pending
+- **Verdict:** pending
+
 ---
 
 ## Ideas not tried yet (biggest expected gain first)
@@ -320,5 +340,5 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
-4. **Bigger networks on the GPU:** `--arch dinov2_base` (v5 helped a lot; ViT-B is the next size up), `--model yolo11s.pt` for bleeding.
+4. **Bigger networks on the GPU:** `dinov2_base` is v7; next would be higher resolution (`--img 336`) or `dinov2_large`, `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.
