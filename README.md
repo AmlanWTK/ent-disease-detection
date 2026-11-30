@@ -118,6 +118,9 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   the parts of v3 that helped (see docs/MODEL_LOG.md).
 - **Disease v5** (`models\mouth_mod_v5_dinov2`): the v4 recipe with a DINOv2-small network (stronger pretrained
   features, needs `transformers`; train it on the GPU).
+- **Disease v6** (`models\mouth_mod_v6_external`): the v4 recipe plus external photos for the weak classes. Put the data in
+  `data\external\`, list it in `data\external\sources.csv` (see `sources.example.csv`), and `run_mouth.bat` imports it:
+  copies of MOD photos are removed and external photos are used for training only. Details: `docs\mouth_dataset_survey.md`.
 - **Cancer boost** (`src\mouth\tune_cancer.py`, no retraining): multiplies the cancer probability by a weight tuned
   (without the test images) to reach 80% cancer recall. Saved in `cancer_boost.json`; the live demo applies it
   automatically (`--cancer-boost 1` turns it off). Before/after: `cancer_boost_report.txt`.

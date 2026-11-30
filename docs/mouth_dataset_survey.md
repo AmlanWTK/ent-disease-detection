@@ -162,6 +162,23 @@ our own endoscope frames. Image libraries such as DermNet are copyrighted and no
 4. **One change at a time:** v6 = best recipe so far + the new data, nothing else.
 5. **Licences:** CC BY and CC BY-NC are fine for research; a commercial device needs CC BY (or permission) for every source.
 
+**How to import (built 2026-11-30):**
+1. Download a dataset and unzip it into its own folder under `data\external\`, e.g. `data\external\rangsit_olp\`.
+   Roboflow: export as "Folder Structure" (classification) or "YOLOv8" (detection, e.g. PANGIL).
+2. Copy `data\external\sources.example.csv` to `data\external\sources.csv` and add one line per folder:
+   `folder,class,format`. Example: `rangsit_olp/OLP,OLP,folder` or `roboflow_pangil,OT,yolo:Oral Candidiasis`.
+3. Run `run_mouth.bat`. Step 9 runs `scripts\import_external.py`:
+   - It drops every external photo that is a copy of any MOD photo (exact, near-duplicate, flipped or rotated).
+   - It keeps one photo per near-duplicate group across sources, and drops groups with conflicting labels.
+   - YOLO exports are cropped around the chosen class's boxes (close-up, like our endoscope).
+   - It writes `data\mouth\mod\split_v2\split.csv`: split v1 unchanged, plus the external photos marked `extra`.
+   - The report is `split_v2\import_summary.txt`, with counts per source and class and the MOD copies found.
+     **If one source is mostly MOD copies, it is a re-upload: remove it from sources.csv.**
+4. Step 10 trains v6 (v4 recipe + `extra` photos). `extra` photos are used for training only (every fold). The CV and test
+   photos are exactly split v1's, so v6 is directly comparable with v1–v5.
+5. After adding more data, delete `models\mouth_mod_v6_external` to retrain (or make it v7 in a new folder).
+
+New classes (e.g. healthy) are refused for now: without healthy photos in the test set, the test score would be meaningless.
+
 **Next action:** download the open ones (Rangsit OLP zip, Mendeley oral images, Roboflow ulcer and PANGIL exports) into
-`data/external/<source>/<class>/`. Then add an import step that dedupes against MOD and writes `split_v2` with external
-photos in train only.
+`data/external/<source>/<class>/`. Then follow "How to import" above.

@@ -34,6 +34,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
 | cancer boost (v2, v4) | 2026-11-30 | disease | cancer probability x tuned weight (4.62), no retraining | v4: cancer recall 55% → 85%, acc 75.7%, macro F1 0.749; v2: recall 65% → 85%, macro F1 0.684 | **v4 + boost better, in use** |
 | mouth_mod_v5_dinov2 | pending | disease, 6 classes | v4 recipe with DINOv2-small (+ cancer boost) | pending | pending |
+| mouth_mod_v6_external | pending | disease, 6 classes | v4 recipe + external photos (train only, MOD copies removed) | pending | pending |
 
 ---
 
@@ -228,6 +229,26 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **What to compare:** v5 vs v4 on CV macro F1 (427 images, the fairer score) and on test, both before and after the cancer
   boost. Per-class recall for OLP, Gum and OT.
 - **Live demo:** 5 × ViT-S per frame is fine on the GPU. On a CPU laptop use `--members 1` or `2`.
+- **Result:** pending
+- **Verdict:** pending
+
+## mouth_mod_v6_external: more photos for the weak classes
+
+- **Date:** pending (needs downloaded data and `data/external/sources.csv`; steps 9 and 10 of `run_mouth.bat`)
+- **Classes:** same 6. **Test images:** same 74. **CV images:** same 427 and same 5 folds as v4.
+- **Change from v4:** only the training data. External photos (see "More data for our 6 disease classes" in
+  `docs/mouth_dataset_survey.md`) are added to the training side of every fold. Same network and settings as v4 (`V6_ARGS`).
+  If v5 (DINOv2) beats v4, switch `V6_ARGS` to v5's settings and retrain, so v6 builds on the best recipe.
+- **Why:** OLP, Gum and OT have 43–65 training photos and 56–57% recall. Training changes (v3, v4) moved the score a few points;
+  data is the remaining lever.
+- **Safety checks (scripts/import_external.py):** external photos that are copies of any MOD photo are dropped. Several web
+  datasets re-upload MOD, and a copy of a test photo in training would inflate the score. Near-duplicates across sources are
+  merged, and conflicting labels are dropped. The import report lists what was removed and why.
+- **Checked on a Mac before the remote run (2026-11-30, fake data):** 12 flipped/resized copies of MOD test photos were all caught
+  and matched to their originals. Near-duplicate copies were merged. YOLO boxes were cropped (only the chosen class). Folds and
+  CV images were identical to v4, and the cancer boost and results table worked.
+- **What to compare:** v6 vs v4 on CV macro F1 and on test, per-class recall for OLP / OT / CaS (the classes that got data),
+  before and after the cancer boost.
 - **Result:** pending
 - **Verdict:** pending
 

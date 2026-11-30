@@ -31,3 +31,4 @@ papers/**/*.pdf
 yolo*.pt
 runs/
 captures/
+!data/external/sources.example.csv

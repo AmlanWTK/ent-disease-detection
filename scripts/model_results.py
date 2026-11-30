@@ -59,7 +59,8 @@ def disease_rows(ms):
     for m in sorted(ms, key=lambda m: m["trained_at"]):
         tricks = [t for t, on in (("endoscope-aug", m.get("endoscope_aug")),
                                   (f"two-stage {m.get('freeze_epochs')}", m.get("freeze_epochs")),
-                                  (f"mix {m.get('mix')}", m.get("mix")), ("flip-TTA", m.get("tta"))) if on]
+                                  (f"mix {m.get('mix')}", m.get("mix")), ("flip-TTA", m.get("tta")),
+                                  (f"+{m.get('n_extra')} external photos", m.get("n_extra"))) if on]
         rows.append(f"| {m['version']} | {m['trained_at']} | {m.get('arch', '?')} @ {m.get('img', 224)}px | "
                     f"{m.get('folds', 1)} | {', '.join(tricks) or '-'} | {len(m.get('classes', []))} | "
                     f"{pct(m.get('test_accuracy'))}{ci(m.get('test_accuracy_ci95'))} | "

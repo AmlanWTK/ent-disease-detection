@@ -78,12 +78,15 @@ def read_split(csv_path, root):
         rows = list(csv.DictReader(f))
     for r in rows:  # split.csv may have been made on another OS
         r["path"] = r["path"].replace("\\", os.sep).replace("/", os.sep)
+        if r["path"].startswith(".."):   # external photos (import_external.py): resolve the ".." as text
+            r["path"] = os.path.normpath(os.path.join(os.path.abspath(root), r["path"]))  # absolute
         r.setdefault("group", r["path"])
     missing = [r["path"] for r in rows if not os.path.exists(os.path.join(root, r["path"]))]
     if missing:
         sys.exit(f"{len(missing)} images in {csv_path} not found under {root}, e.g. {missing[0]}\n"
                  f"--data must be the same folder that was given to make_group_split.py")
-    by = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test")}
+    # "extra" = external photos added by scripts/import_external.py: used for TRAINING only
+    by = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test", "extra")}
     return by
 
 
@@ -395,7 +398,9 @@ def main():
     classes = sorted({r["class"] for rows in by.values() for r in rows})
     c2i = {c: i for i, c in enumerate(classes)}
     n_cls = len(classes)
-    for s in ("train", "val", "test"):
+    for s in ("train", "val", "test", "extra"):
+        if s == "extra" and not by[s]:
+            continue
         print(f"{s:5s}: {len(by[s]):5d}  {dict(sorted(Counter(r['class'] for r in by[s]).items()))}")
     if not by["train"] or not by["val"]:
         sys.exit("split.csv needs train and val rows")
@@ -408,7 +413,7 @@ def main():
         folds = group_folds(by["train"] + by["val"], args.folds, args.seed)
         for k in range(args.folds):
             val_rows = folds[k]
-            train_rows = [r for j, f in enumerate(folds) if j != k for r in f]
+            train_rows = [r for j, f in enumerate(folds) if j != k for r in f] + by["extra"]
             print(f"\n===== fold {k + 1}/{args.folds}: train {len(train_rows)}  val {len(val_rows)} =====")
             m, f1, ep = train_one(args, root, train_rows, val_rows, classes,
                                   os.path.join(args.out, f"fold{k + 1}"), device, args.seed + k)
@@ -420,7 +425,7 @@ def main():
             oof_p.append(p)
             oof_y.append(y)
     else:
-        m, f1, ep = train_one(args, root, by["train"], by["val"], classes, args.out, device, args.seed)
+        m, f1, ep = train_one(args, root, by["train"] + by["extra"], by["val"], classes, args.out, device, args.seed)
         members.append(m)
         fold_info.append({"fold": 1, "val_macro_f1": round(f1, 4), "best_epoch": ep})
 
@@ -439,7 +444,10 @@ def main():
                "backbone_lr_mult": args.backbone_lr_mult, "device": str(device),
                "folds_detail": fold_info, "val_macro_f1": round(float(np.mean([f["val_macro_f1"] for f in fold_info])), 4),
                "best_epoch": fold_info[0]["best_epoch"],
-               "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"])}
+               "n_train": len(by["train"]), "n_val": len(by["val"]), "n_test": len(by["test"]),
+               "n_extra": len(by["extra"]),
+               "extra_per_class": dict(sorted(Counter(r["class"] for r in by["extra"]).items())),
+               "split": args.split}
     if oof_p:   # cross-validation score over all train+val images (more reliable than 74 test images)
         cm = confusion(np.concatenate(oof_y), np.concatenate(oof_p).argmax(1), n_cls)
         metrics["cv_macro_f1"] = round(macro_f1(cm)[0], 4)

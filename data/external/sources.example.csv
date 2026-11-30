@@ -1,0 +1,10 @@
+folder,class,format
+# Copy this file to sources.csv (same folder) and keep only the lines for data you downloaded.
+# folder = path inside data\external ; class = CaS, CoS, Gum, OLP, OT, MC, OC or cancer
+# format = folder (every image under it gets the class) or yolo:<box class name> (Roboflow YOLO export, cropped)
+# Lines starting with # are ignored. Check the folder names after unzipping; they differ per download.
+# rangsit_olp/OLP,OLP,folder
+# mendeley_oral_images/original_data/malignant,cancer,folder
+# roboflow_ulcer_detection,CaS,folder
+# kaggle_oral_diseases/Mouth Ulcer,CaS,folder
+# roboflow_pangil,OT,yolo:Oral Candidiasis
