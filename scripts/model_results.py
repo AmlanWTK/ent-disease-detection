@@ -6,7 +6,8 @@ Usage (repo root):
     python scripts\\model_results.py            # writes docs\\model_results.md
     python scripts\\model_results.py --pick     # + models\\live_disease.txt / models\\live_bleeding.txt
 
---pick chooses the disease model with the highest TEST macro-F1 and the bleeding
+--pick chooses the disease model with the highest TEST macro-F1 *as the live demo runs it*
+(if the model has a cancer_boost.json, the live demo applies it, so its boosted score is used) and the bleeding
 detector with the highest TEST mAP@0.5. run_mouth.bat uses those two files for
 the live demo. Note: with only ~74 test images, differences of a few points can
 be luck; look at the 95% intervals in the table.
@@ -35,6 +36,12 @@ def load(models_dir):
             m["kind"] = "bleeding_detector" if "box" in m else "disease_classifier"
         out.append(m)
     return out
+
+
+def live_f1(m):
+    """Test macro F1 of the model as the live demo runs it (with its cancer boost, if any)."""
+    b = m.get("cancer_boost")
+    return b["test_after"]["macro_f1"] if b else m["test_macro_f1"]
 
 
 def pct(x):
@@ -89,7 +96,7 @@ def main():
     ms = load(args.models)
     dis = [m for m in ms if m["kind"] == "disease_classifier" and m.get("test_macro_f1") is not None]
     ble = [m for m in ms if m["kind"] == "bleeding_detector"]
-    best_d = max(dis, key=lambda m: m["test_macro_f1"]) if dis else None
+    best_d = max(dis, key=live_f1) if dis else None
     best_b = max(ble, key=lambda m: m["box"]["mAP50"]) if ble else None
 
     lines = ["# Model results (auto-generated)", "",
@@ -98,7 +105,9 @@ def main():
              f"Last updated: {time.strftime('%Y-%m-%d %H:%M')}", "",
              "## Best models (used by the live demo)", "",
              f"- Disease: **{best_d['version'] if best_d else '-'}**"
-             + (f" (test macro F1 {pct(best_d['test_macro_f1'])})" if best_d else ""),
+             + (f" (test macro F1 {pct(live_f1(best_d))}"
+                + (f" with cancer boost x{best_d['cancer_boost']['weight']}" if best_d.get("cancer_boost") else "") + ")"
+                if best_d else ""),
              f"- Bleeding: **{best_b['version'] if best_b else '-'}**"
              + (f" (test mAP@0.5 {best_b['box']['mAP50']:.3f}, alarm conf {best_b.get('alarm_conf', best_b.get('conf'))})"
                 if best_b else ""), "",

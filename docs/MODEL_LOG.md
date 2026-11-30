@@ -16,7 +16,7 @@ on the **same 369 test frames**.
 
 | Task | Model | Since | Why this one |
 |---|---|---|---|
-| Disease | `models/mouth_mod_v2_cancer_merged` | 2026-11-29 | Still best on test (73.0%, macro F1 0.725); v3 and v4 did not beat it |
+| Disease | `models/mouth_mod_v4_ensemble` + cancer boost x4.62 | 2026-11-30 | Best on test (75.7%, macro F1 0.749) and catches 85% of cancers (v2: 65%); also best on cross-validation |
 | Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
@@ -32,7 +32,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v3_ensemble | 2026-11-29 | disease, 6 classes | 5-model ensemble, EfficientNet-B0 @ 320, two-stage, MixUp/CutMix, flip TTA | acc 68.9%, macro F1 0.672 (CV 0.718) | **not better**, v2 kept |
 | bleeding_v2 | 2026-11-29 | bleeding | 60 more epochs from v1 (low LR) + alarm threshold tuned on val | mAP@0.5 0.524; tuned alarm catches 92% of bleeding frames, 93% of clean frames OK | **much better, in use** |
 | mouth_mod_v4_ensemble | 2026-11-29 | disease, 6 classes | v2 recipe (MobileNetV3 224) as 5-model ensemble + flip TTA | acc 70.3%, macro F1 0.696 (CV 0.730) | **not better on test**, v2 kept |
-| cancer boost (v2, v4) | pending | disease | cancer probability x tuned weight, no retraining | pending | pending |
+| cancer boost (v2, v4) | 2026-11-30 | disease | cancer probability x tuned weight (4.62), no retraining | v4: cancer recall 55% → 85%, acc 75.7%, macro F1 0.749; v2: recall 65% → 85%, macro F1 0.684 | **v4 + boost better, in use** |
 
 ---
 
@@ -175,7 +175,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## Cancer boost for v2 and v4: miss fewer cancers
 
-- **Date:** pending (run `run_mouth.bat`, step 8, a few minutes; no retraining)
+- **Date:** 2026-11-30 (step 8, a few minutes; no retraining)
 - **Change:** no new model. `src/mouth/tune_cancer.py` multiplies the "cancer" probability by a weight before the top class is
   picked. The weight is saved in `cancer_boost.json` next to `best.pt`; the live demo applies it automatically
   (`--cancer-boost 1` turns it off).
@@ -188,8 +188,26 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - v2: on the val split (76 images, 20 cancers), so its weight is less reliable.
 - **What to compare:** `cancer_boost_report.txt` in each model folder: cancer recall, precision, false cancer alarms and
   macro F1 before and after, on the tuning set and on test. Also in `docs/model_results.md`.
-- **Result:** pending
-- **Verdict:** pending
+- **Result:** both models got weight 4.62 (by chance the same step of the sweep).
+
+  | | Tuning set: cancer recall | Tuning set: macro F1 | Test: cancer caught | Test: non-cancer called cancer | Test accuracy | Test macro F1 |
+  |---|---|---|---|---|---|---|
+  | v2, no boost | 50% (val, 76) | 0.721 | 13/20 (65%) | 1 | 73.0% | 0.725 |
+  | v2 + boost x4.62 | 80% | 0.718 | **17/20 (85%)** | 10 | 70.3% | 0.684 |
+  | v4, no boost | 54% (CV, 427) | 0.730 | 11/20 (55%) | 1 | 70.3% | 0.697 |
+  | v4 + boost x4.62 | 81% | 0.726 | **17/20 (85%)** | 9 | **75.7%** | **0.749** |
+- **What we learned:**
+  - **Both models were far too cautious about cancer.** Over 427 photos, v4 caught only 54% of cancers, but 80% of its cancer
+    calls were right. The boost moves the balance: on CV, cancers caught 54% → 81% while macro F1 stayed the same (0.730 → 0.726).
+  - **The CV result held on test for v4:** cancers caught 55% → 85%, and accuracy and macro F1 even went *up*, because many
+    "missed" cancers had been sent to the wrong disease class. Cost: 9 of 54 non-cancer test photos are now called cancer
+    (mostly OLP and OT, which can themselves be pre-cancerous, so a closer look is reasonable).
+  - **v2's weight was chosen on only 76 photos** and cost it 4 macro-F1 points on test. The ensemble's 427 out-of-fold
+    predictions make a far more reliable tuning set: one more reason to prefer v4.
+  - **Model choice now uses the boosted score.** `model_results.py --pick` scores each model as the live demo runs it
+    (with its `cancer_boost.json`). That picks v4 + boost: best test macro F1 (0.749), best CV score, and 85% of cancers caught.
+- **Verdict:** better. **v4 + cancer boost is now in the live demo** (picked automatically). On a slow CPU, `--members 2`
+  uses 2 of the 5 models (the boost still applies).
 
 ---
 
