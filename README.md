@@ -120,6 +120,8 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   features, needs `transformers`; train it on the GPU).
 - **Disease v7** (`models\mouth_mod_v7_dinov2_base`): the v5 recipe with the bigger DINOv2-base network (GPU).
 - **Disease v8** (`models\mouth_mod_v8_dinov2_base_336`): v7 at 336 px instead of 224 px (more detail; `--grad-checkpoint` saves GPU memory).
+- **Disease v9** (`models\mouth_mod_v9_dinov2_base_x10`): the v7 recipe as a 10-model ensemble (`--folds 5 --repeats 2`:
+  the 5-fold training is repeated on reshuffled folds). Live demo on a CPU laptop: `--members 5`.
 - **Disease v6** (`models\mouth_mod_v6_external`): the v5 recipe (DINOv2) plus external photos for the weak classes. Put the data in
   `data\external\`, list it in `data\external\sources.csv` (see `sources.example.csv`), and `run_mouth.bat` imports it:
   copies of MOD photos are removed and external photos are used for training only. Details: `docs\mouth_dataset_survey.md`.

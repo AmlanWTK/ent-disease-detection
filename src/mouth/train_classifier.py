@@ -22,6 +22,8 @@ Main options:
     --img 224                 input size (320 sees more detail, ~2x slower)
     --folds K                 K>1: pool train+val, train K models on K group-folds, ensemble them.
                               The TEST split is never touched, so results stay comparable with v1/v2.
+    --repeats R               with --folds K: repeat the K-fold training R times with differently shuffled
+                              folds and new seeds -> a K*R-model ensemble (repeat 1 = the same folds as before)
     --freeze-epochs N         two-stage training: first N epochs train only the new last layer
     --mix P                   use MixUp or CutMix on a fraction P of the training batches
     --tta                     test-time augmentation: average predictions over 4 flips
@@ -120,6 +122,26 @@ def group_folds(rows, k, seed):
         cnt[f][c] += len(rs)
         tot[f] += len(rs)
     return [[r for g, rs in groups.items() if fold_of[g] == i for r in rs] for i in range(k)]
+
+
+def fold_seed(seed, rep):
+    """Fold-shuffle seed of repeat `rep` (0-based). Repeat 0 keeps the old folds, so a
+    --repeats run contains exactly the folds of the matching --folds-only model."""
+    return seed + 1000 * rep
+
+
+def oof_average(parts):
+    """parts: list of (rows, probs). Average the probabilities of each image over the repeats
+    (every repeat predicts every train+val image once, from a member that did not train on it)."""
+    acc, ys, order = {}, {}, []
+    for rows, p in parts:
+        for r, pi in zip(rows, p):
+            if r["path"] not in acc:
+                order.append(r["path"])
+                acc[r["path"]] = []
+            acc[r["path"]].append(pi)
+            ys[r["path"]] = r["class"]
+    return order, np.stack([np.mean(acc[k], 0) for k in order]), [ys[k] for k in order]
 
 
 def confusion(y_true, y_pred, n):
@@ -362,6 +384,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
     ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
+    ap.add_argument("--repeats", type=int, default=1,
+                    help="With --folds K: repeat K-fold training R times on reshuffled folds (K*R-model ensemble)")
     ap.add_argument("--freeze-epochs", type=int, default=0, help="Two-stage: train only the last layer first")
     ap.add_argument("--mix", type=float, default=0.0, help="Fraction of batches with MixUp/CutMix (e.g. 0.5)")
     ap.add_argument("--tta", action="store_true", help="Average test predictions over 4 flips")
@@ -378,6 +402,9 @@ def main():
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
+    if args.repeats > 1 and args.folds < 2:
+        sys.exit("--repeats needs --folds K (K>1)")
+    args.repeats = max(args.repeats, 1)
     os.makedirs(args.out, exist_ok=True)
     device = pick_device(args.device)
     if args.arch.startswith("dinov2") and device.type == "mps" and args.device == "auto":
@@ -411,25 +438,35 @@ def main():
     if not by["train"] or not by["val"]:
         sys.exit("split.csv needs train and val rows")
     print(f"device: {device}   arch: {args.arch}   img: {args.img}   endoscope aug: {not args.no_endoscope_aug}   "
-          f"folds: {args.folds or 1}   two-stage: {args.freeze_epochs}   mix: {args.mix}   tta: {args.tta}")
+          f"folds: {args.folds or 1} x {args.repeats}   two-stage: {args.freeze_epochs}   mix: {args.mix}   tta: {args.tta}")
 
     # ---- train one model, or K models on group folds of train+val
-    members, oof_p, oof_y, fold_info = [], [], [], []
+    members, oof_p, oof_y, fold_info, oof_parts, rep_cv = [], [], [], [], [], []
     if args.folds > 1:
-        folds = group_folds(by["train"] + by["val"], args.folds, args.seed)
-        for k in range(args.folds):
-            val_rows = folds[k]
-            train_rows = [r for j, f in enumerate(folds) if j != k for r in f] + by["extra"]
-            print(f"\n===== fold {k + 1}/{args.folds}: train {len(train_rows)}  val {len(val_rows)} =====")
-            m, f1, ep = train_one(args, root, train_rows, val_rows, classes,
-                                  os.path.join(args.out, f"fold{k + 1}"), device, args.seed + k)
-            members.append(m)
-            fold_info.append({"fold": k + 1, "val_macro_f1": round(f1, 4), "best_epoch": ep})
-            dl = DataLoader(CsvImages(root, val_rows, c2i, eval_transform(args.img)), batch_size=args.bs,
-                            num_workers=args.workers)
-            p, y = predict([m], dl, device, args.tta)   # out-of-fold predictions
-            oof_p.append(p)
-            oof_y.append(y)
+        for rp in range(args.repeats):
+            folds = group_folds(by["train"] + by["val"], args.folds, fold_seed(args.seed, rp))
+            parts = []
+            for k in range(args.folds):
+                val_rows = folds[k]
+                train_rows = [r for j, f in enumerate(folds) if j != k for r in f] + by["extra"]
+                tag = f"fold{k + 1}" if rp == 0 else f"rep{rp + 1}_fold{k + 1}"
+                print(f"\n===== repeat {rp + 1}/{args.repeats}, fold {k + 1}/{args.folds}: "
+                      f"train {len(train_rows)}  val {len(val_rows)} =====")
+                m, f1, ep = train_one(args, root, train_rows, val_rows, classes, os.path.join(args.out, tag),
+                                      device, args.seed + k + 100 * rp)
+                members.append(m)
+                fold_info.append({"repeat": rp + 1, "fold": k + 1, "val_macro_f1": round(f1, 4), "best_epoch": ep})
+                dl = DataLoader(CsvImages(root, val_rows, c2i, eval_transform(args.img)), batch_size=args.bs,
+                                num_workers=args.workers)
+                p, y = predict([m], dl, device, args.tta)   # out-of-fold predictions
+                parts.append((val_rows, p))
+                if rp == 0:
+                    oof_p.append(p)
+                    oof_y.append(y)
+            cm_r = confusion(np.array([c2i[r["class"]] for rows, _ in parts for r in rows]),
+                             np.concatenate([p for _, p in parts]).argmax(1), n_cls)
+            rep_cv.append(round(macro_f1(cm_r)[0], 4))
+            oof_parts += parts
     else:
         m, f1, ep = train_one(args, root, by["train"] + by["extra"], by["val"], classes, args.out, device, args.seed)
         members.append(m)
@@ -445,7 +482,7 @@ def main():
     metrics = {"version": os.path.basename(os.path.normpath(args.out)), "kind": "disease_classifier",
                "trained_at": time.strftime("%Y-%m-%d %H:%M"), "git_commit": git_commit(), "note": args.note,
                "arch": args.arch, "img": args.img, "classes": classes, "merges": merges,
-               "folds": max(args.folds, 1), "freeze_epochs": args.freeze_epochs, "mix": args.mix, "tta": args.tta,
+               "folds": max(args.folds, 1), "repeats": args.repeats, "n_members": len(members), "freeze_epochs": args.freeze_epochs, "mix": args.mix, "tta": args.tta,
                "endoscope_aug": not args.no_endoscope_aug, "epochs": args.epochs, "lr": args.lr,
                "backbone_lr_mult": args.backbone_lr_mult, "grad_checkpoint": args.grad_checkpoint, "device": str(device),
                "folds_detail": fold_info, "val_macro_f1": round(float(np.mean([f["val_macro_f1"] for f in fold_info])), 4),
@@ -460,6 +497,17 @@ def main():
         metrics["cv_accuracy"] = round(float(np.trace(cm) / cm.sum()), 4)
         print(f"\ncross-validation (out-of-fold, {cm.sum()} images): accuracy {metrics['cv_accuracy']:.3f}  "
               f"macro F1 {metrics['cv_macro_f1']:.3f}")
+        if args.repeats > 1:
+            _, p_avg, y_avg = oof_average(oof_parts)
+            cm_e = confusion(np.array([c2i[c] for c in y_avg]), p_avg.argmax(1), n_cls)
+            metrics["cv_macro_f1_repeat1"] = metrics["cv_macro_f1"]
+            metrics["cv_macro_f1_per_repeat"] = rep_cv
+            metrics["cv_macro_f1"] = round(macro_f1(cm_e)[0], 4)     # the whole K*R ensemble
+            metrics["cv_accuracy"] = round(float(np.trace(cm_e) / cm_e.sum()), 4)
+            print(f"cross-validation per repeat ({args.folds} models each): {rep_cv}")
+            print(f"cross-validation, {len(members)}-model ensemble (each image averaged over {args.repeats} "
+                  f"members that did not train on it): accuracy {metrics['cv_accuracy']:.3f}  "
+                  f"macro F1 {metrics['cv_macro_f1']:.3f}")
 
     # ---- test
     if by["test"]:
@@ -468,6 +516,9 @@ def main():
         # ablation: what each trick adds, all on the same test images
         rows_ab, final = [], None
         variants = [("one model", members[:1], False), ("one model + flip TTA", members[:1], True)]
+        if args.repeats > 1:
+            variants += [(f"{args.folds}-model ensemble (repeat 1)", members[:args.folds], False),
+                         (f"{args.folds}-model ensemble (repeat 1) + flip TTA", members[:args.folds], True)]
         if len(members) > 1:
             variants += [(f"{len(members)}-model ensemble", members, False),
                          (f"{len(members)}-model ensemble + flip TTA", members, True)]
@@ -490,9 +541,10 @@ def main():
                   f"macro F1  {f1m:.3f}   (95% interval {ci_f1[0]:.2f}-{ci_f1[1]:.2f})"]
         if "cv_macro_f1" in metrics:
             lines.append(f"cross-validation on train+val ({sum(len(o) for o in oof_y)} images): "
-                         f"accuracy {metrics['cv_accuracy']:.3f}  macro F1 {metrics['cv_macro_f1']:.3f}")
-        lines += ["", "what each part adds (same test images):", f"  {'variant':<34}{'accuracy':>9}{'macro F1':>10}"]
-        lines += [f"  {n:<34}{a:>9.3f}{f:>10.3f}" for n, a, f in rows_ab]
+                         f"accuracy {metrics['cv_accuracy']:.3f}  macro F1 {metrics['cv_macro_f1']:.3f}"
+                         + (f"   ({len(members)}-model ensemble; per repeat: {rep_cv})" if args.repeats > 1 else ""))
+        lines += ["", "what each part adds (same test images):", f"  {'variant':<42}{'accuracy':>9}{'macro F1':>10}"]
+        lines += [f"  {n:<42}{a:>9.3f}{f:>10.3f}" for n, a, f in rows_ab]
         lines += ["", "confusion matrix (rows = true, cols = predicted):", "  " + " ".join(classes)]
         lines += [f"  {c:<10} {' '.join(str(v) for v in cm[i])}" for i, c in enumerate(classes)]
         report = "\n".join(lines)

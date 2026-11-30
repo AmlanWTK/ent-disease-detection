@@ -62,7 +62,7 @@ def disease_rows(ms):
                                   (f"mix {m.get('mix')}", m.get("mix")), ("flip-TTA", m.get("tta")),
                                   (f"+{m.get('n_extra')} external photos", m.get("n_extra"))) if on]
         rows.append(f"| {m['version']} | {m['trained_at']} | {m.get('arch', '?')} @ {m.get('img', 224)}px | "
-                    f"{m.get('folds', 1)} | {', '.join(tricks) or '-'} | {len(m.get('classes', []))} | "
+                    f"{m.get('n_members', m.get('folds', 1))} | {', '.join(tricks) or '-'} | {len(m.get('classes', []))} | "
                     f"{pct(m.get('test_accuracy'))}{ci(m.get('test_accuracy_ci95'))} | "
                     f"{pct(m.get('test_macro_f1'))}{ci(m.get('test_macro_f1_ci95'))} | "
                     f"{pct(m.get('cv_macro_f1'))} | {m.get('note', '')} |")

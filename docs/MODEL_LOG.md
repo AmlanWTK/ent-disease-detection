@@ -37,6 +37,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v6_external | 2026-11-30 | disease, 6 classes | v5 recipe + 628 external photos (471 thrush crops, 157 cancer), train only | acc 74.3%, macro F1 0.706, OT recall 22% (CV 0.685) | **worse**, not used |
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
+| mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | not run yet | pending |
 
 ---
 
@@ -393,12 +394,37 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ---
 
+## mouth_mod_v9_dinov2_base_x10: 10-model ensemble
+
+- **Date:** 2026-11-30 (code added; waiting for the remote run, about 30 min on the RTX 3080)
+- **Classes:** same 6. **Test images:** same 74. **Train+val:** same 427 images.
+- **Change from v7:** only the number of models. v7 trains 5 models on 5 folds. v9 does that **twice** (`--folds 5 --repeats 2`):
+  - repeat 1 uses **exactly v7's folds** (same seed), so its 5 models are a re-run of v7;
+  - repeat 2 reshuffles the photos into 5 new folds and uses new training seeds.
+  All 10 models vote (probabilities averaged), with flip TTA and the cancer boost as before.
+- **Why:** v8 showed that the model overfits, not that it lacks detail. Averaging more models that saw different photos is the
+  standard cheap fix for that (expected about +1 point). It costs nothing in data, but the live demo is 2× slower than v7
+  (on a CPU laptop: `--members 5`).
+- **How CV is measured now:** each of the 427 photos is predicted by one model per repeat that did not train on it; those 2
+  predictions are averaged. `test_report.txt` and `metrics.json` show this 10-model CV and the CV of each repeat separately;
+  repeat 1 is directly comparable with v7 (0.800). The cancer boost is tuned on the same averaged out-of-fold predictions.
+- **Checked on a Mac before the remote run (2026-11-30, fake data):** training with 3 folds × 2 repeats, CV per repeat and for the
+  ensemble, test ablation, ONNX export, cancer boost (its "before" score equals the training CV), and an older 5-fold
+  checkpoint still tunes the same way.
+- **What to compare:** v9 vs v7 on CV macro F1 (v7 0.800; the repeat-1 number should be close to it) and test with the boost
+  (v7 0.805). The ablation table shows 5 models (repeat 1) vs 10 models on the same test photos.
+- **Result:** not run yet.
+
+---
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
-4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (v8) gave nothing. Left: 2 seeds × 5 folds = 10-model ensemble (~+1 point), `dinov2_large` (likely to overfit, like v8).
-6. **External data, carefully (lesson from v6):** at most about as many external photos per class as MOD has, a lower weight, or only as a first training stage., `--model yolo11s.pt` for bleeding.
+4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (v8) gave nothing. The 10-model
+   ensemble is v9. Left: `dinov2_large` (likely to overfit, like v8), `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.
+6. **External data, carefully (lesson from v6):** at most about as many external photos per class as MOD has, a lower weight, or
+   only as a first training stage.

@@ -8,7 +8,8 @@ worse than a false alarm, so we accept some false alarms.
 
 How w is chosen (never on the test images):
   - ensemble (--folds K): on the out-of-fold predictions of train+val (427 images). Each
-    member predicts the fold it did NOT train on, so this is honest and large.
+    member predicts the fold it did NOT train on, so this is honest and large. With --repeats R
+    each image is averaged over the R members that did not train on it.
   - one model: on the val split (76 images).
   w = the smallest weight whose cancer recall on that set reaches --target-recall, as long
   as macro F1 drops by at most --max-f1-drop. If the target cannot be reached within that
@@ -36,7 +37,8 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import build_model, eval_transform, pick_device  # noqa: E402
-from train_classifier import CsvImages, confusion, group_folds, macro_f1, parse_merges, predict, read_split  # noqa: E402
+from train_classifier import (CsvImages, confusion, fold_seed, group_folds, macro_f1, oof_average,  # noqa: E402
+                              parse_merges, predict, read_split)  # noqa: E402
 
 WEIGHTS = [round(float(w), 3) for w in np.geomspace(1, 30, 41)]
 
@@ -113,16 +115,24 @@ def main():
     if unknown:
         sys.exit(f"classes {unknown} in split.csv are not model classes {classes}; was the model trained with --merge?")
     tta, img, seed, k = bool(ta.get("tta")), ck["img"], ta.get("seed", 42), ta.get("folds", 0)
+    n_rep = ta.get("repeats") or 1
     members = load_members(ck, device)
     tf = eval_transform(img)
     dl = lambda rows: DataLoader(CsvImages(root, rows, c2i, tf), batch_size=args.bs, num_workers=args.workers)  # noqa: E731
 
     # ---- tuning set (never test)
     if len(members) > 1:
-        folds = group_folds(by["train"] + by["val"], k, seed)   # same folds as in training
-        ps, ys = zip(*(predict([m], dl(folds[j]), device, tta) for j, m in enumerate(members)))
-        p_tune, y_tune = np.concatenate(ps), np.concatenate(ys)
-        tuned_on = f"out-of-fold predictions on train+val ({len(y_tune)} images)"
+        if len(members) != k * n_rep:
+            sys.exit(f"checkpoint has {len(members)} members, expected folds {k} x repeats {n_rep}")
+        parts = []
+        for rp in range(n_rep):   # same folds as in training
+            folds = group_folds(by["train"] + by["val"], k, fold_seed(seed, rp))
+            for j in range(k):
+                parts.append((folds[j], predict([members[rp * k + j]], dl(folds[j]), device, tta)[0]))
+        _, p_tune, y_names = oof_average(parts)
+        y_tune = np.array([c2i[c] for c in y_names])
+        tuned_on = (f"out-of-fold predictions on train+val ({len(y_tune)} images"
+                    + (f", each averaged over {n_rep} members)" if n_rep > 1 else ")"))
     else:
         p_tune, y_tune = predict(members, dl(by["val"]), device, tta)
         tuned_on = f"val split ({len(y_tune)} images)"
