@@ -1,0 +1,29 @@
+{
+  "arch": "mobilenet_v3_large",
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "best_epoch": 16,
+  "val_macro_f1": 0.6429,
+  "endoscope_aug": true,
+  "n_train": 351,
+  "n_val": 76,
+  "n_test": 74,
+  "test_accuracy": 0.6216,
+  "test_macro_f1": 0.604,
+  "test_recall_per_class": {
+    "CaS": 1.0,
+    "CoS": 1.0,
+    "Gum": 0.6667,
+    "MC": 0.1538,
+    "OC": 0.4286,
+    "OLP": 0.5714,
+    "OT": 0.5556
+  }
+}

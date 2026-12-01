@@ -1,0 +1,29 @@
+EXTERNAL DATA IMPORT
+==================================================
+sources file: data\external\sources.csv
+MOD split (unchanged): data\mouth\mod\split_v1\split.csv
+
+external images found          684
+unreadable                     0
+copies of MOD photos (dropped) 1
+near-duplicates among external 53 (one kept per group)
+groups with conflicting labels 1 (dropped: 2 images)
+ADDED as train-only 'extra'    628
+
+added per source and class:
+  mendeley_oral_images/Oral Images Dataset/original_data/malignant_lesions cancer    157
+  roboflow_pangil                               OT        471
+
+added per class: {'OT': 471, 'cancer': 157}
+
+copies of MOD photos (external -> MOD, hash distance), first 40. If a source is mostly
+copies, it is probably a re-upload of MOD:
+  _crops\roboflow_pangil__OT\valid__images__2-137_jpg.rf.9962b6ca118797442945c4d8299ef69a.jpg -> Training\OLP\_433.jpg  (6)
+
+copies of MOD per source: {'roboflow_pangil': 1}
+
+conflicting labels (first 20):
+  ['OT', 'cancer']: _crops\roboflow_pangil__OT\train__images__188_jpeg.rf.47d9c2df7bed9ea81e9be281f19c31ab.jpg, mendeley_oral_images\Oral Images Dataset\original_data\malignant_lesions\154.jpg
+
+wrote data\mouth\mod\split_v2\split.csv
+train with: --split data\mouth\mod\split_v2\split.csv  (extra photos are used for training only)

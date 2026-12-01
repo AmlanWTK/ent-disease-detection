@@ -1,0 +1,113 @@
+{
+  "version": "bleeding_v5_mouth640",
+  "kind": "bleeding_detector",
+  "trained_at": "2026-12-01 13:08",
+  "git_commit": "0c12193",
+  "note": "v4 at 640 px, mouth bleeding photos x5, alarm tuned on mouth val photos",
+  "start_weights": "models\\bleeding_v4_mouth\\best.pt",
+  "epochs": 60,
+  "imgsz": 640,
+  "oversample_bleeding": {
+    "roboflow_bleedinggum": 316
+  },
+  "alarm_tuned_on": "200 roboflow_bleedinggum val frames (17 with bleeding)",
+  "optimizer": "AdamW",
+  "lr0": 0.0003,
+  "box": {
+    "mAP50": 0.4875,
+    "mAP50_95": 0.2316,
+    "precision": 0.6184,
+    "recall": 0.4642
+  },
+  "frame_default": {
+    "conf": 0.35,
+    "frames": 568,
+    "tp": 148,
+    "fn": 62,
+    "fp": 6,
+    "tn": 352,
+    "sensitivity": 0.7048,
+    "specificity": 0.9832,
+    "accuracy": 0.8803
+  },
+  "frame": {
+    "conf": 0.29,
+    "frames": 568,
+    "tp": 168,
+    "fn": 42,
+    "fp": 9,
+    "tn": 349,
+    "sensitivity": 0.8,
+    "specificity": 0.9749,
+    "accuracy": 0.9102
+  },
+  "alarm_conf": 0.29,
+  "frame_per_source": {
+    "roboflow_bleedinggum": {
+      "conf": 0.29,
+      "frames": 199,
+      "tp": 10,
+      "fn": 6,
+      "fp": 9,
+      "tn": 174,
+      "sensitivity": 0.625,
+      "specificity": 0.9508,
+      "accuracy": 0.9246
+    },
+    "wce": {
+      "conf": 0.29,
+      "frames": 369,
+      "tp": 158,
+      "fn": 36,
+      "fp": 0,
+      "tn": 175,
+      "sensitivity": 0.8144,
+      "specificity": 1.0,
+      "accuracy": 0.9024
+    }
+  },
+  "compare": {
+    "model": "models\\bleeding_v4_mouth\\best.pt",
+    "conf": 0.05,
+    "imgsz": 320,
+    "frame": {
+      "conf": 0.05,
+      "frames": 568,
+      "tp": 197,
+      "fn": 13,
+      "fp": 26,
+      "tn": 332,
+      "sensitivity": 0.9381,
+      "specificity": 0.9274,
+      "accuracy": 0.9313
+    },
+    "per_source": {
+      "roboflow_bleedinggum": {
+        "conf": 0.05,
+        "frames": 199,
+        "tp": 3,
+        "fn": 13,
+        "fp": 10,
+        "tn": 173,
+        "sensitivity": 0.1875,
+        "specificity": 0.9454,
+        "accuracy": 0.8844
+      },
+      "wce": {
+        "conf": 0.05,
+        "frames": 369,
+        "tp": 194,
+        "fn": 0,
+        "fp": 16,
+        "tn": 159,
+        "sensitivity": 1.0,
+        "specificity": 0.9086,
+        "accuracy": 0.9566
+      }
+    }
+  },
+  "better_than_compare": false,
+  "target_spec": 0.95,
+  "data": "E:\\ent-disease-detection\\data\\bleeding\\yolo_v3\\data.yaml",
+  "train_minutes": 29.3
+}

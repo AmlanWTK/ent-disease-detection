@@ -1,0 +1,41 @@
+CANCER BOOST - mouth_mod_v7_dinov2_base
+==================================================
+weight on 'cancer' probability: 1.405   (reached target)
+chosen on out-of-fold predictions on train+val (427 images): target recall 0.8, max macro-F1 drop 0.03
+
+Tuning set:
+                            cancer recall  precision   false  accuracy  macro F1
+  before (weight 1)        0.774 (89/115)      0.781      25     0.799     0.800
+  after (weight 1.405)     0.800 (92/115)      0.742      32     0.796     0.799
+
+TEST (74 images, not used for choosing):
+                            cancer recall  precision   false  accuracy  macro F1
+  before (weight 1)        0.800 (16/20)      0.727       6     0.811     0.818
+  after (weight 1.405)     0.800 (16/20)      0.696       7     0.797     0.805
+
+'false' = non-cancer photos called cancer.
+
+Recall vs weight on the tuning set (pick another with --target-recall):
+    weight   recall  precision  macro F1
+       1.0    0.774      0.781     0.800
+     1.405    0.800      0.742     0.799
+     1.974    0.835      0.701     0.791
+     2.774    0.878      0.627     0.768
+     3.898    0.904      0.568     0.732
+     5.477    0.922      0.530     0.723
+     7.696    0.930      0.498     0.698
+    10.814    0.939      0.468     0.667
+    15.195    0.965      0.446     0.641
+    21.351    0.991      0.416     0.584
+      30.0    0.991      0.390     0.550
+
+test confusion matrix after boost (rows = true, cols = predicted):
+  CaS CoS Gum OLP OT cancer
+  CaS        9 0 1 0 1 1
+  CoS        0 10 0 0 0 0
+  Gum        0 0 6 0 2 1
+  OLP        0 0 0 11 0 3
+  OT         0 0 0 0 7 2
+  cancer     0 0 1 3 0 16
+
+live_demo.py applies this weight automatically (cancer_boost.json).

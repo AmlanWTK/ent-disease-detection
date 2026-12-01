@@ -1,0 +1,23 @@
+LEAKAGE-FREE GROUP SPLIT
+======================================================================
+Source folder      : E:\ent-disease-detection\data\mouth\mod
+Images read        : 516
+Exact dups removed : 15
+Conflict removed   : 0  (same file, different labels)
+Images kept        : 501
+dHash threshold    : 6   crop: 0.8   flip/rotation-invariant: True   seed: 42
+Near-dup groups    : 469  (largest 3, singletons 438)
+Group size counts  : {1: 438, 2: 30, 3: 1}
+Cross-class pairs  : 3  (see cross_class_pairs.png)
+Leaking pairs      : 0  (must be 0)
+
+Class   train     val    test   total
+CaS        54      12      12      78
+CoS        50      11      10      71
+Gum        43       9       9      61
+MC         61      13      13      87
+OC         34       7       7      48
+OLP        65      14      14      93
+OT         44      10       9      63
+TOTAL     351      76      74     501
+%       70.1%   15.2%   14.8%

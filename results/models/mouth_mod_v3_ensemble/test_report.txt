@@ -1,0 +1,29 @@
+TEST  (74 images; 5-model ensemble + flip TTA; efficientnet_b0 @ 320px)
+
+class          precision    recall      f1     n
+CaS                0.818     0.750   0.783    12
+CoS                0.714     1.000   0.833    10
+Gum                0.800     0.444   0.571     9
+OLP                0.667     0.571   0.615    14
+OT                 0.455     0.556   0.500     9
+cancer             0.714     0.750   0.732    20
+
+accuracy  0.689   (95% interval 0.58-0.80)
+macro F1  0.672   (95% interval 0.55-0.77)
+cross-validation on train+val (427 images): accuracy 0.712  macro F1 0.718
+
+what each part adds (same test images):
+  variant                            accuracy  macro F1
+  one model                             0.649     0.641
+  one model + flip TTA                  0.649     0.635
+  5-model ensemble                      0.676     0.664
+  5-model ensemble + flip TTA           0.689     0.672
+
+confusion matrix (rows = true, cols = predicted):
+  CaS CoS Gum OLP OT cancer
+  CaS        9 0 1 0 2 0
+  CoS        0 10 0 0 0 0
+  Gum        1 2 4 0 1 1
+  OLP        1 0 0 8 2 3
+  OT         0 1 0 1 5 2
+  cancer     0 1 0 3 1 15

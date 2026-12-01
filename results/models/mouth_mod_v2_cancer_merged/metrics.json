@@ -1,0 +1,74 @@
+{
+  "arch": "mobilenet_v3_large",
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "best_epoch": 22,
+  "val_macro_f1": 0.7213,
+  "endoscope_aug": true,
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "n_train": 351,
+  "n_val": 76,
+  "n_test": 74,
+  "test_accuracy": 0.7297,
+  "test_macro_f1": 0.725,
+  "test_recall_per_class": {
+    "CaS": 0.9167,
+    "CoS": 1.0,
+    "Gum": 0.6667,
+    "OLP": 0.5714,
+    "OT": 0.6667,
+    "cancer": 0.65
+  },
+  "cancer_boost": {
+    "class": "cancer",
+    "weight": 4.621,
+    "tuned_on": "val split (76 images)",
+    "target_recall": 0.8,
+    "max_f1_drop": 0.03,
+    "tune_before": {
+      "accuracy": 0.7105,
+      "macro_f1": 0.7213,
+      "cancer_recall": 0.5,
+      "cancer_precision": 0.7692,
+      "cancer_caught": 10,
+      "cancer_total": 20,
+      "false_cancer": 3
+    },
+    "tune_after": {
+      "accuracy": 0.7105,
+      "macro_f1": 0.7181,
+      "cancer_recall": 0.8,
+      "cancer_precision": 0.5161,
+      "cancer_caught": 16,
+      "cancer_total": 20,
+      "false_cancer": 15
+    },
+    "test_before": {
+      "accuracy": 0.7297,
+      "macro_f1": 0.725,
+      "cancer_recall": 0.65,
+      "cancer_precision": 0.9286,
+      "cancer_caught": 13,
+      "cancer_total": 20,
+      "false_cancer": 1
+    },
+    "test_after": {
+      "accuracy": 0.7027,
+      "macro_f1": 0.684,
+      "cancer_recall": 0.85,
+      "cancer_precision": 0.6296,
+      "cancer_caught": 17,
+      "cancer_total": 20,
+      "false_cancer": 10
+    }
+  }
+}

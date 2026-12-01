@@ -1,0 +1,103 @@
+{
+  "version": "mouth_mod_v3_ensemble",
+  "kind": "disease_classifier",
+  "trained_at": "2026-11-29 15:51",
+  "git_commit": "c0733f4",
+  "note": "ensemble + B0@320 + two-stage + mix + TTA against overfitting",
+  "arch": "efficientnet_b0",
+  "img": 320,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "folds": 5,
+  "freeze_epochs": 2,
+  "mix": 0.5,
+  "tta": true,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.6833,
+      "best_epoch": 18
+    },
+    {
+      "fold": 2,
+      "val_macro_f1": 0.7439,
+      "best_epoch": 17
+    },
+    {
+      "fold": 3,
+      "val_macro_f1": 0.7535,
+      "best_epoch": 21
+    },
+    {
+      "fold": 4,
+      "val_macro_f1": 0.814,
+      "best_epoch": 21
+    },
+    {
+      "fold": 5,
+      "val_macro_f1": 0.7666,
+      "best_epoch": 28
+    }
+  ],
+  "val_macro_f1": 0.7523,
+  "best_epoch": 18,
+  "n_train": 351,
+  "n_val": 76,
+  "n_test": 74,
+  "cv_macro_f1": 0.7178,
+  "cv_accuracy": 0.7119,
+  "test_accuracy": 0.6892,
+  "test_macro_f1": 0.6724,
+  "test_accuracy_ci95": [
+    0.5811,
+    0.7973
+  ],
+  "test_macro_f1_ci95": [
+    0.5497,
+    0.7739
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.75,
+    "CoS": 1.0,
+    "Gum": 0.4444,
+    "OLP": 0.5714,
+    "OT": 0.5556,
+    "cancer": 0.75
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6486,
+      "macro_f1": 0.641
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.6486,
+      "macro_f1": 0.6352
+    },
+    {
+      "variant": "5-model ensemble",
+      "accuracy": 0.6757,
+      "macro_f1": 0.6635
+    },
+    {
+      "variant": "5-model ensemble + flip TTA",
+      "accuracy": 0.6892,
+      "macro_f1": 0.6724
+    }
+  ],
+  "train_minutes": 126.2
+}

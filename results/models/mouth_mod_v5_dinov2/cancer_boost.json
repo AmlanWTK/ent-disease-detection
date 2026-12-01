@@ -1,0 +1,43 @@
+{
+  "class": "cancer",
+  "weight": 1.185,
+  "tuned_on": "out-of-fold predictions on train+val (427 images)",
+  "target_recall": 0.8,
+  "max_f1_drop": 0.03,
+  "tune_before": {
+    "accuracy": 0.7728,
+    "macro_f1": 0.7737,
+    "cancer_recall": 0.7826,
+    "cancer_precision": 0.7143,
+    "cancer_caught": 90,
+    "cancer_total": 115,
+    "false_cancer": 36
+  },
+  "tune_after": {
+    "accuracy": 0.7658,
+    "macro_f1": 0.7668,
+    "cancer_recall": 0.8,
+    "cancer_precision": 0.6866,
+    "cancer_caught": 92,
+    "cancer_total": 115,
+    "false_cancer": 42
+  },
+  "test_before": {
+    "accuracy": 0.7838,
+    "macro_f1": 0.7735,
+    "cancer_recall": 0.75,
+    "cancer_precision": 0.7143,
+    "cancer_caught": 15,
+    "cancer_total": 20,
+    "false_cancer": 6
+  },
+  "test_after": {
+    "accuracy": 0.7838,
+    "macro_f1": 0.7774,
+    "cancer_recall": 0.8,
+    "cancer_precision": 0.6667,
+    "cancer_caught": 16,
+    "cancer_total": 20,
+    "false_cancer": 8
+  }
+}

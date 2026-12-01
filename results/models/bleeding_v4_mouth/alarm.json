@@ -1,0 +1,15 @@
+{
+  "conf": 0.05,
+  "target_spec": 0.95,
+  "val": {
+    "conf": 0.05,
+    "frames": 569,
+    "tp": 193,
+    "fn": 18,
+    "fp": 17,
+    "tn": 341,
+    "sensitivity": 0.9147,
+    "specificity": 0.9525,
+    "accuracy": 0.9385
+  }
+}

@@ -1,0 +1,26 @@
+BLEEDING DETECTOR - TEST SPLIT
+==================================================
+Box level (where is the blood?):
+  mAP@0.5        0.483
+  mAP@0.5:0.95   0.232
+  precision      0.610
+  recall         0.476
+
+Frame level, default alarm (conf 0.35), 568 frames:
+  sensitivity    0.686   (bleeding frames caught: 144/210)
+  specificity    1.000   (clean frames without alarm: 358/358)
+  accuracy       0.884
+
+Frame level, TUNED alarm (conf 0.05, chosen on val for specificity >= 0.95):
+  sensitivity    0.938   (bleeding frames caught: 197/210)
+  specificity    0.927   (clean frames without alarm: 332/358)
+  accuracy       0.931
+
+Frame level per source (tuned alarm), vs bleeding_v2 (conf 0.13):
+  source                     frames    caught  clean OK     | bleeding_v2  clean OK
+  roboflow_bleedinggum          199     0.188     0.945           | 0.250     0.885
+  wce                           369     1.000     0.909           | 0.923     0.931
+  caught = bleeding frames with alarm (sensitivity); clean OK = clean frames without alarm (specificity)
+  better than bleeding_v2 on the new frames without losing >3 points on WCE: no
+
+live_demo.py uses conf 0.05 automatically (saved in alarm.json).

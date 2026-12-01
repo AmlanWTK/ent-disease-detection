@@ -1,0 +1,16 @@
+{
+  "conf": 0.29,
+  "target_spec": 0.95,
+  "tuned_on": "200 roboflow_bleedinggum val frames (17 with bleeding)",
+  "val": {
+    "conf": 0.29,
+    "frames": 200,
+    "tp": 10,
+    "fn": 7,
+    "fp": 9,
+    "tn": 174,
+    "sensitivity": 0.5882,
+    "specificity": 0.9508,
+    "accuracy": 0.92
+  }
+}

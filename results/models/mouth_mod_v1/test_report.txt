@@ -1,0 +1,23 @@
+TEST  (74 images, best epoch 16)
+
+class          precision    recall      f1     n
+CaS                0.522     1.000   0.686    12
+CoS                0.714     1.000   0.833    10
+Gum                0.750     0.667   0.706     9
+MC                 0.400     0.154   0.222    13
+OC                 1.000     0.429   0.600     7
+OLP                0.615     0.571   0.593    14
+OT                 0.625     0.556   0.588     9
+
+accuracy  0.622
+macro F1  0.604
+
+confusion matrix (rows = true, cols = predicted):
+  CaS CoS Gum MC OC OLP OT
+  CaS        12 0 0 0 0 0 0
+  CoS        0 10 0 0 0 0 0
+  Gum        1 0 6 1 0 1 0
+  MC         4 2 1 2 0 2 2
+  OC         2 0 0 2 3 0 0
+  OLP        4 1 0 0 0 8 1
+  OT         0 1 1 0 0 2 5

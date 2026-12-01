@@ -1,0 +1,146 @@
+{
+  "version": "mouth_mod_v4_ensemble",
+  "kind": "disease_classifier",
+  "trained_at": "2026-11-29 19:43",
+  "git_commit": "3948e78",
+  "note": "v2 recipe + 5-model ensemble + TTA (keep only what helped in v3)",
+  "arch": "mobilenet_v3_large",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "folds": 5,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": true,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.682,
+      "best_epoch": 23
+    },
+    {
+      "fold": 2,
+      "val_macro_f1": 0.7755,
+      "best_epoch": 17
+    },
+    {
+      "fold": 3,
+      "val_macro_f1": 0.7095,
+      "best_epoch": 21
+    },
+    {
+      "fold": 4,
+      "val_macro_f1": 0.8028,
+      "best_epoch": 25
+    },
+    {
+      "fold": 5,
+      "val_macro_f1": 0.7435,
+      "best_epoch": 30
+    }
+  ],
+  "val_macro_f1": 0.7427,
+  "best_epoch": 23,
+  "n_train": 351,
+  "n_val": 76,
+  "n_test": 74,
+  "cv_macro_f1": 0.7295,
+  "cv_accuracy": 0.726,
+  "test_accuracy": 0.7027,
+  "test_macro_f1": 0.6965,
+  "test_accuracy_ci95": [
+    0.5946,
+    0.7973
+  ],
+  "test_macro_f1_ci95": [
+    0.5769,
+    0.7924
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.9167,
+    "CoS": 1.0,
+    "Gum": 0.6667,
+    "OLP": 0.6429,
+    "OT": 0.5556,
+    "cancer": 0.55
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6757,
+      "macro_f1": 0.6737
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.6622,
+      "macro_f1": 0.6554
+    },
+    {
+      "variant": "5-model ensemble",
+      "accuracy": 0.6892,
+      "macro_f1": 0.6847
+    },
+    {
+      "variant": "5-model ensemble + flip TTA",
+      "accuracy": 0.7027,
+      "macro_f1": 0.6965
+    }
+  ],
+  "train_minutes": 46.5,
+  "cancer_boost": {
+    "class": "cancer",
+    "weight": 4.621,
+    "tuned_on": "out-of-fold predictions on train+val (427 images)",
+    "target_recall": 0.8,
+    "max_f1_drop": 0.03,
+    "tune_before": {
+      "accuracy": 0.726,
+      "macro_f1": 0.7295,
+      "cancer_recall": 0.5391,
+      "cancer_precision": 0.8052,
+      "cancer_caught": 62,
+      "cancer_total": 115,
+      "false_cancer": 15
+    },
+    "tune_after": {
+      "accuracy": 0.726,
+      "macro_f1": 0.7261,
+      "cancer_recall": 0.8087,
+      "cancer_precision": 0.6078,
+      "cancer_caught": 93,
+      "cancer_total": 115,
+      "false_cancer": 60
+    },
+    "test_before": {
+      "accuracy": 0.7027,
+      "macro_f1": 0.6965,
+      "cancer_recall": 0.55,
+      "cancer_precision": 0.9167,
+      "cancer_caught": 11,
+      "cancer_total": 20,
+      "false_cancer": 1
+    },
+    "test_after": {
+      "accuracy": 0.7568,
+      "macro_f1": 0.7491,
+      "cancer_recall": 0.85,
+      "cancer_precision": 0.6538,
+      "cancer_caught": 17,
+      "cancer_total": 20,
+      "false_cancer": 9
+    }
+  }
+}

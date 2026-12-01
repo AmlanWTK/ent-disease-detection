@@ -1,0 +1,151 @@
+{
+  "version": "mouth_mod_v7_dinov2_base",
+  "kind": "disease_classifier",
+  "trained_at": "2026-11-30 11:06",
+  "git_commit": "26ecb4b",
+  "note": "v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M)",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "folds": 5,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": true,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.7566,
+      "best_epoch": 13
+    },
+    {
+      "fold": 2,
+      "val_macro_f1": 0.7791,
+      "best_epoch": 6
+    },
+    {
+      "fold": 3,
+      "val_macro_f1": 0.8109,
+      "best_epoch": 8
+    },
+    {
+      "fold": 4,
+      "val_macro_f1": 0.8689,
+      "best_epoch": 15
+    },
+    {
+      "fold": 5,
+      "val_macro_f1": 0.8484,
+      "best_epoch": 15
+    }
+  ],
+  "val_macro_f1": 0.8128,
+  "best_epoch": 13,
+  "n_train": 351,
+  "n_val": 76,
+  "n_test": 74,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\mod\\split_v1\\split.csv",
+  "cv_macro_f1": 0.8004,
+  "cv_accuracy": 0.7986,
+  "test_accuracy": 0.8108,
+  "test_macro_f1": 0.8184,
+  "test_accuracy_ci95": [
+    0.7162,
+    0.8919
+  ],
+  "test_macro_f1_ci95": [
+    0.7146,
+    0.8933
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.75,
+    "CoS": 1.0,
+    "Gum": 0.6667,
+    "OLP": 0.7857,
+    "OT": 0.8889,
+    "cancer": 0.8
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.7568,
+      "macro_f1": 0.7717
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.7568,
+      "macro_f1": 0.7683
+    },
+    {
+      "variant": "5-model ensemble",
+      "accuracy": 0.8243,
+      "macro_f1": 0.8374
+    },
+    {
+      "variant": "5-model ensemble + flip TTA",
+      "accuracy": 0.8108,
+      "macro_f1": 0.8184
+    }
+  ],
+  "train_minutes": 9.4,
+  "cancer_boost": {
+    "class": "cancer",
+    "weight": 1.405,
+    "tuned_on": "out-of-fold predictions on train+val (427 images)",
+    "target_recall": 0.8,
+    "max_f1_drop": 0.03,
+    "tune_before": {
+      "accuracy": 0.7986,
+      "macro_f1": 0.8004,
+      "cancer_recall": 0.7739,
+      "cancer_precision": 0.7807,
+      "cancer_caught": 89,
+      "cancer_total": 115,
+      "false_cancer": 25
+    },
+    "tune_after": {
+      "accuracy": 0.7963,
+      "macro_f1": 0.7986,
+      "cancer_recall": 0.8,
+      "cancer_precision": 0.7419,
+      "cancer_caught": 92,
+      "cancer_total": 115,
+      "false_cancer": 32
+    },
+    "test_before": {
+      "accuracy": 0.8108,
+      "macro_f1": 0.8184,
+      "cancer_recall": 0.8,
+      "cancer_precision": 0.7273,
+      "cancer_caught": 16,
+      "cancer_total": 20,
+      "false_cancer": 6
+    },
+    "test_after": {
+      "accuracy": 0.7973,
+      "macro_f1": 0.805,
+      "cancer_recall": 0.8,
+      "cancer_precision": 0.6957,
+      "cancer_caught": 16,
+      "cancer_total": 20,
+      "false_cancer": 7
+    }
+  }
+}

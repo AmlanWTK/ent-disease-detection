@@ -1,0 +1,19 @@
+BLEEDING DETECTOR - TEST SPLIT
+==================================================
+Box level (where is the blood?):
+  mAP@0.5        0.524
+  mAP@0.5:0.95   0.248
+  precision      0.621
+  recall         0.481
+
+Frame level, default alarm (conf 0.35), 369 frames:
+  sensitivity    0.717   (bleeding frames caught: 139/194)
+  specificity    1.000   (clean frames without alarm: 175/175)
+  accuracy       0.851
+
+Frame level, TUNED alarm (conf 0.13, chosen on val for specificity >= 0.95):
+  sensitivity    0.917   (bleeding frames caught: 178/194)
+  specificity    0.931   (clean frames without alarm: 163/175)
+  accuracy       0.924
+
+live_demo.py uses conf 0.13 automatically (saved in alarm.json).

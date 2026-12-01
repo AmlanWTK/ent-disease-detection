@@ -1,0 +1,151 @@
+======================================================================
+DATASET INSPECTION REPORT
+======================================================================
+Root folder : E:\ent-disease-detection\data\mouth\mod
+Scanned at  : 2026-11-29 09:53:18
+Images OK   : 516   (3.8 MB)
+Corrupt     : 0
+Other files : 0
+
+1. FOLDER STRUCTURE
+----------------------------------------------------------------------
+mod/
+    Testing/  [no files]
+        CaS/  [8 .jpg]
+        CoS/  [8 .jpg]
+        Gum/  [7 .jpg]
+        MC/  [9 .jpg]
+        OC/  [6 .jpg]
+        OLP/  [10 .jpg]
+        OT/  [6 .jpg]
+    Training/  [no files]
+        CaS/  [63 .jpg]
+        CoS/  [59 .jpg]
+        Gum/  [47 .jpg]
+        MC/  [72 .jpg]
+        OC/  [42 .jpg]
+        OLP/  [74 .jpg]
+        OT/  [50 .jpg]
+    Validation/  [no files]
+        CaS/  [8 .jpg]
+        CoS/  [8 .jpg]
+        Gum/  [7 .jpg]
+        MC/  [9 .jpg]
+        OC/  [6 .jpg]
+        OLP/  [10 .jpg]
+        OT/  [7 .jpg]
+
+2. FILE TYPES
+----------------------------------------------------------------------
+  .jpg           516   (image)
+
+3. SPLITS AND CLASSES
+----------------------------------------------------------------------
+  Number of classes : 7
+  Classes           : ['CaS', 'CoS', 'Gum', 'MC', 'OC', 'OLP', 'OT']
+  Splits detected   : ['Testing', 'Training', 'Validation']
+
+  Class               Testing        Training      Validation     TOTAL       %
+  CaS                       8              63               8        79   15.3%
+  CoS                       8              59               8        75   14.5%
+  Gum                       7              47               7        61   11.8%
+  MC                        9              72               9        90   17.4%
+  OC                        6              42               6        54   10.5%
+  OLP                      10              74              10        94   18.2%
+  OT                        6              50               7        63   12.2%
+  TOTAL                    54             407              55       516
+
+  Class imbalance ratio (largest/smallest): 1.74  -> IMBALANCED (consider class weights / augmentation)
+
+4. IMAGE PARAMETERS
+----------------------------------------------------------------------
+  Formats      : {'JPG': 516}
+  Color modes  : {'RGB': 514, 'CMYK': 2}
+  Channels     : {3: 514, 4: 2}
+  Unique sizes : 1
+      224x224        516 images
+  Width (px)    : min 224  max 224  mean 224.0  median 224.0
+  Height (px)   : min 224  max 224  mean 224.0  median 224.0
+  Aspect W/H    : min 1.0  max 1.0  mean 1.0  median 1.0
+  File size (B) : min 4189  max 24593  mean 7746.48  median 7604.0
+  DPI values   : {'': 516}
+  With EXIF    : 0 / 516
+
+  Per-class image size summary:
+    CaS        width 224-224  height 224-224  avg size 6.6 KB
+    CoS        width 224-224  height 224-224  avg size 6.3 KB
+    Gum        width 224-224  height 224-224  avg size 8.1 KB
+    MC         width 224-224  height 224-224  avg size 8.1 KB
+    OC         width 224-224  height 224-224  avg size 8.9 KB
+    OLP        width 224-224  height 224-224  avg size 7.7 KB
+    OT         width 224-224  height 224-224  avg size 7.7 KB
+
+5. PIXEL STATISTICS (images resized to 128x128, RGB, scale 0-1)
+----------------------------------------------------------------------
+  Computed on 516 images
+  Mean (R,G,B) : [0.6844, 0.4638, 0.4423]
+  Std  (R,G,B) : [0.2134, 0.2178, 0.2130]
+  -> use in PyTorch: transforms.Normalize(mean=[...], std=[...])
+  Mean brightness per class:
+    CaS        0.5633
+    CoS        0.6129
+    Gum        0.5012
+    MC         0.4923
+    OC         0.5154
+    OLP        0.5036
+    OT         0.5247
+
+6. DATA QUALITY PROBLEMS
+----------------------------------------------------------------------
+  Corrupt / unreadable images: 0
+  Exact duplicate files (same bytes): 15 extra copies in 15 groups
+    - Testing\CoS\_400.jpg  ==  Training\CoS\_405.jpg
+    - Testing\CoS\_401.jpg  ==  Training\CoS\_438.jpg
+    - Testing\OC\_400.jpg  ==  Training\OC\_416.jpg
+    - Testing\OC\_405.jpg  ==  Training\OC\_439.jpg
+    - Training\CaS\_436.jpg  ==  Training\CaS\_446.jpg
+    - Training\CoS\_421.jpg  ==  Training\CoS\_430.jpg
+    - Training\CoS\_425.jpg  ==  Validation\CoS\_405.jpg
+    - Training\MC\_420.jpg  ==  Training\MC\_423.jpg
+    - Training\MC\_432.jpg  ==  Validation\MC\_402.jpg
+    - Training\MC\_449.jpg  ==  Training\MC\_465.jpg
+  Near-duplicate pairs (dHash distance <= 5): 37
+  Images involved in near-duplicates: 66 (12.8% of dataset)
+    - Testing\CaS\_404.jpg  ~  Training\CaS\_415.jpg
+    - Testing\CaS\_405.jpg  ~  Training\CaS\_427.jpg
+    - Testing\CaS\_406.jpg  ~  Training\CaS\_461.jpg
+    - Testing\CoS\_400.jpg  ~  Training\CoS\_403.jpg
+    - Testing\CoS\_402.jpg  ~  Training\CoS\_425.jpg
+    - Testing\CoS\_402.jpg  ~  Validation\CoS\_405.jpg
+    - Testing\CoS\_403.jpg  ~  Training\CoS\_410.jpg
+    - Testing\CoS\_403.jpg  ~  Training\CoS\_434.jpg
+    - Testing\MC\_401.jpg  ~  Training\MC\_415.jpg
+    - Testing\MC\_405.jpg  ~  Training\MC\_422.jpg
+    - Testing\MC\_406.jpg  ~  Training\MC\_428.jpg
+    - Testing\MC\_407.jpg  ~  Training\MC\_420.jpg
+    - Testing\MC\_407.jpg  ~  Training\MC\_423.jpg
+    - Training\CaS\_401.jpg  ~  Validation\CaS\_403.jpg
+    - Training\CaS\_413.jpg  ~  Training\CaS\_418.jpg
+  Near-duplicates with DIFFERENT class labels: 2  (possible label noise)
+    - [MC] Training\MC\_431.jpg  ~  [OC] Training\OC\_423.jpg
+    - [MC] Training\MC\_446.jpg  ~  [OC] Training\OC\_436.jpg
+  Duplicates ACROSS splits (train/test leakage): 25
+    - [Testing] Testing\CaS\_404.jpg  ~  [Training] Training\CaS\_415.jpg
+    - [Testing] Testing\CaS\_405.jpg  ~  [Training] Training\CaS\_427.jpg
+    - [Testing] Testing\CaS\_406.jpg  ~  [Training] Training\CaS\_461.jpg
+    - [Testing] Testing\CoS\_400.jpg  ~  [Training] Training\CoS\_403.jpg
+    - [Testing] Testing\CoS\_402.jpg  ~  [Training] Training\CoS\_425.jpg
+    - [Testing] Testing\CoS\_402.jpg  ~  [Validation] Validation\CoS\_405.jpg
+    - [Testing] Testing\CoS\_403.jpg  ~  [Training] Training\CoS\_410.jpg
+    - [Testing] Testing\CoS\_403.jpg  ~  [Training] Training\CoS\_434.jpg
+    - [Testing] Testing\MC\_401.jpg  ~  [Training] Training\MC\_415.jpg
+    - [Testing] Testing\MC\_405.jpg  ~  [Training] Training\MC\_422.jpg
+
+7. RECOMMENDATIONS
+----------------------------------------------------------------------
+  * Train/test leakage found -> re-split so near-duplicates stay in the same split.
+  * Many near-duplicates -> likely video frames from the same patient; split by patient/group.
+  * Classes are imbalanced -> use class weights, oversampling or augmentation.
+  * Small dataset -> use transfer learning (ImageNet weights) + strong augmentation.
+
+======================================================================

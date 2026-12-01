@@ -1,0 +1,11 @@
+BLEEDING DATASET (YOLO)
+============================================================
+images kept      : 2462  (exact duplicates removed: 156)
+near-dup groups  : 1820  (largest 117, singletons 1530)
+
+source/class                   train     val    test
+wce / bleeding                   907     194     194
+wce / none                       817     175     175
+
+bleeding boxes   : 1838
+data.yaml        : data\bleeding\yolo\data.yaml

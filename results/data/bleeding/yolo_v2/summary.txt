@@ -1,0 +1,14 @@
+BLEEDING DATASET (YOLO)
+============================================================
+images kept      : 3811  (exact duplicates removed: 459)
+near-dup groups  : 3098  (largest 136, singletons 2764)
+kept old split   : 2462 images from data\bleeding\yolo (unchanged); 1349 new images split
+groups spanning two old splits: 1 (should be 0)
+
+source/class                   train     val    test
+roboflow_bleedinggum / none      950     200     199
+wce / bleeding                   907     194     194
+wce / none                       817     175     175
+
+bleeding boxes   : 1838
+data.yaml        : data\bleeding\yolo_v2\data.yaml
