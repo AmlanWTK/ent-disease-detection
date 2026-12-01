@@ -38,7 +38,8 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
-| bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth bleeding photos (WCE splits unchanged) | not run yet | pending |
+| bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
+| bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes) | not run yet | pending |
 
 ---
 
@@ -453,7 +454,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## bleeding_v3_mouth: mouth bleeding photos
 
-- **Date:** 2026-12-01 (code added; waiting for the Roboflow download and the remote run)
+- **Date:** 2026-12-01 (trained on the RTX 3080, 53 epochs, 12 min; early stop, best epoch 28)
 - **Change from v2:** fine-tuned from v2 (60 epochs, AdamW, lr 0.0003, as v2) on **WCEBleedGen + the Roboflow
   DentalDiseaseDetection export** (class `BleedingGum`; other classes' photos are kept as "no bleeding" examples).
 - **Why:** v1 and v2 learned bleeding only from capsule-endoscopy (gut) frames. Gums, tongue, saliva and the lighting in a
@@ -471,6 +472,45 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   their own, per-source report and comparison with the old model work, and the pick reads them.
 - **Caveat:** the Roboflow set is small and its labels are unverified (see `docs/mouth_dataset_survey.md`). Its photos are
   dental-clinic photos, not endoscope frames, so this is a step towards mouth data, not the final answer.
+- **What the import found:** the export has 16 classes (`BleedingGum`, Decay, Face, Finger, Gums, HealthyTeeth,
+  InfectedTongue, Mouth, Plaque, RottenTeeth, Tartar, TongueNormal, Ulcer, Whiteline-along-Gum, absecesses, cavity).
+  1,349 new photos were added (459 exact copies removed), **but every one of them was "no bleeding"**: 0 BleedingGum boxes.
+- **Why (our bug):** `prepare_bleeding_data.py` only read box lines (`class cx cy w h`) and silently skipped polygon lines
+  (`class x1 y1 x2 y2 ...`). Roboflow exports polygon annotations as polygons even in YOLO format, so the BleedingGum
+  outlines were most likely all dropped. (`import_external.py`, used for v6, already handled polygons.)
+- **Result (568 test frames: the same 369 WCE frames + 199 Roboflow photos, all clean):**
+
+  | Test frames (tuned alarm) | v2 (conf 0.13) | v3 (conf 0.06) |
+  |---|---|---|
+  | WCE bleeding frames caught | 92.3% (179/194) | **98.5%** (191/194) |
+  | WCE clean frames OK | **93.1%** (163/175) | 86.9% (152/175) |
+  | Clean mouth photos OK (no false alarm) | 87.9% | **99.0%** |
+  | Mouth photos with bleeding caught | not measurable (none in test) | not measurable |
+
+- **What we learned:**
+  - v3 never saw a mouth photo with bleeding, so we still **cannot say anything about catching bleeding in the mouth**.
+  - It did learn what a *clean* mouth looks like: false alarms on clean mouth photos dropped from 12% to 1%. That part is
+    useful and should carry over to v4.
+  - On WCE it traded clean-frame accuracy for sensitivity (alarm threshold 0.06): (caught + clean OK) / 2 is 0.927 for both.
+  - The pick rule judged v3 "better" on clean photos alone. Fixed: the comparison now needs mouth test photos **with and
+    without** bleeding, and `model_results.py` re-judges stored results with the current rule.
+- **Fixes after v3:** polygon labels become the box around the polygon; the builder prints label shapes and annotations per
+  class for each source, and **stops** if a source has no bleeding label at all.
+- **Verdict:** failed import, not a fair test of mouth data. It was in the live demo between this run and the next one
+  (old pick rule); from the next run, v2 or v4 is picked under the fixed rule.
+
+---
+
+## bleeding_v4_mouth: mouth bleeding photos, importer fixed
+
+- **Date:** 2026-12-01 (code; waiting for the remote run)
+- **Change from v3:** none in the recipe (fine-tuned from v2, 60 epochs, AdamW, lr 0.0003, `--compare` v2). Only the data:
+  BleedingGum polygons are now imported as boxes, into a fresh dataset `data\bleeding\yolo_v3` (WCE splits still kept).
+- **Why:** v3 tested the idea with zero mouth bleeding examples.
+- **Checked on a Mac (2026-12-01, fake data):** polygon labels become correct boxes, a source without any bleeding labels
+  stops with a clear message, WCE images keep their split, and the real v3 numbers are now "not judged" by the pick rule.
+- **What to look at:** the per-class annotation counts printed by the builder (how many BleedingGum boxes exist), mouth
+  bleeding photos caught vs v2, and clean mouth photos OK (v3 reached 99%).
 - **Result:** not run yet.
 
 ---
@@ -480,7 +520,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
-3. **Mouth bleeding images** for the detector: Roboflow BleedingGum is bleeding_v3; next, our own labelled frames.
+3. **Mouth bleeding images** for the detector: Roboflow BleedingGum is bleeding_v4 (v3 was a failed import); next, our own labelled frames.
 4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (v8) gave nothing. The 10-model
    ensemble (v9) gave +2.5 CV points. Left: `dinov2_large` (likely to overfit, like v8), `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.

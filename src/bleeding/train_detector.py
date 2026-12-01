@@ -88,6 +88,18 @@ def balanced(m):
     return (m["sensitivity"] + m["specificity"]) / 2
 
 
+def judge_vs_compare(src_m, cmp_src):
+    """True/False: better balanced accuracy than the compared model on the non-WCE test frames, and at most 3
+    points worse on WCE. None if it cannot be judged (the non-WCE frames lack bleeding or clean frames)."""
+    key = "all non-wce" if "all non-wce" in src_m else next((k for k in src_m if k not in ("wce", "all")), None)
+    if not key or key not in cmp_src or "wce" not in src_m or "wce" not in cmp_src:
+        return None
+    m = src_m[key]
+    if m["tp"] + m["fn"] == 0 or m["tn"] + m["fp"] == 0:
+        return None
+    return bool(balanced(m) > balanced(cmp_src[key]) and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - 0.03)
+
+
 def alarm_conf_of(model_path, fallback):
     p = os.path.join(os.path.dirname(os.path.abspath(model_path)), "alarm.json")
     if os.path.exists(p):
@@ -211,14 +223,10 @@ def main():
             lines.append(row)
         lines.append("  caught = bleeding frames with alarm (sensitivity); clean OK = clean frames without alarm (specificity)")
     # better on the new (non-WCE) frames than the compared model, without losing more than 3 points on WCE?
-    mouth_better = None
+    mouth_better = judge_vs_compare(src_m, cmp_src) if cmp_info else None
     if cmp_info:
-        key = "all non-wce" if "all non-wce" in src_m else next((k for k in src_m if k not in ("wce", "all")), None)
-        if key and key in cmp_src and "wce" in src_m and "wce" in cmp_src:
-            mouth_better = bool(balanced(src_m[key]) > balanced(cmp_src[key])
-                                and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - 0.03)
-            lines.append(f"  better than {cname} on the new frames without losing >3 points on WCE: "
-                         f"{'yes' if mouth_better else 'no'}")
+        lines.append(f"  better than {cname} on the new frames without losing >3 points on WCE: "
+                     + {True: "yes", False: "no", None: "not judged (the new test frames need both bleeding and clean frames)"}[mouth_better])
     lines += ["", f"live_demo.py uses conf {tuned} automatically (saved in alarm.json)."]
     rep = "\n".join(lines)
     print("\n" + rep)

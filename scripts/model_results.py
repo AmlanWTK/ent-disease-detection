@@ -21,6 +21,7 @@ import argparse
 import glob
 import json
 import os
+import sys
 import time
 
 
@@ -84,7 +85,12 @@ def bleed_score(m):
     """Pick rule: a detector that beat the version it was compared with on the new (mouth) test frames, without
     losing more than 3 points on WCE, wins; otherwise the best balanced accuracy (caught + clean OK) / 2 on WCE."""
     fr = wce_frame(m)
-    return (bool(m.get("better_than_compare")), (fr.get("sensitivity", 0) + fr.get("specificity", 0)) / 2)
+    won = False
+    if m.get("frame_per_source") and (m.get("compare") or {}).get("per_source"):   # re-judged with the current rule
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "bleeding"))
+        from train_detector import judge_vs_compare
+        won = bool(judge_vs_compare(m["frame_per_source"], m["compare"]["per_source"]))
+    return (won, (fr.get("sensitivity", 0) + fr.get("specificity", 0)) / 2)
 
 
 def mouth_cell(m):

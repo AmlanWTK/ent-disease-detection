@@ -130,7 +130,8 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   automatically (`--cancer-boost 1` turns it off). Before/after: `cancer_boost_report.txt`.
 - **Bleeding v2** (`models\bleeding_v2`): 60 more epochs starting from v1. The alarm threshold is tuned on the
   validation split and saved in `alarm.json`; the live demo reads it automatically.
-- **Bleeding v3** (`models\bleeding_v3_mouth`): v2 fine-tuned on WCEBleedGen **plus mouth bleeding photos** from Roboflow.
+- **Bleeding v4** (`models\bleeding_v4_mouth`): v2 fine-tuned on WCEBleedGen **plus mouth bleeding photos** from Roboflow
+  (v3 tried this but imported no bleeding boxes: polygon labels were skipped; fixed in v4).
   1. Open https://universe.roboflow.com/dental-project-6emos/dentaldiseasedetection, check the licence, then
      *Download Dataset* → format **YOLOv11** (or YOLOv8) → *Download zip to computer*.
   2. Unzip it into `data\external\roboflow_bleedinggum\`, so that `data.yaml` is directly in that folder.

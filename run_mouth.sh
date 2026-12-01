@@ -25,6 +25,8 @@ BLEED_MODEL=${BLEED_MODEL:-models/bleeding_v1}
 BLEED_MODEL2=${BLEED_MODEL2:-models/bleeding_v2}
 BLEED_MODEL3=${BLEED_MODEL3:-models/bleeding_v3_mouth}
 BLEED_DATA2=${BLEED_DATA2:-data/bleeding/yolo_v2}
+BLEED_MODEL4=${BLEED_MODEL4:-models/bleeding_v4_mouth}   # v3 got no mouth bleeding boxes; v4 = fixed importer
+BLEED_DATA3=${BLEED_DATA3:-data/bleeding/yolo_v3}
 BLEED_GUM=${BLEED_GUM:-data/external/roboflow_bleedinggum}   # Roboflow YOLO export with mouth bleeding boxes
 BLEED_CLASSES=${BLEED_CLASSES:-BleedingGum}
 EPOCHS=${EPOCHS:-30}
@@ -136,15 +138,15 @@ if todo "$BLEED_MODEL2/best.pt"; then
     --epochs "$BLEED2_EPOCHS" --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 \
     --note "continued from v1 (mAP still rising) + tuned alarm"; fi
 
-echo; echo "[18/20] Bleeding detector v3 (WCEBleedGen + mouth bleeding photos, fine-tuned from v2)..."
+echo; echo "[18/20] Bleeding detector v4 (WCEBleedGen + mouth bleeding photos incl. polygon labels, fine-tuned from v2)..."
 if [ ! -f "$BLEED_GUM/data.yaml" ]; then
-  echo "  skipped: no Roboflow export in $BLEED_GUM (see README, Bleeding v3)"
-elif todo "$BLEED_MODEL3/best.pt"; then
-  [ -f "$BLEED_DATA2/data.yaml" ] || "$PY" scripts/prepare_bleeding_data.py $WCE_ARGS --add-yolo "$BLEED_GUM" \
-    --bleed-classes "$BLEED_CLASSES" --keep-split "$BLEED_DATA" --out "$BLEED_DATA2"
-  "$PY" src/bleeding/train_detector.py --data "$BLEED_DATA2/data.yaml" --out "$BLEED_MODEL3" --model "$BLEED_MODEL2/best.pt" \
+  echo "  skipped: no Roboflow export in $BLEED_GUM (see README, Bleeding v3/v4)"
+elif todo "$BLEED_MODEL4/best.pt"; then
+  [ -f "$BLEED_DATA3/data.yaml" ] || "$PY" scripts/prepare_bleeding_data.py $WCE_ARGS --add-yolo "$BLEED_GUM" \
+    --bleed-classes "$BLEED_CLASSES" --keep-split "$BLEED_DATA" --out "$BLEED_DATA3"
+  "$PY" src/bleeding/train_detector.py --data "$BLEED_DATA3/data.yaml" --out "$BLEED_MODEL4" --model "$BLEED_MODEL2/best.pt" \
     --epochs "$BLEED2_EPOCHS" --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 --compare "$BLEED_MODEL2/best.pt" \
-    --note "fine-tuned from v2 on WCEBleedGen + Roboflow mouth bleeding photos (WCE splits unchanged)"
+    --note "v3 idea with mouth bleeding boxes actually imported (polygon labels -> boxes); WCE splits unchanged"
 fi
 
 echo; echo "[19/20] Collecting results into docs/model_results.md and picking the best models..."
@@ -165,7 +167,7 @@ echo "  disease v9     : $MODEL_V9/test_report.txt"
 echo "  disease v6     : $MODEL6/test_report.txt"
 echo "  cancer boost   : cancer_boost_report.txt in each disease model folder"
 echo "  bleeding v2    : $BLEED_MODEL2/test_report.txt"
-echo "  bleeding v3     : $BLEED_MODEL3/test_report.txt"
+echo "  bleeding v4     : $BLEED_MODEL4/test_report.txt"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 
 [ "${SKIP_LIVE:-0}" = 1 ] && exit 0

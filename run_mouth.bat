@@ -31,6 +31,9 @@ set BLEED_MODEL=models\bleeding_v1
 set BLEED_MODEL2=models\bleeding_v2
 set BLEED_MODEL3=models\bleeding_v3_mouth
 set BLEED_DATA2=data\bleeding\yolo_v2
+REM v3 got no mouth bleeding boxes (polygon labels were skipped); v4 = same idea with the fixed importer
+set BLEED_MODEL4=models\bleeding_v4_mouth
+set BLEED_DATA3=data\bleeding\yolo_v3
 REM Roboflow export (YOLO format) with mouth bleeding boxes; BLEED_CLASSES = its class name(s) that mean bleeding
 set BLEED_GUM=data\external\roboflow_bleedinggum
 set BLEED_CLASSES=BleedingGum
@@ -151,11 +154,11 @@ python src\bleeding\train_detector.py --data "%BLEED_DATA%\data.yaml" --out "%BL
 :done16
 
 echo.
-echo [18/20] Bleeding detector v3 (WCEBleedGen + mouth bleeding photos, fine-tuned from v2; GPU, ~20 min)...
-if not exist "%BLEED_GUM%\data.yaml" (echo   skipped: no Roboflow export in %BLEED_GUM% - see README, Bleeding v3& goto :done_b3)
-if not "%FORCE%"=="1" if exist "%BLEED_MODEL3%\best.pt" (echo   already done, skipping & goto :done_b3)
-if not exist "%BLEED_DATA2%\data.yaml" python scripts\prepare_bleeding_data.py --download --add-yolo "%BLEED_GUM%" --bleed-classes "%BLEED_CLASSES%" --keep-split "%BLEED_DATA%" --out "%BLEED_DATA2%" || goto :fail
-python src\bleeding\train_detector.py --data "%BLEED_DATA2%\data.yaml" --out "%BLEED_MODEL3%" --model "%BLEED_MODEL2%\best.pt" --epochs %BLEED2_EPOCHS% --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 --compare "%BLEED_MODEL2%\best.pt" --note "fine-tuned from v2 on WCEBleedGen + Roboflow mouth bleeding photos (WCE splits unchanged)" || goto :fail
+echo [18/20] Bleeding detector v4 (WCEBleedGen + mouth bleeding photos incl. polygon labels, fine-tuned from v2; GPU, ~20 min)...
+if not exist "%BLEED_GUM%\data.yaml" (echo   skipped: no Roboflow export in %BLEED_GUM% - see README, Bleeding v3/v4& goto :done_b3)
+if not "%FORCE%"=="1" if exist "%BLEED_MODEL4%\best.pt" (echo   already done, skipping & goto :done_b3)
+if not exist "%BLEED_DATA3%\data.yaml" python scripts\prepare_bleeding_data.py --download --add-yolo "%BLEED_GUM%" --bleed-classes "%BLEED_CLASSES%" --keep-split "%BLEED_DATA%" --out "%BLEED_DATA3%" || goto :fail
+python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%BLEED_MODEL4%" --model "%BLEED_MODEL2%\best.pt" --epochs %BLEED2_EPOCHS% --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 --compare "%BLEED_MODEL2%\best.pt" --note "v3 idea with mouth bleeding boxes actually imported (polygon labels -> boxes); WCE splits unchanged" || goto :fail
 :done_b3
 
 echo.
@@ -179,7 +182,7 @@ echo    disease v9      : %MODEL_V9%\test_report.txt
 echo    disease v6      : %MODEL6%\test_report.txt   (import: %DATA%\split_v2\import_summary.txt)
 echo    cancer boost    : cancer_boost_report.txt in each disease model folder
 echo    bleeding v2     : %BLEED_MODEL2%\test_report.txt
-echo    bleeding v3     : %BLEED_MODEL3%\test_report.txt   (data: %BLEED_DATA2%\summary.txt)
+echo    bleeding v4     : %BLEED_MODEL4%\test_report.txt   (data: %BLEED_DATA3%\summary.txt)
 echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
 echo ============================================================
 echo.

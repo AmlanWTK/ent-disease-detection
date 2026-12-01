@@ -157,13 +157,31 @@ def _parse_names(text):
     return None
 
 
+def label_box(p):
+    """One YOLO label line (already split) -> 'cx cy w h' strings, or None.
+    Box lines have 4 numbers; polygon lines (segmentation exports, e.g. Roboflow projects labelled with
+    polygons) have an even number >= 6 and become the box around the polygon."""
+    try:
+        v = [float(x) for x in p[1:]]
+    except ValueError:
+        return None
+    if len(v) == 4:
+        return [f"{x:.6f}" for x in v]
+    if len(v) >= 6 and len(v) % 2 == 0:
+        xs, ys = v[0::2], v[1::2]
+        x0, x1, y0, y1 = max(min(xs), 0), min(max(xs), 1), max(min(ys), 0), min(max(ys), 1)
+        if x1 > x0 and y1 > y0:
+            return [f"{(x0 + x1) / 2:.6f}", f"{(y0 + y1) / 2:.6f}", f"{x1 - x0:.6f}", f"{y1 - y0:.6f}"]
+    return None
+
+
 def collect_yolo(root, bleed_classes, tag):
     names = read_names(root)
     keep = {i for i, n in enumerate(names) if n.lower() in {b.lower() for b in bleed_classes}}
     if not keep:
         sys.exit(f"{root}: none of {bleed_classes} in its classes {names}")
     print(f"  {tag}: classes {names} -> bleeding = {[names[i] for i in sorted(keep)]}")
-    items = []
+    items, per_class, shapes, bad = [], Counter(), Counter(), 0
     for dirpath, _, files in os.walk(root):
         if os.path.basename(dirpath).lower() != "images":
             continue
@@ -176,9 +194,29 @@ def collect_yolo(root, bleed_classes, tag):
             if os.path.exists(lab):
                 for ln in open(lab):
                     p = ln.split()
-                    if len(p) == 5 and p[0].isdigit() and int(p[0]) in keep:  # boxes only (skip polygons)
-                        lines.append(["0"] + p[1:5])
+                    if not p:
+                        continue
+                    try:
+                        c = int(float(p[0]))
+                    except ValueError:
+                        bad += 1
+                        continue
+                    per_class[names[c] if 0 <= c < len(names) else f"id {c}"] += 1
+                    shapes["box" if len(p) == 5 else "polygon" if len(p) >= 7 else "other"] += 1
+                    if c in keep:
+                        b = label_box(p)
+                        if b:
+                            lines.append(["0"] + b)
+                        else:
+                            bad += 1
             items.append({"src": os.path.join(dirpath, f), "source": tag, "lines": lines})
+    n_bleed = sum(1 for it in items if it["lines"])
+    print(f"  {tag}: {len(items)} images, {n_bleed} with bleeding; label lines: {dict(shapes)}"
+          + (f", unreadable {bad}" if bad else ""))
+    print(f"  {tag}: annotations per class: {dict(per_class.most_common())}")
+    if items and n_bleed == 0:
+        sys.exit(f"{root}: no image has a {[names[i] for i in sorted(keep)]} label (see the counts above). "
+                 f"Check --bleed-classes, or that the export has labels/ folders next to images/.")
     return items
 
 
