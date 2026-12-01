@@ -112,7 +112,8 @@ def main():
     ap.add_argument("--bleed-model", help="best.pt from src/bleeding/train_detector.py (optional)")
     ap.add_argument("--bleed-conf", type=float, default=None,
                     help="Box confidence for the alarm (default: alarm.json next to the model, else 0.35)")
-    ap.add_argument("--bleed-imgsz", type=int, default=320)
+    ap.add_argument("--bleed-imgsz", type=int, default=None,
+                    help="Detector input size (default: the size it was trained at, from metrics.json, else 320)")
     ap.add_argument("--bleed-window", type=int, default=10)
     ap.add_argument("--bleed-min-hits", type=int, default=4)
     ap.add_argument("--save-dir", default="captures")
@@ -161,7 +162,14 @@ def main():
                 import json
                 with open(alarm) as f:
                     args.bleed_conf = float(json.load(f)["conf"])
-        print(f"bleeding detector: {args.bleed_model}  (alarm conf {args.bleed_conf})")
+        if args.bleed_imgsz is None:   # the alarm threshold is only valid at the size the detector was trained at
+            mpath = os.path.join(os.path.dirname(os.path.abspath(args.bleed_model)), "metrics.json")
+            args.bleed_imgsz = 320
+            if os.path.exists(mpath):
+                import json
+                with open(mpath) as f:
+                    args.bleed_imgsz = int(json.load(f).get("imgsz", 320))
+        print(f"bleeding detector: {args.bleed_model}  (alarm conf {args.bleed_conf}, {args.bleed_imgsz} px)")
     bleed_hist = collections.deque(maxlen=args.bleed_window)
 
     cap = open_camera(args.camera, args.width, args.height, args.backend)

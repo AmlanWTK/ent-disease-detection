@@ -8,8 +8,8 @@ Usage (repo root):
 
 --pick chooses the disease model with the highest TEST macro-F1 *as the live demo runs it*
 (if the model has a cancer_boost.json, the live demo applies it, so its boosted score is used) and the bleeding
-detector that beat its predecessor on mouth test frames (without losing >3 points on the WCE frames), else the one
-with the best alarm on the WCE test frames ((caught + clean OK) / 2). run_mouth.bat uses those two files for
+detector that beat the version it was compared with on mouth test frames ((caught + clean OK) / 2; mouth first,
+since the device looks into mouths), else the one with the best alarm on the WCE test frames. run_mouth.bat uses those two files for
 the live demo. Note: with only ~74 test images, differences of a few points can
 be luck; look at the 95% intervals in the table.
 
@@ -82,15 +82,16 @@ def wce_frame(m):
 
 
 def bleed_score(m):
-    """Pick rule: a detector that beat the version it was compared with on the new (mouth) test frames, without
-    losing more than 3 points on WCE, wins; otherwise the best balanced accuracy (caught + clean OK) / 2 on WCE."""
+    """Pick rule (mouth first, since 2026-12-01): a detector that beat the version it was compared with on the mouth
+    test frames wins; if several did, the latest-trained (each builds on the previous one); otherwise the best
+    balanced accuracy (caught + clean OK) / 2 on the WCE frames."""
     fr = wce_frame(m)
     won = False
     if m.get("frame_per_source") and (m.get("compare") or {}).get("per_source"):   # re-judged with the current rule
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "bleeding"))
         from train_detector import judge_vs_compare
         won = bool(judge_vs_compare(m["frame_per_source"], m["compare"]["per_source"]))
-    return (won, (fr.get("sensitivity", 0) + fr.get("specificity", 0)) / 2)
+    return (won, m.get("trained_at", "") if won else "", (fr.get("sensitivity", 0) + fr.get("specificity", 0)) / 2)
 
 
 def mouth_cell(m):

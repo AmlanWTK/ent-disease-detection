@@ -19,7 +19,7 @@ on the **same 369 test frames**.
 | Task | Model | Since | Why this one |
 |---|---|---|---|
 | Disease | `models/mouth_mod_v9_dinov2_base_x10` + cancer boost x1.41 | 2026-12-01 | Best on cross-validation (macro F1 0.825 vs v7 0.800); test ties v7 (79.7%, macro F1 0.806 with boost vs 0.805). 2× slower than v7: on a CPU laptop use `--members 5` |
-| Bleeding | `models/bleeding_v4_mouth` (alarm conf 0.05) | 2026-12-01 | WCE: catches 100% of bleeding frames, 90.9% of clean frames OK (v2: 92.3% / 93.1%); fewer false alarms on clean mouth photos (94.5% OK vs 88.5%). Mouth bleeding is still poorly caught (3/16), like v2 (4/16) |
+| Bleeding | `models/bleeding_v5_mouth640` (alarm conf 0.29, 640 px) | 2026-12-01 | Catches 10/16 mouth bleeding photos (v4: 3/16) with 95.1% of clean mouth photos OK. Chosen by the user (mouth first); on gut frames it catches 81.4% (v4: 100%). About 3–4× slower per frame than v4 |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
 `models/live_bleeding.txt`). Update this table after each run.
@@ -41,8 +41,8 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
-| bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | **better on WCE, tie on mouth; in use** |
-| bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth**; pick rule kept v4 (WCE −4.7 points) |
+| bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | better on WCE, tie on mouth (in use until v5) |
+| bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth; in use** (user decision, pick rule now mouth first) |
 
 ---
 
@@ -585,9 +585,14 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     device sees.
   - The three changes were made together, so we do not know which one helped most (likely 640 px + oversampling).
 - **Pick rule:** "better on mouth photos and at most 3 points worse on WCE": mouth yes ((caught + clean OK) / 2: 0.788 vs
-  0.566), WCE no (0.907 vs 0.954, −4.7 points). **So the automatic pick kept v4 in the live demo.** The 3-point WCE guard was
-  set before this run; overriding it for a mouth device is the user's decision (pending).
+  0.566), WCE no (0.907 vs 0.954, −4.7 points). So the automatic pick first kept v4.
+- **Decision (2026-12-01, user):** switch to v5: the device looks into mouths, so mouth photos decide. The pick rule is now
+  **mouth first** (`judge_vs_compare` without the WCE guard; the WCE change is still printed for information). Stored
+  results are re-judged, so v5 is picked automatically from now on. Note this rule was changed *after* seeing v5's result.
+- **Fix found while switching:** the live demo always ran the detector at 320 px; it now uses the size the detector was
+  trained at (from metrics.json), so v5 runs at 640 px with its 0.29 threshold, as tested.
 - **Verdict:** **much better at the job the device does (mouth bleeding)**, worse on gut frames at its mouth-tuned threshold.
+  **In the live demo since 2026-12-01.**
 - **Live demo cost:** 640 px, about 3–4× slower per frame than v4.
 
 

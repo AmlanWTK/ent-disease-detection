@@ -88,16 +88,21 @@ def balanced(m):
     return (m["sensitivity"] + m["specificity"]) / 2
 
 
-def judge_vs_compare(src_m, cmp_src):
-    """True/False: better balanced accuracy than the compared model on the non-WCE test frames, and at most 3
-    points worse on WCE. None if it cannot be judged (the non-WCE frames lack bleeding or clean frames)."""
+def judge_vs_compare(src_m, cmp_src, wce_margin=None):
+    """True/False: better balanced accuracy ((caught + clean OK) / 2) than the compared model on the non-WCE (mouth)
+    test frames. Mouth first: the device looks into mouths (rule changed 2026-12-01, user decision after v5).
+    With wce_margin, it must also be at most that much worse on WCE (the old rule used 0.03).
+    None if it cannot be judged (the mouth frames lack bleeding or clean frames)."""
     key = "all non-wce" if "all non-wce" in src_m else next((k for k in src_m if k not in ("wce", "all")), None)
     if not key or key not in cmp_src or "wce" not in src_m or "wce" not in cmp_src:
         return None
     m = src_m[key]
     if m["tp"] + m["fn"] == 0 or m["tn"] + m["fp"] == 0:
         return None
-    return bool(balanced(m) > balanced(cmp_src[key]) and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - 0.03)
+    better = balanced(m) > balanced(cmp_src[key])
+    if wce_margin is not None:
+        better = better and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - wce_margin
+    return bool(better)
 
 
 def oversampled_data(data_yaml, out, specs):
@@ -297,8 +302,11 @@ def main():
     # better on the new (non-WCE) frames than the compared model, without losing more than 3 points on WCE?
     mouth_better = judge_vs_compare(src_m, cmp_src) if cmp_info else None
     if cmp_info:
-        lines.append(f"  better than {cname} on the new frames without losing >3 points on WCE: "
-                     + {True: "yes", False: "no", None: "not judged (the new test frames need both bleeding and clean frames)"}[mouth_better])
+        lines.append(f"  better than {cname} on the mouth frames ((caught + clean OK) / 2, decides the live pick): "
+                     + {True: "yes", False: "no", None: "not judged (the mouth test frames need both bleeding and clean frames)"}[mouth_better])
+        if "wce" in src_m and "wce" in cmp_src:
+            d = (balanced(src_m["wce"]) - balanced(cmp_src["wce"])) * 100
+            lines.append(f"  WCE (gut) frames, for information: {d:+.1f} points vs {cname}")
     lines += ["", f"live_demo.py uses conf {tuned} automatically (saved in alarm.json)."]
     rep = "\n".join(lines)
     print("\n" + rep)
