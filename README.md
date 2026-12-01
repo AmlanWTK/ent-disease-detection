@@ -144,6 +144,12 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
      stay comparable with v1/v2. `test_report.txt` shows WCE and mouth test frames separately, next to v2 on the same frames.
 - **Results table:** `python scripts\model_results.py --pick` writes `docs\model_results.md` (every model's numbers)
   and picks the best disease and bleeding models for the live demo.
+- **docs/VERSION_CHANGES.md:** one table per model family: which version each one was built from, the one change, the
+  numbers before → after, and the verdict. Start here to see how we got from v1 to the current models.
+- **results/:** after each run, `scripts\archive_results.py` copies every model's result files (test report, metrics, cancer
+  boost, alarm, training curves; no weights) to `results\models\<version>\` and writes `results\INDEX.md`. These are small
+  text files kept in git: on the remote PC, run `git add results docs\model_results.md`, `git commit -m "Results archive"`,
+  `git push` after a run so they are saved.
 - **docs/MODEL_LOG.md:** what each model is, when it was trained, why it was changed and whether it improved.
   Add an entry for every new model.
 

@@ -172,6 +172,7 @@ python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%B
 echo.
 echo [20/21] Collecting results into docs\model_results.md and picking the best models...
 python scripts\model_results.py --pick || goto :fail
+python scripts\archive_results.py || goto :fail
 set LIVE_DISEASE=%MODELC%\best.pt
 set LIVE_BLEED=%BLEED_MODEL%\best.pt
 if exist models\live_disease.txt set /p LIVE_DISEASE=<models\live_disease.txt
@@ -193,6 +194,11 @@ echo    bleeding v2     : %BLEED_MODEL2%\test_report.txt
 echo    bleeding v4     : %BLEED_MODEL4%\test_report.txt   (data: %BLEED_DATA3%\summary.txt)
 echo    bleeding v5     : %BLEED_MODEL5%\test_report.txt
 echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
+echo.
+echo    Results of every model are copied to results\ (INDEX.md = all versions). To save them on GitHub, run:
+echo      git add results docs\model_results.md
+echo      git commit -m "Results archive"
+echo      git push
 echo ============================================================
 echo.
 echo [21/21] Live endoscope demo (disease + bleeding). Plug in the camera, then press a key (close this window to skip).

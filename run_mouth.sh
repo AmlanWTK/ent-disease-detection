@@ -162,6 +162,7 @@ fi
 
 echo; echo "[20/21] Collecting results into docs/model_results.md and picking the best models..."
 "$PY" scripts/model_results.py --pick
+"$PY" scripts/archive_results.py
 LIVE_DISEASE="$MODELC/best.pt"; LIVE_BLEED="$BLEED_MODEL/best.pt"
 [ -f models/live_disease.txt ] && LIVE_DISEASE=$(cat models/live_disease.txt)
 [ -f models/live_bleeding.txt ] && LIVE_BLEED=$(cat models/live_bleeding.txt)
@@ -174,6 +175,7 @@ echo "  disease v4     : $MODEL4/test_report.txt"
 echo "  disease v5     : $MODEL5/test_report.txt"
 echo "  disease v7     : $MODEL_V7/test_report.txt"
 echo "  disease v8     : $MODEL_V8/test_report.txt"
+echo "  results archive: results/INDEX.md  (save on GitHub: git add results docs/model_results.md && git commit -m \"Results archive\" && git push)"
 echo "  disease v9     : $MODEL_V9/test_report.txt"
 echo "  disease v6     : $MODEL6/test_report.txt"
 echo "  cancer boost   : cancer_boost_report.txt in each disease model folder"

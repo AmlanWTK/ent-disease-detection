@@ -1,0 +1,60 @@
+# Version changes: what changed from one model to the next
+
+A short map of every experiment: which version it was built from, the **one thing** that changed, the numbers
+before → after, and the verdict. Full reasoning and per-class tables: [MODEL_LOG.md](MODEL_LOG.md).
+Raw result files of every version (test reports, metrics, cancer-boost reports): `results/models/<version>/`,
+index in [results/INDEX.md](../results/INDEX.md) (copied by `run_mouth.bat` after each run).
+
+**Rules that keep the numbers comparable**
+- Disease: always the **same 74 test photos** (leakage-free split v1, copies of a photo never cross splits).
+  "CV" = cross-validation over the other 427 photos (5 folds, same folds every time): more reliable than 74 photos.
+- Bleeding: always the **same 369 WCEBleedGen test frames**. From v3 on, also 199 Roboflow mouth photos (16 with bleeding).
+- A new version never overwrites an old folder.
+
+## Disease classifier (mouth photos, Kaggle MOD)
+
+Test = 74 photos. F1 = macro F1 (average over classes). "Boost" = cancer probability × weight (more cancers caught).
+
+| Version | Built from | What changed | Test acc | Test F1 | CV F1 | Verdict |
+|---|---|---|---|---|---|---|
+| v1 | - | Baseline: MobileNetV3, 224 px, one model, 7 classes | 62.2% | 0.604 | - | baseline |
+| v2 | v1 | Mouth cancer + oral cancer merged into one "cancer" class (6 classes) | 73.0% | 0.725 | - | **better** (+10.8 acc) |
+| v3 | v2 | 5-model ensemble + EfficientNet-B0 at 320 px + two-stage training + MixUp/CutMix + flip TTA | 68.9% | 0.672 | 0.718 | worse (too many changes at once) |
+| v4 | v2 | Only the parts of v3 that helped: v2 recipe as a 5-model ensemble + flip TTA | 70.3% | 0.696 | 0.730 | not better on test, better CV |
+| v4 + boost | v4 | Cancer boost ×4.62 (tuned without test photos) | 75.7% | 0.749 | - | **better**: cancer recall 55% → 85% |
+| v5 | v4 | Network: MobileNetV3 → DINOv2-small (stronger pretrained features); boost ×1.19 | 78.4% | 0.777 | 0.774 | **better** (+4.4 CV) |
+| v6 | v5 | + 628 external photos (471 thrush crops, 157 cancer), training only | 74.3% | 0.706 | 0.685 | worse: thrush recall 22% (source shortcut) |
+| v7 | v5 | Network: DINOv2-small → DINOv2-base; boost ×1.41 | 79.7% | 0.805 | 0.800 | **better** (+2.6 CV) |
+| v8 | v7 | Input 224 → 336 px; boost ×1.29 | 78.4% | 0.795 | 0.802 | no gain (memorises more), 2.25× slower |
+| **v9** | v7 | 5 → 10 models (5 folds × 2 repeats); boost ×1.405 | 79.7% | 0.806 | **0.825** | **better** (+2.5 CV), test tie. **In use** |
+
+Test numbers from v5 on are with the cancer boost (as the live demo runs). Without boost: v5 78.4% / 0.774,
+v7 81.1% / 0.818, v8 78.4% / 0.787, v9 79.7% / 0.809.
+
+**The path that worked:** v1 → v2 (merge cancer classes) → v4 (ensemble) → boost → v5 (DINOv2) → v7 (bigger DINOv2) → v9 (more models).
+**Dead ends:** v3 (many changes at once), v6 (external photos from other sources), v8 (higher resolution).
+
+v9 test recall per class (with boost): cold sores 100%, canker sores 83%, cancer 80%, lichen planus 79%,
+gingivostomatitis 67%, thrush 67%.
+
+## Bleeding detector (YOLO11n)
+
+"Caught" = bleeding frames that raise the alarm. "Clean OK" = clean frames without alarm.
+
+| Version | Built from | What changed | WCE caught | WCE clean OK | Mouth bleeding caught | Clean mouth OK | Verdict |
+|---|---|---|---|---|---|---|---|
+| v1 | - | YOLO11n, 40 epochs, WCEBleedGen (gut capsule frames), alarm conf 0.35 | 62% | 99% | - | - | baseline |
+| v2 | v1 | +60 epochs (low learning rate) + alarm threshold tuned on val (0.13) | 92.3% | 93.1% | 4/16* | 88.5%* | **much better** |
+| v3 | v2 | + Roboflow mouth photos, but **0 bleeding boxes imported** (polygon labels skipped: our bug) | 98.5% | 86.9% | not measurable | 99.0% | failed import |
+| **v4** | v2 | Same as v3 with the import fixed: 79 mouth bleeding photos in training | **100%** | 90.9% | 3/16 | 94.5% | better on WCE, mouth tie. **In use** |
+| v5 | v4 | 640 px + mouth bleeding photos shown 5× + alarm tuned on mouth photos | | | | | pending |
+
+\* v2 measured on the mouth photos afterwards (in v4's comparison); it never trained on them.
+
+**Open problem:** mouth bleeding is caught in only 3–4 of 16 test photos by every version so far. Too few mouth
+examples (112 photos in total), and the bleeding areas are small. The real fix is our own labelled endoscope frames.
+
+## How to update this file
+
+After each remote run: add the new row (built from, the one change, numbers, verdict), and change "In use" if the
+live demo switched. The numbers come from `results/INDEX.md` / `results/models/<version>/test_report.txt`.
