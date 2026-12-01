@@ -130,6 +130,15 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   automatically (`--cancer-boost 1` turns it off). Before/after: `cancer_boost_report.txt`.
 - **Bleeding v2** (`models\bleeding_v2`): 60 more epochs starting from v1. The alarm threshold is tuned on the
   validation split and saved in `alarm.json`; the live demo reads it automatically.
+- **Bleeding v3** (`models\bleeding_v3_mouth`): v2 fine-tuned on WCEBleedGen **plus mouth bleeding photos** from Roboflow.
+  1. Open https://universe.roboflow.com/dental-project-6emos/dentaldiseasedetection, check the licence, then
+     *Download Dataset* → format **YOLOv11** (or YOLOv8) → *Download zip to computer*.
+  2. Unzip it into `data\external\roboflow_bleedinggum\`, so that `data.yaml` is directly in that folder.
+  3. Open `data.yaml`: if the bleeding class is not called `BleedingGum`, change `BLEED_CLASSES` at the top of `run_mouth.bat`
+     (comma-separated, not case-sensitive). Other classes in the export (decay, ulcer, ...) are ignored; their photos are
+     kept as "no bleeding" examples, which teaches the detector not to alarm on them.
+  4. Run `run_mouth.bat`. The WCE frames keep their old train/val/test split (`--keep-split`), so the 369 WCE test frames
+     stay comparable with v1/v2. `test_report.txt` shows WCE and mouth test frames separately, next to v2 on the same frames.
 - **Results table:** `python scripts\model_results.py --pick` writes `docs\model_results.md` (every model's numbers)
   and picks the best disease and bleeding models for the live demo.
 - **docs/MODEL_LOG.md:** what each model is, when it was trained, why it was changed and whether it improved.

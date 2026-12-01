@@ -8,7 +8,8 @@ Usage (repo root):
 
 --pick chooses the disease model with the highest TEST macro-F1 *as the live demo runs it*
 (if the model has a cancer_boost.json, the live demo applies it, so its boosted score is used) and the bleeding
-detector with the highest TEST mAP@0.5. run_mouth.bat uses those two files for
+detector that beat its predecessor on mouth test frames (without losing >3 points on the WCE frames), else the one
+with the best alarm on the WCE test frames ((caught + clean OK) / 2). run_mouth.bat uses those two files for
 the live demo. Note: with only ~74 test images, differences of a few points can
 be luck; look at the 95% intervals in the table.
 
@@ -74,16 +75,37 @@ def short_path(p):
     return "/".join(str(p).replace("\\", "/").split("/")[-2:])
 
 
+def wce_frame(m):
+    """Frame metrics on the WCEBleedGen test frames (the same 369 frames for every version)."""
+    return (m.get("frame_per_source") or {}).get("wce") or m.get("frame", {})
+
+
+def bleed_score(m):
+    """Pick rule: a detector that beat the version it was compared with on the new (mouth) test frames, without
+    losing more than 3 points on WCE, wins; otherwise the best balanced accuracy (caught + clean OK) / 2 on WCE."""
+    fr = wce_frame(m)
+    return (bool(m.get("better_than_compare")), (fr.get("sensitivity", 0) + fr.get("specificity", 0)) / 2)
+
+
+def mouth_cell(m):
+    ps = m.get("frame_per_source") or {}
+    key = "all non-wce" if "all non-wce" in ps else next((k for k in ps if k not in ("wce", "all")), None)
+    if not key:
+        return "-"
+    fr = ps[key]
+    return f"{pct(fr['sensitivity'])} / {pct(fr['specificity'])} ({fr['frames']} frames)"
+
+
 def bleeding_rows(ms):
-    rows = ["| Version | Trained | Start weights | Epochs | mAP@0.5 | Alarm conf | Bleeding frames caught | "
-            "Clean frames OK | Note |", "|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| Version | Trained | Start weights | Epochs | mAP@0.5 | Alarm conf | Bleeding frames caught (WCE) | "
+            "Clean frames OK (WCE) | Mouth frames: caught / clean OK | Note |", "|---|---|---|---|---|---|---|---|---|---|"]
     for m in sorted(ms, key=lambda m: m["trained_at"]):
-        fr = m.get("frame", {})
+        fr = wce_frame(m)
         rows.append(f"| {m['version']} | {m['trained_at']} | {short_path(m.get('start_weights', '?'))} | "
                     f"{m.get('epochs', '?')} | {m['box']['mAP50']:.3f} | {m.get('alarm_conf', m.get('conf', '?'))} | "
                     f"{pct(fr.get('sensitivity'))} ({fr.get('tp', '?')}/{fr.get('tp', 0) + fr.get('fn', 0)}) | "
                     f"{pct(fr.get('specificity'))} ({fr.get('tn', '?')}/{fr.get('tn', 0) + fr.get('fp', 0)}) | "
-                    f"{m.get('note', '')} |")
+                    f"{mouth_cell(m)} | {m.get('note', '')} |")
     return rows
 
 
@@ -98,7 +120,7 @@ def main():
     dis = [m for m in ms if m["kind"] == "disease_classifier" and m.get("test_macro_f1") is not None]
     ble = [m for m in ms if m["kind"] == "bleeding_detector"]
     best_d = max(dis, key=live_f1) if dis else None
-    best_b = max(ble, key=lambda m: m["box"]["mAP50"]) if ble else None
+    best_b = max(ble, key=bleed_score) if ble else None
 
     lines = ["# Model results (auto-generated)", "",
              "Made by `python scripts/model_results.py` from each `models/*/metrics.json`. Do not edit by hand.",
@@ -110,13 +132,16 @@ def main():
                 + (f" with cancer boost x{best_d['cancer_boost']['weight']}" if best_d.get("cancer_boost") else "") + ")"
                 if best_d else ""),
              f"- Bleeding: **{best_b['version'] if best_b else '-'}**"
-             + (f" (test mAP@0.5 {best_b['box']['mAP50']:.3f}, alarm conf {best_b.get('alarm_conf', best_b.get('conf'))})"
+             + (f" (WCE test: {pct(wce_frame(best_b).get('sensitivity'))} of bleeding frames caught, "
+                f"{pct(wce_frame(best_b).get('specificity'))} of clean frames OK; alarm conf "
+                f"{best_b.get('alarm_conf', best_b.get('conf'))})"
                 if best_b else ""), "",
              "## Disease classifiers", "",
              "Same 74 test images for every version (leakage-free split v1). CV = cross-validation over the"
              " train+val images (only for ensembles; more reliable than 74 test images).", ""]
     lines += disease_rows(dis) + ["", "## Bleeding detectors", "",
-                                  "Same 369 test frames (WCEBleedGen) for every version.", ""]
+                                  "WCE columns: the same 369 WCEBleedGen test frames for every version. Mouth column: test frames from"
+                                  " added mouth sources (e.g. Roboflow BleedingGum), only for detectors trained with them.", ""]
     lines += bleeding_rows(ble) + [""]
     boosted = [m for m in dis if m.get("cancer_boost")]
     if boosted:

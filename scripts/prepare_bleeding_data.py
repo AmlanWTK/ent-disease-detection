@@ -17,6 +17,11 @@ Usage (Windows, repo root):
     python scripts\\prepare_bleeding_data.py --download
     python scripts\\prepare_bleeding_data.py --add-yolo data\\bleeding\\roboflow_gum --bleed-classes BleedingGum
 
+    # add a new source but keep every image of an existing dataset in its old split (so the old
+    # test frames stay the same and a model trained on the old train split is not tested on it):
+    python scripts\\prepare_bleeding_data.py --add-yolo data\\external\\roboflow_bleedinggum ^
+        --keep-split data\\bleeding\\yolo --out data\\bleeding\\yolo_v2
+
 Output (default data\\bleeding\\yolo):
     images\\{train,val,test}\\*.png   labels\\{train,val,test}\\*.txt
     data.yaml           (for YOLO training)
@@ -192,7 +197,12 @@ def main():
     ap.add_argument("--test", type=float, default=0.15)
     ap.add_argument("--threshold", type=int, default=6)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--keep-split", metavar="OLD_DIR",
+                    help="Existing dataset folder (with split.csv): its images keep their old split; only new "
+                         "images are split. Use when adding data, so old test frames stay test frames.")
     args = ap.parse_args()
+    if args.keep_split and os.path.abspath(args.keep_split) == os.path.abspath(args.out):
+        sys.exit("--keep-split must be a different folder than --out")
 
     wce_root = args.wce
     if args.download:
@@ -215,6 +225,7 @@ def main():
         if m in seen:
             continue
         seen[m] = True
+        it["md5"] = m
         with Image.open(it["src"]) as im:
             it["hash"] = center_dhash(ImageOps.exif_transpose(im).convert("RGB"))
         it["class"] = "bleeding" if it["lines"] else "none"
@@ -230,15 +241,37 @@ def main():
     groups = list(comp.values())
     tot = args.train + args.val + args.test
     ratios = {k: v / tot for k, v in (("train", args.train), ("val", args.val), ("test", args.test)) if v > 0}
-    gsplit = assign_splits(groups, ratios, args.seed)
+    old_split = {}
+    if args.keep_split:
+        with open(os.path.join(args.keep_split, "split.csv"), newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                p = os.path.join(args.keep_split, "images", r["split"], r["new_name"])
+                if os.path.exists(p):
+                    old_split[md5_of(p)] = r["split"]
+        print(f"--keep-split: {len(old_split)} images of {args.keep_split} keep their split")
+    gsplit, new_groups, bridged = {}, [], 0
+    for gi, g in enumerate(groups):
+        olds = [old_split[it["md5"]] for it in g if it["md5"] in old_split]
+        if olds:   # group touches the old dataset: new members follow the old split
+            gsplit[gi] = Counter(olds).most_common(1)[0][0]
+            bridged += len(set(olds)) > 1
+        else:
+            new_groups.append(gi)
+    if new_groups:
+        sub = assign_splits([groups[gi] for gi in new_groups], ratios, args.seed)
+        for k, gi in enumerate(new_groups):
+            gsplit[gi] = sub[k]
+    n_old = sum(it["md5"] in old_split for it in kept)
+    if args.keep_split and n_old == 0:
+        sys.exit(f"--keep-split: none of the images match {args.keep_split}; is it the dataset this data came from?")
 
     if os.path.isdir(args.out):
         shutil.rmtree(args.out)
     counters = Counter()
     rows = []
     for gi, g in enumerate(groups):
-        s = gsplit[gi]
         for it in g:
+            s = old_split.get(it["md5"], gsplit[gi])   # old images never move
             counters[(it["source"], it["class"])] += 1
             new = f"{it['source']}_{it['class']}_{counters[(it['source'], it['class'])]:05d}"
             ext = os.path.splitext(it["src"])[1].lower()
@@ -261,7 +294,11 @@ def main():
     sizes = sorted((len(g) for g in groups), reverse=True)
     L = ["BLEEDING DATASET (YOLO)", "=" * 60,
          f"images kept      : {len(kept)}  (exact duplicates removed: {len(items) - len(kept)})",
-         f"near-dup groups  : {len(groups)}  (largest {sizes[0]}, singletons {sizes.count(1)})", "",
+         f"near-dup groups  : {len(groups)}  (largest {sizes[0]}, singletons {sizes.count(1)})"]
+    if args.keep_split:
+        L += [f"kept old split   : {n_old} images from {args.keep_split} (unchanged); {len(kept) - n_old} new images split",
+              f"groups spanning two old splits: {bridged} (should be 0)"]
+    L += ["",
          f"{'source/class':<28}{'train':>8}{'val':>8}{'test':>8}"]
     for key in sorted({(r[2], r[3]) for r in rows}):
         cnt = [sum(1 for r in rows if (r[2], r[3]) == key and r[5] == s) for s in ("train", "val", "test")]

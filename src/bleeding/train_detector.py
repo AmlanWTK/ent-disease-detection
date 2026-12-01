@@ -10,6 +10,10 @@ Usage (Windows, repo root):
     python src\\bleeding\\train_detector.py --data ... --out models\\bleeding_v2 --model models\\bleeding_v1\\best.pt ^
         --epochs 60 --optimizer AdamW --lr0 0.0003 --warmup-epochs 1
 
+    # fine-tune on WCE + mouth bleeding photos, and compare with v2 on the same test frames:
+    python src\\bleeding\\train_detector.py --data data\\bleeding\\yolo_v2\\data.yaml --out models\\bleeding_v3 ^
+        --model models\\bleeding_v2\\best.pt --epochs 60 --optimizer AdamW --lr0 0.0003 --compare models\\bleeding_v2\\best.pt
+
     # bigger model (better, ~2-3x slower; best with a GPU):
     python src\\bleeding\\train_detector.py --data ... --out models\\bleeding_v3 --model yolo11s.pt --epochs 100
 
@@ -29,6 +33,10 @@ tuned on the VALIDATION split: the lowest-miss threshold that still keeps at
 least --target-spec of clean frames alarm-free. The test split is only used to
 report the result, so the numbers stay honest.
 
+Several sources (e.g. WCEBleedGen + Roboflow mouth photos): the frame-level result is also given per
+source, taken from the file name prefix written by prepare_bleeding_data.py ("wce_...", "roboflow_..._").
+--compare MODEL evaluates another detector (with its own alarm.json threshold) on the same test frames.
+
 Note: ultralytics (YOLO) is AGPL-3.0. Fine for research; check the licence
 before shipping it in a commercial product.
 """
@@ -46,16 +54,46 @@ IMG_EXT = {".png", ".jpg", ".jpeg", ".bmp"}
 
 
 def frame_scores(model, img_dir, lab_dir, imgsz, device):
-    """Per frame: (has blood in the labels, highest box confidence or 0)."""
+    """Per frame: (has blood in the labels, highest box confidence or 0, source name)."""
     paths = sorted(p for p in glob.glob(os.path.join(img_dir, "*")) if os.path.splitext(p)[1].lower() in IMG_EXT)
-    truth, score = [], []
+    truth, score, src = [], [], []
     for i in range(0, len(paths), 32):
         batch = paths[i:i + 32]
         for p, r in zip(batch, model.predict(batch, conf=0.01, imgsz=imgsz, device=device, verbose=False)):
             lab = os.path.join(lab_dir, os.path.splitext(os.path.basename(p))[0] + ".txt")
             truth.append(os.path.exists(lab) and bool(open(lab).read().strip()))
             score.append(float(r.boxes.conf.max()) if len(r.boxes) else 0.0)
-    return truth, score
+            src.append(source_of(p))
+    return truth, score, src
+
+
+def source_of(path):
+    """'roboflow_gum_bleeding_00012.jpg' -> 'roboflow_gum' (name format of prepare_bleeding_data.py)."""
+    parts = os.path.splitext(os.path.basename(path))[0].rsplit("_", 2)
+    return parts[0] if len(parts) == 3 and parts[1] in ("bleeding", "none") else "all"
+
+
+def per_source(truth, score, src, conf):
+    out = {}
+    for name in sorted(set(src)):
+        idx = [i for i, x in enumerate(src) if x == name]
+        out[name] = frame_metrics([truth[i] for i in idx], [score[i] for i in idx], conf)
+    others = [i for i, x in enumerate(src) if x != "wce"]
+    if "wce" in out and others and len(out) > 2:
+        out["all non-wce"] = frame_metrics([truth[i] for i in others], [score[i] for i in others], conf)
+    return out
+
+
+def balanced(m):
+    return (m["sensitivity"] + m["specificity"]) / 2
+
+
+def alarm_conf_of(model_path, fallback):
+    p = os.path.join(os.path.dirname(os.path.abspath(model_path)), "alarm.json")
+    if os.path.exists(p):
+        with open(p) as f:
+            return json.load(f)["conf"]
+    return fallback
 
 
 def frame_metrics(truth, score, conf):
@@ -97,6 +135,8 @@ def main():
     ap.add_argument("--optimizer", default="auto", help="auto, SGD, AdamW (use AdamW + small --lr0 to continue a model)")
     ap.add_argument("--lr0", type=float, default=0.0, help="Start learning rate (0 = YOLO default)")
     ap.add_argument("--warmup-epochs", type=float, default=3.0)
+    ap.add_argument("--compare", metavar="MODEL", help="Also test this detector (e.g. the previous version) on the "
+                    "same test frames, with its own alarm.json threshold")
     args = ap.parse_args()
 
     try:
@@ -130,10 +170,10 @@ def main():
 
     # frame-level alarm: tune the threshold on VAL, report on TEST
     root = os.path.dirname(os.path.abspath(args.data))
-    vt, vs = frame_scores(model, os.path.join(root, "images", "val"), os.path.join(root, "labels", "val"),
+    vt, vs, _ = frame_scores(model, os.path.join(root, "images", "val"), os.path.join(root, "labels", "val"),
                           args.imgsz, device)
     tuned = tune_threshold(vt, vs, args.target_spec, args.conf)
-    tt, ts = frame_scores(model, os.path.join(root, "images", "test"), os.path.join(root, "labels", "test"),
+    tt, ts, tsrc = frame_scores(model, os.path.join(root, "images", "test"), os.path.join(root, "labels", "test"),
                           args.imgsz, device)
     fm_def, fm = frame_metrics(tt, ts, args.conf), frame_metrics(tt, ts, tuned)
     val_tuned = frame_metrics(vt, vs, tuned)
@@ -152,6 +192,33 @@ def main():
              f"  recall         {box['recall']:.3f}", ""]
     lines += block(f"Frame level, default alarm (conf {args.conf}), {fm_def['frames']} frames:", fm_def) + [""]
     lines += block(f"Frame level, TUNED alarm (conf {tuned}, chosen on val for specificity >= {args.target_spec}):", fm)
+    src_m = per_source(tt, ts, tsrc, tuned)
+    cmp_info, cmp_src = None, {}
+    if args.compare:
+        cconf = alarm_conf_of(args.compare, args.conf)
+        ct, cs, csrc = frame_scores(YOLO(args.compare), os.path.join(root, "images", "test"),
+                                    os.path.join(root, "labels", "test"), args.imgsz, device)
+        cmp_src = per_source(ct, cs, csrc, cconf)
+        cmp_info = {"model": args.compare, "conf": cconf, "frame": frame_metrics(ct, cs, cconf), "per_source": cmp_src}
+    if len(src_m) > 1 or cmp_info:
+        cname = os.path.basename(os.path.dirname(os.path.abspath(args.compare))) if cmp_info else ""
+        lines += ["", "Frame level per source (tuned alarm)" + (f", vs {cname} (conf {cmp_info['conf']}):" if cmp_info else ":"),
+                  f"  {'source':<26}{'frames':>7}{'caught':>10}{'clean OK':>10}" + (f"{'| ' + cname[:14]:>18}{'clean OK':>10}" if cmp_info else "")]
+        for name, m in src_m.items():
+            row = f"  {name:<26}{m['frames']:>7}{m['sensitivity']:>10.3f}{m['specificity']:>10.3f}"
+            if name in cmp_src:
+                row += f"{'| ' + format(cmp_src[name]['sensitivity'], '.3f'):>18}{cmp_src[name]['specificity']:>10.3f}"
+            lines.append(row)
+        lines.append("  caught = bleeding frames with alarm (sensitivity); clean OK = clean frames without alarm (specificity)")
+    # better on the new (non-WCE) frames than the compared model, without losing more than 3 points on WCE?
+    mouth_better = None
+    if cmp_info:
+        key = "all non-wce" if "all non-wce" in src_m else next((k for k in src_m if k not in ("wce", "all")), None)
+        if key and key in cmp_src and "wce" in src_m and "wce" in cmp_src:
+            mouth_better = bool(balanced(src_m[key]) > balanced(cmp_src[key])
+                                and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - 0.03)
+            lines.append(f"  better than {cname} on the new frames without losing >3 points on WCE: "
+                         f"{'yes' if mouth_better else 'no'}")
     lines += ["", f"live_demo.py uses conf {tuned} automatically (saved in alarm.json)."]
     rep = "\n".join(lines)
     print("\n" + rep)
@@ -170,6 +237,7 @@ def main():
                    "start_weights": args.model, "epochs": args.epochs, "imgsz": args.imgsz,
                    "optimizer": args.optimizer, "lr0": args.lr0,
                    "box": box, "frame_default": fm_def, "frame": fm, "alarm_conf": tuned,
+                   "frame_per_source": src_m, "compare": cmp_info, "better_than_compare": mouth_better,
                    "target_spec": args.target_spec, "data": os.path.abspath(args.data),
                    "train_minutes": round((time.time() - t_start) / 60, 1)}, f, indent=2)
     print(f"\nSaved {best}")

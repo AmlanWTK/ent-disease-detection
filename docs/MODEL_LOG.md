@@ -38,6 +38,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
+| bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth bleeding photos (WCE splits unchanged) | not run yet | pending |
 
 ---
 
@@ -450,12 +451,36 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ---
 
+## bleeding_v3_mouth: mouth bleeding photos
+
+- **Date:** 2026-12-01 (code added; waiting for the Roboflow download and the remote run)
+- **Change from v2:** fine-tuned from v2 (60 epochs, AdamW, lr 0.0003, as v2) on **WCEBleedGen + the Roboflow
+  DentalDiseaseDetection export** (class `BleedingGum`; other classes' photos are kept as "no bleeding" examples).
+- **Why:** v1 and v2 learned bleeding only from capsule-endoscopy (gut) frames. Gums, tongue, saliva and the lighting in a
+  mouth look different, so their accuracy on mouth video is unknown and probably lower. Mouth photos with bleeding boxes are
+  the closest data to our use we have until we label our own endoscope frames.
+- **How it stays comparable:** `prepare_bleeding_data.py --keep-split data\bleeding\yolo` keeps every WCE frame in its old
+  split, and only the new photos are split (near-duplicates grouped, as before). So:
+  - the 369 WCE test frames are exactly the ones v1 and v2 were tested on;
+  - v2 never saw any of the new test photos, and v3 does not train on WCE test frames.
+  `--compare models\bleeding_v2\best.pt` tests v2 on the same new test set, so we see v2 vs v3 on mouth photos directly.
+- **Pick rule (model_results.py, changed):** the live demo takes v3 only if it beats v2 on the mouth test frames (balanced
+  accuracy, (caught + clean OK) / 2) without losing more than 3 points on the WCE frames. Before, the pick used box mAP on
+  the whole test set, which is not comparable once the test set has a second source.
+- **Checked on a Mac (2026-12-01, fake data):** old images keep their split (80/80, none moved), new photos are split on
+  their own, per-source report and comparison with the old model work, and the pick reads them.
+- **Caveat:** the Roboflow set is small and its labels are unverified (see `docs/mouth_dataset_survey.md`). Its photos are
+  dental-clinic photos, not endoscope frames, so this is a step towards mouth data, not the final answer.
+- **Result:** not run yet.
+
+---
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
 2. **A healthy class + our own endoscope frames.** The model currently always names a disease. Our own frames also fix the
    difference between clinic photos and the endoscope image.
-3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
+3. **Mouth bleeding images** for the detector: Roboflow BleedingGum is bleeding_v3; next, our own labelled frames.
 4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (v8) gave nothing. The 10-model
    ensemble (v9) gave +2.5 CV points. Left: `dinov2_large` (likely to overfit, like v8), `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.
