@@ -40,7 +40,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
-| mouth_mod_v10_rangsit_olp | 2026-12-01 | disease, 6 classes | v7 recipe + up to 80 Rangsit lichen planus photos (training only) | not run yet | pending |
+| mouth_mod_v10_rangsit_olp | 2026-12-01 | disease, 6 classes | v7 recipe + up to 80 Rangsit lichen planus photos (training only) | not run: download has no photos | waiting for the authors |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | better on WCE, tie on mouth (in use until v5) |
 | bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth; in use** (user decision, pick rule now mouth first) |
@@ -470,11 +470,12 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   Rangsit's non-OLP photos are not used: they are not one of our classes.
 - **Checked on a Mac (2026-12-01, fake data):** copies of MOD photos (including test photos) are dropped, the cap takes a
   random 80, non-OLP photos are ignored, the extra photos go to training only, and CV still covers the same MOD photos.
-- **Open point:** the Mendeley page may contain only code and extracted features, not the photos. If so, the step stays
-  skipped until the authors send the photos (email 5 in `docs/data_requests.md`).
+- **Download checked (2026-12-01, remote PC):** the Mendeley download holds **no photos**, only one notebook
+  (`rangsit_olp\Accurate and Interpretable Oral Lichen Planus Clas\lichenPlanus_Experiment_Code.ipynb`). The step stays
+  skipped (no `sources_olp.csv`) until the authors send the photos (email 5 in `docs/data_requests.md`).
 - **What to compare:** CV macro F1 vs v7 (0.800), test OLP and cancer recall vs v7 (79% / 80% with boost), and whether
   cancer photos start being called OLP. If it helps, the next step is the same data as a 10-model ensemble (v9 recipe).
-- **Result:** not run yet.
+- **Result:** not run yet (no photos).
 
 ---
 
