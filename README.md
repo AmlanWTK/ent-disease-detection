@@ -132,6 +132,8 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   validation split and saved in `alarm.json`; the live demo reads it automatically.
 - **Bleeding v4** (`models\bleeding_v4_mouth`): v2 fine-tuned on WCEBleedGen **plus mouth bleeding photos** from Roboflow
   (v3 tried this but imported no bleeding boxes: polygon labels were skipped; fixed in v4).
+- **Bleeding v5** (`models\bleeding_v5_mouth640`): v4 at 640 px, mouth bleeding photos shown 5× (`--oversample-bleeding`),
+  alarm threshold tuned on mouth photos only (`--tune-source`). Compared with v4 on the same test frames.
   1. Open https://universe.roboflow.com/dental-project-6emos/dentaldiseasedetection, check the licence, then
      *Download Dataset* → format **YOLOv11** (or YOLOv8) → *Download zip to computer*.
   2. Unzip it into `data\external\roboflow_bleedinggum\`, so that `data.yaml` is directly in that folder.

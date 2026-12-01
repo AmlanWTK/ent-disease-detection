@@ -100,6 +100,61 @@ def judge_vs_compare(src_m, cmp_src):
     return bool(balanced(m) > balanced(cmp_src[key]) and balanced(src_m["wce"]) >= balanced(cmp_src["wce"]) - 0.03)
 
 
+def oversampled_data(data_yaml, out, specs):
+    """--oversample-bleeding SOURCE=N: list each training image of SOURCE that has bleeding N times (copies with new
+    names under OUT/oversample/, so YOLO sees them as separate images). Returns a data.yaml for training only;
+    val/test are unchanged, so all numbers stay comparable."""
+    root = os.path.dirname(os.path.abspath(data_yaml))
+    want = {}
+    for sp in specs:
+        name, _, n = sp.partition("=")
+        if not n.isdigit() or int(n) < 1:
+            sys.exit(f"--oversample-bleeding expects SOURCE=N, got {sp!r}")
+        want[name] = int(n)
+    img_dir, lab_dir = os.path.join(root, "images", "train"), os.path.join(root, "labels", "train")
+    rep_img, rep_lab = os.path.join(out, "oversample", "images"), os.path.join(out, "oversample", "labels")
+    for d in (rep_img, rep_lab):
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d)
+    files, added = [], {k: 0 for k in want}
+    for f in sorted(os.listdir(img_dir)):
+        if os.path.splitext(f)[1].lower() not in IMG_EXT:
+            continue
+        p = os.path.join(img_dir, f)
+        files.append(p)
+        src, stem = source_of(f), os.path.splitext(f)[0]
+        lab = os.path.join(lab_dir, stem + ".txt")
+        if src in want and os.path.exists(lab) and open(lab).read().strip():
+            for k in range(1, want[src]):
+                new = f"{stem}_rep{k}"
+                shutil.copy2(p, os.path.join(rep_img, new + os.path.splitext(f)[1]))
+                shutil.copy2(lab, os.path.join(rep_lab, new + ".txt"))
+                files.append(os.path.join(rep_img, new + os.path.splitext(f)[1]))
+                added[src] += 1
+    missing = [k for k, v in added.items() if v == 0 and want[k] > 1]
+    if missing:
+        sys.exit(f"--oversample-bleeding: no training images with bleeding from {missing} "
+                 f"(sources found: {sorted({source_of(f) for f in os.listdir(img_dir)})})")
+    lst = os.path.join(out, "oversample", "train.txt")
+    with open(lst, "w") as f:
+        f.writelines(p.replace("\\", "/") + "\n" for p in files)
+    yml = os.path.join(out, "oversample", "data.yaml")
+    with open(yml, "w") as f:
+        f.write(f"path: {root.replace(chr(92), '/')}\ntrain: {lst.replace(chr(92), '/')}\n"
+                f"val: images/val\ntest: images/test\nnames:\n  0: bleeding\n")
+    print(f"oversampling: {added} extra copies of training images with bleeding ({len(files)} training images)")
+    return yml, added
+
+
+def model_imgsz(model_path, fallback):
+    """Input size a detector was trained at (from its metrics.json), so --compare tests it fairly."""
+    p = os.path.join(os.path.dirname(os.path.abspath(model_path)), "metrics.json")
+    if os.path.exists(p):
+        with open(p) as f:
+            return json.load(f).get("imgsz", fallback)
+    return fallback
+
+
 def alarm_conf_of(model_path, fallback):
     p = os.path.join(os.path.dirname(os.path.abspath(model_path)), "alarm.json")
     if os.path.exists(p):
@@ -122,7 +177,7 @@ def frame_metrics(truth, score, conf):
 def tune_threshold(truth, score, target_spec, fallback):
     """Highest sensitivity whose specificity is still >= target_spec (validation split)."""
     best = None
-    for c in [x / 100 for x in range(5, 91)]:
+    for c in [x / 100 for x in range(1, 91)]:   # from 0.01: v3/v4 ended at the old floor of 0.05
         m = frame_metrics(truth, score, c)
         if m["specificity"] >= target_spec and (best is None or m["sensitivity"] > best["sensitivity"]):
             best = m
@@ -147,6 +202,10 @@ def main():
     ap.add_argument("--optimizer", default="auto", help="auto, SGD, AdamW (use AdamW + small --lr0 to continue a model)")
     ap.add_argument("--lr0", type=float, default=0.0, help="Start learning rate (0 = YOLO default)")
     ap.add_argument("--warmup-epochs", type=float, default=3.0)
+    ap.add_argument("--oversample-bleeding", action="append", default=[], metavar="SOURCE=N",
+                    help="Show training images with bleeding from SOURCE N times (e.g. roboflow_bleedinggum=5)")
+    ap.add_argument("--tune-source", metavar="SOURCE",
+                    help="Tune the alarm threshold on the val frames of this source only (e.g. the mouth photos)")
     ap.add_argument("--compare", metavar="MODEL", help="Also test this detector (e.g. the previous version) on the "
                     "same test frames, with its own alarm.json threshold")
     args = ap.parse_args()
@@ -163,7 +222,10 @@ def main():
 
     model = YOLO(args.model)
     extra = {"lr0": args.lr0} if args.lr0 > 0 else {}
-    model.train(data=os.path.abspath(args.data), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
+    train_yaml, oversampled = os.path.abspath(args.data), {}
+    if args.oversample_bleeding:
+        train_yaml, oversampled = oversampled_data(args.data, out, args.oversample_bleeding)
+    model.train(data=train_yaml, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
                 patience=args.patience, workers=args.workers, device=device,
                 optimizer=args.optimizer, warmup_epochs=args.warmup_epochs, **extra,
                 project=out, name="train", exist_ok=True, seed=42,
@@ -182,8 +244,16 @@ def main():
 
     # frame-level alarm: tune the threshold on VAL, report on TEST
     root = os.path.dirname(os.path.abspath(args.data))
-    vt, vs, _ = frame_scores(model, os.path.join(root, "images", "val"), os.path.join(root, "labels", "val"),
-                          args.imgsz, device)
+    vt, vs, vsrc = frame_scores(model, os.path.join(root, "images", "val"), os.path.join(root, "labels", "val"),
+                                args.imgsz, device)
+    tune_on = "all val frames"
+    if args.tune_source:
+        idx = [i for i, x in enumerate(vsrc) if x == args.tune_source]
+        if not idx or not any(vt[i] for i in idx) or all(vt[i] for i in idx):
+            sys.exit(f"--tune-source {args.tune_source}: needs val frames of that source with and without bleeding "
+                     f"(sources in val: {sorted(set(vsrc))})")
+        vt, vs = [vt[i] for i in idx], [vs[i] for i in idx]
+        tune_on = f"{len(idx)} {args.tune_source} val frames ({sum(vt)} with bleeding)"
     tuned = tune_threshold(vt, vs, args.target_spec, args.conf)
     tt, ts, tsrc = frame_scores(model, os.path.join(root, "images", "test"), os.path.join(root, "labels", "test"),
                           args.imgsz, device)
@@ -203,23 +273,25 @@ def main():
              f"  precision      {box['precision']:.3f}",
              f"  recall         {box['recall']:.3f}", ""]
     lines += block(f"Frame level, default alarm (conf {args.conf}), {fm_def['frames']} frames:", fm_def) + [""]
-    lines += block(f"Frame level, TUNED alarm (conf {tuned}, chosen on val for specificity >= {args.target_spec}):", fm)
+    lines += block(f"Frame level, TUNED alarm (conf {tuned}, chosen on {tune_on} for specificity >= {args.target_spec}):", fm)
     src_m = per_source(tt, ts, tsrc, tuned)
     cmp_info, cmp_src = None, {}
     if args.compare:
         cconf = alarm_conf_of(args.compare, args.conf)
+        csz = model_imgsz(args.compare, args.imgsz)   # each model at the size it was trained for
         ct, cs, csrc = frame_scores(YOLO(args.compare), os.path.join(root, "images", "test"),
-                                    os.path.join(root, "labels", "test"), args.imgsz, device)
+                                    os.path.join(root, "labels", "test"), csz, device)
         cmp_src = per_source(ct, cs, csrc, cconf)
-        cmp_info = {"model": args.compare, "conf": cconf, "frame": frame_metrics(ct, cs, cconf), "per_source": cmp_src}
+        cmp_info = {"model": args.compare, "conf": cconf, "imgsz": csz, "frame": frame_metrics(ct, cs, cconf), "per_source": cmp_src}
     if len(src_m) > 1 or cmp_info:
         cname = os.path.basename(os.path.dirname(os.path.abspath(args.compare))) if cmp_info else ""
-        lines += ["", "Frame level per source (tuned alarm)" + (f", vs {cname} (conf {cmp_info['conf']}):" if cmp_info else ":"),
-                  f"  {'source':<26}{'frames':>7}{'caught':>10}{'clean OK':>10}" + (f"{'| ' + cname[:14]:>18}{'clean OK':>10}" if cmp_info else "")]
+        lines += ["", "Frame level per source (tuned alarm)" + (f"; right of | : {cname} (conf {cmp_info['conf']}, "
+                                                                   f"{cmp_info['imgsz']} px) on the same frames:" if cmp_info else ":"),
+                  f"  {'source':<26}{'frames':>7}{'caught':>10}{'clean OK':>10}" + (f"   |{'caught':>9}{'clean OK':>10}" if cmp_info else "")]
         for name, m in src_m.items():
             row = f"  {name:<26}{m['frames']:>7}{m['sensitivity']:>10.3f}{m['specificity']:>10.3f}"
             if name in cmp_src:
-                row += f"{'| ' + format(cmp_src[name]['sensitivity'], '.3f'):>18}{cmp_src[name]['specificity']:>10.3f}"
+                row += f"   |{cmp_src[name]['sensitivity']:>9.3f}{cmp_src[name]['specificity']:>10.3f}"
             lines.append(row)
         lines.append("  caught = bleeding frames with alarm (sensitivity); clean OK = clean frames without alarm (specificity)")
     # better on the new (non-WCE) frames than the compared model, without losing more than 3 points on WCE?
@@ -233,7 +305,7 @@ def main():
     with open(os.path.join(out, "test_report.txt"), "w", encoding="utf-8") as f:
         f.write(rep + "\n")
     with open(os.path.join(out, "alarm.json"), "w") as f:
-        json.dump({"conf": tuned, "target_spec": args.target_spec, "val": val_tuned}, f, indent=2)
+        json.dump({"conf": tuned, "target_spec": args.target_spec, "tuned_on": tune_on, "val": val_tuned}, f, indent=2)
     try:
         commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL,
                                          cwd=os.path.dirname(os.path.abspath(__file__))).decode().strip()
@@ -243,6 +315,7 @@ def main():
         json.dump({"version": os.path.basename(out), "kind": "bleeding_detector",
                    "trained_at": time.strftime("%Y-%m-%d %H:%M"), "git_commit": commit, "note": args.note,
                    "start_weights": args.model, "epochs": args.epochs, "imgsz": args.imgsz,
+                   "oversample_bleeding": oversampled, "alarm_tuned_on": tune_on,
                    "optimizer": args.optimizer, "lr0": args.lr0,
                    "box": box, "frame_default": fm_def, "frame": fm, "alarm_conf": tuned,
                    "frame_per_source": src_m, "compare": cmp_info, "better_than_compare": mouth_better,

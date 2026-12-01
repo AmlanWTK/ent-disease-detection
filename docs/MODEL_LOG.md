@@ -40,6 +40,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | **better on WCE, tie on mouth; in use** |
+| bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | not run yet | pending |
 
 ---
 
@@ -538,6 +539,30 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Verdict:** better on WCE and on clean mouth photos; **mouth bleeding detection is still unsolved.**
 - **Next (not done):** a v5 with 640 px input (small gum bleeding), oversampling the 79 mouth bleeding photos, and the alarm
   threshold tuned on mouth validation photos only. The real fix is still our own labelled endoscope frames.
+
+---
+
+## bleeding_v5_mouth640: aimed at mouth bleeding
+
+- **Date:** 2026-12-01 (code; waiting for the remote run, about 40 min on the RTX 3080)
+- **Data:** the same `data\bleeding\yolo_v3` as v4 (same 568 test frames, so v4 and v5 are directly comparable).
+- **Changes from v4** (three at once, because each alone is unlikely to move 16 test photos visibly; the report cannot
+  separate them):
+  1. **640 px input instead of 320** (`--imgsz 640 --batch 16`): gum bleeding is a thin line in a whole-mouth photo and
+     was only a few pixels wide at 320.
+  2. **Mouth bleeding photos shown 5× per epoch** (`--oversample-bleeding roboflow_bleedinggum=5`): 79 → 395 per epoch, vs
+     907 WCE bleeding frames. Copies are made only for training; val and test are untouched.
+  3. **Alarm threshold tuned on mouth val photos only** (`--tune-source roboflow_bleedinggum`: 200 photos, 17 with
+     bleeding), not on a val set that is two-thirds gut frames. The device looks into mouths.
+  Starts from v4's weights.
+- **Also fixed in the trainer:** the threshold search now starts at 0.01 (v3 and v4 ended at the old floor of 0.05), and
+  `--compare` tests the other model at the input size it was trained for (v4 at 320 px), not at v5's 640.
+- **Checked on a Mac (2026-12-01, fake data):** oversampling (the right number of copies, YOLO trains on the list),
+  mouth-only tuning, comparison at the other model's size, and a clear stop for an unknown source name.
+- **What to compare:** mouth bleeding photos caught (v4: 3/16) and clean mouth photos OK (v4: 94.5%), then WCE (v4: 100% /
+  90.9%). It replaces v4 in the live demo only if it is better on mouth photos and at most 3 points worse on WCE.
+- **Live demo cost:** about 3–4× slower per frame than v4 (640 px). Fine on a GPU; check the frame rate on a laptop.
+- **Result:** not run yet.
 
 ---
 

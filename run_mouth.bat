@@ -34,6 +34,7 @@ set BLEED_DATA2=data\bleeding\yolo_v2
 REM v3 got no mouth bleeding boxes (polygon labels were skipped); v4 = same idea with the fixed importer
 set BLEED_MODEL4=models\bleeding_v4_mouth
 set BLEED_DATA3=data\bleeding\yolo_v3
+set BLEED_MODEL5=models\bleeding_v5_mouth640
 REM Roboflow export (YOLO format) with mouth bleeding boxes; BLEED_CLASSES = its class name(s) that mean bleeding
 set BLEED_GUM=data\external\roboflow_bleedinggum
 set BLEED_CLASSES=BleedingGum
@@ -52,109 +53,109 @@ if not exist "%DATA%" (
 )
 
 echo.
-echo [1/20] Installing packages...
+echo [1/21] Installing packages...
 python -m pip install -r requirements.txt || goto :fail
 python -c "import torch; print('  GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NONE - training runs on the CPU. For the NVIDIA GPU install the CUDA build of torch, see README')"
 
 echo.
-echo [2/20] Inspecting the MOD dataset...
+echo [2/21] Inspecting the MOD dataset...
 if not "%FORCE%"=="1" if exist "%REPORT%\report.txt" (echo   already done, skipping & goto :done2)
 python scripts\inspect_dataset.py "%DATA%" --out "%REPORT%" || goto :fail
 :done2
 
 echo.
-echo [3/20] Making the leakage-free split...
+echo [3/21] Making the leakage-free split...
 if not "%FORCE%"=="1" if exist "%SPLIT%\split.csv" (echo   already done, skipping & goto :done3)
 python scripts\make_group_split.py "%DATA%" --out "%SPLIT%" --invariant --crop 0.8 || goto :fail
 :done3
 
 echo.
-echo [4/20] Disease model v1 (7 classes, baseline)...
+echo [4/21] Disease model v1 (7 classes, baseline)...
 if not "%FORCE%"=="1" if exist "%MODEL7%\best.pt" (echo   already done, skipping & goto :done4)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL7%" --epochs %EPOCHS% --note "7-class baseline" || goto :fail
 :done4
 
 echo.
-echo [5/20] Disease model v2 (MC + OC merged into "cancer")...
+echo [5/21] Disease model v2 (MC + OC merged into "cancer")...
 if not "%FORCE%"=="1" if exist "%MODELC%\best.pt" (echo   already done, skipping & goto :done5)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODELC%" --epochs %EPOCHS% --merge MC,OC=cancer --note "MC+OC merged into cancer" || goto :fail
 :done5
 
 echo.
-echo [6/20] Disease model v3 (5-model ensemble, EfficientNet-B0 320px, two-stage, MixUp/CutMix, flip TTA; ~2 h on CPU)...
+echo [6/21] Disease model v3 (5-model ensemble, EfficientNet-B0 320px, two-stage, MixUp/CutMix, flip TTA; ~2 h on CPU)...
 if not "%FORCE%"=="1" if exist "%MODEL3%\best.pt" (echo   already done, skipping & goto :done6)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL3%" --epochs %EPOCHS% --merge MC,OC=cancer --arch efficientnet_b0 --img 320 --folds 5 --freeze-epochs 2 --mix 0.5 --tta --note "ensemble + B0@320 + two-stage + mix + TTA against overfitting" || goto :fail
 :done6
 
 echo.
-echo [7/20] Disease model v4 (v2 recipe as a 5-model ensemble + flip TTA; ~40 min on CPU)...
+echo [7/21] Disease model v4 (v2 recipe as a 5-model ensemble + flip TTA; ~40 min on CPU)...
 if not "%FORCE%"=="1" if exist "%MODEL4%\best.pt" (echo   already done, skipping & goto :done7)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL4%" --epochs %EPOCHS% --merge MC,OC=cancer --folds 5 --tta --note "v2 recipe + 5-model ensemble + TTA (keep only what helped in v3)" || goto :fail
 :done7
 
 echo.
-echo [8/20] Disease model v5 (DINOv2-small, 5-model ensemble + flip TTA; GPU recommended)...
+echo [8/21] Disease model v5 (DINOv2-small, 5-model ensemble + flip TTA; GPU recommended)...
 if not "%FORCE%"=="1" if exist "%MODEL5%\best.pt" (echo   already done, skipping & goto :done8)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL5%" --epochs %EPOCHS% --merge MC,OC=cancer --arch dinov2_small --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta --note "v4 recipe with DINOv2-small instead of MobileNetV3 (stronger pretrained features)" || goto :fail
 :done8
 
 echo.
-echo [9/20] Importing external photos (data\external\sources.csv; copies of MOD photos are removed)...
+echo [9/21] Importing external photos (data\external\sources.csv; copies of MOD photos are removed)...
 if not exist "%EXTERNAL%\sources.csv" (echo   no %EXTERNAL%\sources.csv yet - skipping. See docs\mouth_dataset_survey.md & goto :done9)
 python scripts\import_external.py --data "%DATA%" --split "%SPLIT%\split.csv" --external "%EXTERNAL%" --out "%DATA%\split_v2" || goto :fail
 :done9
 
 echo.
-echo [10/20] Disease model v6 (v5 recipe + external photos for training only)...
+echo [10/21] Disease model v6 (v5 recipe + external photos for training only)...
 if not exist "%DATA%\split_v2\split.csv" (echo   no imported data - skipping & goto :done10)
 if not "%FORCE%"=="1" if exist "%MODEL6%\best.pt" (echo   already done, skipping. Delete %MODEL6% to retrain with new data & goto :done10)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%DATA%\split_v2\split.csv" --out "%MODEL6%" --epochs %EPOCHS% --merge MC,OC=cancer %V6_ARGS% --note "v5 recipe (DINOv2) + external photos (train only)" || goto :fail
 :done10
 
 echo.
-echo [11/20] Disease model v7 (v5 recipe with the bigger DINOv2-base network; GPU, ~15 min)...
+echo [11/21] Disease model v7 (v5 recipe with the bigger DINOv2-base network; GPU, ~15 min)...
 if not "%FORCE%"=="1" if exist "%MODEL_V7%\best.pt" (echo   already done, skipping & goto :done11)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL_V7%" --epochs %EPOCHS% --merge MC,OC=cancer --arch dinov2_base --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta --note "v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M)" || goto :fail
 :done11
 
 echo.
-echo [12/20] Disease model v8 (v7 at 336 px instead of 224 px: more detail; GPU, ~20-30 min)...
+echo [12/21] Disease model v8 (v7 at 336 px instead of 224 px: more detail; GPU, ~20-30 min)...
 if not "%FORCE%"=="1" if exist "%MODEL_V8%\best.pt" (echo   already done, skipping & goto :done12)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL_V8%" --epochs %EPOCHS% --merge MC,OC=cancer --arch dinov2_base --img 336 --grad-checkpoint --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --tta --note "v7 recipe at 336 px instead of 224 px (finer lesion texture)" || goto :fail
 :done12
 
 echo.
-echo [13/20] Disease model v9 (v7 recipe as a 10-model ensemble: 5 folds x 2 repeats; GPU, ~30 min)...
+echo [13/21] Disease model v9 (v7 recipe as a 10-model ensemble: 5 folds x 2 repeats; GPU, ~30 min)...
 if not "%FORCE%"=="1" if exist "%MODEL_V9%\best.pt" (echo   already done, skipping & goto :done_v9)
 python src\mouth\train_classifier.py --data "%DATA%" --split "%SPLIT%\split.csv" --out "%MODEL_V9%" --epochs %EPOCHS% --merge MC,OC=cancer --arch dinov2_base --lr 3e-4 --backbone-lr-mult 0.1 --folds 5 --repeats 2 --tta --note "v7 recipe as a 10-model ensemble (5 folds x 2 repeats with reshuffled folds)" || goto :fail
 :done_v9
 
 echo.
-echo [14/20] Cancer boost for v2, v4, v5, v6, v7, v8 and v9 (fewer missed cancers, no retraining; a few minutes each)...
+echo [14/21] Cancer boost for v2, v4, v5, v6, v7, v8 and v9 (fewer missed cancers, no retraining; a few minutes each)...
 set BOOST_FAIL=
 for %%M in ("%MODELC%" "%MODEL4%" "%MODEL5%" "%MODEL6%" "%MODEL_V7%" "%MODEL_V8%" "%MODEL_V9%") do call :boost "%%~M"
 if defined BOOST_FAIL goto :fail
 
 echo.
-echo [15/20] Downloading WCEBleedGen (166 MB, CC BY 4.0) and building the bleeding dataset...
+echo [15/21] Downloading WCEBleedGen (166 MB, CC BY 4.0) and building the bleeding dataset...
 if not "%FORCE%"=="1" if exist "%BLEED_DATA%\data.yaml" (echo   already done, skipping & goto :done14)
 python scripts\prepare_bleeding_data.py --download --out "%BLEED_DATA%" || goto :fail
 :done14
 
 echo.
-echo [16/20] Bleeding detector v1 (YOLO11n, slow on CPU)...
+echo [16/21] Bleeding detector v1 (YOLO11n, slow on CPU)...
 if not "%FORCE%"=="1" if exist "%BLEED_MODEL%\best.pt" (echo   already done, skipping & goto :done15)
 python src\bleeding\train_detector.py --data "%BLEED_DATA%\data.yaml" --out "%BLEED_MODEL%" --epochs %BLEED_EPOCHS% --note "first detector" || goto :fail
 :done15
 
 echo.
-echo [17/20] Bleeding detector v2 (60 more epochs from v1 + alarm threshold tuned on val; ~2 h on CPU)...
+echo [17/21] Bleeding detector v2 (60 more epochs from v1 + alarm threshold tuned on val; ~2 h on CPU)...
 if not "%FORCE%"=="1" if exist "%BLEED_MODEL2%\best.pt" (echo   already done, skipping & goto :done16)
 python src\bleeding\train_detector.py --data "%BLEED_DATA%\data.yaml" --out "%BLEED_MODEL2%" --model "%BLEED_MODEL%\best.pt" --epochs %BLEED2_EPOCHS% --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 --note "continued from v1 (mAP still rising) + tuned alarm" || goto :fail
 :done16
 
 echo.
-echo [18/20] Bleeding detector v4 (WCEBleedGen + mouth bleeding photos incl. polygon labels, fine-tuned from v2; GPU, ~20 min)...
+echo [18/21] Bleeding detector v4 (WCEBleedGen + mouth bleeding photos incl. polygon labels, fine-tuned from v2; GPU, ~20 min)...
 if not exist "%BLEED_GUM%\data.yaml" (echo   skipped: no Roboflow export in %BLEED_GUM% - see README, Bleeding v3/v4& goto :done_b3)
 if not "%FORCE%"=="1" if exist "%BLEED_MODEL4%\best.pt" (echo   already done, skipping & goto :done_b3)
 if not exist "%BLEED_DATA3%\data.yaml" python scripts\prepare_bleeding_data.py --download --add-yolo "%BLEED_GUM%" --bleed-classes "%BLEED_CLASSES%" --keep-split "%BLEED_DATA%" --out "%BLEED_DATA3%" || goto :fail
@@ -162,7 +163,14 @@ python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%B
 :done_b3
 
 echo.
-echo [19/20] Collecting results into docs\model_results.md and picking the best models...
+echo [19/21] Bleeding detector v5 (v4 + 640 px, mouth bleeding photos shown 5x, alarm tuned on mouth photos; GPU, ~40 min)...
+if not exist "%BLEED_DATA3%\data.yaml" (echo   skipped: needs step 18 first& goto :done_b5)
+if not "%FORCE%"=="1" if exist "%BLEED_MODEL5%\best.pt" (echo   already done, skipping & goto :done_b5)
+python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%BLEED_MODEL5%" --model "%BLEED_MODEL4%\best.pt" --imgsz 640 --batch 16 --epochs %BLEED2_EPOCHS% --optimizer AdamW --lr0 0.0003 --warmup-epochs 1 --oversample-bleeding roboflow_bleedinggum=5 --tune-source roboflow_bleedinggum --compare "%BLEED_MODEL4%\best.pt" --note "v4 at 640 px, mouth bleeding photos x5, alarm tuned on mouth val photos" || goto :fail
+:done_b5
+
+echo.
+echo [20/21] Collecting results into docs\model_results.md and picking the best models...
 python scripts\model_results.py --pick || goto :fail
 set LIVE_DISEASE=%MODELC%\best.pt
 set LIVE_BLEED=%BLEED_MODEL%\best.pt
@@ -183,10 +191,11 @@ echo    disease v6      : %MODEL6%\test_report.txt   (import: %DATA%\split_v2\im
 echo    cancer boost    : cancer_boost_report.txt in each disease model folder
 echo    bleeding v2     : %BLEED_MODEL2%\test_report.txt
 echo    bleeding v4     : %BLEED_MODEL4%\test_report.txt   (data: %BLEED_DATA3%\summary.txt)
+echo    bleeding v5     : %BLEED_MODEL5%\test_report.txt
 echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
 echo ============================================================
 echo.
-echo [20/20] Live endoscope demo (disease + bleeding). Plug in the camera, then press a key (close this window to skip).
+echo [21/21] Live endoscope demo (disease + bleeding). Plug in the camera, then press a key (close this window to skip).
 pause
 python src\mouth\live_demo.py --model "%LIVE_DISEASE%" --bleed-model "%LIVE_BLEED%" --camera %CAMERA%
 exit /b 0
