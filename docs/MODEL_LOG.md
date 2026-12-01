@@ -16,7 +16,7 @@ on the **same 369 test frames**.
 
 | Task | Model | Since | Why this one |
 |---|---|---|---|
-| Disease | `models/mouth_mod_v7_dinov2_base` + cancer boost x1.41 | 2026-11-30 | Best on cross-validation (macro F1 0.800 vs v5 0.774) and on test (79.7%, macro F1 0.805 with boost); OT recall 56% → 78% |
+| Disease | `models/mouth_mod_v9_dinov2_base_x10` + cancer boost x1.41 | 2026-12-01 | Best on cross-validation (macro F1 0.825 vs v7 0.800); test ties v7 (79.7%, macro F1 0.806 with boost vs 0.805). 2× slower than v7: on a CPU laptop use `--members 5` |
 | Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
@@ -37,7 +37,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v6_external | 2026-11-30 | disease, 6 classes | v5 recipe + 628 external photos (471 thrush crops, 157 cancer), train only | acc 74.3%, macro F1 0.706, OT recall 22% (CV 0.685) | **worse**, not used |
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
-| mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | not run yet | pending |
+| mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 
 ---
 
@@ -396,7 +396,8 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## mouth_mod_v9_dinov2_base_x10: 10-model ensemble
 
-- **Date:** 2026-11-30 (code added; waiting for the remote run, about 30 min on the RTX 3080)
+- **Date:** 2026-11-30 (code), trained 2026-12-01 on the RTX 3080 (about 2.5 h; the last 3 folds slowed from 3 s to
+  20–150 s per epoch, probably the GPU being shared or throttled, which does not change the results)
 - **Classes:** same 6. **Test images:** same 74. **Train+val:** same 427 images.
 - **Change from v7:** only the number of models. v7 trains 5 models on 5 folds. v9 does that **twice** (`--folds 5 --repeats 2`):
   - repeat 1 uses **exactly v7's folds** (same seed), so its 5 models are a re-run of v7;
@@ -413,7 +414,39 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   checkpoint still tunes the same way.
 - **What to compare:** v9 vs v7 on CV macro F1 (v7 0.800; the repeat-1 number should be close to it) and test with the boost
   (v7 0.805). The ablation table shows 5 models (repeat 1) vs 10 models on the same test photos.
-- **Result:** not run yet.
+- **Result (74 test images):** accuracy 79.7% (95% interval 70–89%), macro F1 0.809 (0.70–0.89).
+  Cross-validation over 427 images: accuracy 82.0%, macro F1 **0.825** (v7: 0.800). Per repeat: 0.805 and 0.803, so
+  repeat 1 reproduces v7 (0.800) and the gain comes from averaging the two repeats, not from luck in one run.
+  With the cancer boost (weight 1.405): test 79.7%, macro F1 0.806 (v7: 79.7%, 0.805), cancer 16/20.
+  On the tuning set the boost lifts cancer recall 78% → 81%.
+
+  | Test recall per class (with boost) | v7 | v9 |
+  |---|---|---|
+  | CaS | 75% | 83% |
+  | CoS | 100% | 100% |
+  | Gum | 67% | 67% |
+  | OLP | 79% | 79% |
+  | OT | 78% | 67% |
+  | cancer | 80% | 80% |
+
+  | Variant (same test images) | Accuracy | Macro F1 |
+  |---|---|---|
+  | one model | 68.9% | 0.692 |
+  | one model + flip TTA | 73.0% | 0.735 |
+  | 5-model ensemble (repeat 1) | 78.4% | 0.800 |
+  | 5-model ensemble (repeat 1) + flip TTA | 79.7% | 0.809 |
+  | 10-model ensemble | 79.7% | 0.804 |
+  | 10-model ensemble + flip TTA | 79.7% | 0.809 |
+- **What we learned:**
+  - **Cross-validation improved by 2.5 points** (0.800 → 0.825), more than the ~1 point expected. That is measured on 427
+    photos, so it is the more reliable number.
+  - **On the 74 test photos it is a tie:** CaS gained one photo and OT lost one. The test set is too small to show a
+    2-point gain (its interval is ±10 points).
+  - **The ablation shows where accuracy comes from:** one model 0.69 → ensemble 0.80 → flip TTA 0.81. Averaging models is
+    the biggest single gain in this project after the network choice. Going from 5 to 10 models adds little on test.
+  - Remaining errors are the same as before: OLP ↔ cancer (3 + 3 photos) and OT → cancer.
+- **Verdict:** better on cross-validation, tie on test. **v9 is now in the live demo** (the automatic pick chose it).
+  It is 2× slower per frame than v7; on a CPU laptop use `--members 5`, which gives back exactly v7's speed.
 
 ---
 
@@ -424,7 +457,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
    difference between clinic photos and the endoscope image.
 3. **Mouth bleeding images** for the detector: Roboflow BleedingGum, our own labelled frames.
 4. **More detail / bigger networks on the GPU:** `dinov2_base` (v7) helped; higher resolution (v8) gave nothing. The 10-model
-   ensemble is v9. Left: `dinov2_large` (likely to overfit, like v8), `--model yolo11s.pt` for bleeding.
+   ensemble (v9) gave +2.5 CV points. Left: `dinov2_large` (likely to overfit, like v8), `--model yolo11s.pt` for bleeding.
 5. **External data for the weak classes:** see "More data for our 6 disease classes" in `docs/mouth_dataset_survey.md`.
 6. **External data, carefully (lesson from v6):** at most about as many external photos per class as MOD has, a lower weight, or
    only as a first training stage.
