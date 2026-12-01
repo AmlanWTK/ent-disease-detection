@@ -3,12 +3,12 @@
 Made by `python scripts/model_results.py` from each `models/*/metrics.json`. Do not edit by hand.
 Why each model was trained and what we learned: see [MODEL_LOG.md](MODEL_LOG.md).
 
-Last updated: 2026-12-01 13:08
+Last updated: 2026-12-01 13:15
 
 ## Best models (used by the live demo)
 
 - Disease: **mouth_mod_v9_dinov2_base_x10** (test macro F1 80.6% with cancer boost x1.405)
-- Bleeding: **bleeding_v4_mouth** (WCE test: 100.0% of bleeding frames caught, 90.9% of clean frames OK; alarm conf 0.05)
+- Bleeding: **bleeding_v5_mouth640** (WCE test: 81.4% of bleeding frames caught, 100.0% of clean frames OK; alarm conf 0.29)
 
 ## Disease classifiers
 

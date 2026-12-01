@@ -1,10 +1,10 @@
 # Archived results (auto-generated)
 
-Written by `python scripts/archive_results.py` on 2026-12-01 13:09. Do not edit by hand.
+Written by `python scripts/archive_results.py` on 2026-12-01 13:15. Do not edit by hand.
 Raw files per version: `results/models/<version>/` (test_report.txt, metrics.json, ...).
 Why each version was made and what changed: [docs/VERSION_CHANGES.md](../docs/VERSION_CHANGES.md) and [docs/MODEL_LOG.md](../docs/MODEL_LOG.md).
 
-Live demo uses: `models\mouth_mod_v9_dinov2_base_x10\best.pt`, `models\bleeding_v4_mouth\best.pt`
+Live demo uses: `models\mouth_mod_v9_dinov2_base_x10\best.pt`, `models\bleeding_v5_mouth640\best.pt`
 
 | Trained | Version | Task | Git commit | Headline numbers | Note |
 |---|---|---|---|---|---|
