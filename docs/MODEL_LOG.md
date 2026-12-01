@@ -17,7 +17,7 @@ on the **same 369 test frames**.
 | Task | Model | Since | Why this one |
 |---|---|---|---|
 | Disease | `models/mouth_mod_v9_dinov2_base_x10` + cancer boost x1.41 | 2026-12-01 | Best on cross-validation (macro F1 0.825 vs v7 0.800); test ties v7 (79.7%, macro F1 0.806 with boost vs 0.805). 2× slower than v7: on a CPU laptop use `--members 5` |
-| Bleeding | `models/bleeding_v2` (alarm conf 0.13) | 2026-11-29 | Catches 92% of bleeding frames (v1: 62%) |
+| Bleeding | `models/bleeding_v4_mouth` (alarm conf 0.05) | 2026-12-01 | WCE: catches 100% of bleeding frames, 90.9% of clean frames OK (v2: 92.3% / 93.1%); fewer false alarms on clean mouth photos (94.5% OK vs 88.5%). Mouth bleeding is still poorly caught (3/16), like v2 (4/16) |
 
 From the next run on, `run_mouth.bat` picks the best of each automatically (`models/live_disease.txt`,
 `models/live_bleeding.txt`). Update this table after each run.
@@ -39,7 +39,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
-| bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes) | not run yet | pending |
+| bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | **better on WCE, tie on mouth; in use** |
 
 ---
 
@@ -503,7 +503,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## bleeding_v4_mouth: mouth bleeding photos, importer fixed
 
-- **Date:** 2026-12-01 (code; waiting for the remote run)
+- **Date:** 2026-12-01 (trained on the RTX 3080, 60 epochs, 14 min; best epoch 42)
 - **Change from v3:** none in the recipe (fine-tuned from v2, 60 epochs, AdamW, lr 0.0003, `--compare` v2). Only the data:
   BleedingGum polygons are now imported as boxes, into a fresh dataset `data\bleeding\yolo_v3` (WCE splits still kept).
 - **Why:** v3 tested the idea with zero mouth bleeding examples.
@@ -511,7 +511,33 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   stops with a clear message, WCE images keep their split, and the real v3 numbers are now "not judged" by the pick rule.
 - **What to look at:** the per-class annotation counts printed by the builder (how many BleedingGum boxes exist), mouth
   bleeding photos caught vs v2, and clean mouth photos OK (v3 reached 99%).
-- **Result:** not run yet.
+- **What the import found:** the Roboflow export is labelled with polygons only (8,692 polygon lines, 0 box lines), which
+  confirms the v3 bug. It has 16 classes; **BleedingGum is rare: 208 outlines in 138 of 1,652 images** (most labels are
+  plaque, cavities and healthy teeth). After removing copies: 112 mouth photos with bleeding (79 train, 17 val, 16 test)
+  and 1,237 without.
+- **Result (568 test frames: the same 369 WCE frames + 199 Roboflow photos, 16 of them with bleeding):**
+
+  | Test frames (tuned alarm) | v2 (conf 0.13) | v4 (conf 0.05) |
+  |---|---|---|
+  | WCE bleeding frames caught | 92.3% (179/194) | **100%** (194/194) |
+  | WCE clean frames OK | **93.1%** (163/175) | 90.9% (159/175) |
+  | Mouth photos with bleeding caught | 25.0% (4/16) | 18.8% (3/16) |
+  | Clean mouth photos OK | 88.5% (162/183) | **94.5%** (173/183) |
+  | Box mAP@0.5 (whole test set) | - | 0.483 |
+
+- **What we learned:**
+  - **Mouth bleeding is barely detected by either model** (3–4 of 16 photos). One photo of difference is noise; on mouth
+    photos v4 and v2 tie ((caught + clean OK) / 2: 0.566 vs 0.567), so the comparison verdict is "no".
+  - **79 mouth bleeding photos are far too few** next to 907 WCE bleeding frames: the detector still mostly learns gut
+    blood. The alarm threshold (0.05) is also tuned on a validation set that is two-thirds WCE.
+  - **The bleeding areas in these photos are small** (thin lines along the gum in a whole-mouth photo), and we train at
+    320 px, so many of them are only a few pixels wide.
+  - **What did improve:** fewer false alarms on clean mouth photos (88.5% → 94.5% OK) and every WCE bleeding frame caught.
+- **Pick:** not "better than v2 on mouth" (tie), so the pick fell back to WCE (caught + clean OK) / 2: v4 0.954, v2 0.927.
+  **v4 is now in the live demo.** For the mouth it is no worse than v2 and has fewer false alarms.
+- **Verdict:** better on WCE and on clean mouth photos; **mouth bleeding detection is still unsolved.**
+- **Next (not done):** a v5 with 640 px input (small gum bleeding), oversampling the 79 mouth bleeding photos, and the alarm
+  threshold tuned on mouth validation photos only. The real fix is still our own labelled endoscope frames.
 
 ---
 
