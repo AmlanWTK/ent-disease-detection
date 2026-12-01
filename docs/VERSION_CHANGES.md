@@ -46,8 +46,8 @@ gingivostomatitis 67%, thrush 67%.
 | v1 | - | YOLO11n, 40 epochs, WCEBleedGen (gut capsule frames), alarm conf 0.35 | 62% | 99% | - | - | baseline |
 | v2 | v1 | +60 epochs (low learning rate) + alarm threshold tuned on val (0.13) | 92.3% | 93.1% | 4/16* | 88.5%* | **much better** |
 | v3 | v2 | + Roboflow mouth photos, but **0 bleeding boxes imported** (polygon labels skipped: our bug) | 98.5% | 86.9% | not measurable | 99.0% | failed import |
-| **v4** | v2 | Same as v3 with the import fixed: 79 mouth bleeding photos in training | **100%** | 90.9% | 3/16 | 94.5% | better on WCE, mouth tie. **In use** |
-| v5 | v4 | 640 px + mouth bleeding photos shown 5× + alarm tuned on mouth photos (conf 0.29) | 81.4% | **100%** | **10/16** | 95.1% | **much better on mouth**; auto-pick kept v4 (WCE −4.7 points) |
+| v4 | v2 | Same as v3 with the import fixed: 79 mouth bleeding photos in training | **100%** | 90.9% | 3/16 | 94.5% | better on WCE, mouth tie (in use until v5) |
+| **v5** | v4 | 640 px + mouth bleeding photos shown 5× + alarm tuned on mouth photos (conf 0.29) | 81.4% | **100%** | **10/16** | 95.1% | **much better on mouth. In use** (user decision; pick rule now mouth first) |
 
 \* v2 measured on the mouth photos afterwards (in v4's comparison); it never trained on them.
 
