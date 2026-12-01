@@ -47,12 +47,13 @@ gingivostomatitis 67%, thrush 67%.
 | v2 | v1 | +60 epochs (low learning rate) + alarm threshold tuned on val (0.13) | 92.3% | 93.1% | 4/16* | 88.5%* | **much better** |
 | v3 | v2 | + Roboflow mouth photos, but **0 bleeding boxes imported** (polygon labels skipped: our bug) | 98.5% | 86.9% | not measurable | 99.0% | failed import |
 | **v4** | v2 | Same as v3 with the import fixed: 79 mouth bleeding photos in training | **100%** | 90.9% | 3/16 | 94.5% | better on WCE, mouth tie. **In use** |
-| v5 | v4 | 640 px + mouth bleeding photos shown 5× + alarm tuned on mouth photos | | | | | pending |
+| v5 | v4 | 640 px + mouth bleeding photos shown 5× + alarm tuned on mouth photos (conf 0.29) | 81.4% | **100%** | **10/16** | 95.1% | **much better on mouth**; auto-pick kept v4 (WCE −4.7 points) |
 
 \* v2 measured on the mouth photos afterwards (in v4's comparison); it never trained on them.
 
-**Open problem:** mouth bleeding is caught in only 3–4 of 16 test photos by every version so far. Too few mouth
-examples (112 photos in total), and the bleeding areas are small. The real fix is our own labelled endoscope frames.
+**Mouth bleeding:** 3–4 of 16 test photos up to v4; **v5 catches 10 of 16** (640 px input + mouth photos shown 5× +
+mouth-tuned alarm). Still only 16 test photos and clinic photos, not endoscope frames: our own labelled frames remain
+the real test.
 
 ## How to update this file
 

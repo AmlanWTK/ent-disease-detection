@@ -42,7 +42,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | **better on WCE, tie on mouth; in use** |
-| bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | not run yet | pending |
+| bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth**; pick rule kept v4 (WCE −4.7 points) |
 
 ---
 
@@ -546,7 +546,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## bleeding_v5_mouth640: aimed at mouth bleeding
 
-- **Date:** 2026-12-01 (code; waiting for the remote run, about 40 min on the RTX 3080)
+- **Date:** 2026-12-01 (trained on the RTX 3080, 60 epochs, 28 min; best epoch ~50)
 - **Data:** the same `data\bleeding\yolo_v3` as v4 (same 568 test frames, so v4 and v5 are directly comparable).
 - **Changes from v4** (three at once, because each alone is unlikely to move 16 test photos visibly; the report cannot
   separate them):
@@ -564,7 +564,32 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **What to compare:** mouth bleeding photos caught (v4: 3/16) and clean mouth photos OK (v4: 94.5%), then WCE (v4: 100% /
   90.9%). It replaces v4 in the live demo only if it is better on mouth photos and at most 3 points worse on WCE.
 - **Live demo cost:** about 3–4× slower per frame than v4 (640 px). Fine on a GPU; check the frame rate on a laptop.
-- **Result:** not run yet.
+- **Oversampling:** 316 extra copies (79 mouth bleeding photos × 4), 2,990 training images per epoch. The alarm threshold
+  tuned on 200 mouth val photos (17 with bleeding) is **0.29** (v4: 0.05, tuned on mostly gut frames).
+- **Result (the same 568 test frames as v4):**
+
+  | Test frames | v4 (320 px, conf 0.05) | v5 (640 px, conf 0.29) |
+  |---|---|---|
+  | **Mouth photos with bleeding caught** | 18.8% (3/16) | **62.5% (10/16)** |
+  | Clean mouth photos OK | 94.5% | 95.1% |
+  | WCE bleeding frames caught | **100%** (194/194) | 81.4% |
+  | WCE clean frames OK | 90.9% | **100%** (175/175) |
+  | Whole test set (tuned alarm) | 93.8% caught, 92.7% clean OK | 80.0% caught, 97.5% clean OK |
+  | Box mAP@0.5 (whole test set) | 0.483 | 0.487 |
+
+- **What we learned:**
+  - **Mouth bleeding detection improved a lot: 3 → 10 of 16 photos**, with no more false alarms on clean mouth photos.
+    16 photos is still few (the 95% interval for 10/16 is roughly 35–85%), but 7 more catches is far beyond one-photo noise.
+  - The **WCE loss comes mostly from the threshold**, not the model: 0.29 is chosen for mouth photos; v4 used 0.05. On WCE,
+    v5 now has no false alarms at all (100% clean OK) but misses 19% of gut bleeding frames. Gut frames are not what the
+    device sees.
+  - The three changes were made together, so we do not know which one helped most (likely 640 px + oversampling).
+- **Pick rule:** "better on mouth photos and at most 3 points worse on WCE": mouth yes ((caught + clean OK) / 2: 0.788 vs
+  0.566), WCE no (0.907 vs 0.954, −4.7 points). **So the automatic pick kept v4 in the live demo.** The 3-point WCE guard was
+  set before this run; overriding it for a mouth device is the user's decision (pending).
+- **Verdict:** **much better at the job the device does (mouth bleeding)**, worse on gut frames at its mouth-tuned threshold.
+- **Live demo cost:** 640 px, about 3–4× slower per frame than v4.
+
 
 ---
 
