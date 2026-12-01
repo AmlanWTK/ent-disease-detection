@@ -32,6 +32,7 @@ Outputs: data\\mouth\\mod\\split_v2\\split.csv and import_summary.txt
 import argparse
 import csv
 import os
+import random
 import sys
 from collections import Counter, defaultdict
 
@@ -131,7 +132,9 @@ def main():
     ap.add_argument("--out", default=os.path.join("data", "mouth", "mod", "split_v2"))
     ap.add_argument("--threshold", type=int, default=6, help="Max hash distance for near-duplicates (as split v1)")
     ap.add_argument("--crop", type=float, default=0.8, help="Central fraction hashed (as split v1)")
-    ap.add_argument("--max-per-class", type=int, default=0, help="Keep at most N extra photos per class (0 = all)")
+    ap.add_argument("--max-per-class", type=int, default=0,
+                    help="Keep at most N extra photos per class, a random sample (0 = all)")
+    ap.add_argument("--seed", type=int, default=42, help="Random sample for --max-per-class")
     args = ap.parse_args()
 
     src_csv = args.sources or os.path.join(args.external, "sources.csv")
@@ -203,14 +206,16 @@ def main():
         final.append(members[0])
         dup_within += len(members) - 1
 
-    if args.max_per_class:
-        cnt, capped = Counter(), []
-        for p in final:
+    if args.max_per_class:   # random sample per class (file order would take one block of similar files)
+        order = list(final)
+        random.Random(args.seed).shuffle(order)
+        keep, cnt = set(), Counter()
+        for p in order:
             c = by_path[p][0]
             if cnt[c] < args.max_per_class:
-                capped.append(p)
+                keep.add(p)
                 cnt[c] += 1
-        final = capped
+        final = [p for p in final if p in keep]
 
     # ---- write split_v2 = split_v1 unchanged + extra rows (paths relative to the MOD folder)
     os.makedirs(args.out, exist_ok=True)
@@ -233,7 +238,8 @@ def main():
              f"copies of MOD photos (dropped) {len(dropped_mod)}",
              f"near-duplicates among external {dup_within} (one kept per group)",
              f"groups with conflicting labels {len(conflicts)} (dropped: {sum(len(m) for m, _ in conflicts)} images)",
-             f"ADDED as train-only 'extra'    {len(final)}", "",
+             f"ADDED as train-only 'extra'    {len(final)}"
+             + (f"  (random sample of at most {args.max_per_class} per class, seed {args.seed})" if args.max_per_class else ""), "",
              "added per source and class:"]
     lines += [f"  {s:<45} {c:<7} {n:5d}" for (s, c), n in sorted(per.items())]
     lines += ["", "added per class: " + str(dict(sorted(Counter(by_path[p][0] for p in final).items())))]
@@ -246,7 +252,7 @@ def main():
         lines += ["", "conflicting labels (first 20):"]
         lines += [f"  {sorted(c)}: {', '.join(os.path.relpath(p, args.external) for p in m[:3])}" for m, c in conflicts[:20]]
     lines += ["", f"wrote {os.path.join(args.out, 'split.csv')}",
-              "train with: --split data\\mouth\\mod\\split_v2\\split.csv  (extra photos are used for training only)"]
+              f"train with: --split {os.path.join(args.out, 'split.csv')}  (extra photos are used for training only)"]
     report = "\n".join(lines)
     print("\n" + report)
     with open(os.path.join(args.out, "import_summary.txt"), "w", encoding="utf-8") as f:

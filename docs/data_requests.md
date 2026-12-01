@@ -23,7 +23,7 @@ Ready-to-send texts for the larger oral datasets (see `docs/mouth_dataset_survey
 | 2 | MeMoSA, ~30,000 photos (workbench.memosa.my) | Account + request form + data use agreement | | |
 | 3 | SMART-OM, 2,469 photos (Sci Data 2026) | Email to the corresponding author | | |
 | 4 | Cairo / BDJ 2025 (Zenodo 14571990), optional | Zenodo "Request access" form | | |
-| 5 | Rangsit lichen planus (Mendeley n97nsmnrm9) | Open download; email only if the zip has no photos | | |
+| 5 | Rangsit lichen planus (Mendeley n97nsmnrm9) | Open download; email only if the zip has no photos. Used by disease v10 (`sources_olp.csv`) | | |
 
 ---
 

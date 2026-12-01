@@ -1,0 +1,6 @@
+folder,class,format
+# Disease v10: copy this file to sources_olp.csv (same folder) after downloading the Rangsit dataset
+# (https://data.mendeley.com/datasets/n97nsmnrm9, CC BY 4.0) into data\external\rangsit_olp\.
+# Put the folder that holds the LICHEN PLANUS photos only (not the non-OLP photos: they are not one of our classes).
+# The path below is a guess: check the real folder name after unzipping.
+rangsit_olp/OLP,OLP,folder

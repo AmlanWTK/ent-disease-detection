@@ -27,6 +27,7 @@ Test = 74 photos. F1 = macro F1 (average over classes). "Boost" = cancer probabi
 | v7 | v5 | Network: DINOv2-small → DINOv2-base; boost ×1.41 | 79.7% | 0.805 | 0.800 | **better** (+2.6 CV) |
 | v8 | v7 | Input 224 → 336 px; boost ×1.29 | 78.4% | 0.795 | 0.802 | no gain (memorises more), 2.25× slower |
 | **v9** | v7 | 5 → 10 models (5 folds × 2 repeats); boost ×1.405 | 79.7% | 0.806 | **0.825** | **better** (+2.5 CV), test tie. **In use** |
+| v10 | v7 | + up to 80 Rangsit lichen planus photos (training only, capped against v6's shortcut) | | | | pending |
 
 Test numbers from v5 on are with the cancer boost (as the live demo runs). Without boost: v5 78.4% / 0.774,
 v7 81.1% / 0.818, v8 78.4% / 0.787, v9 79.7% / 0.809.

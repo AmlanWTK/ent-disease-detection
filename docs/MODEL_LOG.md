@@ -40,6 +40,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v7_dinov2_base | 2026-11-30 | disease, 6 classes | v5 recipe with DINOv2-base (86M) instead of DINOv2-small (22M) | acc 81.1%, macro F1 0.818; with boost x1.41: 79.7%, 0.805 (CV 0.800) | **better, in use** |
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
+| mouth_mod_v10_rangsit_olp | 2026-12-01 | disease, 6 classes | v7 recipe + up to 80 Rangsit lichen planus photos (training only) | not run yet | pending |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | better on WCE, tie on mouth (in use until v5) |
 | bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth; in use** (user decision, pick rule now mouth first) |
@@ -452,6 +453,28 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - Remaining errors are the same as before: OLP ↔ cancer (3 + 3 photos) and OT → cancer.
 - **Verdict:** better on cross-validation, tie on test. **v9 is now in the live demo** (the automatic pick chose it).
   It is 2× slower per frame than v7; on a CPU laptop use `--members 5`, which gives back exactly v7's speed.
+
+---
+
+## mouth_mod_v10_rangsit_olp: more lichen planus photos, carefully
+
+- **Date:** 2026-12-01 (code; waiting for the download and the remote run, about 20 min)
+- **Change from v7:** only the data. Up to **80 lichen planus photos** from the Rangsit dataset (Mendeley n97nsmnrm9,
+  747 OLP photos, CC BY 4.0) are added to the training side of every fold. Same network, recipe, folds and test photos as
+  v7, so v10 vs v7 isolates the effect of the extra photos.
+- **Why:** lichen planus is confused with cancer (3 photos each way), and MOD has only ~80 OLP photos. The Rangsit photos
+  are clinician-collected clinical photos of exactly this class.
+- **How v6's failure is avoided:** v6 added 471 thrush crops from one source to ~54 MOD thrush photos and the model learned
+  "this collection = thrush" (thrush recall fell to 22%). v10 caps the extra photos at about MOD's own OLP count (80, a
+  random sample, `--max-per-class`), so they cannot dominate the class. Copies of any MOD photo are removed first.
+  Rangsit's non-OLP photos are not used: they are not one of our classes.
+- **Checked on a Mac (2026-12-01, fake data):** copies of MOD photos (including test photos) are dropped, the cap takes a
+  random 80, non-OLP photos are ignored, the extra photos go to training only, and CV still covers the same MOD photos.
+- **Open point:** the Mendeley page may contain only code and extracted features, not the photos. If so, the step stays
+  skipped until the authors send the photos (email 5 in `docs/data_requests.md`).
+- **What to compare:** CV macro F1 vs v7 (0.800), test OLP and cancer recall vs v7 (79% / 80% with boost), and whether
+  cancer photos start being called OLP. If it helps, the next step is the same data as a 10-model ensemble (v9 recipe).
+- **Result:** not run yet.
 
 ---
 
