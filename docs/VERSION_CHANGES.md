@@ -44,7 +44,9 @@ gingivostomatitis 67%, thrush 67%.
 MOD split by group, augmented MOD split at random as published), with 7 and 6 classes, plus a leak audit of the shipped
 folders. Results (`results/paper/leak/leak_table.md`): augmented MOD split at random **99.9%** vs split by group
 **69.6%** (same images, +30.3 points); shipped folders 83.3% / 85.2% vs our split 74.3% (7 / 6 classes); 14 of 54
-shipped test photos (26%) have a copy in training. Details in MODEL_LOG.
+shipped test photos (26%) have a copy in training. 95% intervals resample photos, not images: group split 60–79%,
+random split 99.6–100%. Statistics (`results/paper/stats/`): on the 74 test photos no two of our models differ
+significantly (0 of 37 after Holm), so versions are chosen on CV. Details in MODEL_LOG.
 
 ## Bleeding detector (YOLO11n)
 
