@@ -142,9 +142,9 @@ the split and code.
 | Table 5 | Abstention thresholds chosen on out-of-fold predictions | `stats.md` §3 |
 | Suppl. | All 37 McNemar comparisons; per-class recall; audit list of leaked files | `stats.md` §2, `audit.txt` |
 | Figure 1 | Leaked test/training pairs side by side | `results/paper/leak/audit_examples.png` |
-| Figure 2 | Bar chart: four splits, accuracy with intervals (to make) | `leak.json` |
+| Figure 2 | (a) four splits, accuracy with photo-level intervals; (b) shipped test: leaked vs rest | `results/paper/figures/fig2_splits.png/.pdf` (`scripts/paper_figures.py`) |
 | Figure 3 | Coverage vs accuracy curve | `results/paper/stats/coverage.png` |
-| Figure 4 | Pipeline: hashing → groups → split (to draw) | - |
+| Figure 4 | Pipeline: hashing → groups → split → evaluation, with the audit and the published protocol | `results/paper/figures/fig4_pipeline.png/.pdf` |
 
 ## Where to submit (in order)
 
@@ -157,7 +157,7 @@ the split and code.
 ## Still to do before writing the full draft
 
 1. Full texts of Rashid 2024, OralTransNet, Meta-SAM, SV-OnionNet (MIST library): confirm each split for Table 1.
-2. Figure 2 (bar chart) and Figure 4 (pipeline diagram).
+2. ~~Figures 2 and 4~~ done (`python scripts/paper_figures.py`, `--classes 6` for the 6-class version).
 3. A short hash-threshold check: number of copy pairs at distance 4 / 6 / 8, with example pairs (supplement).
 4. Decide whether to run a second seed of the four-split experiment (shows the 30-point gap is not a seed effect;
    ~2 h on the remote PC).
