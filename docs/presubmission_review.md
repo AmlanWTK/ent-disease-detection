@@ -203,7 +203,7 @@ requests would allow external testing; until then, state it as the main limitati
 
 | # | What | Type | Needs permission? | Cost |
 |---|---|---|---|---|
-| 1 | Released augmented MOD: audit + its shipped split vs group split (A1, D1) | E | No (Kaggle) | download + ~2 h GPU |
+| 1 | Released augmented MOD: audit + its shipped split vs group split (A1, D1). **Code done 2026-12-08** (`released_mod.py`); waiting for the run | E | No (GitHub zip, 48 MB) | download + ~1 h GPU |
 | 2 | 3 seeds × InceptionResNetV2 / ResNet-50 / ViT-B / DINOv2 × {random, group} (C1, D5, B3) | E | No | ~1 night |
 | 3 | Copy-detector validation: labelled pairs, planted copies, threshold sweep; embedding audit (B1, B2) | E | No | 1 day (mostly looking at pairs) |
 | 4 | Standard-baseline benchmark with repeated group CV over 501 photos (C2, C3) | E | No | ~1 night |

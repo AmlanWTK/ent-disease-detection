@@ -520,6 +520,31 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - These are single models; our 10-model ensemble (v9) reaches 79.7% on the same 74 photos.
 - **Verdict:** the core result of the paper. Next: `[stats]` (intervals, McNemar), then the paper outline.
 
+## paper_leak_released (4 models): the dataset authors' own augmented release
+
+- **Date:** 2026-12-08 (code; waiting for the download + remote run). Scripts: `scripts/released_mod.py`, called by
+  `scripts/leak_experiment.py --released data/mouth/mod_released` in the `[paper]` step.
+- **Why:** pre-submission review item A1. `aug_random` / `aug_group` use augmented copies we made ourselves; the
+  published papers used the authors' release (~5,143 images, Training / Validation / Testing, 60/20/20). Without it,
+  a reviewer can say we showed that augmenting before splitting leaks in general, not that the published MOD numbers
+  are inflated.
+- **What:** every released image is traced to its original photo: identical file or flip/rotation-invariant dHash
+  (distance ≤ 6); otherwise the nearest original by DINOv2-small cosine similarity (max over 8 flips / rotations),
+  accepted above tau = the 99.5th percentile of the similarity between different original photos. Then:
+  - an audit: released test images whose original photo also has a copy in released Training / Validation;
+  - `rel_shipped`: train / test on the release's own folders (as published);
+  - `rel_v1`: the same files, each sent to the split of its original photo in split v1 (test = the same 74 photos
+    as our honest split);
+  - both with 7 and 6 classes, DINOv2-base, same recipe as paper_leak.
+- **Data:** `Teeth_Dataset-20250624T164231Z-1-001.zip` (48 MB) from github.com/ITDSIU20094/Classification-of-MOD (a
+  public reproduction of the MOD paper that ships the release), extracted to `data/mouth/mod_released/`.
+- **Tested** on a fake release (flips plus random-angle rotations): hash matching, audit, both splits, training,
+  photo-level intervals and the figure all work. With the meaningless test embedder, random-angle rotations stay
+  unmatched; the real run uses DINOv2, and the audit warns if more than 5% stay unmatched.
+- **Results:** not run yet.
+
+---
+
 ## paper_stats: statistics for the paper (no new models)
 
 - **Date:** 2026-12-07 (code; batch step `[stats]`). Scripts: `src/mouth/predict_test.py`, `scripts/paper_stats.py`.

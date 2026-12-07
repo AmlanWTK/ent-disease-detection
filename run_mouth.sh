@@ -178,6 +178,7 @@ echo; echo "[paper] Leak experiment: audit + the same model on 4 splits x 7/6 cl
 if [ "${PAPER:-1}" = 1 ]; then
   # shellcheck disable=SC2086
   "$PY" scripts/leak_experiment.py --data "$DATA" --split "$SPLIT/split.csv" --epochs "$EPOCHS" ${LEAK_ARGS:-}
+  "$PY" scripts/paper_figures.py
 else echo "  skipped: PAPER=0"; fi
 
 echo; echo "[stats] Paper statistics: per-image predictions of every disease model (once), then intervals, McNemar, abstention..."
