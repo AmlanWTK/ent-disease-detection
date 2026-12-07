@@ -38,6 +38,12 @@ v7 81.1% / 0.818, v8 78.4% / 0.787, v9 79.7% / 0.809.
 v9 test recall per class (with boost): cold sores 100%, canker sores 83%, cancer 80%, lichen planus 79%,
 gingivostomatitis 67%, thrush 67%.
 
+### Paper experiment (not versions of the live model)
+
+`paper_leak`: the same DINOv2-base model trained on four splits of MOD (our group split, the shipped folders, augmented
+MOD split by group, augmented MOD split at random as published), with 7 and 6 classes, plus a leak audit of the shipped
+folders. Pending; results in `results/paper/leak/leak_table.md`, details in MODEL_LOG.
+
 ## Bleeding detector (YOLO11n)
 
 "Caught" = bleeding frames that raise the alarm. "Clean OK" = clean frames without alarm.

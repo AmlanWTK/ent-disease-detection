@@ -174,6 +174,12 @@ elif todo "$BLEED_MODEL5/best.pt"; then
     --note "v4 at 640 px, mouth bleeding photos x5, alarm tuned on mouth val photos"
 fi
 
+echo; echo "[paper] Leak experiment: audit + the same model on 4 splits x 7/6 classes (finished runs are skipped)..."
+if [ "${PAPER:-1}" = 1 ]; then
+  # shellcheck disable=SC2086
+  "$PY" scripts/leak_experiment.py --data "$DATA" --split "$SPLIT/split.csv" --epochs "$EPOCHS" ${LEAK_ARGS:-}
+else echo "  skipped: PAPER=0"; fi
+
 echo; echo "[21/22] Collecting results into docs/model_results.md and picking the best models..."
 "$PY" scripts/model_results.py --pick
 "$PY" scripts/archive_results.py
@@ -197,6 +203,7 @@ echo "  cancer boost   : cancer_boost_report.txt in each disease model folder"
 echo "  bleeding v2    : $BLEED_MODEL2/test_report.txt"
 echo "  bleeding v4     : $BLEED_MODEL4/test_report.txt"
 echo "  bleeding v5     : $BLEED_MODEL5/test_report.txt"
+echo "  paper leak test: results/paper/leak/leak_table.md  (audit: results/paper/leak/audit.txt)"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 
 [ "${SKIP_LIVE:-0}" = 1 ] && exit 0

@@ -47,6 +47,8 @@ set BLEED_EPOCHS=40
 set BLEED2_EPOCHS=60
 set CAMERA=0
 set FORCE=0
+REM PAPER=1 runs the leak experiment for the paper (scripts\leak_experiment.py, models in models\paper_leak)
+set PAPER=1
 
 cd /d "%~dp0"
 
@@ -182,6 +184,12 @@ python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%B
 :done_b5
 
 echo.
+echo [paper] Leak experiment: audit of the shipped MOD folders + the same model on 4 splits x 7/6 classes (GPU, ~2 h the first time; finished runs are skipped)...
+if not "%PAPER%"=="1" (echo   skipped: PAPER=0& goto :done_paper)
+python scripts\leak_experiment.py --data "%DATA%" --split "%SPLIT%\split.csv" --epochs %EPOCHS% || goto :fail
+:done_paper
+
+echo.
 echo [21/22] Collecting results into docs\model_results.md and picking the best models...
 python scripts\model_results.py --pick || goto :fail
 python scripts\archive_results.py || goto :fail
@@ -209,6 +217,8 @@ echo    bleeding v5     : %BLEED_MODEL5%\test_report.txt
 echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
 echo.
 echo    Results of every model are copied to results\ (INDEX.md = all versions). To save them on GitHub, run:
+echo    paper leak test : results\paper\leak\leak_table.md   (audit: results\paper\leak\audit.txt)
+echo.
 echo      git add results docs\model_results.md
 echo      git commit -m "Results archive"
 echo      git push

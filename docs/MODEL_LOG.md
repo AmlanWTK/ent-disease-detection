@@ -41,6 +41,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | mouth_mod_v10_rangsit_olp | 2026-12-01 | disease, 6 classes | v7 recipe + up to 80 Rangsit lichen planus photos (training only) | not run: download has no photos | waiting for the authors |
+| paper_leak (8 models) | 2026-12-07 | disease, 7 and 6 classes | paper experiment: same DINOv2-base model on 4 splits (honest, shipped, augmented group, augmented random) | not run yet | not for the live demo |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | better on WCE, tie on mouth (in use until v5) |
 | bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth; in use** (user decision, pick rule now mouth first) |
@@ -476,6 +477,29 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **What to compare:** CV macro F1 vs v7 (0.800), test OLP and cancer recall vs v7 (79% / 80% with boost), and whether
   cancer photos start being called OLP. If it helps, the next step is the same data as a 10-model ensemble (v9 recipe).
 - **Result:** not run yet (no photos).
+
+---
+
+## paper_leak (8 models): how much of the published 97–99% on MOD is leakage?
+
+- **Date:** 2026-12-07 (code; waiting for the remote run, ~2 h). Script: `scripts/leak_experiment.py`, batch step `[paper]`.
+- **Not for the live demo:** the models live in `models/paper_leak/<split>_<n>cls/`, which `model_results.py --pick` does not
+  scan, so a leaky 98% model can never become the live model.
+- **Step 1, audit:** counts the shipped Testing images that have a copy (identical file, or a flipped / rotated / near-identical
+  version) in Training/Validation. Earlier inspection (`reports/mouth_mod/report.txt`) already found 25 cross-split pairs.
+- **Step 2, same model on four splits:** DINOv2-base, one model, the v7 single-model recipe (lr 3e-4, body ×0.1, 30 epochs,
+  early stop), identical for every row:
+  1. `honest`: our group split v1 (74 test photos);
+  2. `shipped`: the Kaggle Training/Validation/Testing folders as they are (54 test photos);
+  3. `aug_group`: "augmented MOD", every photo + 9 flipped/rotated/sheared/zoomed copies (~5,000 images, like the
+     5,143 the papers used), split by group so a photo and its copies stay together;
+  4. `aug_random`: the same augmented images split at random, as the published papers did.
+  Our MOD copy has only the 516 originals, so the augmented set is rebuilt the same way the MOD authors describe.
+  `aug_random` vs `aug_group` differ **only** in the split, so their gap is the inflation caused by the split.
+- **Step 3, 7 and 6 classes:** every split is trained with the 7 original classes (as all papers report) and with MC + OC merged.
+- **Extra analysis:** each run's test accuracy is split into test images with a copy in training vs the rest
+  (`test_predictions.csv`, now written by `train_classifier.py` for every model).
+- **Results:** `results/paper/leak/leak_table.md` (+ `audit.txt`, `audit_examples.png`, each run's report). Not run yet.
 
 ---
 

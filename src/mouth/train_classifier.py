@@ -39,6 +39,7 @@ Outputs in --out:
                        and an ablation table (one model vs ensemble, with / without TTA)
     confusion_test.png confusion matrix on the TEST split
     metrics.json       summary numbers (read by scripts/model_results.py)
+    test_predictions.csv  every test image: true class, predicted class, probabilities
 """
 
 import argparse
@@ -527,8 +528,14 @@ def main():
             cm_v = confusion(y, p.argmax(1), n_cls)
             rows_ab.append((name, float(np.trace(cm_v) / cm_v.sum()), macro_f1(cm_v)[0]))
             if len(ms) == len(members) and tta == args.tta:
-                final = (y, p.argmax(1), cm_v)
-        y, pred, cm = final
+                final = (y, p.argmax(1), cm_v, p)
+        y, pred, cm, p_final = final
+        # per-image predictions (paired tests between models, leak analysis in scripts/leak_experiment.py)
+        with open(os.path.join(args.out, "test_predictions.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["path", "true", "pred"] + [f"p_{c}" for c in classes])
+            for r, t, pr, pp in zip(by["test"], y, pred, p_final):
+                w.writerow([r["path"], classes[t], classes[pr]] + [round(float(v), 5) for v in pp])
         f1m, prec, rec, f1 = macro_f1(cm)
         acc = np.trace(cm) / max(cm.sum(), 1)
         ci_acc, ci_f1 = bootstrap_ci(y, pred, n_cls)
