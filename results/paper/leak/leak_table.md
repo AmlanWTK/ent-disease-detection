@@ -2,6 +2,7 @@
 
 Model: dinov2_base, one network, same recipe for every row (30 epochs max, early stop on val macro F1).
 Augmented MOD = every photo + 9 flipped / rotated / sheared / zoomed copies.
+95% intervals: bootstrap over test PHOTOS (an original photo and its augmented / near-identical copies are drawn together), so the 740-752 augmented test images count as the ~74-501 photos they come from.
 "Copy in training" = the test image, or a flipped/rotated/near-identical version of it, is in the training set.
 
 ## Audit of the shipped folders
@@ -10,16 +11,16 @@ Augmented MOD = every photo + 9 flipped / rotated / sheared / zoomed copies.
 
 ## Results
 
-| Split | Classes | Train / val / test | Test accuracy (95% CI) | Test macro F1 (95% CI) | Test images with a copy in training | Accuracy on those | Accuracy on the rest |
-|---|---|---|---|---|---|---|---|
-| Group split v1 (ours, leakage-free) | 7 | 351 / 76 / 74 | 74.3% (64-84) | 0.745 (0.63-0.83) | 0 of 74 | - | 74.3% |
-| Kaggle folders as shipped | 7 | 407 / 55 / 54 | 83.3% (74-93) | 0.832 (0.71-0.92) | 14 of 54 | 100.0% | 77.5% |
-| Augmented MOD, group split | 7 | 3510 / 760 / 740 | 69.6% (66-73) | 0.689 (0.65-0.72) | 0 of 740 | - | 69.6% |
-| Augmented MOD, random split (as published) | 7 | 3507 / 751 / 752 | 99.9% (100-100) | 0.999 (0.99-1.00) | 752 of 752 | 99.9% | - |
-| Group split v1 (ours, leakage-free) | 6 | 351 / 76 / 74 | 74.3% (64-84) | 0.732 (0.61-0.82) | 0 of 74 | - | 74.3% |
-| Kaggle folders as shipped | 6 | 407 / 55 / 54 | 85.2% (76-94) | 0.856 (0.75-0.94) | 14 of 54 | 100.0% | 80.0% |
-| Augmented MOD, group split | 6 | 3510 / 760 / 740 | 69.6% (66-73) | 0.695 (0.66-0.73) | 0 of 740 | - | 69.6% |
-| Augmented MOD, random split (as published) | 6 | 3507 / 751 / 752 | 99.9% (100-100) | 0.999 (1.00-1.00) | 752 of 752 | 99.9% | - |
+| Split | Classes | Train / val / test | Test photos | Test accuracy (95% CI) | Test macro F1 (95% CI) | Test images with a copy in training | Accuracy on those | Accuracy on the rest |
+|---|---|---|---|---|---|---|---|---|
+| Group split v1 (ours, leakage-free) | 7 | 351 / 76 / 74 | 74 | 74.3% (64-84) | 0.745 (0.63-0.83) | 0 of 74 | - | 74.3% |
+| Kaggle folders as shipped | 7 | 407 / 55 / 54 | 54 | 83.3% (74-93) | 0.832 (0.71-0.92) | 14 of 54 | 100.0% | 77.5% |
+| Augmented MOD, group split | 7 | 3510 / 760 / 740 | 74 | 69.6% (60-79) | 0.689 (0.58-0.77) | 0 of 740 | - | 69.6% |
+| Augmented MOD, random split (as published) | 7 | 3507 / 751 / 752 | 393 | 99.9% (99.6-100.0) | 0.999 (0.99-1.00) | 752 of 752 | 99.9% | - |
+| Group split v1 (ours, leakage-free) | 6 | 351 / 76 / 74 | 74 | 74.3% (64-84) | 0.732 (0.61-0.82) | 0 of 74 | - | 74.3% |
+| Kaggle folders as shipped | 6 | 407 / 55 / 54 | 54 | 85.2% (76-94) | 0.856 (0.75-0.94) | 14 of 54 | 100.0% | 80.0% |
+| Augmented MOD, group split | 6 | 3510 / 760 / 740 | 74 | 69.6% (60-79) | 0.695 (0.59-0.78) | 0 of 740 | - | 69.6% |
+| Augmented MOD, random split (as published) | 6 | 3507 / 751 / 752 | 393 | 99.9% (99.6-100.0) | 0.999 (1.00-1.00) | 752 of 752 | 99.9% | - |
 
 ## Inflation caused by the split
 
