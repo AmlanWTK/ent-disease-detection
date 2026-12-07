@@ -17,6 +17,11 @@ Three parts, all on the MOD photos already in data/mouth/mod (no new data needed
      aug_group vs aug_random use identical images and settings: the only difference is the split, so the
      gap between them is the inflation caused by the split alone.
 
+     With --released DIR (default data/mouth/mod_released, skipped if missing), two more runs on the dataset
+     authors' own augmented release (scripts/released_mod.py traces every released image to its original photo):
+       rel_shipped the release's Training / Validation / Testing folders, as the published papers used them
+       rel_v1      the same released files, each sent to the split of its original photo in our split v1
+
   3. 7 AND 6 CLASSES. Published MOD papers report 7 classes; our models merge MC + OC into "cancer".
      Every split is run with both.
 
@@ -54,12 +59,14 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import make_group_split as mgs  # noqa: E402
 
-PROTOCOLS = ["honest", "shipped", "aug_group", "aug_random"]
+PROTOCOLS = ["honest", "shipped", "aug_group", "aug_random", "rel_shipped", "rel_v1"]
 PROTOCOL_TEXT = {
     "honest": "Group split v1 (ours, leakage-free)",
     "shipped": "Kaggle folders as shipped",
     "aug_group": "Augmented MOD, group split",
     "aug_random": "Augmented MOD, random split (as published)",
+    "rel_shipped": "Released augmented MOD, its own folders (as published)",
+    "rel_v1": "Released augmented MOD, regrouped by our split v1",
 }
 THRESHOLD, CROP = 6, 0.8   # the same near-duplicate settings as split v1 (run_mouth.bat step 3)
 
@@ -298,7 +305,7 @@ def leak_breakdown(root, split_csv, model_dir, group):
         return None
     with open(split_csv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    gk = lambda r: group.get(r["source"].replace("\\", os.sep).replace("/", os.sep), r["source"])  # noqa: E731
+    gk = lambda r: group.get(r["source"].replace("\\", os.sep).replace("/", os.sep), r.get("group") or r["source"])  # noqa: E731
     train_groups = {gk(r) for r in rows if r["split"] == "train"}
     leaked = {key(root, r["path"]): gk(r) in train_groups for r in rows if r["split"] == "test"}
     hit = {True: [0, 0], False: [0, 0]}
@@ -324,7 +331,7 @@ def photo_group_ci(root, split_csv, model_dir, group, boot=2000, seed=0):
         return {}
     with open(split_csv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    gk = lambda r: group.get(r["source"].replace("\\", os.sep).replace("/", os.sep), r["source"])  # noqa: E731
+    gk = lambda r: group.get(r["source"].replace("\\", os.sep).replace("/", os.sep), r.get("group") or r["source"])  # noqa: E731
     gof = {key(root, r["path"]): str(gk(r)) for r in rows if r["split"] == "test"}
     with open(pred_csv, newline="", encoding="utf-8") as f:
         preds = list(csv.DictReader(f))
@@ -390,6 +397,10 @@ def main():
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--train-args", default="", help="Extra options for train_classifier.py")
     ap.add_argument("--audit-extra", action="append", default=[], help="Also audit this MOD copy (can repeat)")
+    ap.add_argument("--released", default=os.path.join("data", "mouth", "mod_released"),
+                    help="Folder with the augmented MOD release (Training / Validation / Testing). Skipped if missing")
+    ap.add_argument("--embed", default="dinov2_small", choices=["dinov2_small", "random_cnn", "none"],
+                    help="Image embedding used to trace released images to their original photo (random_cnn: tests only)")
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
@@ -414,6 +425,18 @@ def main():
                       os.path.join(args.results, f"audit_examples_{os.path.basename(os.path.normpath(extra))}.png"))
         texts.append(t)
         audits[extra] = s
+    rel_csvs = {}
+    if args.released and os.path.isdir(args.released):
+        import released_mod
+        print(f"\n[1b] Tracing the augmented MOD release in {args.released} back to the original photos...")
+        matches, info = released_mod.match(root, args.split, os.path.abspath(args.released), embed=args.embed)
+        t, s = released_mod.audit_text(matches, info, args.released)
+        texts.append(t)
+        audits["released"] = s
+        rel_csvs = released_mod.write_split_csvs(matches, args.work, args.seed)
+        shutil.copy2(os.path.join(args.work, "released_match.csv"), os.path.join(args.results, "released_match.csv"))
+    else:
+        print(f"\n[1b] No augmented MOD release in {args.released}: skipping the rel_* runs (see README)")
     with open(os.path.join(args.results, "audit.txt"), "w", encoding="utf-8") as f:
         f.write("\n\n".join(texts) + "\n")
     print("\n\n".join(texts))
@@ -426,6 +449,7 @@ def main():
     print("\n[2] Writing the four splits...")
     _, group, _ = copy_groups(root)
     csvs = prepare_splits(root, args.split, args.work, args.copies, args.seed, group)
+    csvs.update(rel_csvs)
 
     # ---- 3. runs
     protocols = [p.strip() for p in args.protocols.split(",") if p.strip()]
@@ -436,6 +460,8 @@ def main():
     runs = []
     for nc in n_classes:
         for p in protocols:
+            if p not in csvs:          # rel_* without the release
+                continue
             name = f"{p}_{nc}cls"
             out = os.path.join(args.models, name)
             runs.append((p, nc, name, out))
@@ -489,7 +515,14 @@ def main():
                  f"in Training/Validation ({a['test_leaked_identical']} identical files, {a['test_leaked_near']} "
                  f"flipped/rotated/near copies). Details: `audit.txt`.")
     for extra, s in audits.items():
-        if extra != "shipped" and s.get("test"):
+        if extra == "released" and s.get("test"):
+            mm = s["match_methods"]
+            L.append(f"\nAugmented MOD release ({s['images']} images): {s['test_leaked']} of {s['test']} test images "
+                     f"({100 * s['test_leaked'] / s['test']:.0f}%) come from an original photo that also has a copy in "
+                     f"Training/Validation; the {s['test']} test images come from {s['test_photos']} photos. Traced to "
+                     f"their original: {mm.get('same file', 0) + mm.get('hash', 0)} by hash, {mm.get('embedding', 0)} "
+                     f"by image similarity, {mm.get('unmatched', 0)} unmatched.")
+        elif extra != "shipped" and s.get("test"):
             L.append(f"`{extra}`: {s['test_leaked']} of {s['test']} test images ({100 * s['test_leaked'] / s['test']:.0f}%) leaked.")
     L += ["", "## Results", "",
           "| Split | Classes | Train / val / test | Test photos | Test accuracy (95% CI) | Test macro F1 (95% CI) | "
@@ -506,7 +539,8 @@ def main():
     L += ["", "## Inflation caused by the split", ""]
     get = {(r["protocol"], r["classes"]): r for r in results}
     for nc in n_classes:
-        for leaky, clean, what in (("aug_random", "aug_group", "same augmented images, random vs group split"),
+        for leaky, clean, what in (("rel_shipped", "rel_v1", "released augmented MOD, its folders vs regrouped by photo"),
+                                   ("aug_random", "aug_group", "same augmented images, random vs group split"),
                                    ("shipped", "honest", "shipped folders vs our group split")):
             if (leaky, nc) in get and (clean, nc) in get:
                 lk, cl = get[(leaky, nc)], get[(clean, nc)]

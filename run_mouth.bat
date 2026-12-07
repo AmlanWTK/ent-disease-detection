@@ -184,9 +184,10 @@ python src\bleeding\train_detector.py --data "%BLEED_DATA3%\data.yaml" --out "%B
 :done_b5
 
 echo.
-echo [paper] Leak experiment: audit of the shipped MOD folders + the same model on 4 splits x 7/6 classes (GPU, ~2 h the first time; finished runs are skipped)...
+echo [paper] Leak experiment: audit of the shipped MOD folders + the same model on 4 splits (+2 on the augmented release in data\mouth\mod_released, if present) x 7/6 classes (GPU, ~2 h the first time; finished runs are skipped)...
 if not "%PAPER%"=="1" (echo   skipped: PAPER=0& goto :done_paper)
 python scripts\leak_experiment.py --data "%DATA%" --split "%SPLIT%\split.csv" --epochs %EPOCHS% || goto :fail
+python scripts\paper_figures.py || goto :fail
 :done_paper
 
 echo.

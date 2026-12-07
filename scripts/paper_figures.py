@@ -27,8 +27,10 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color":
 LABEL = {"aug_random": "Augmented MOD,\nrandom split (as published)",
          "shipped": "Kaggle folders\nas shipped",
          "honest": "Our group split\n(leakage-free)",
-         "aug_group": "Augmented MOD,\ngroup split"}
-ORDER = ["aug_random", "shipped", "honest", "aug_group"]
+         "aug_group": "Augmented MOD,\ngroup split",
+         "rel_shipped": "Released augmented MOD,\nits own folders (as published)",
+         "rel_v1": "Released augmented MOD,\nregrouped by photo"}
+ORDER = ["rel_shipped", "aug_random", "shipped", "honest", "aug_group", "rel_v1"]
 
 
 def wilson(k, n, z=1.96):
@@ -60,22 +62,23 @@ def hbar(ax, y, val, lo, hi, color, text):
 def fig_splits(leak, nc, out):
     runs = {r["protocol"]: r for r in leak["runs"] if r["classes"] == nc}
     a = leak["audit"]["shipped"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.6), gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.85})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.6 if len(runs) <= 4 else 5.6), gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.85})
 
     # (a) four splits
-    ys = list(range(len(ORDER)))[::-1]
-    for y, p in zip(ys, ORDER):
+    order = [p for p in ORDER if p in runs]
+    ys = list(range(len(order)))[::-1]
+    for y, p in zip(ys, order):
         r = runs[p]
         lo, hi = r["test_accuracy_ci95"]
         leaky = (r.get("test_with_copy_in_train") or 0) > 0
         hbar(ax1, y, r["test_accuracy"], lo, hi, LEAKY if leaky else CLEAN, f"{100 * r['test_accuracy']:.1f}%")
         ax1.text(-0.02, y - 0.38, f"{r['n_test']} images / {r['test_photo_groups']} photos", ha="right", va="center",
                  fontsize=7, color=INK2, transform=ax1.get_yaxis_transform())
-    ax1.set_yticks(ys, [LABEL[p] for p in ORDER])
+    ax1.set_yticks(ys, [LABEL[p] for p in order])
     ax1.set_xlim(0, 1.12)
     ax1.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
     ax1.set_xlabel("Test accuracy (95% CI, resampling photos)")
-    ax1.set_title(f"(a) Same model, four splits of MOD ({nc} classes)", loc="left", fontsize=10, color=INK)
+    ax1.set_title(f"(a) Same model, {len(order)} splits of MOD ({nc} classes)", loc="left", fontsize=10, color=INK)
     style(ax1)
 
     # (b) shipped test folder: leaked vs rest, with the honest split for reference
@@ -99,7 +102,7 @@ def fig_splits(leak, nc, out):
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=LEAKY, label="Copies of the test photos are in training"),
                         Patch(color=CLEAN, label="No copies in training")],
-               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.02), fontsize=8.5)
+               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.005), fontsize=8.5)
     fig.subplots_adjust(left=0.19, right=0.95, top=0.88, bottom=0.25)
     for ext in ("png", "pdf"):
         fig.savefig(f"{out}.{ext}", dpi=300)

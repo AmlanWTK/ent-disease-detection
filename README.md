@@ -107,6 +107,15 @@ Keys: `s` save frame, `r` record video (to `captures\`), `space` freeze, `q` qui
   Note: ultralytics/YOLO is AGPL-3.0.
 - **Live demo with both**: `python src\mouth\live_demo.py --model models\mouth_mod_v2_cancer_merged\best.pt --bleed-model models\bleeding_v1\best.pt`
 
+### Paper: the augmented MOD release (optional, for the leak experiment)
+
+The published MOD papers used the dataset authors' augmented release (~5,143 images in Training / Validation /
+Testing). To include it in the `[paper]` step, download `Teeth_Dataset-20250624T164231Z-1-001.zip` (48 MB) from
+[github.com/ITDSIU20094/Classification-of-MOD](https://github.com/ITDSIU20094/Classification-of-MOD) and extract it
+to `data\mouth\mod_released\` (an extra `Teeth_Dataset\` folder inside is fine). Research use only: never upload
+these images anywhere. `scripts/leak_experiment.py` then traces every released image to its original photo (hash,
+then DINOv2 image similarity), audits the release and trains two more runs: its own folders vs regrouped by photo.
+
 ### Improved models and the model log
 
 `run_mouth.bat` also trains improved versions in new folders, so older models are never overwritten:
