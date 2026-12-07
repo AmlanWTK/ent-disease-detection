@@ -540,9 +540,10 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     100% accuracy (31/31); 0.52 → 68% answered at 92.0%. The skipped photos are at 54–65%. Every DINOv2 model reaches
     100% on the photos it answers at the 95% target. Useful for the live demo: show "not sure" below the threshold.
   - Calibration: ECE 0.06–0.17 (v9 0.171, the highest); Brier best for v8/v9 (0.30).
-  - **Caveat for the paper:** the intervals of the augmented runs bootstrap over images, but each photo appears there
-    as 10 copies, so those intervals are too narrow; they should be resampled by photo group. The conclusion (+30
-    points) does not change.
+  - **Fixed after this run:** the intervals of the augmented runs bootstrapped over images, but each photo appears
+    there as 10 copies, so they were too narrow. Both scripts now resample whole photo groups (an original photo with
+    its augmented / near-identical copies; `test_groups.csv` per leak run). Re-run `[paper]` + `[stats]` (no
+    retraining) to get the corrected intervals; the +30-point conclusion does not change.
 
 ---
 

@@ -314,12 +314,60 @@ def leak_breakdown(root, split_csv, model_dir, group):
             "test_without_copy": hit[False][1], "acc_without_copy": acc(hit[False])}
 
 
+def photo_group_ci(root, split_csv, model_dir, group, boot=2000, seed=0):
+    """95% intervals of test accuracy / macro F1, resampling whole PHOTOS: each test image is assigned the
+    near-duplicate group of its original photo, and the bootstrap draws groups with replacement. In augmented MOD
+    one photo appears as up to 10 test images, and an image bootstrap would treat them as independent (too narrow).
+    Also writes <model_dir>/test_groups.csv (path, group) for scripts/paper_stats.py."""
+    pred_csv = os.path.join(model_dir, "test_predictions.csv")
+    if not os.path.exists(pred_csv):
+        return {}
+    with open(split_csv, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    gk = lambda r: group.get(r["source"].replace("\\", os.sep).replace("/", os.sep), r["source"])  # noqa: E731
+    gof = {key(root, r["path"]): str(gk(r)) for r in rows if r["split"] == "test"}
+    with open(pred_csv, newline="", encoding="utf-8") as f:
+        preds = list(csv.DictReader(f))
+    classes = sorted({r["true"] for r in preds} | {r["pred"] for r in preds})
+    c2i = {c: i for i, c in enumerate(classes)}
+    y = np.array([c2i[r["true"]] for r in preds])
+    pr = np.array([c2i[r["pred"]] for r in preds])
+    gnames = [gof.get(key(root, r["path"]), r["path"]) for r in preds]
+    with open(os.path.join(model_dir, "test_groups.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["path", "group"])
+        w.writerows(zip([r["path"] for r in preds], gnames))
+    ids = {}
+    g = np.array([ids.setdefault(n, len(ids)) for n in gnames])
+    members = [np.flatnonzero(g == i) for i in range(len(ids))]
+    n = len(classes)
+
+    def f1(yy, pp):
+        cm = np.bincount(yy * n + pp, minlength=n * n).reshape(n, n)
+        tp = np.diag(cm).astype(float)
+        prec, rec = tp / np.maximum(cm.sum(0), 1), tp / np.maximum(cm.sum(1), 1)
+        return float((2 * prec * rec / np.maximum(prec + rec, 1e-9)).mean())
+
+    rng = np.random.default_rng(seed)
+    accs, f1s = [], []
+    for _ in range(boot):
+        i = np.concatenate([members[j] for j in rng.integers(0, len(members), len(members))])
+        accs.append(float(np.mean(y[i] == pr[i])))
+        f1s.append(f1(y[i], pr[i]))
+    q = lambda a: [round(float(np.percentile(a, 2.5)), 4), round(float(np.percentile(a, 97.5)), 4)]  # noqa: E731
+    return {"test_photo_groups": len(ids), "test_accuracy_ci95": q(accs), "test_macro_f1_ci95": q(f1s),
+            "ci_method": "bootstrap over photo groups"}
+
+
 def pct(x):
     return "-" if x is None else f"{100 * x:.1f}%"
 
 
 def ci(c):
-    return "" if not c else f" ({100 * c[0]:.0f}-{100 * c[1]:.0f})"
+    if not c:
+        return ""
+    d = 1 if c[1] > 0.995 else 0          # 99.6-100.0 instead of "100-100"
+    return f" ({100 * c[0]:.{d}f}-{100 * c[1]:.{d}f})"
 
 
 def f1_cell(f1, c):
@@ -414,14 +462,16 @@ def main():
         with open(mp) as f:
             m = json.load(f)
         lb = leak_breakdown(root, csvs[p], out, group) or {}
+        lb.update(photo_group_ci(root, csvs[p], out, group))   # replaces the image-bootstrap intervals
         res = {"protocol": p, "classes": nc, "name": name, "n_train": m["n_train"], "n_val": m["n_val"],
                "n_test": m["n_test"], "test_accuracy": m.get("test_accuracy"), "test_macro_f1": m.get("test_macro_f1"),
                "test_accuracy_ci95": m.get("test_accuracy_ci95"), "test_macro_f1_ci95": m.get("test_macro_f1_ci95"),
-               "best_epoch": m.get("best_epoch"), "train_minutes": m.get("train_minutes"), **lb}
+               "best_epoch": m.get("best_epoch"), "train_minutes": m.get("train_minutes"),
+               "test_photo_groups": m["n_test"], **lb}
         results.append(res)
         dst = os.path.join(args.results, "runs", name)
         os.makedirs(dst, exist_ok=True)
-        for fn in ("metrics.json", "test_report.txt", "test_predictions.csv", "history.csv"):
+        for fn in ("metrics.json", "test_report.txt", "test_predictions.csv", "test_groups.csv", "history.csv"):
             if os.path.exists(os.path.join(out, fn)):
                 shutil.copy2(os.path.join(out, fn), os.path.join(dst, fn))
 
@@ -429,6 +479,8 @@ def main():
     L = ["# Leak experiment: same model, four ways of splitting MOD", "",
          f"Model: {arch}, one network, same recipe for every row ({args.epochs} epochs max, early stop on val macro F1).",
          f"Augmented MOD = every photo + {args.copies} flipped / rotated / sheared / zoomed copies.",
+         "95% intervals: bootstrap over test PHOTOS (an original photo and its augmented / near-identical copies are "
+         "drawn together), so the 740-752 augmented test images count as the ~74-501 photos they come from.",
          "\"Copy in training\" = the test image, or a flipped/rotated/near-identical version of it, is in the training set.",
          "", "## Audit of the shipped folders", ""]
     a = audits["shipped"]
@@ -440,13 +492,13 @@ def main():
         if extra != "shipped" and s.get("test"):
             L.append(f"`{extra}`: {s['test_leaked']} of {s['test']} test images ({100 * s['test_leaked'] / s['test']:.0f}%) leaked.")
     L += ["", "## Results", "",
-          "| Split | Classes | Train / val / test | Test accuracy (95% CI) | Test macro F1 (95% CI) | "
+          "| Split | Classes | Train / val / test | Test photos | Test accuracy (95% CI) | Test macro F1 (95% CI) | "
           "Test images with a copy in training | Accuracy on those | Accuracy on the rest |",
-          "|---|---|---|---|---|---|---|---|"]
+          "|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         n_cp = r.get("test_with_copy_in_train")
         copies_cell = "-" if n_cp is None else f"{n_cp} of {r['n_test']}"
-        L.append(f"| {PROTOCOL_TEXT[r['protocol']]} | {r['classes']} | {r['n_train']} / {r['n_val']} / {r['n_test']} | "
+        L.append(f"| {PROTOCOL_TEXT[r['protocol']]} | {r['classes']} | {r['n_train']} / {r['n_val']} / {r['n_test']} | {r['test_photo_groups']} | "
                  f"{pct(r['test_accuracy'])}{ci(r['test_accuracy_ci95'])} | "
                  f"{f1_cell(r['test_macro_f1'], r['test_macro_f1_ci95'])} | "
                  f"{copies_cell} | "
