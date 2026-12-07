@@ -542,8 +542,11 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   - Calibration: ECE 0.06–0.17 (v9 0.171, the highest); Brier best for v8/v9 (0.30).
   - **Fixed after this run:** the intervals of the augmented runs bootstrapped over images, but each photo appears
     there as 10 copies, so they were too narrow. Both scripts now resample whole photo groups (an original photo with
-    its augmented / near-identical copies; `test_groups.csv` per leak run). Re-run `[paper]` + `[stats]` (no
-    retraining) to get the corrected intervals; the +30-point conclusion does not change.
+    its augmented / near-identical copies; `test_groups.csv` per leak run). Re-run 2026-12-07: augmented
+    group split 69.6% (95% CI **60–79**, was 66–73; its 740 test images are 74 photos), augmented random split 99.9%
+    (99.6–100.0; its 752 test images come from 393 different photos, i.e. 393 of the 501 photos have a copy in test
+    and in training). The 74-photo results are unchanged (no photo has two copies there). The +30-point gap stays far
+    outside both intervals.
 
 ---
 
