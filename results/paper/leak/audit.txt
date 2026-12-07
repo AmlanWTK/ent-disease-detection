@@ -1,0 +1,40 @@
+LEAK AUDIT: MOD as shipped (Training / Validation / Testing folders)
+==============================================================================
+Folder: E:\ent-disease-detection\data\mouth\mod
+Images: 517  (train 407, val 55, test 54, ? 1)
+Copies detected with a flip/rotation-invariant dHash (distance <= 6, central 80%) + identical files.
+
+Test images with a copy in Training/Validation: 14 of 54 (25.9%)
+  identical file: 4   flipped/rotated/near copy: 10
+Validation images with a copy in Training: 7 of 55 (12.7%)
+
+class       test  leaked      %
+CaS            8       4    50%
+CoS            8       4    50%
+Gum            7       0     0%
+MC             9       4    44%
+OC             6       2    33%
+OLP           10       0     0%
+OT             6       0     0%
+split_v1       0       0     0%
+
+Copies with DIFFERENT labels (label noise): 3
+  [MC] Training\MC\_431.jpg  ~  [OC] Training\OC\_423.jpg
+  [MC] Training\MC\_446.jpg  ~  [OC] Training\OC\_436.jpg
+  [OLP] Training\OLP\_417.jpg  ~  [OT] Training\OT\_415.jpg
+
+Leaked test images (first 40):
+  Testing\CaS\_404.jpg  ->  Training\CaS\_415.jpg  (flipped/rotated/near copy)
+  Testing\CaS\_405.jpg  ->  Training\CaS\_427.jpg  (flipped/rotated/near copy)
+  Testing\CaS\_406.jpg  ->  Training\CaS\_461.jpg  (flipped/rotated/near copy)
+  Testing\CaS\_407.jpg  ->  Training\CaS\_424.jpg  (flipped/rotated/near copy)
+  Testing\CoS\_400.jpg  ->  Training\CoS\_403.jpg  (same file)
+  Testing\CoS\_401.jpg  ->  Training\CoS\_438.jpg  (same file)
+  Testing\CoS\_402.jpg  ->  Training\CoS\_425.jpg  (flipped/rotated/near copy)
+  Testing\CoS\_403.jpg  ->  Training\CoS\_410.jpg  (flipped/rotated/near copy)
+  Testing\MC\_401.jpg  ->  Training\MC\_415.jpg  (flipped/rotated/near copy)
+  Testing\MC\_405.jpg  ->  Training\MC\_422.jpg  (flipped/rotated/near copy)
+  Testing\MC\_406.jpg  ->  Training\MC\_428.jpg  (flipped/rotated/near copy)
+  Testing\MC\_407.jpg  ->  Training\MC\_420.jpg  (flipped/rotated/near copy)
+  Testing\OC\_400.jpg  ->  Training\OC\_416.jpg  (same file)
+  Testing\OC\_405.jpg  ->  Training\OC\_439.jpg  (same file)

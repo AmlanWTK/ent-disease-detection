@@ -3,7 +3,7 @@
 Made by `python scripts/model_results.py` from each `models/*/metrics.json`. Do not edit by hand.
 Why each model was trained and what we learned: see [MODEL_LOG.md](MODEL_LOG.md).
 
-Last updated: 2026-12-01 13:15
+Last updated: 2026-12-07 15:43
 
 ## Best models (used by the live demo)
 
