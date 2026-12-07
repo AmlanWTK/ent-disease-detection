@@ -530,7 +530,19 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   of models on the same test photos: McNemar's exact test (Holm-corrected) and a paired bootstrap interval of the macro-F1
   difference; and abstention ("not sure, see a doctor"): accuracy at 100–50% coverage, plus a confidence threshold chosen
   on out-of-fold predictions (never on test) for 90% / 95% target accuracy.
-- **Results:** `results/paper/stats/stats.md` (+ `stats.json`, `coverage.png`). Not run yet.
+- **Results** (run 2026-12-07, `results/paper/stats/stats.md` + `stats.json`, `coverage.png`; raw output, no boost):
+  - **Intervals are wide on 74 photos:** v9 79.7% (95% CI 70–89), macro F1 0.809 (0.70–0.89); v1 62.2% (51–73).
+  - **No pair of models differs significantly after Holm correction (0 of 37).** Smallest raw p: v3 vs v9 0.021 and
+    v3 vs v7 0.022 (Holm 0.77–0.79); v1 vs honest_7cls (same split, MobileNetV3 vs DINOv2-base) p 0.078. So the test
+    set alone cannot rank v5–v9; the version choices rest on CV (427 photos), which must be said in the paper. The
+    leak results are not affected: 99.9% vs 69.6% on 740–752 images is far outside chance.
+  - **Abstention (v9):** with a threshold chosen on out-of-fold predictions only, 0.76 → answers 42% of test photos at
+    100% accuracy (31/31); 0.52 → 68% answered at 92.0%. The skipped photos are at 54–65%. Every DINOv2 model reaches
+    100% on the photos it answers at the 95% target. Useful for the live demo: show "not sure" below the threshold.
+  - Calibration: ECE 0.06–0.17 (v9 0.171, the highest); Brier best for v8/v9 (0.30).
+  - **Caveat for the paper:** the intervals of the augmented runs bootstrap over images, but each photo appears there
+    as 10 copies, so those intervals are too narrow; they should be resampled by photo group. The conclusion (+30
+    points) does not change.
 
 ---
 
