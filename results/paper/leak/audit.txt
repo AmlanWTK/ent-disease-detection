@@ -1,7 +1,7 @@
 LEAK AUDIT: MOD as shipped (Training / Validation / Testing folders)
 ==============================================================================
 Folder: E:\ent-disease-detection\data\mouth\mod
-Images: 517  (train 407, val 55, test 54, ? 1)
+Images: 516  (train 407, val 55, test 54)
 Copies detected with a flip/rotation-invariant dHash (distance <= 6, central 80%) + identical files.
 
 Test images with a copy in Training/Validation: 14 of 54 (25.9%)
@@ -16,7 +16,6 @@ MC             9       4    44%
 OC             6       2    33%
 OLP           10       0     0%
 OT             6       0     0%
-split_v1       0       0     0%
 
 Copies with DIFFERENT labels (label noise): 3
   [MC] Training\MC\_431.jpg  ~  [OC] Training\OC\_423.jpg

@@ -1,9 +1,8 @@
 {
   "audit": {
     "shipped": {
-      "images": 517,
+      "images": 516,
       "per_split": {
-        "?": 1,
         "test": 54,
         "train": 407,
         "val": 55
@@ -42,10 +41,6 @@
         "OT": {
           "test": 6,
           "leaked": 0
-        },
-        "split_v1": {
-          "test": 0,
-          "leaked": 0
         }
       },
       "label_conflicts": 3
@@ -71,10 +66,12 @@
       ],
       "best_epoch": 20,
       "train_minutes": 5.8,
+      "test_photo_groups": 74,
       "test_with_copy_in_train": 0,
       "acc_with_copy": null,
       "test_without_copy": 74,
-      "acc_without_copy": 0.7432
+      "acc_without_copy": 0.7432,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "shipped",
@@ -95,10 +92,12 @@
       ],
       "best_epoch": 13,
       "train_minutes": 4.5,
+      "test_photo_groups": 54,
       "test_with_copy_in_train": 14,
       "acc_with_copy": 1.0,
       "test_without_copy": 40,
-      "acc_without_copy": 0.775
+      "acc_without_copy": 0.775,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "aug_group",
@@ -110,19 +109,21 @@
       "test_accuracy": 0.6959,
       "test_macro_f1": 0.6892,
       "test_accuracy_ci95": [
-        0.6635,
-        0.7284
+        0.5986,
+        0.7905
       ],
       "test_macro_f1_ci95": [
-        0.6535,
-        0.7212
+        0.5786,
+        0.7747
       ],
       "best_epoch": 9,
       "train_minutes": 44.1,
+      "test_photo_groups": 74,
       "test_with_copy_in_train": 0,
       "acc_with_copy": null,
       "test_without_copy": 740,
-      "acc_without_copy": 0.6959
+      "acc_without_copy": 0.6959,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "aug_random",
@@ -134,7 +135,7 @@
       "test_accuracy": 0.9987,
       "test_macro_f1": 0.9985,
       "test_accuracy_ci95": [
-        0.996,
+        0.9959,
         1.0
       ],
       "test_macro_f1_ci95": [
@@ -143,10 +144,12 @@
       ],
       "best_epoch": 20,
       "train_minutes": 20.8,
+      "test_photo_groups": 393,
       "test_with_copy_in_train": 752,
       "acc_with_copy": 0.9987,
       "test_without_copy": 0,
-      "acc_without_copy": null
+      "acc_without_copy": null,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "honest",
@@ -167,10 +170,12 @@
       ],
       "best_epoch": 15,
       "train_minutes": 2.1,
+      "test_photo_groups": 74,
       "test_with_copy_in_train": 0,
       "acc_with_copy": null,
       "test_without_copy": 74,
-      "acc_without_copy": 0.7432
+      "acc_without_copy": 0.7432,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "shipped",
@@ -191,10 +196,12 @@
       ],
       "best_epoch": 12,
       "train_minutes": 2.0,
+      "test_photo_groups": 54,
       "test_with_copy_in_train": 14,
       "acc_with_copy": 1.0,
       "test_without_copy": 40,
-      "acc_without_copy": 0.8
+      "acc_without_copy": 0.8,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "aug_group",
@@ -206,19 +213,21 @@
       "test_accuracy": 0.6959,
       "test_macro_f1": 0.6951,
       "test_accuracy_ci95": [
-        0.6622,
-        0.7297
+        0.5986,
+        0.7892
       ],
       "test_macro_f1_ci95": [
-        0.6615,
-        0.7281
+        0.5929,
+        0.7785
       ],
       "best_epoch": 17,
       "train_minutes": 13.7,
+      "test_photo_groups": 74,
       "test_with_copy_in_train": 0,
       "acc_with_copy": null,
       "test_without_copy": 740,
-      "acc_without_copy": 0.6959
+      "acc_without_copy": 0.6959,
+      "ci_method": "bootstrap over photo groups"
     },
     {
       "protocol": "aug_random",
@@ -230,19 +239,21 @@
       "test_accuracy": 0.9987,
       "test_macro_f1": 0.9987,
       "test_accuracy_ci95": [
-        0.996,
+        0.9959,
         1.0
       ],
       "test_macro_f1_ci95": [
-        0.9957,
+        0.9954,
         1.0
       ],
       "best_epoch": 11,
       "train_minutes": 10.8,
+      "test_photo_groups": 393,
       "test_with_copy_in_train": 752,
       "acc_with_copy": 0.9987,
       "test_without_copy": 0,
-      "acc_without_copy": null
+      "acc_without_copy": null,
+      "ci_method": "bootstrap over photo groups"
     }
   ],
   "arch": "dinov2_base",
