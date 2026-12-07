@@ -180,6 +180,14 @@ if [ "${PAPER:-1}" = 1 ]; then
   "$PY" scripts/leak_experiment.py --data "$DATA" --split "$SPLIT/split.csv" --epochs "$EPOCHS" ${LEAK_ARGS:-}
 else echo "  skipped: PAPER=0"; fi
 
+echo; echo "[stats] Paper statistics: per-image predictions of every disease model (once), then intervals, McNemar, abstention..."
+for M in models/mouth_mod_*; do
+  [ -f "$M/best.pt" ] || continue
+  if [ -f "$M/test_predictions.csv" ] && { [ -f "$M/oof_predictions.csv" ] || [ ! -d "$M/fold1" ]; }; then continue; fi
+  "$PY" src/mouth/predict_test.py --model "$M/best.pt"
+done
+"$PY" scripts/paper_stats.py
+
 echo; echo "[21/22] Collecting results into docs/model_results.md and picking the best models..."
 "$PY" scripts/model_results.py --pick
 "$PY" scripts/archive_results.py
@@ -204,6 +212,7 @@ echo "  bleeding v2    : $BLEED_MODEL2/test_report.txt"
 echo "  bleeding v4     : $BLEED_MODEL4/test_report.txt"
 echo "  bleeding v5     : $BLEED_MODEL5/test_report.txt"
 echo "  paper leak test: results/paper/leak/leak_table.md  (audit: results/paper/leak/audit.txt)"
+echo "  paper stats    : results/paper/stats/stats.md  (intervals, McNemar, abstention, coverage.png)"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 
 [ "${SKIP_LIVE:-0}" = 1 ] && exit 0

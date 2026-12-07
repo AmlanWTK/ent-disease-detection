@@ -190,6 +190,13 @@ python scripts\leak_experiment.py --data "%DATA%" --split "%SPLIT%\split.csv" --
 :done_paper
 
 echo.
+echo [stats] Paper statistics: per-image predictions of every disease model (once), then intervals, McNemar tests, abstention...
+set PRED_FAIL=
+for /d %%M in (models\mouth_mod_*) do call :preds "%%M"
+if defined PRED_FAIL goto :fail
+python scripts\paper_stats.py || goto :fail
+
+echo.
 echo [21/22] Collecting results into docs\model_results.md and picking the best models...
 python scripts\model_results.py --pick || goto :fail
 python scripts\archive_results.py || goto :fail
@@ -218,6 +225,7 @@ echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
 echo.
 echo    Results of every model are copied to results\ (INDEX.md = all versions). To save them on GitHub, run:
 echo    paper leak test : results\paper\leak\leak_table.md   (audit: results\paper\leak\audit.txt)
+echo    paper stats     : results\paper\stats\stats.md   (intervals, McNemar, abstention, coverage.png)
 echo.
 echo      git add results docs\model_results.md
 echo      git commit -m "Results archive"
@@ -234,6 +242,14 @@ echo.
 echo *** A step failed - see the error above. ***
 pause
 exit /b 1
+
+:preds
+REM per-image test / out-of-fold predictions of one model folder (skipped if already there)
+if not exist "%~1\best.pt" exit /b 0
+if exist "%~1\test_predictions.csv" if exist "%~1\oof_predictions.csv" exit /b 0
+if exist "%~1\test_predictions.csv" if not exist "%~1\fold1" exit /b 0
+python src\mouth\predict_test.py --model "%~1\best.pt" || set PRED_FAIL=1
+exit /b 0
 
 :boost
 REM cancer boost for one model folder (skipped if the model does not exist or is already done)

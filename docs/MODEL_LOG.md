@@ -501,6 +501,18 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   (`test_predictions.csv`, now written by `train_classifier.py` for every model).
 - **Results:** `results/paper/leak/leak_table.md` (+ `audit.txt`, `audit_examples.png`, each run's report). Not run yet.
 
+## paper_stats: statistics for the paper (no new models)
+
+- **Date:** 2026-12-07 (code; batch step `[stats]`). Scripts: `src/mouth/predict_test.py`, `scripts/paper_stats.py`.
+- **Why:** with 74 test photos, differences of a few points can be luck; reviewers will ask for intervals and tests.
+- **What:** `predict_test.py` saves every existing model's per-image test predictions (and, for ensembles, out-of-fold
+  predictions on the 427 train+val photos), without retraining. `paper_stats.py` then reports per model: accuracy and
+  macro F1 with bootstrap 95% intervals, per-class recall with Wilson intervals, calibration (ECE, Brier); for every pair
+  of models on the same test photos: McNemar's exact test (Holm-corrected) and a paired bootstrap interval of the macro-F1
+  difference; and abstention ("not sure, see a doctor"): accuracy at 100–50% coverage, plus a confidence threshold chosen
+  on out-of-fold predictions (never on test) for 90% / 95% target accuracy.
+- **Results:** `results/paper/stats/stats.md` (+ `stats.json`, `coverage.png`). Not run yet.
+
 ---
 
 ## bleeding_v3_mouth: mouth bleeding photos

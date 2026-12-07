@@ -318,6 +318,12 @@ def ci(c):
     return "" if not c else f" ({100 * c[0]:.0f}-{100 * c[1]:.0f})"
 
 
+def f1_cell(f1, c):
+    if f1 is None:
+        return "-"
+    return f"{f1:.3f}" + ("" if not c else f" ({c[0]:.2f}-{c[1]:.2f})")
+
+
 def main():
     ap = argparse.ArgumentParser(description="MOD leakage audit + same model on four splits (paper experiment)")
     ap.add_argument("--data", default=os.path.join("data", "mouth", "mod"))
@@ -438,7 +444,7 @@ def main():
         copies_cell = "-" if n_cp is None else f"{n_cp} of {r['n_test']}"
         L.append(f"| {PROTOCOL_TEXT[r['protocol']]} | {r['classes']} | {r['n_train']} / {r['n_val']} / {r['n_test']} | "
                  f"{pct(r['test_accuracy'])}{ci(r['test_accuracy_ci95'])} | "
-                 f"{r['test_macro_f1'] if r['test_macro_f1'] is not None else '-'}{ci(r['test_macro_f1_ci95'])} | "
+                 f"{f1_cell(r['test_macro_f1'], r['test_macro_f1_ci95'])} | "
                  f"{copies_cell} | "
                  f"{pct(r.get('acc_with_copy'))} | {pct(r.get('acc_without_copy'))} |")
     L += ["", "## Inflation caused by the split", ""]
