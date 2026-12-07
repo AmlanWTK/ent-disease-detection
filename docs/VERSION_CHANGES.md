@@ -42,7 +42,9 @@ gingivostomatitis 67%, thrush 67%.
 
 `paper_leak`: the same DINOv2-base model trained on four splits of MOD (our group split, the shipped folders, augmented
 MOD split by group, augmented MOD split at random as published), with 7 and 6 classes, plus a leak audit of the shipped
-folders. Pending; results in `results/paper/leak/leak_table.md`, details in MODEL_LOG.
+folders. Results (`results/paper/leak/leak_table.md`): augmented MOD split at random **99.9%** vs split by group
+**69.6%** (same images, +30.3 points); shipped folders 83.3% / 85.2% vs our split 74.3% (7 / 6 classes); 14 of 54
+shipped test photos (26%) have a copy in training. Details in MODEL_LOG.
 
 ## Bleeding detector (YOLO11n)
 

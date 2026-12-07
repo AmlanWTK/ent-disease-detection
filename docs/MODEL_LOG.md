@@ -41,7 +41,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 | mouth_mod_v8_dinov2_base_336 | 2026-11-30 | disease, 6 classes | v7 recipe at 336 px instead of 224 px | acc 78.4%, macro F1 0.787; with boost x1.29: 0.795 (CV 0.802) | **no gain**, v7 kept |
 | mouth_mod_v9_dinov2_base_x10 | 2026-11-30 | disease, 6 classes | v7 recipe as a 10-model ensemble (5 folds × 2 repeats) | acc 79.7%, macro F1 0.809; with boost x1.41: 79.7%, 0.806 (CV **0.825**) | **better on CV, tie on test; in use** |
 | mouth_mod_v10_rangsit_olp | 2026-12-01 | disease, 6 classes | v7 recipe + up to 80 Rangsit lichen planus photos (training only) | not run: download has no photos | waiting for the authors |
-| paper_leak (8 models) | 2026-12-07 | disease, 7 and 6 classes | paper experiment: same DINOv2-base model on 4 splits (honest, shipped, augmented group, augmented random) | not run yet | not for the live demo |
+| paper_leak (8 models) | 2026-12-07 | disease, 7 and 6 classes | paper experiment: same DINOv2-base model on 4 splits (honest, shipped, augmented group, augmented random) | random split of augmented MOD 99.9% vs group split 69.6%; shipped folders 83–85% vs ours 74%; 26% of shipped test photos leaked | leakage confirmed; not for the live demo |
 | bleeding_v3_mouth | 2026-12-01 | bleeding | v2 fine-tuned on WCEBleedGen + Roboflow mouth photos (WCE splits unchanged) | **0 mouth bleeding boxes imported** (importer bug); WCE: catches 98.5%, 86.9% clean OK; clean mouth photos: 99.0% OK (v2: 87.9%) | **failed import**, not a fair test |
 | bleeding_v4_mouth | 2026-12-01 | bleeding | v3 with the importer fixed (polygon labels → boxes): 79 mouth bleeding photos in training | WCE: 100% caught, 90.9% clean OK; mouth: 3/16 bleeding caught (v2 4/16), 94.5% clean OK (v2 88.5%) | better on WCE, tie on mouth (in use until v5) |
 | bleeding_v5_mouth640 | 2026-12-01 | bleeding | v4 at 640 px, mouth bleeding photos shown 5×, alarm tuned on mouth val photos | mouth: **10/16** bleeding caught (v4 3/16), 95.1% clean OK; WCE: 81.4% caught, 100% clean OK | **much better on mouth; in use** (user decision, pick rule now mouth first) |
@@ -499,7 +499,26 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Step 3, 7 and 6 classes:** every split is trained with the 7 original classes (as all papers report) and with MC + OC merged.
 - **Extra analysis:** each run's test accuracy is split into test images with a copy in training vs the rest
   (`test_predictions.csv`, now written by `train_classifier.py` for every model).
-- **Results:** `results/paper/leak/leak_table.md` (+ `audit.txt`, `audit_examples.png`, each run's report). Not run yet.
+- **Results (remote run 2026-12-07, RTX 3080):** `results/paper/leak/leak_table.md` (+ `audit.txt`, `audit_examples.png`).
+  - **Audit:** 14 of 54 shipped test photos (26%) have a copy in Training/Validation (4 identical files, 10
+    flipped/rotated/near copies), all in CaS, CoS, MC and OC (33–50% of those classes' test photos). 7 of 55 validation
+    photos have a copy in Training. 3 copy pairs carry different labels (MC/OC twice, OLP/OT once).
+
+  | Split (same DINOv2-base recipe) | Test photos | 7 classes: acc / macro F1 | 6 classes: acc / macro F1 |
+  |---|---|---|---|
+  | Group split v1 (ours) | 74 | 74.3% / 0.745 | 74.3% / 0.732 |
+  | Kaggle folders as shipped | 54 | 83.3% / 0.832 | 85.2% / 0.856 |
+  | Augmented MOD, group split | 740 | 69.6% / 0.689 | 69.6% / 0.695 |
+  | Augmented MOD, random split (as published) | 752 | **99.9% / 0.999** | **99.9% / 0.999** |
+
+  - **The published 99% is reproduced exactly by the leaky split, and disappears with an honest one:** on the same
+    ~5,000 augmented images, random vs group split = 99.9% vs 69.6% (**+30.3 points**). Every one of the 752 random-split
+    test images had a copy of its photo in training.
+  - **The shipped folders leak too:** +9.0 (7 classes) / +10.9 (6 classes) points over our split. The 14 leaked test photos
+    were all classified correctly (100%); the other 40 at 77.5% (7 cl.) / 80.0% (6 cl.), close to our honest 74%.
+  - Augmented copies in training did not help an honest test (69.6% vs 74.3%, a single model each).
+  - These are single models; our 10-model ensemble (v9) reaches 79.7% on the same 74 photos.
+- **Verdict:** the core result of the paper. Next: `[stats]` (intervals, McNemar), then the paper outline.
 
 ## paper_stats: statistics for the paper (no new models)
 
