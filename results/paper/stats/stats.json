@@ -1,0 +1,2894 @@
+{
+  "variant": "raw",
+  "live": "mouth_mod_v9_dinov2_base_x10",
+  "models": {
+    "mouth_mod_v1": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.6216,
+      "accuracy_ci95": [
+        0.5135,
+        0.7297
+      ],
+      "macro_f1": 0.604,
+      "macro_f1_ci95": [
+        0.4683,
+        0.7041
+      ],
+      "ece": 0.1057,
+      "brier": 0.5583,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 12,
+          "ci95": [
+            0.7575,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "MC": {
+          "recall": 0.1538,
+          "n": 13,
+          "ci95": [
+            0.0433,
+            0.4224
+          ]
+        },
+        "OC": {
+          "recall": 0.4286,
+          "n": 7,
+          "ci95": [
+            0.1582,
+            0.7495
+          ]
+        },
+        "OLP": {
+          "recall": 0.5714,
+          "n": 14,
+          "ci95": [
+            0.3259,
+            0.7862
+          ]
+        },
+        "OT": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.6216,
+          "macro_f1": 0.604,
+          "min_confidence": 0.261
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.6567,
+          "macro_f1": 0.6346,
+          "min_confidence": 0.3267
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.661,
+          "macro_f1": 0.5569,
+          "min_confidence": 0.4186
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.6538,
+          "macro_f1": 0.5273,
+          "min_confidence": 0.476
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.7273,
+          "macro_f1": 0.5705,
+          "min_confidence": 0.5624
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.8378,
+          "macro_f1": 0.6221,
+          "min_confidence": 0.5806
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "mouth_mod_v2_cancer_merged": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7297,
+      "accuracy_ci95": [
+        0.6216,
+        0.8243
+      ],
+      "macro_f1": 0.725,
+      "macro_f1_ci95": [
+        0.6086,
+        0.8176
+      ],
+      "ece": 0.1113,
+      "brier": 0.4342,
+      "recall": {
+        "CaS": {
+          "recall": 0.9167,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "OLP": {
+          "recall": 0.5714,
+          "n": 14,
+          "ci95": [
+            0.3259,
+            0.7862
+          ]
+        },
+        "OT": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "cancer": {
+          "recall": 0.65,
+          "n": 20,
+          "ci95": [
+            0.4329,
+            0.8188
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7297,
+          "macro_f1": 0.725,
+          "min_confidence": 0.2739
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.7612,
+          "macro_f1": 0.7497,
+          "min_confidence": 0.3593
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8136,
+          "macro_f1": 0.7976,
+          "min_confidence": 0.4688
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8269,
+          "macro_f1": 0.8101,
+          "min_confidence": 0.5764
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.8182,
+          "macro_f1": 0.7974,
+          "min_confidence": 0.6534
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.8108,
+          "macro_f1": 0.7715,
+          "min_confidence": 0.7201
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "mouth_mod_v3_ensemble": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.6892,
+      "accuracy_ci95": [
+        0.5811,
+        0.7973
+      ],
+      "macro_f1": 0.6724,
+      "macro_f1_ci95": [
+        0.5497,
+        0.7739
+      ],
+      "ece": 0.1281,
+      "brier": 0.394,
+      "recall": {
+        "CaS": {
+          "recall": 0.75,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.4444,
+          "n": 9,
+          "ci95": [
+            0.1888,
+            0.7334
+          ]
+        },
+        "OLP": {
+          "recall": 0.5714,
+          "n": 14,
+          "ci95": [
+            0.3259,
+            0.7862
+          ]
+        },
+        "OT": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "cancer": {
+          "recall": 0.75,
+          "n": 20,
+          "ci95": [
+            0.5313,
+            0.8881
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.6892,
+          "macro_f1": 0.6724,
+          "min_confidence": 0.2485
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.7313,
+          "macro_f1": 0.7229,
+          "min_confidence": 0.3602
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.7966,
+          "macro_f1": 0.7953,
+          "min_confidence": 0.4294
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8462,
+          "macro_f1": 0.841,
+          "min_confidence": 0.474
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.9318,
+          "macro_f1": 0.9273,
+          "min_confidence": 0.5505
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.973,
+          "macro_f1": 0.961,
+          "min_confidence": 0.6055
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.702,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.3784,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.5
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.8123,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.2162,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6034
+        }
+      ]
+    },
+    "mouth_mod_v4_ensemble": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7027,
+      "accuracy_ci95": [
+        0.5946,
+        0.7973
+      ],
+      "macro_f1": 0.6965,
+      "macro_f1_ci95": [
+        0.5769,
+        0.7924
+      ],
+      "ece": 0.1266,
+      "brier": 0.3968,
+      "recall": {
+        "CaS": {
+          "recall": 0.9167,
+          "n": 12,
+          "ci95": [
+            0.6461,
+            0.9851
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "OLP": {
+          "recall": 0.6429,
+          "n": 14,
+          "ci95": [
+            0.3876,
+            0.8366
+          ]
+        },
+        "OT": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "cancer": {
+          "recall": 0.55,
+          "n": 20,
+          "ci95": [
+            0.3421,
+            0.7418
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7027,
+          "macro_f1": 0.6965,
+          "min_confidence": 0.276
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.7612,
+          "macro_f1": 0.7579,
+          "min_confidence": 0.4194
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8475,
+          "macro_f1": 0.8437,
+          "min_confidence": 0.473
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8462,
+          "macro_f1": 0.8242,
+          "min_confidence": 0.5209
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.8864,
+          "macro_f1": 0.8704,
+          "min_confidence": 0.5919
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.9459,
+          "macro_f1": 0.9338,
+          "min_confidence": 0.6717
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.7505,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.3784,
+          "test_accuracy_answered": 0.9643,
+          "test_accuracy_skipped": 0.5435
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.8952,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.0405,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6901
+        }
+      ]
+    },
+    "mouth_mod_v5_dinov2": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7838,
+      "accuracy_ci95": [
+        0.6892,
+        0.8784
+      ],
+      "macro_f1": 0.7735,
+      "macro_f1_ci95": [
+        0.6557,
+        0.8631
+      ],
+      "ece": 0.1088,
+      "brier": 0.3457,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 12,
+          "ci95": [
+            0.7575,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "cancer": {
+          "recall": 0.75,
+          "n": 20,
+          "ci95": [
+            0.5313,
+            0.8881
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7838,
+          "macro_f1": 0.7735,
+          "min_confidence": 0.2826
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.806,
+          "macro_f1": 0.7851,
+          "min_confidence": 0.39
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8644,
+          "macro_f1": 0.8434,
+          "min_confidence": 0.4618
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8654,
+          "macro_f1": 0.8076,
+          "min_confidence": 0.5342
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.9091,
+          "macro_f1": 0.9149,
+          "min_confidence": 0.6028
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.973,
+          "macro_f1": 0.9774,
+          "min_confidence": 0.6788
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.6953,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.4865,
+          "test_accuracy_answered": 0.9722,
+          "test_accuracy_skipped": 0.6053
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.8844,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.2027,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.7288
+        }
+      ]
+    },
+    "mouth_mod_v6_external": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7432,
+      "accuracy_ci95": [
+        0.6351,
+        0.8378
+      ],
+      "macro_f1": 0.7065,
+      "macro_f1_ci95": [
+        0.5887,
+        0.8045
+      ],
+      "ece": 0.1265,
+      "brier": 0.3944,
+      "recall": {
+        "CaS": {
+          "recall": 0.8333,
+          "n": 12,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "OLP": {
+          "recall": 0.8571,
+          "n": 14,
+          "ci95": [
+            0.6006,
+            0.9599
+          ]
+        },
+        "OT": {
+          "recall": 0.2222,
+          "n": 9,
+          "ci95": [
+            0.0632,
+            0.5474
+          ]
+        },
+        "cancer": {
+          "recall": 0.8,
+          "n": 20,
+          "ci95": [
+            0.584,
+            0.9193
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7432,
+          "macro_f1": 0.7065,
+          "min_confidence": 0.2689
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.7612,
+          "macro_f1": 0.7054,
+          "min_confidence": 0.351
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.7966,
+          "macro_f1": 0.7389,
+          "min_confidence": 0.4224
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8269,
+          "macro_f1": 0.7094,
+          "min_confidence": 0.4943
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.8864,
+          "macro_f1": 0.7557,
+          "min_confidence": 0.5638
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.9189,
+          "macro_f1": 0.7498,
+          "min_confidence": 0.6219
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.7324,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.3108,
+          "test_accuracy_answered": 0.9565,
+          "test_accuracy_skipped": 0.6471
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.8776,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.1486,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6984
+        }
+      ]
+    },
+    "mouth_mod_v7_dinov2_base": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.8108,
+      "accuracy_ci95": [
+        0.7162,
+        0.8919
+      ],
+      "macro_f1": 0.8184,
+      "macro_f1_ci95": [
+        0.7146,
+        0.8933
+      ],
+      "ece": 0.1523,
+      "brier": 0.3127,
+      "recall": {
+        "CaS": {
+          "recall": 0.75,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.8889,
+          "n": 9,
+          "ci95": [
+            0.565,
+            0.9801
+          ]
+        },
+        "cancer": {
+          "recall": 0.8,
+          "n": 20,
+          "ci95": [
+            0.584,
+            0.9193
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.8108,
+          "macro_f1": 0.8184,
+          "min_confidence": 0.2992
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.8358,
+          "macro_f1": 0.8371,
+          "min_confidence": 0.386
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8644,
+          "macro_f1": 0.8686,
+          "min_confidence": 0.4612
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8846,
+          "macro_f1": 0.8669,
+          "min_confidence": 0.544
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.9545,
+          "macro_f1": 0.9404,
+          "min_confidence": 0.6147
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.6863
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.7348,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.4054,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6818
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.8501,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.2432,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.75
+        }
+      ]
+    },
+    "mouth_mod_v8_dinov2_base_336": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7838,
+      "accuracy_ci95": [
+        0.6892,
+        0.8784
+      ],
+      "macro_f1": 0.787,
+      "macro_f1_ci95": [
+        0.6766,
+        0.8787
+      ],
+      "ece": 0.1214,
+      "brier": 0.2993,
+      "recall": {
+        "CaS": {
+          "recall": 0.75,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.7778,
+          "n": 9,
+          "ci95": [
+            0.4526,
+            0.9368
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.5556,
+          "n": 9,
+          "ci95": [
+            0.2666,
+            0.8112
+          ]
+        },
+        "cancer": {
+          "recall": 0.8,
+          "n": 20,
+          "ci95": [
+            0.584,
+            0.9193
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7838,
+          "macro_f1": 0.787,
+          "min_confidence": 0.2718
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.8358,
+          "macro_f1": 0.8546,
+          "min_confidence": 0.3732
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8644,
+          "macro_f1": 0.8718,
+          "min_confidence": 0.4853
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.9038,
+          "macro_f1": 0.8936,
+          "min_confidence": 0.5313
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.9545,
+          "macro_f1": 0.9512,
+          "min_confidence": 0.6476
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.7516
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.7321,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.5135,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.5556
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.9555,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.027,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.7778
+        }
+      ]
+    },
+    "mouth_mod_v9_dinov2_base_x10": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": false,
+      "accuracy": 0.7973,
+      "accuracy_ci95": [
+        0.7027,
+        0.8919
+      ],
+      "macro_f1": 0.8094,
+      "macro_f1_ci95": [
+        0.7022,
+        0.8901
+      ],
+      "ece": 0.1705,
+      "brier": 0.3017,
+      "recall": {
+        "CaS": {
+          "recall": 0.8333,
+          "n": 12,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.7778,
+          "n": 9,
+          "ci95": [
+            0.4526,
+            0.9368
+          ]
+        },
+        "cancer": {
+          "recall": 0.75,
+          "n": 20,
+          "ci95": [
+            0.5313,
+            0.8881
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7973,
+          "macro_f1": 0.8094,
+          "min_confidence": 0.2713
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.8358,
+          "macro_f1": 0.8383,
+          "min_confidence": 0.3854
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8644,
+          "macro_f1": 0.8508,
+          "min_confidence": 0.4403
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.9038,
+          "macro_f1": 0.8856,
+          "min_confidence": 0.5092
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.6051
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.7122
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": 0.5201,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.6757,
+          "test_accuracy_answered": 0.92,
+          "test_accuracy_skipped": 0.5417
+        },
+        {
+          "target": 0.95,
+          "threshold": 0.7626,
+          "chosen_on": "out-of-fold (427 images)",
+          "test_coverage": 0.4189,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6512
+        }
+      ]
+    },
+    "aug_group_6cls": {
+      "n_test": 740,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.6959,
+      "accuracy_ci95": [
+        0.6622,
+        0.7297
+      ],
+      "macro_f1": 0.6951,
+      "macro_f1_ci95": [
+        0.6615,
+        0.7281
+      ],
+      "ece": 0.1188,
+      "brier": 0.3965,
+      "recall": {
+        "CaS": {
+          "recall": 0.7167,
+          "n": 120,
+          "ci95": [
+            0.6303,
+            0.7896
+          ]
+        },
+        "CoS": {
+          "recall": 0.91,
+          "n": 100,
+          "ci95": [
+            0.8377,
+            0.9519
+          ]
+        },
+        "Gum": {
+          "recall": 0.4222,
+          "n": 90,
+          "ci95": [
+            0.3254,
+            0.5254
+          ]
+        },
+        "OLP": {
+          "recall": 0.6857,
+          "n": 140,
+          "ci95": [
+            0.6047,
+            0.7568
+          ]
+        },
+        "OT": {
+          "recall": 0.7222,
+          "n": 90,
+          "ci95": [
+            0.622,
+            0.8042
+          ]
+        },
+        "cancer": {
+          "recall": 0.695,
+          "n": 200,
+          "ci95": [
+            0.628,
+            0.7546
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 740,
+          "accuracy": 0.6959,
+          "macro_f1": 0.6951,
+          "min_confidence": 0.2547
+        },
+        {
+          "coverage": 0.9,
+          "answered": 666,
+          "accuracy": 0.7417,
+          "macro_f1": 0.7339,
+          "min_confidence": 0.4789
+        },
+        {
+          "coverage": 0.8,
+          "answered": 592,
+          "accuracy": 0.7872,
+          "macro_f1": 0.7732,
+          "min_confidence": 0.5954
+        },
+        {
+          "coverage": 0.7,
+          "answered": 518,
+          "accuracy": 0.8514,
+          "macro_f1": 0.8373,
+          "min_confidence": 0.6931
+        },
+        {
+          "coverage": 0.6,
+          "answered": 444,
+          "accuracy": 0.9212,
+          "macro_f1": 0.9276,
+          "min_confidence": 0.7733
+        },
+        {
+          "coverage": 0.5,
+          "answered": 370,
+          "accuracy": 0.9459,
+          "macro_f1": 0.953,
+          "min_confidence": 0.828
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "aug_group_7cls": {
+      "n_test": 740,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.6959,
+      "accuracy_ci95": [
+        0.6635,
+        0.7284
+      ],
+      "macro_f1": 0.6892,
+      "macro_f1_ci95": [
+        0.6535,
+        0.7212
+      ],
+      "ece": 0.0639,
+      "brier": 0.4164,
+      "recall": {
+        "CaS": {
+          "recall": 0.6667,
+          "n": 120,
+          "ci95": [
+            0.5783,
+            0.7447
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 100,
+          "ci95": [
+            0.963,
+            1.0
+          ]
+        },
+        "Gum": {
+          "recall": 0.5,
+          "n": 90,
+          "ci95": [
+            0.3988,
+            0.6012
+          ]
+        },
+        "MC": {
+          "recall": 0.5538,
+          "n": 130,
+          "ci95": [
+            0.4681,
+            0.6365
+          ]
+        },
+        "OC": {
+          "recall": 0.7714,
+          "n": 70,
+          "ci95": [
+            0.6605,
+            0.8541
+          ]
+        },
+        "OLP": {
+          "recall": 0.8071,
+          "n": 140,
+          "ci95": [
+            0.7339,
+            0.8639
+          ]
+        },
+        "OT": {
+          "recall": 0.5667,
+          "n": 90,
+          "ci95": [
+            0.4636,
+            0.6642
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 740,
+          "accuracy": 0.6959,
+          "macro_f1": 0.6892,
+          "min_confidence": 0.2308
+        },
+        {
+          "coverage": 0.9,
+          "answered": 666,
+          "accuracy": 0.7492,
+          "macro_f1": 0.7404,
+          "min_confidence": 0.4093
+        },
+        {
+          "coverage": 0.8,
+          "answered": 592,
+          "accuracy": 0.7821,
+          "macro_f1": 0.7706,
+          "min_confidence": 0.489
+        },
+        {
+          "coverage": 0.7,
+          "answered": 518,
+          "accuracy": 0.8127,
+          "macro_f1": 0.7942,
+          "min_confidence": 0.5777
+        },
+        {
+          "coverage": 0.6,
+          "answered": 444,
+          "accuracy": 0.8559,
+          "macro_f1": 0.8288,
+          "min_confidence": 0.6658
+        },
+        {
+          "coverage": 0.5,
+          "answered": 370,
+          "accuracy": 0.9162,
+          "macro_f1": 0.8789,
+          "min_confidence": 0.7816
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "aug_random_6cls": {
+      "n_test": 752,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.9987,
+      "accuracy_ci95": [
+        0.996,
+        1.0
+      ],
+      "macro_f1": 0.9987,
+      "macro_f1_ci95": [
+        0.9957,
+        1.0
+      ],
+      "ece": 0.0977,
+      "brier": 0.0179,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 117,
+          "ci95": [
+            0.9682,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 107,
+          "ci95": [
+            0.9653,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 1.0,
+          "n": 91,
+          "ci95": [
+            0.9595,
+            1
+          ]
+        },
+        "OLP": {
+          "recall": 1.0,
+          "n": 139,
+          "ci95": [
+            0.9731,
+            1
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 95,
+          "ci95": [
+            0.9611,
+            1
+          ]
+        },
+        "cancer": {
+          "recall": 0.9951,
+          "n": 203,
+          "ci95": [
+            0.9726,
+            0.9991
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 752,
+          "accuracy": 0.9987,
+          "macro_f1": 0.9987,
+          "min_confidence": 0.4143
+        },
+        {
+          "coverage": 0.9,
+          "answered": 677,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8376
+        },
+        {
+          "coverage": 0.8,
+          "answered": 602,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8644
+        },
+        {
+          "coverage": 0.7,
+          "answered": 526,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8852
+        },
+        {
+          "coverage": 0.6,
+          "answered": 451,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8991
+        },
+        {
+          "coverage": 0.5,
+          "answered": 376,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.9136
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "aug_random_7cls": {
+      "n_test": 752,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.9987,
+      "accuracy_ci95": [
+        0.996,
+        1.0
+      ],
+      "macro_f1": 0.9985,
+      "macro_f1_ci95": [
+        0.9949,
+        1.0
+      ],
+      "ece": 0.0895,
+      "brier": 0.0137,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 117,
+          "ci95": [
+            0.9682,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 107,
+          "ci95": [
+            0.9653,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 1.0,
+          "n": 91,
+          "ci95": [
+            0.9595,
+            1
+          ]
+        },
+        "MC": {
+          "recall": 0.9924,
+          "n": 131,
+          "ci95": [
+            0.958,
+            0.9987
+          ]
+        },
+        "OC": {
+          "recall": 1.0,
+          "n": 72,
+          "ci95": [
+            0.9493,
+            1
+          ]
+        },
+        "OLP": {
+          "recall": 1.0,
+          "n": 139,
+          "ci95": [
+            0.9731,
+            1
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 95,
+          "ci95": [
+            0.9611,
+            1
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 752,
+          "accuracy": 0.9987,
+          "macro_f1": 0.9985,
+          "min_confidence": 0.6075
+        },
+        {
+          "coverage": 0.9,
+          "answered": 677,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8637
+        },
+        {
+          "coverage": 0.8,
+          "answered": 602,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.881
+        },
+        {
+          "coverage": 0.7,
+          "answered": 526,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8926
+        },
+        {
+          "coverage": 0.6,
+          "answered": 451,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.9028
+        },
+        {
+          "coverage": 0.5,
+          "answered": 376,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.9172
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "honest_6cls": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.7432,
+      "accuracy_ci95": [
+        0.6351,
+        0.8378
+      ],
+      "macro_f1": 0.7324,
+      "macro_f1_ci95": [
+        0.6147,
+        0.8224
+      ],
+      "ece": 0.1047,
+      "brier": 0.3585,
+      "recall": {
+        "CaS": {
+          "recall": 0.75,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.3333,
+          "n": 9,
+          "ci95": [
+            0.1206,
+            0.6458
+          ]
+        },
+        "cancer": {
+          "recall": 0.8,
+          "n": 20,
+          "ci95": [
+            0.584,
+            0.9193
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7432,
+          "macro_f1": 0.7324,
+          "min_confidence": 0.3155
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.7761,
+          "macro_f1": 0.7592,
+          "min_confidence": 0.4368
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8136,
+          "macro_f1": 0.7961,
+          "min_confidence": 0.5069
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8846,
+          "macro_f1": 0.8698,
+          "min_confidence": 0.6272
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.9545,
+          "macro_f1": 0.9697,
+          "min_confidence": 0.7259
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.9459,
+          "macro_f1": 0.8015,
+          "min_confidence": 0.8368
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "honest_7cls": {
+      "n_test": 74,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.7432,
+      "accuracy_ci95": [
+        0.6351,
+        0.8378
+      ],
+      "macro_f1": 0.7453,
+      "macro_f1_ci95": [
+        0.6296,
+        0.8335
+      ],
+      "ece": 0.0759,
+      "brier": 0.3953,
+      "recall": {
+        "CaS": {
+          "recall": 0.75,
+          "n": 12,
+          "ci95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7225,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.6667,
+          "n": 9,
+          "ci95": [
+            0.3542,
+            0.8794
+          ]
+        },
+        "MC": {
+          "recall": 0.4615,
+          "n": 13,
+          "ci95": [
+            0.2321,
+            0.7086
+          ]
+        },
+        "OC": {
+          "recall": 0.8571,
+          "n": 7,
+          "ci95": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "OLP": {
+          "recall": 0.7857,
+          "n": 14,
+          "ci95": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "OT": {
+          "recall": 0.7778,
+          "n": 9,
+          "ci95": [
+            0.4526,
+            0.9368
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 74,
+          "accuracy": 0.7432,
+          "macro_f1": 0.7453,
+          "min_confidence": 0.2415
+        },
+        {
+          "coverage": 0.9,
+          "answered": 67,
+          "accuracy": 0.791,
+          "macro_f1": 0.7852,
+          "min_confidence": 0.3103
+        },
+        {
+          "coverage": 0.8,
+          "answered": 59,
+          "accuracy": 0.8136,
+          "macro_f1": 0.8012,
+          "min_confidence": 0.4844
+        },
+        {
+          "coverage": 0.7,
+          "answered": 52,
+          "accuracy": 0.8269,
+          "macro_f1": 0.8128,
+          "min_confidence": 0.6328
+        },
+        {
+          "coverage": 0.6,
+          "answered": 44,
+          "accuracy": 0.8636,
+          "macro_f1": 0.8389,
+          "min_confidence": 0.6848
+        },
+        {
+          "coverage": 0.5,
+          "answered": 37,
+          "accuracy": 0.9189,
+          "macro_f1": 0.9239,
+          "min_confidence": 0.7743
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "shipped_6cls": {
+      "n_test": 54,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.8519,
+      "accuracy_ci95": [
+        0.7593,
+        0.9444
+      ],
+      "macro_f1": 0.8558,
+      "macro_f1_ci95": [
+        0.7499,
+        0.9372
+      ],
+      "ece": 0.0969,
+      "brier": 0.2261,
+      "recall": {
+        "CaS": {
+          "recall": 0.875,
+          "n": 8,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.8571,
+          "n": 7,
+          "ci95": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "OLP": {
+          "recall": 0.6,
+          "n": 10,
+          "ci95": [
+            0.3127,
+            0.8318
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 6,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "cancer": {
+          "recall": 0.8667,
+          "n": 15,
+          "ci95": [
+            0.6212,
+            0.9626
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 54,
+          "accuracy": 0.8519,
+          "macro_f1": 0.8558,
+          "min_confidence": 0.3231
+        },
+        {
+          "coverage": 0.9,
+          "answered": 49,
+          "accuracy": 0.898,
+          "macro_f1": 0.8992,
+          "min_confidence": 0.4443
+        },
+        {
+          "coverage": 0.8,
+          "answered": 43,
+          "accuracy": 0.9302,
+          "macro_f1": 0.9235,
+          "min_confidence": 0.5376
+        },
+        {
+          "coverage": 0.7,
+          "answered": 38,
+          "accuracy": 0.9737,
+          "macro_f1": 0.9683,
+          "min_confidence": 0.6754
+        },
+        {
+          "coverage": 0.6,
+          "answered": 32,
+          "accuracy": 0.9688,
+          "macro_f1": 0.9651,
+          "min_confidence": 0.7658
+        },
+        {
+          "coverage": 0.5,
+          "answered": 27,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8488
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "shipped_7cls": {
+      "n_test": 54,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.8333,
+      "accuracy_ci95": [
+        0.7403,
+        0.9259
+      ],
+      "macro_f1": 0.8315,
+      "macro_f1_ci95": [
+        0.7148,
+        0.9177
+      ],
+      "ece": 0.0576,
+      "brier": 0.2701,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 8,
+          "ci95": [
+            0.6756,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 0.7143,
+          "n": 7,
+          "ci95": [
+            0.3589,
+            0.9178
+          ]
+        },
+        "MC": {
+          "recall": 0.7778,
+          "n": 9,
+          "ci95": [
+            0.4526,
+            0.9368
+          ]
+        },
+        "OC": {
+          "recall": 1.0,
+          "n": 6,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "OLP": {
+          "recall": 0.5,
+          "n": 10,
+          "ci95": [
+            0.2366,
+            0.7634
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 6,
+          "ci95": [
+            0.6097,
+            1.0
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 54,
+          "accuracy": 0.8333,
+          "macro_f1": 0.8315,
+          "min_confidence": 0.3545
+        },
+        {
+          "coverage": 0.9,
+          "answered": 49,
+          "accuracy": 0.898,
+          "macro_f1": 0.8946,
+          "min_confidence": 0.4971
+        },
+        {
+          "coverage": 0.8,
+          "answered": 43,
+          "accuracy": 0.907,
+          "macro_f1": 0.8887,
+          "min_confidence": 0.6543
+        },
+        {
+          "coverage": 0.7,
+          "answered": 38,
+          "accuracy": 0.9211,
+          "macro_f1": 0.8827,
+          "min_confidence": 0.7168
+        },
+        {
+          "coverage": 0.6,
+          "answered": 32,
+          "accuracy": 0.9688,
+          "macro_f1": 0.9556,
+          "min_confidence": 0.8289
+        },
+        {
+          "coverage": 0.5,
+          "answered": 27,
+          "accuracy": 0.963,
+          "macro_f1": 0.951,
+          "min_confidence": 0.8694
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v3_ensemble",
+      "n": 74,
+      "a_right_b_wrong": 6,
+      "a_wrong_b_right": 3,
+      "p_mcnemar": 0.5078,
+      "acc_diff": 0.0405,
+      "f1_diff": 0.0525,
+      "f1_diff_ci95": [
+        -0.0327,
+        0.146
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v4_ensemble",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 2,
+      "p_mcnemar": 0.6875,
+      "acc_diff": 0.027,
+      "f1_diff": 0.0285,
+      "f1_diff_ci95": [
+        -0.0337,
+        0.0981
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v5_dinov2",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 7,
+      "p_mcnemar": 0.3438,
+      "acc_diff": -0.0541,
+      "f1_diff": -0.0486,
+      "f1_diff_ci95": [
+        -0.1284,
+        0.0389
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v6_external",
+      "n": 74,
+      "a_right_b_wrong": 7,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 1.0,
+      "acc_diff": -0.0135,
+      "f1_diff": 0.0185,
+      "f1_diff_ci95": [
+        -0.0957,
+        0.1281
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v7_dinov2_base",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 11,
+      "p_mcnemar": 0.2101,
+      "acc_diff": -0.0811,
+      "f1_diff": -0.0935,
+      "f1_diff_ci95": [
+        -0.2213,
+        0.0227
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 6,
+      "a_wrong_b_right": 10,
+      "p_mcnemar": 0.4545,
+      "acc_diff": -0.0541,
+      "f1_diff": -0.062,
+      "f1_diff_ci95": [
+        -0.192,
+        0.058
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 0.2266,
+      "acc_diff": -0.0676,
+      "f1_diff": -0.0844,
+      "f1_diff_ci95": [
+        -0.1857,
+        0.0044
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v2_cancer_merged",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 7,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 1.0,
+      "acc_diff": -0.0135,
+      "f1_diff": -0.0075,
+      "f1_diff_ci95": [
+        -0.119,
+        0.1041
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v4_ensemble",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 5,
+      "p_mcnemar": 1.0,
+      "acc_diff": -0.0135,
+      "f1_diff": -0.0241,
+      "f1_diff_ci95": [
+        -0.1149,
+        0.0569
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v5_dinov2",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 9,
+      "p_mcnemar": 0.0654,
+      "acc_diff": -0.0946,
+      "f1_diff": -0.1011,
+      "f1_diff_ci95": [
+        -0.2019,
+        -0.0093
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v6_external",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 7,
+      "p_mcnemar": 0.3438,
+      "acc_diff": -0.0541,
+      "f1_diff": -0.034,
+      "f1_diff_ci95": [
+        -0.1416,
+        0.0629
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v7_dinov2_base",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 11,
+      "p_mcnemar": 0.0225,
+      "acc_diff": -0.1216,
+      "f1_diff": -0.146,
+      "f1_diff_ci95": [
+        -0.2714,
+        -0.0364
+      ],
+      "p_holm": 0.7875
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 9,
+      "p_mcnemar": 0.0654,
+      "acc_diff": -0.0946,
+      "f1_diff": -0.1146,
+      "f1_diff_ci95": [
+        -0.2244,
+        -0.0189
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 1,
+      "a_wrong_b_right": 9,
+      "p_mcnemar": 0.0215,
+      "acc_diff": -0.1081,
+      "f1_diff": -0.137,
+      "f1_diff_ci95": [
+        -0.241,
+        -0.0484
+      ],
+      "p_holm": 0.774
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v3_ensemble",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 7,
+      "p_mcnemar": 0.3438,
+      "acc_diff": -0.0541,
+      "f1_diff": -0.06,
+      "f1_diff_ci95": [
+        -0.1577,
+        0.0318
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "mouth_mod_v5_dinov2",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 0.1094,
+      "acc_diff": -0.0811,
+      "f1_diff": -0.0771,
+      "f1_diff_ci95": [
+        -0.1716,
+        0.0154
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "mouth_mod_v6_external",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 0.5811,
+      "acc_diff": -0.0405,
+      "f1_diff": -0.01,
+      "f1_diff_ci95": [
+        -0.116,
+        0.0952
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "mouth_mod_v7_dinov2_base",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 12,
+      "p_mcnemar": 0.0768,
+      "acc_diff": -0.1081,
+      "f1_diff": -0.122,
+      "f1_diff_ci95": [
+        -0.2522,
+        -0.0039
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 10,
+      "p_mcnemar": 0.1796,
+      "acc_diff": -0.0811,
+      "f1_diff": -0.0905,
+      "f1_diff_ci95": [
+        -0.2113,
+        0.0196
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 9,
+      "p_mcnemar": 0.0654,
+      "acc_diff": -0.0946,
+      "f1_diff": -0.1129,
+      "f1_diff_ci95": [
+        -0.2154,
+        -0.0169
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v4_ensemble",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 8,
+      "p_mcnemar": 0.5811,
+      "acc_diff": -0.0405,
+      "f1_diff": -0.036,
+      "f1_diff_ci95": [
+        -0.1419,
+        0.0693
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v5_dinov2",
+      "b": "mouth_mod_v6_external",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 2,
+      "p_mcnemar": 0.4531,
+      "acc_diff": 0.0405,
+      "f1_diff": 0.0671,
+      "f1_diff_ci95": [
+        -0.0138,
+        0.1553
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v5_dinov2",
+      "b": "mouth_mod_v7_dinov2_base",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 6,
+      "p_mcnemar": 0.7539,
+      "acc_diff": -0.027,
+      "f1_diff": -0.0449,
+      "f1_diff_ci95": [
+        -0.1627,
+        0.0604
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v5_dinov2",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 4,
+      "p_mcnemar": 1.0,
+      "acc_diff": 0.0,
+      "f1_diff": -0.0134,
+      "f1_diff_ci95": [
+        -0.1203,
+        0.0829
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v5_dinov2",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 3,
+      "p_mcnemar": 1.0,
+      "acc_diff": -0.0135,
+      "f1_diff": -0.0359,
+      "f1_diff_ci95": [
+        -0.1262,
+        0.0333
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v5_dinov2",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 2,
+      "p_mcnemar": 0.4531,
+      "acc_diff": 0.0405,
+      "f1_diff": 0.0411,
+      "f1_diff_ci95": [
+        -0.0472,
+        0.1283
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v6_external",
+      "b": "mouth_mod_v7_dinov2_base",
+      "n": 74,
+      "a_right_b_wrong": 4,
+      "a_wrong_b_right": 9,
+      "p_mcnemar": 0.2668,
+      "acc_diff": -0.0676,
+      "f1_diff": -0.112,
+      "f1_diff_ci95": [
+        -0.2314,
+        0.0069
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v6_external",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 6,
+      "p_mcnemar": 0.5078,
+      "acc_diff": -0.0405,
+      "f1_diff": -0.0805,
+      "f1_diff_ci95": [
+        -0.1887,
+        0.0172
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v6_external",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 7,
+      "p_mcnemar": 0.3438,
+      "acc_diff": -0.0541,
+      "f1_diff": -0.1029,
+      "f1_diff_ci95": [
+        -0.2082,
+        -0.0017
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v6_external",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 3,
+      "p_mcnemar": 1.0,
+      "acc_diff": 0.0,
+      "f1_diff": -0.026,
+      "f1_diff_ci95": [
+        -0.1097,
+        0.0474
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v7_dinov2_base",
+      "b": "mouth_mod_v8_dinov2_base_336",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 1,
+      "p_mcnemar": 0.625,
+      "acc_diff": 0.027,
+      "f1_diff": 0.0315,
+      "f1_diff_ci95": [
+        -0.0316,
+        0.1001
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v7_dinov2_base",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 2,
+      "p_mcnemar": 1.0,
+      "acc_diff": 0.0135,
+      "f1_diff": 0.009,
+      "f1_diff_ci95": [
+        -0.0665,
+        0.091
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v7_dinov2_base",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 6,
+      "a_wrong_b_right": 1,
+      "p_mcnemar": 0.125,
+      "acc_diff": 0.0676,
+      "f1_diff": 0.086,
+      "f1_diff_ci95": [
+        0.0034,
+        0.1788
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v8_dinov2_base_336",
+      "b": "mouth_mod_v9_dinov2_base_x10",
+      "n": 74,
+      "a_right_b_wrong": 2,
+      "a_wrong_b_right": 3,
+      "p_mcnemar": 1.0,
+      "acc_diff": -0.0135,
+      "f1_diff": -0.0224,
+      "f1_diff_ci95": [
+        -0.0994,
+        0.0516
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v8_dinov2_base_336",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 3,
+      "a_wrong_b_right": 0,
+      "p_mcnemar": 0.25,
+      "acc_diff": 0.0405,
+      "f1_diff": 0.0545,
+      "f1_diff_ci95": [
+        -0.0005,
+        0.1263
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 1,
+      "a": "mouth_mod_v9_dinov2_base_x10",
+      "b": "honest_6cls",
+      "n": 74,
+      "a_right_b_wrong": 5,
+      "a_wrong_b_right": 1,
+      "p_mcnemar": 0.2188,
+      "acc_diff": 0.0541,
+      "f1_diff": 0.077,
+      "f1_diff_ci95": [
+        0.0035,
+        0.159
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "group": 2,
+      "a": "mouth_mod_v1",
+      "b": "honest_7cls",
+      "n": 74,
+      "a_right_b_wrong": 6,
+      "a_wrong_b_right": 15,
+      "p_mcnemar": 0.0784,
+      "acc_diff": -0.1216,
+      "f1_diff": -0.1413,
+      "f1_diff_ci95": [
+        -0.2778,
+        -0.0169
+      ],
+      "p_holm": 0.0784
+    }
+  ]
+}

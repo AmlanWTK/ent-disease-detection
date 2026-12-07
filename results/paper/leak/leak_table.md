@@ -12,14 +12,14 @@ Augmented MOD = every photo + 9 flipped / rotated / sheared / zoomed copies.
 
 | Split | Classes | Train / val / test | Test accuracy (95% CI) | Test macro F1 (95% CI) | Test images with a copy in training | Accuracy on those | Accuracy on the rest |
 |---|---|---|---|---|---|---|---|
-| Group split v1 (ours, leakage-free) | 7 | 351 / 76 / 74 | 74.3% (64-84) | 0.7453 (63-83) | 0 of 74 | - | 74.3% |
-| Kaggle folders as shipped | 7 | 407 / 55 / 54 | 83.3% (74-93) | 0.8315 (71-92) | 14 of 54 | 100.0% | 77.5% |
-| Augmented MOD, group split | 7 | 3510 / 760 / 740 | 69.6% (66-73) | 0.6892 (65-72) | 0 of 740 | - | 69.6% |
-| Augmented MOD, random split (as published) | 7 | 3507 / 751 / 752 | 99.9% (100-100) | 0.9985 (99-100) | 752 of 752 | 99.9% | - |
-| Group split v1 (ours, leakage-free) | 6 | 351 / 76 / 74 | 74.3% (64-84) | 0.7324 (61-82) | 0 of 74 | - | 74.3% |
-| Kaggle folders as shipped | 6 | 407 / 55 / 54 | 85.2% (76-94) | 0.8558 (75-94) | 14 of 54 | 100.0% | 80.0% |
-| Augmented MOD, group split | 6 | 3510 / 760 / 740 | 69.6% (66-73) | 0.6951 (66-73) | 0 of 740 | - | 69.6% |
-| Augmented MOD, random split (as published) | 6 | 3507 / 751 / 752 | 99.9% (100-100) | 0.9987 (100-100) | 752 of 752 | 99.9% | - |
+| Group split v1 (ours, leakage-free) | 7 | 351 / 76 / 74 | 74.3% (64-84) | 0.745 (0.63-0.83) | 0 of 74 | - | 74.3% |
+| Kaggle folders as shipped | 7 | 407 / 55 / 54 | 83.3% (74-93) | 0.832 (0.71-0.92) | 14 of 54 | 100.0% | 77.5% |
+| Augmented MOD, group split | 7 | 3510 / 760 / 740 | 69.6% (66-73) | 0.689 (0.65-0.72) | 0 of 740 | - | 69.6% |
+| Augmented MOD, random split (as published) | 7 | 3507 / 751 / 752 | 99.9% (100-100) | 0.999 (0.99-1.00) | 752 of 752 | 99.9% | - |
+| Group split v1 (ours, leakage-free) | 6 | 351 / 76 / 74 | 74.3% (64-84) | 0.732 (0.61-0.82) | 0 of 74 | - | 74.3% |
+| Kaggle folders as shipped | 6 | 407 / 55 / 54 | 85.2% (76-94) | 0.856 (0.75-0.94) | 14 of 54 | 100.0% | 80.0% |
+| Augmented MOD, group split | 6 | 3510 / 760 / 740 | 69.6% (66-73) | 0.695 (0.66-0.73) | 0 of 740 | - | 69.6% |
+| Augmented MOD, random split (as published) | 6 | 3507 / 751 / 752 | 99.9% (100-100) | 0.999 (1.00-1.00) | 752 of 752 | 99.9% | - |
 
 ## Inflation caused by the split
 
