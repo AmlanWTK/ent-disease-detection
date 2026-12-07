@@ -1,6 +1,6 @@
 # Archived results (auto-generated)
 
-Written by `python scripts/archive_results.py` on 2026-12-07 15:43. Do not edit by hand.
+Written by `python scripts/archive_results.py` on 2026-12-07 22:50. Do not edit by hand.
 Raw files per version: `results/models/<version>/` (test_report.txt, metrics.json, ...).
 Why each version was made and what changed: [docs/VERSION_CHANGES.md](../docs/VERSION_CHANGES.md) and [docs/MODEL_LOG.md](../docs/MODEL_LOG.md).
 
