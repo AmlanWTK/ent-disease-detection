@@ -59,5 +59,12 @@ classes (MC + OC merged). For the paper we also need the 7-class number (v1 base
    - Get the full text of Rashid 2024, OralTransNet, Meta-SAM and SV-OnionNet to confirm how each one split (several
      are paywalled, so use a university login).
 
+## Measured (2026-12-07, `results/paper/leak/`)
+
+- 14 of 54 test photos in the shipped Kaggle folders (26%) have a copy in Training/Validation.
+- Same DINOv2-base recipe: augmented MOD split at random 99.9% accuracy (matches the published 97.9–99.9%), the same
+  images split by group 69.6%; shipped folders 83–85%, our group split 74.3%. Of the "what we must add" list above,
+  the leak count, the same-model table and the 7-class results are done; the full texts are still needed.
+
 Search notes: Google Scholar, Europe PMC ("MOD dataset" AND oral/mouth), Crossref, publisher pages. Paywalled pages
 could not be read; their entries are marked "confirm".

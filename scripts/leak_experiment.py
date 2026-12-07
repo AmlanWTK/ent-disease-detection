@@ -106,6 +106,10 @@ def audit(root, title):
     items, group, pairs = copy_groups(root)
     for it in items:
         it["split"] = split_of_folder(it["path"])
+    keep = [i for i, it in enumerate(items) if it["split"] != "?"]   # e.g. split_v1/cross_class_pairs.png
+    new_index = {old: new for new, old in enumerate(keep)}
+    items = [items[i] for i in keep]
+    pairs = [(new_index[a], new_index[b], k) for a, b, k in pairs if a in new_index and b in new_index]
     n_split = Counter(it["split"] for it in items)
     members = defaultdict(list)
     for i, it in enumerate(items):
