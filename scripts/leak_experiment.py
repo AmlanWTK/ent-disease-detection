@@ -401,6 +401,8 @@ def main():
                     help="Folder with the augmented MOD release (Training / Validation / Testing). Skipped if missing")
     ap.add_argument("--embed", default="dinov2_small", choices=["dinov2_small", "random_cnn", "none"],
                     help="Image embedding used to trace released images to their original photo (random_cnn: tests only)")
+    ap.add_argument("--no-names", action="store_true",
+                    help="Do not group released images by their Keras file name (a_101_0_1635.jpg -> a_101)")
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
@@ -427,13 +429,17 @@ def main():
         audits[extra] = s
     rel_csvs = {}
     if args.released and os.path.isdir(args.released):
-        import released_mod
-        print(f"\n[1b] Tracing the augmented MOD release in {args.released} back to the original photos...")
-        matches, info = released_mod.match(root, args.split, os.path.abspath(args.released), embed=args.embed)
-        t, s = released_mod.audit_text(matches, info, args.released)
-        texts.append(t)
-        audits["released"] = s
-        rel_csvs = released_mod.write_split_csvs(matches, args.work, args.seed)
+        print(f"\n[1b] Tracing the augmented MOD release in {args.released} back to the original photos "
+              "(own process, so the GPU is free for training)...")
+        os.makedirs(args.work, exist_ok=True)
+        cmd = [sys.executable, os.path.join(HERE, "released_mod.py"), "--data", root, "--split", args.split,
+               "--released", args.released, "--work", args.work, "--embed", args.embed, "--seed", str(args.seed)]
+        subprocess.run(cmd + (["--no-names"] if args.no_names else []), check=True)
+        with open(os.path.join(args.work, "released_audit.txt"), encoding="utf-8") as f:
+            texts.append(f.read().rstrip())
+        with open(os.path.join(args.work, "released_audit.json")) as f:
+            audits["released"] = json.load(f)
+        rel_csvs = {p: os.path.join(args.work, f"{p}.csv") for p in ("rel_shipped", "rel_v1")}
         shutil.copy2(os.path.join(args.work, "released_match.csv"), os.path.join(args.results, "released_match.csv"))
     else:
         print(f"\n[1b] No augmented MOD release in {args.released}: skipping the rel_* runs (see README)")
@@ -518,10 +524,12 @@ def main():
         if extra == "released" and s.get("test"):
             mm = s["match_methods"]
             L.append(f"\nAugmented MOD release ({s['images']} images): {s['test_leaked']} of {s['test']} test images "
-                     f"({100 * s['test_leaked'] / s['test']:.0f}%) come from an original photo that also has a copy in "
-                     f"Training/Validation; the {s['test']} test images come from {s['test_photos']} photos. Traced to "
-                     f"their original: {mm.get('same file', 0) + mm.get('hash', 0)} by hash, {mm.get('embedding', 0)} "
-                     f"by image similarity, {mm.get('unmatched', 0)} unmatched.")
+                     f"({100 * s['test_leaked'] / s['test']:.0f}%) belong to an original photo that also has images in "
+                     f"Training/Validation; the {s['test']} test images come from {s['test_photos']} photos. Grouping: "
+                     f"{mm.get('same file', 0) + mm.get('hash', 0)} images matched to our originals by hash, "
+                     f"{mm.get('embedding', 0)} by image similarity, {mm.get('unmatched', 0)} unmatched"
+                     + (f"; file-name groups agree with the hash in {s['name_check'][0]} of {s['name_check'][1]} checks."
+                        if s.get("names") else "."))
         elif extra != "shipped" and s.get("test"):
             L.append(f"`{extra}`: {s['test_leaked']} of {s['test']} test images ({100 * s['test_leaked'] / s['test']:.0f}%) leaked.")
     L += ["", "## Results", "",
