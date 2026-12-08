@@ -387,7 +387,10 @@ def main():
                     help="Cap this job's GPU memory at this fraction of the card (e.g. 0.55 = 5.5 of 10 GB) so another "
                          "job keeps the rest; going over raises out-of-memory instead of slowing the whole GPU. "
                          "Default: environment variable GPU_MEM_FRACTION, else no cap")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("TRAIN_WORKERS") or 4),
+                    help="Data-loading processes. On Windows each one loads its own copy of torch + CUDA (~1-2 GB of "
+                         "virtual memory); lower it if you see 'WinError 1455: the paging file is too small'. "
+                         "Default: environment variable TRAIN_WORKERS, else 4")
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
     ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
     ap.add_argument("--repeats", type=int, default=1,
