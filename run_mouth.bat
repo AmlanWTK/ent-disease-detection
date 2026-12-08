@@ -49,6 +49,7 @@ set CAMERA=0
 set FORCE=0
 REM PAPER=1 runs the leak experiment for the paper (scripts\leak_experiment.py, models in models\paper_leak)
 set PAPER=1
+REM TRAIN_WORKERS=2 uses fewer data-loading processes (each takes ~1-2 GB of RAM/page file; fixes "WinError 1455: paging file too small")
 REM GPU_MEM_FRACTION=0.55 caps each training run at 55% of the GPU memory (shared GPU; PowerShell: $env:GPU_MEM_FRACTION="0.55"; .\run_mouth.bat)
 REM SWEEP=0 skips the paper's architecture x seed sweep (scripts\arch_sweep.py, models in models\paper_sweep, ~5 h)
 REM EXTERNAL=0 skips the external test on the Sri Lankan Zenodo photos (runs only if data\external\zenodo_oral_cancer\Imagewise_Data.csv exists)
