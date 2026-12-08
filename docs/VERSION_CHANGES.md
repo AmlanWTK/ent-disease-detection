@@ -61,7 +61,7 @@ MODEL_LOG.
 `paper_sweep` (run 2026-12-08, 34 of 36 runs): leak gap (released folders minus regrouped by photo) +27.6 to +43.6
 points over 10 network x seed pairs (mean +34.7); honest split: DINOv2-base 68.5%, ViT-B/16 64.9%, InceptionResNetV2
 56.8%, ResNet-50 53.2% (seed SD 1.4-5.5 points). Two InceptionResNetV2 runs failed while other jobs filled the shared
-GPU; `run_after.bat` retries them.
+GPU; `run_after.bat` reran them (60.1%, 61.3%): all 36 runs done, gap +27.6 to +43.6 points over 12 pairs (mean +35.2).
 
 `zenodo_leak` (code 2026-12-08, waiting for the remote run): 6 new models (DINOv2-base x 2 splits x 3 seeds) on the
 Sri Lankan photos, random-by-photo vs by-patient split. Details in MODEL_LOG.

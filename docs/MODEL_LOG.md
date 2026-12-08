@@ -647,6 +647,12 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Reported:** accuracy and macro F1 with 95% intervals from a bootstrap over test patients (both splits); accuracy on
   test photos whose patient is in training vs not; count of test photos with a near-identical training photo (dHash
   <= 6, any flip/rotation); the paired gap per seed.
+- **First run (2026-12-08 18:54):** stopped while hashing: one Zenodo JPEG is truncated (30 bytes missing). Fix:
+  `ImageFile.LOAD_TRUNCATED_IMAGES` in common.py and make_group_split.py (same failure stopped `external_zenodo`).
+  The name rule "before the last '-'" gave 850 patients, but the dataset paper reports 714, so the patient ID is now
+  taken from a patient column if Imagewise_Data.csv has one, else from the name rule that best matches
+  Patientwise_Data.csv (logged), and patient IDs that share a near-identical photo (dHash <= 6) are joined before
+  the by-patient split.
 - **Result:** waiting for the remote run.
 
 ---

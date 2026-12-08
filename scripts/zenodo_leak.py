@@ -125,6 +125,33 @@ def image_hashes(rows, cache):
     return have
 
 
+def merge_near_copy_patients(rows, hashes, thr=6):
+    """Joins patient IDs that share a near-identical photo (any flip/rotation), so the by-patient split cannot leak
+    through a photo filed under two IDs. Returns how many IDs were joined into another."""
+    pats = sorted({r["patient"] for r in rows})
+    parent = {p: p for p in pats}
+
+    def find(p):
+        while parent[p] != p:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+    H8 = np.array([hashes[r["name"]] for r in rows], dtype=np.uint64)       # n x 8
+    h0 = H8[:, 0]
+    joined = 0
+    for i in range(len(rows)):
+        d = mgs.popcount64(h0[i] ^ H8[i + 1:]).min(axis=1) if i + 1 < len(rows) else []
+        for j in np.flatnonzero(np.asarray(d) <= thr) + i + 1:
+            a, b = find(rows[i]["patient"]), find(rows[j]["patient"])
+            if a != b:
+                parent[max(a, b)] = min(a, b)
+                joined += 1
+    for r in rows:
+        r["patient_id"] = r["patient"]
+        r["patient"] = find(r["patient"])
+    return joined
+
+
 def near_copy_in_train(split_rows, hashes, thr=6):
     """Names of test photos with a near-identical photo (dHash <= thr, any flip/rotation) in training."""
     tr = [r for r in split_rows if r["split"] == "train"]
@@ -207,6 +234,10 @@ def main():
 
     print("[zenodo_leak] hashing photos for the near-copy count (cached)...", flush=True)
     hashes = image_hashes(rows, os.path.join(args.work, "dhash_cache.json"))
+
+    merged = merge_near_copy_patients(rows, hashes)
+    print(f"[zenodo_leak] patients joined because they share a near-identical photo (dHash <= 6): {merged}; "
+          f"patient groups used for the split: {len({r['patient'] for r in rows})}")
 
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     protocols = [p.strip() for p in args.protocols.split(",") if p.strip()]

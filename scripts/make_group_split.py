@@ -43,9 +43,10 @@ from collections import Counter, defaultdict
 
 try:
     import numpy as np
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageFile, ImageOps
 except ImportError:
     sys.exit("Missing packages. Run:  pip install pillow numpy matplotlib")
+ImageFile.LOAD_TRUNCATED_IMAGES = True   # a few dataset JPEGs miss their last bytes (Zenodo 10664056); read what is there
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 

@@ -16,8 +16,10 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFile, ImageFilter
 from torchvision import models, transforms
+
+ImageFile.LOAD_TRUNCATED_IMAGES = True   # a few dataset JPEGs miss their last bytes (Zenodo 10664056); read what is there
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
