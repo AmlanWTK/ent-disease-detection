@@ -51,6 +51,7 @@ REM PAPER=1 runs the leak experiment for the paper (scripts\leak_experiment.py, 
 set PAPER=1
 REM GPU_MEM_FRACTION=0.55 caps each training run at 55% of the GPU memory (shared GPU; PowerShell: $env:GPU_MEM_FRACTION="0.55"; .\run_mouth.bat)
 REM SWEEP=0 skips the paper's architecture x seed sweep (scripts\arch_sweep.py, models in models\paper_sweep, ~5 h)
+REM EXTERNAL=0 skips the external test on the Sri Lankan Zenodo photos (runs only if data\external\zenodo_oral_cancer\Imagewise_Data.csv exists)
 
 cd /d "%~dp0"
 
@@ -196,6 +197,14 @@ python scripts\paper_figures.py || goto :fail
 :done_paper
 
 echo.
+echo [external] External test on the Sri Lankan oral photos in data\external\zenodo_oral_cancer (Zenodo 10664056; inference only, cached)...
+if "%EXTERNAL%"=="0" (echo   skipped: EXTERNAL=0& goto :done_ext)
+if not exist "data\external\zenodo_oral_cancer\Imagewise_Data.csv" (echo   skipped: no data\external\zenodo_oral_cancer\Imagewise_Data.csv& goto :done_ext)
+python scripts\external_eval.py --mod "%DATA%" --split "%SPLIT%\split.csv"
+if errorlevel 1 echo   external test FAILED - see the message above; the rest of the run continues
+:done_ext
+
+echo.
 echo [stats] Paper statistics: per-image predictions of every disease model (once), then intervals, McNemar tests, abstention...
 set PRED_FAIL=
 for /d %%M in (models\mouth_mod_*) do call :preds "%%M"
@@ -232,6 +241,7 @@ echo.
 echo    Results of every model are copied to results\ (INDEX.md = all versions). To save them on GitHub, run:
 echo    paper leak test : results\paper\leak\leak_table.md   (audit: results\paper\leak\audit.txt)
 echo    paper sweep     : results\paper\sweep\sweep_table.md   (4 networks x 3 seeds)
+echo    external test   : results\paper\external\zenodo\external_table.md   (Sri Lanka, Zenodo 10664056)
 echo    paper stats     : results\paper\stats\stats.md   (intervals, McNemar, abstention, coverage.png)
 echo.
 echo      git add results docs\model_results.md
