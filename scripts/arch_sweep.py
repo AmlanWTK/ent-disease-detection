@@ -33,6 +33,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -58,6 +59,33 @@ def fmt_pct(xs):
     if len(xs) == 1:
         return f"{m:.1f}%"
     return f"{m:.1f} ± {100 * statistics.stdev(xs):.1f}% ({100 * min(xs):.1f}-{100 * max(xs):.1f})"
+
+
+def acc_of(out):
+    try:
+        with open(os.path.join(out, "metrics.json")) as f:
+            return json.load(f).get("test_accuracy")
+    except (OSError, ValueError):
+        return None
+
+
+def progress(k, todo, took, plan, t_start):
+    """After each run: its accuracy, the leak gap if both splits of that network+seed are done, runs left and a
+    finish-time estimate (mean duration so far per split; splits not seen yet use the overall mean)."""
+    p, a, s, name, out = todo[k - 1]
+    acc = acc_of(out)
+    by = {(pp, aa, ss): o for pp, aa, ss, _, o in plan}
+    line = f"[sweep] {k}/{len(todo)} done: {name} {100 * acc:.1f}%" if acc is not None else f"[sweep] {k}/{len(todo)} done: {name}"
+    sh, v1 = acc_of(by.get(("rel_shipped", a, s), "")), acc_of(by.get(("rel_v1", a, s), ""))
+    if p in ("rel_shipped", "rel_v1") and sh is not None and v1 is not None:
+        line += f"   leak gap for {a} seed {s}: {100 * (sh - v1):+.1f} points"
+    allt = [t for ts in took.values() for t in ts]
+    left = sum(statistics.mean(took[pp]) if took.get(pp) else statistics.mean(allt) for pp, *_ in todo[k:])
+    elapsed = time.time() - t_start
+    line += (f"\n[sweep] elapsed {elapsed / 3600:.1f} h, about {left / 3600:.1f} h left"
+             f" (finish ~{time.strftime('%H:%M', time.localtime(time.time() + left))})" if k < len(todo)
+             else f"\n[sweep] all {len(todo)} runs finished in {elapsed / 3600:.1f} h")
+    print(line, flush=True)
 
 
 def main():
@@ -103,6 +131,7 @@ def main():
           f"{len(plan) - len(todo)} already done")
 
     if not args.summary_only:
+        took, t_start = {p: [] for p in protocols}, time.time()
         for k, (p, a, s, name, out) in enumerate(todo, 1):
             print(f"\n[sweep {k}/{len(todo)}] {name}: {ARCH_TEXT.get(a, a)}, seed {s}, {PROTO_TEXT.get(p, p)}...")
             cmd = [sys.executable, os.path.join(REPO, "src", "mouth", "train_classifier.py"), "--data", root,
@@ -110,7 +139,10 @@ def main():
                    "--epochs", str(args.epochs), "--seed", str(s), "--lr", "3e-4", "--backbone-lr-mult", "0.1",
                    "--note", f"paper architecture sweep: {a}, seed {s}, {PROTO_TEXT.get(p, p)}"]
             cmd += shlex.split(args.train_args, posix=(os.name != "nt"))
+            t0 = time.time()
             subprocess.run(cmd, check=True)
+            took[p].append(time.time() - t0)
+            progress(k, todo, took, plan, t_start)
 
     # ---- summary
     _, group, _ = le.copy_groups(root)
