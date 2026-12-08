@@ -2044,6 +2044,544 @@
         }
       ]
     },
+    "rel_shipped_6cls": {
+      "n_test": 1028,
+      "n_photo_groups": 452,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.9961,
+      "accuracy_ci95": [
+        0.9892,
+        1.0
+      ],
+      "macro_f1": 0.9958,
+      "macro_f1_ci95": [
+        0.9885,
+        1.0
+      ],
+      "ece": 0.1027,
+      "brier": 0.026,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 160,
+          "ci95": [
+            0.9766,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 0.9933,
+          "n": 149,
+          "ci95": [
+            0.963,
+            0.9988
+          ]
+        },
+        "Gum": {
+          "recall": 1.0,
+          "n": 120,
+          "ci95": [
+            0.969,
+            1
+          ]
+        },
+        "OLP": {
+          "recall": 0.9833,
+          "n": 180,
+          "ci95": [
+            0.9522,
+            0.9943
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 131,
+          "ci95": [
+            0.9715,
+            1.0
+          ]
+        },
+        "cancer": {
+          "recall": 1.0,
+          "n": 288,
+          "ci95": [
+            0.9868,
+            1
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 1028,
+          "accuracy": 0.9961,
+          "macro_f1": 0.9958,
+          "min_confidence": 0.4706
+        },
+        {
+          "coverage": 0.9,
+          "answered": 925,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8077
+        },
+        {
+          "coverage": 0.8,
+          "answered": 822,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8505
+        },
+        {
+          "coverage": 0.7,
+          "answered": 720,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8751
+        },
+        {
+          "coverage": 0.6,
+          "answered": 617,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8937
+        },
+        {
+          "coverage": 0.5,
+          "answered": 514,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.9093
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "rel_shipped_7cls": {
+      "n_test": 1028,
+      "n_photo_groups": 452,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.9961,
+      "accuracy_ci95": [
+        0.9892,
+        1.0
+      ],
+      "macro_f1": 0.9958,
+      "macro_f1_ci95": [
+        0.9882,
+        1.0
+      ],
+      "ece": 0.0916,
+      "brier": 0.0149,
+      "recall": {
+        "CaS": {
+          "recall": 1.0,
+          "n": 160,
+          "ci95": [
+            0.9766,
+            1
+          ]
+        },
+        "CoS": {
+          "recall": 1.0,
+          "n": 149,
+          "ci95": [
+            0.9749,
+            1
+          ]
+        },
+        "Gum": {
+          "recall": 1.0,
+          "n": 120,
+          "ci95": [
+            0.969,
+            1
+          ]
+        },
+        "MC": {
+          "recall": 0.9944,
+          "n": 180,
+          "ci95": [
+            0.9692,
+            0.999
+          ]
+        },
+        "OC": {
+          "recall": 0.9722,
+          "n": 108,
+          "ci95": [
+            0.9215,
+            0.9905
+          ]
+        },
+        "OLP": {
+          "recall": 1.0,
+          "n": 180,
+          "ci95": [
+            0.9791,
+            1
+          ]
+        },
+        "OT": {
+          "recall": 1.0,
+          "n": 131,
+          "ci95": [
+            0.9715,
+            1.0
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 1028,
+          "accuracy": 0.9961,
+          "macro_f1": 0.9958,
+          "min_confidence": 0.4518
+        },
+        {
+          "coverage": 0.9,
+          "answered": 925,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8775
+        },
+        {
+          "coverage": 0.8,
+          "answered": 822,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8908
+        },
+        {
+          "coverage": 0.7,
+          "answered": 720,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.8994
+        },
+        {
+          "coverage": 0.6,
+          "answered": 617,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.9056
+        },
+        {
+          "coverage": 0.5,
+          "answered": 514,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "min_confidence": 0.911
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "rel_v1_6cls": {
+      "n_test": 741,
+      "n_photo_groups": 72,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "OLP",
+        "OT",
+        "cancer"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.7328,
+      "accuracy_ci95": [
+        0.6417,
+        0.8192
+      ],
+      "macro_f1": 0.7283,
+      "macro_f1_ci95": [
+        0.626,
+        0.8079
+      ],
+      "ece": 0.0573,
+      "brier": 0.3534,
+      "recall": {
+        "CaS": {
+          "recall": 0.777,
+          "n": 139,
+          "ci95": [
+            0.7009,
+            0.8382
+          ]
+        },
+        "CoS": {
+          "recall": 0.7723,
+          "n": 101,
+          "ci95": [
+            0.6814,
+            0.8432
+          ]
+        },
+        "Gum": {
+          "recall": 0.4938,
+          "n": 81,
+          "ci95": [
+            0.3877,
+            0.6005
+          ]
+        },
+        "OLP": {
+          "recall": 0.8016,
+          "n": 126,
+          "ci95": [
+            0.7235,
+            0.8618
+          ]
+        },
+        "OT": {
+          "recall": 0.7579,
+          "n": 95,
+          "ci95": [
+            0.6628,
+            0.8329
+          ]
+        },
+        "cancer": {
+          "recall": 0.7236,
+          "n": 199,
+          "ci95": [
+            0.6577,
+            0.7811
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 741,
+          "accuracy": 0.7328,
+          "macro_f1": 0.7283,
+          "min_confidence": 0.2356
+        },
+        {
+          "coverage": 0.9,
+          "answered": 667,
+          "accuracy": 0.7691,
+          "macro_f1": 0.7594,
+          "min_confidence": 0.4091
+        },
+        {
+          "coverage": 0.8,
+          "answered": 593,
+          "accuracy": 0.8094,
+          "macro_f1": 0.7947,
+          "min_confidence": 0.4789
+        },
+        {
+          "coverage": 0.7,
+          "answered": 519,
+          "accuracy": 0.8651,
+          "macro_f1": 0.8438,
+          "min_confidence": 0.5646
+        },
+        {
+          "coverage": 0.6,
+          "answered": 445,
+          "accuracy": 0.9213,
+          "macro_f1": 0.9,
+          "min_confidence": 0.6814
+        },
+        {
+          "coverage": 0.5,
+          "answered": 370,
+          "accuracy": 0.9595,
+          "macro_f1": 0.9103,
+          "min_confidence": 0.7855
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
+    "rel_v1_7cls": {
+      "n_test": 741,
+      "n_photo_groups": 72,
+      "classes": [
+        "CaS",
+        "CoS",
+        "Gum",
+        "MC",
+        "OC",
+        "OLP",
+        "OT"
+      ],
+      "leak_experiment": true,
+      "accuracy": 0.7058,
+      "accuracy_ci95": [
+        0.608,
+        0.7991
+      ],
+      "macro_f1": 0.7117,
+      "macro_f1_ci95": [
+        0.6014,
+        0.7946
+      ],
+      "ece": 0.0645,
+      "brier": 0.4405,
+      "recall": {
+        "CaS": {
+          "recall": 0.6403,
+          "n": 139,
+          "ci95": [
+            0.5577,
+            0.7153
+          ]
+        },
+        "CoS": {
+          "recall": 0.8317,
+          "n": 101,
+          "ci95": [
+            0.7469,
+            0.8922
+          ]
+        },
+        "Gum": {
+          "recall": 0.6173,
+          "n": 81,
+          "ci95": [
+            0.5084,
+            0.7155
+          ]
+        },
+        "MC": {
+          "recall": 0.5426,
+          "n": 129,
+          "ci95": [
+            0.4567,
+            0.6261
+          ]
+        },
+        "OC": {
+          "recall": 0.5857,
+          "n": 70,
+          "ci95": [
+            0.4688,
+            0.6937
+          ]
+        },
+        "OLP": {
+          "recall": 0.9127,
+          "n": 126,
+          "ci95": [
+            0.8504,
+            0.9506
+          ]
+        },
+        "OT": {
+          "recall": 0.7789,
+          "n": 95,
+          "ci95": [
+            0.6856,
+            0.8506
+          ]
+        }
+      },
+      "coverage": [
+        {
+          "coverage": 1.0,
+          "answered": 741,
+          "accuracy": 0.7058,
+          "macro_f1": 0.7117,
+          "min_confidence": 0.2568
+        },
+        {
+          "coverage": 0.9,
+          "answered": 667,
+          "accuracy": 0.7421,
+          "macro_f1": 0.7481,
+          "min_confidence": 0.4791
+        },
+        {
+          "coverage": 0.8,
+          "answered": 593,
+          "accuracy": 0.7656,
+          "macro_f1": 0.7649,
+          "min_confidence": 0.5913
+        },
+        {
+          "coverage": 0.7,
+          "answered": 519,
+          "accuracy": 0.7881,
+          "macro_f1": 0.7791,
+          "min_confidence": 0.6918
+        },
+        {
+          "coverage": 0.6,
+          "answered": 445,
+          "accuracy": 0.8382,
+          "macro_f1": 0.8143,
+          "min_confidence": 0.7755
+        },
+        {
+          "coverage": 0.5,
+          "answered": 370,
+          "accuracy": 0.8946,
+          "macro_f1": 0.8332,
+          "min_confidence": 0.8232
+        }
+      ],
+      "boost_used": false,
+      "abstention": [
+        {
+          "target": 0.9,
+          "threshold": null
+        },
+        {
+          "target": 0.95,
+          "threshold": null
+        }
+      ]
+    },
     "shipped_6cls": {
       "n_test": 54,
       "n_photo_groups": 54,

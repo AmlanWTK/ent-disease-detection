@@ -37,3 +37,54 @@ Leaked test images (first 40):
   Testing\MC\_407.jpg  ->  Training\MC\_420.jpg  (flipped/rotated/near copy)
   Testing\OC\_400.jpg  ->  Training\OC\_416.jpg  (same file)
   Testing\OC\_405.jpg  ->  Training\OC\_439.jpg  (same file)
+
+LEAK AUDIT: the augmented MOD release
+==============================================================================
+Folder: data\mouth\mod_released
+Images: 5143  (train 3087, val 1028, test 1028)
+
+1. Each released image traced to the original photo it was made from:
+  identical file          0
+  hash (flip/rotation)    539   (dHash distance <= 6)
+  embedding               5   (dinov2_small cosine >= tau = 0.9837; different photos: median 0.8673, tau = their 99.5th percentile)
+  unmatched               4599
+  check: where both methods apply, the embedding picks the same original as the hash in 506 of 539 images (93.9%)
+
+2. File names (Keras <prefix>_<index>_<random>.jpg, prefix = the original):
+  526 name stems, images per stem: median 10, max 13; stems in more than one split folder: 512; in more than one class: 0
+  check: of 25 stems with 2+ matched images, 22 point to a single original photo (88.0%)
+  of 464 matched originals, 54 are matched by images of more than one stem (the authors augmented that photo under several names, or a stem is not one photo)
+    disagrees: b_120 -> {'428': 1, '155': 1}
+    disagrees: b_129 -> {'92': 1, '157': 1}
+    disagrees: p_1251 -> {'46': 1, '93': 1}
+  example stem a_148: a_148_0_2927.jpg, a_148_0_3262.jpg, a_148.jpg, a_148_0_3764.jpg
+  example stem a_152: a_152_0_7313.jpg, a_152_0_7749.jpg, a_152.jpg, a_152_0_3280.jpg
+  example stem a_102: a_102_0_1227.jpg, a_102_0_2539.jpg, a_102.jpg, a_102_0_1033.jpg
+  joined groups (names + matched originals): 468
+
+3. Released test images whose group also has images in released Training/Validation: 1028 of 1028 (100.0%)
+  (hash/embedding matches alone find 21; that count misses the unmatched images)
+  the 1028 test images come from 452 groups (= original photos)
+Released validation images whose group also has images in Training: 1028 of 1028 (100.0%)
+Released label differs from the label of the matched original: 5
+  Teeth_Dataset\Testing\OC\oc_1244.jpg [OC] <- Training\MC\_431.jpg [MC] (hash)
+  Teeth_Dataset\Training\CoS\b_129_0_8232.jpg [CoS] <- Training\CaS\_442.jpg [CaS] (hash)
+  Teeth_Dataset\Training\MC\mc_1267.jpg [MC] <- Training\OC\_436.jpg [OC] (hash)
+  Teeth_Dataset\Training\OLP\p_1251_0_1107.jpg [OLP] <- Training\CaS\_443.jpg [CaS] (hash)
+  Teeth_Dataset\Validation\OLP\p_1233_0_5634.jpg [OLP] <- Training\OT\_415.jpg [OT] (hash)
+
+NOTE: 4599 images (89%) are not matched to one of our originals by hash/embedding; 67 of them are in groups with no matched original at all (grouped by name only). In rel_v1 those groups are split 70/15/15 by group.
+
+Unmatched (first 10):
+  Teeth_Dataset\Testing\CaS\a_101_0_1635.jpg  hash distance 15, best cosine 0.8596
+  Teeth_Dataset\Testing\CaS\a_101_0_1711.jpg  hash distance 12, best cosine 0.8864
+  Teeth_Dataset\Testing\CaS\a_101_0_4911.jpg  hash distance 12, best cosine 0.7599
+  Teeth_Dataset\Testing\CaS\a_102_0_1227.jpg  hash distance 16, best cosine 0.8041
+  Teeth_Dataset\Testing\CaS\a_102_0_2539.jpg  hash distance 17, best cosine 0.6552
+  Teeth_Dataset\Testing\CaS\a_103_0_1080.jpg  hash distance 14, best cosine 0.8945
+  Teeth_Dataset\Testing\CaS\a_103_0_759.jpg  hash distance 15, best cosine 0.6327
+  Teeth_Dataset\Testing\CaS\a_104_0_4176.jpg  hash distance 13, best cosine 0.9031
+  Teeth_Dataset\Testing\CaS\a_104_0_4898.jpg  hash distance 16, best cosine 0.9626
+  Teeth_Dataset\Testing\CaS\a_104_0_5423.jpg  hash distance 14, best cosine 0.7739
+
+rel_v1: 7 groups without a matched original split 70/15/15; 3 groups join originals from different v1 splits (majority used)
