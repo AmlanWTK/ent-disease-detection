@@ -15,6 +15,9 @@ F1, 7 classes, no TTA, no ensemble):
                  honest               our group split v1 of the 501 original photos
 
 dinov2_base with seed 42 is the run already in models/paper_leak (same recipe), so it is reused, not retrained.
+DINOv2 and ViT-B train with gradient checkpointing (same results, less GPU memory, ~30% slower), so the sweep fits
+next to another job on a shared GPU. --gpu-mem-fraction (or the environment variable GPU_MEM_FRACTION) caps each run's
+GPU memory. A run that fails (e.g. out of memory under the cap) is reported and skipped; rerun the script to retry.
 Accuracy intervals and "copy in training" counts use the same photo-level code as leak_experiment.py.
 
 Writes results/paper/sweep/: sweep_table.md, sweep.json, runs/<name>/ (metrics, predictions, test groups).
@@ -43,6 +46,7 @@ import leak_experiment as le  # noqa: E402
 ARCH_TEXT = {"dinov2_base": "DINOv2-base (self-supervised ViT-B/14)", "vit_b_16": "ViT-B/16 (ImageNet)",
              "resnet50": "ResNet-50 (ImageNet)", "inception_resnet_v2": "InceptionResNetV2 (ImageNet, 299 px)"}
 IMG = {"inception_resnet_v2": 299}
+CHECKPOINTED = {"dinov2_base", "vit_b_16"}      # gradient checkpointing: same results, less memory
 PROTO_TEXT = {"rel_shipped": "Released augmented MOD, its own folders (as published)",
               "rel_v1": "Released augmented MOD, regrouped by photo",
               "honest": "Our group split v1 (501 original photos)"}
@@ -76,6 +80,12 @@ def progress(k, todo, took, plan, t_start):
     acc = acc_of(out)
     by = {(pp, aa, ss): o for pp, aa, ss, _, o in plan}
     line = f"[sweep] {k}/{len(todo)} done: {name} {100 * acc:.1f}%" if acc is not None else f"[sweep] {k}/{len(todo)} done: {name}"
+    try:
+        with open(os.path.join(out, "metrics.json")) as f:
+            gb = json.load(f).get("gpu_peak_gb")
+        line += f" (GPU peak {gb:.1f} GB)" if gb else ""
+    except (OSError, ValueError):
+        pass
     sh, v1 = acc_of(by.get(("rel_shipped", a, s), "")), acc_of(by.get(("rel_v1", a, s), ""))
     if p in ("rel_shipped", "rel_v1") and sh is not None and v1 is not None:
         line += f"   leak gap for {a} seed {s}: {100 * (sh - v1):+.1f} points"
@@ -102,6 +112,9 @@ def main():
     ap.add_argument("--protocols", default="rel_shipped,rel_v1,honest")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--train-args", default="", help="Extra options for train_classifier.py (tests: --no-pretrained ...)")
+    ap.add_argument("--gpu-mem-fraction", type=float, default=float(os.environ.get("GPU_MEM_FRACTION") or 0),
+                    help="Cap each run's GPU memory at this fraction of the card (0.55 = 5.5 of 10 GB). Default: "
+                         "environment variable GPU_MEM_FRACTION, else no cap")
     ap.add_argument("--summary-only", action="store_true", help="Only rebuild the table from finished runs")
     args = ap.parse_args()
 
@@ -131,18 +144,32 @@ def main():
           f"{len(plan) - len(todo)} already done")
 
     if not args.summary_only:
-        took, t_start = {p: [] for p in protocols}, time.time()
+        took, t_start, failed = {p: [] for p in protocols}, time.time(), []
+        if args.gpu_mem_fraction > 0:
+            print(f"[sweep] GPU memory cap per run: {args.gpu_mem_fraction:.2f} of the card")
         for k, (p, a, s, name, out) in enumerate(todo, 1):
             print(f"\n[sweep {k}/{len(todo)}] {name}: {ARCH_TEXT.get(a, a)}, seed {s}, {PROTO_TEXT.get(p, p)}...")
             cmd = [sys.executable, os.path.join(REPO, "src", "mouth", "train_classifier.py"), "--data", root,
                    "--split", csvs[p], "--out", out, "--arch", a, "--img", str(IMG.get(a, 224)),
                    "--epochs", str(args.epochs), "--seed", str(s), "--lr", "3e-4", "--backbone-lr-mult", "0.1",
                    "--note", f"paper architecture sweep: {a}, seed {s}, {PROTO_TEXT.get(p, p)}"]
+            if a in CHECKPOINTED:
+                cmd.append("--grad-checkpoint")
+            if args.gpu_mem_fraction > 0:
+                cmd += ["--gpu-mem-fraction", str(args.gpu_mem_fraction)]
             cmd += shlex.split(args.train_args, posix=(os.name != "nt"))
             t0 = time.time()
-            subprocess.run(cmd, check=True)
+            rc = subprocess.run(cmd).returncode
+            if rc != 0:
+                failed.append(name)
+                print(f"\n[sweep] {name} FAILED (exit code {rc}; see the error above). Going on with the next run; "
+                      "rerun the script later to retry it.", flush=True)
+                continue
             took[p].append(time.time() - t0)
             progress(k, todo, took, plan, t_start)
+        if failed:
+            print(f"\n[sweep] {len(failed)} run(s) failed: {', '.join(failed)}. If out of memory: close other GPU "
+                  "jobs or raise GPU_MEM_FRACTION, then run again (finished runs are skipped).")
 
     # ---- summary
     _, group, _ = le.copy_groups(root)
@@ -155,7 +182,7 @@ def main():
         r = {"protocol": p, "arch": a, "seed": s, "name": name, "model_dir": out,
              "n_train": m["n_train"], "n_test": m["n_test"], "test_accuracy": m.get("test_accuracy"),
              "test_macro_f1": m.get("test_macro_f1"), "best_epoch": m.get("best_epoch"),
-             "train_minutes": m.get("train_minutes")}
+             "train_minutes": m.get("train_minutes"), "gpu_peak_gb": m.get("gpu_peak_gb")}
         r.update(le.leak_breakdown(root, csvs[p], out, group) or {})
         r.update(le.photo_group_ci(root, csvs[p], out, group))
         runs.append(r)
@@ -217,14 +244,14 @@ def main():
                 L.append(f"Seed-to-seed SD within one network: {100 * min(sds):.1f}-{100 * max(sds):.1f} points, "
                          "which is the noise floor for any comparison of networks on this test set.")
     L += ["", "## Runs", "", "| Run | Train / test images | Test photos | Accuracy (95% CI) | Macro F1 | "
-          "Test images with a copy in training | Best epoch | Minutes |", "|---|---|---|---|---|---|---|---|"]
+          "Test images with a copy in training | Best epoch | Minutes | GPU peak (GB) |", "|---|---|---|---|---|---|---|---|---|"]
     for r in runs:
         ci = r.get("test_accuracy_ci95") or [None, None]
         ci_s = f" ({100 * ci[0]:.0f}-{100 * ci[1]:.0f})" if ci[0] is not None else ""
         L.append(f"| {r['name']} | {r['n_train']} / {r['n_test']} | {r.get('test_photo_groups', '-')} | "
                  f"{100 * r['test_accuracy']:.1f}%{ci_s} | {r['test_macro_f1']:.3f} | "
                  f"{r.get('test_with_copy_in_train', '-')} of {r['n_test']} | {r.get('best_epoch', '-')} | "
-                 f"{r.get('train_minutes') or '-'} |")
+                 f"{r.get('train_minutes') or '-'} | {r.get('gpu_peak_gb') or '-'} |")
     os.makedirs(args.results, exist_ok=True)
     with open(os.path.join(args.results, "sweep_table.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

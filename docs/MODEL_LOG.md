@@ -592,6 +592,12 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   95% intervals.
 - **Tested** on fake data (untrained ResNet-50 / InceptionResNetV2, 1 epoch): training, reuse of the paper_leak run,
   summary table and figure work. ViT-B/16 and InceptionResNetV2 forward passes checked.
+- **Shared GPU (2026-12-08):** run 2 crawled (no epoch in 50 min, GPU 100%, 9.8 of 10 GB) because another training
+  job started on the same GPU at the same minute and Windows spilled GPU memory into system RAM. Fix: DINOv2 and
+  ViT-B now train with gradient checkpointing (checked: identical loss and gradients, weight names unchanged), every
+  run can be capped with `GPU_MEM_FRACTION` / `--gpu-mem-fraction`, peak GPU memory is logged (`gpu_peak_gb`), and a
+  failed run no longer stops the sweep. rel_shipped dinov2_base s43 (99.5%) was trained before this change, without
+  checkpointing; same recipe otherwise.
 - **Results:** not run yet.
 
 ---

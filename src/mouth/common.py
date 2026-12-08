@@ -100,6 +100,25 @@ def build_model(arch, num_classes, pretrained=True):
     return m
 
 
+def enable_grad_checkpoint(model):
+    """Recompute activations in the backward pass instead of storing them: same results, much less GPU memory,
+    ~30% slower. DINOv2 (Hugging Face) and torchvision ViT. Returns False for other networks. For ViT the blocks'
+    forward is wrapped in place, so saved weights keep their usual names."""
+    bb = getattr(model, "backbone", None)
+    if hasattr(bb, "gradient_checkpointing_enable"):
+        bb.gradient_checkpointing_enable()
+        return True
+    enc = getattr(model, "encoder", None)
+    if enc is not None and hasattr(enc, "layers"):          # torchvision VisionTransformer
+        from torch.utils.checkpoint import checkpoint
+        for blk in enc.layers:
+            def fwd(x, f=blk.forward, b=blk):
+                return checkpoint(f, x, use_reentrant=False) if b.training and torch.is_grad_enabled() else f(x)
+            blk.forward = fwd
+        return True
+    return False
+
+
 def head_of(model):
     """The final (new) layers, trained alone during the first stage of two-stage training."""
     if hasattr(model, "fc"):

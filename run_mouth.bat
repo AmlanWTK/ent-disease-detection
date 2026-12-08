@@ -49,6 +49,7 @@ set CAMERA=0
 set FORCE=0
 REM PAPER=1 runs the leak experiment for the paper (scripts\leak_experiment.py, models in models\paper_leak)
 set PAPER=1
+REM GPU_MEM_FRACTION=0.55 caps each training run at 55% of the GPU memory (shared GPU; PowerShell: $env:GPU_MEM_FRACTION="0.55"; .\run_mouth.bat)
 REM SWEEP=0 skips the paper's architecture x seed sweep (scripts\arch_sweep.py, models in models\paper_sweep, ~5 h)
 
 cd /d "%~dp0"
