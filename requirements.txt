@@ -5,6 +5,7 @@ matplotlib
 torch
 torchvision
 transformers   # DINOv2 (v5); weights download from Hugging Face on first use
+timm           # inception_resnet_v2 for the paper's architecture sweep
 opencv-python
 onnx
 onnxscript

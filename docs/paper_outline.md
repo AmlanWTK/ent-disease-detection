@@ -170,6 +170,7 @@ the split and code.
 3. A short hash-threshold check: number of copy pairs at distance 4 / 6 / 8, with example pairs (supplement).
 4. Decide whether to run a second seed of the four-split experiment (shows the 30-point gap is not a seed effect;
    ~2 h on the remote PC).
+4b. Architecture × seed sweep coded (`arch_sweep.py`, figure 5); waiting for the run.
 5. ~~Released augmented MOD~~ done 2026-12-08 (`released_mod.py`, MODEL_LOG `paper_leak_released`). Still: a
    supplementary sheet of name-stem groups and the 3 disagreeing stems, checked by eye.
 6. Release package: `split_v1/split.csv` + hashes + code (no images, research-only licence).
