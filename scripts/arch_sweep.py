@@ -144,11 +144,11 @@ def main():
           f"{len(plan) - len(todo)} already done")
 
     if not args.summary_only:
-        took, t_start, failed = {p: [] for p in protocols}, time.time(), []
+        took, t_start, failed, streak = {p: [] for p in protocols}, time.time(), [], 0
         if args.gpu_mem_fraction > 0:
             print(f"[sweep] GPU memory cap per run: {args.gpu_mem_fraction:.2f} of the card")
         for k, (p, a, s, name, out) in enumerate(todo, 1):
-            n_done = len(plan) - len(todo) + k - 1
+            n_done = sum(done(x[4]) for x in plan)
             print(f"\n[sweep {k}/{len(todo)}, overall {n_done}/{len(plan)} = {100 * n_done / len(plan):.0f}% done] "
                   f"{name}: {ARCH_TEXT.get(a, a)}, seed {s}, {PROTO_TEXT.get(p, p)} "
                   f"(epochs: up to {args.epochs}, early stop when val stops improving)...", flush=True)
@@ -165,9 +165,14 @@ def main():
             rc = subprocess.run(cmd).returncode
             if rc != 0:
                 failed.append(name)
+                streak += 1
+                if streak >= 3:
+                    sys.exit(f"\n[sweep] 3 runs in a row failed ({', '.join(failed[-3:])}): stopping, this looks like a "
+                             "setup problem, not one bad run. Fix the error above and run again (finished runs are kept).")
                 print(f"\n[sweep] {name} FAILED (exit code {rc}; see the error above). Going on with the next run; "
                       "rerun the script later to retry it.", flush=True)
                 continue
+            streak = 0
             took[p].append(time.time() - t0)
             progress(k, todo, took, plan, t_start)
         if failed:

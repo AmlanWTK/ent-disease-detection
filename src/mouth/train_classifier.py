@@ -316,7 +316,7 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
         vf1 = macro_f1(cm)[0]
         vacc = np.trace(cm) / max(cm.sum(), 1)
         sec = time.time() - t0
-        mem = f" | GPU peak {torch.cuda.max_memory_allocated(device) / 2**30:.1f} GB" if device.type == "cuda" else ""
+        mem = f" | GPU peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GB" if device.type == "cuda" else ""
         print(f"ep {ep:3d}/{args.epochs}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
               f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s{mem}", flush=True)
         with open(hist_path, "a", newline="") as f:
@@ -419,11 +419,12 @@ def main():
         print("note: DINOv2 training is broken on Apple MPS, using the CPU instead")
         device = torch.device("cpu")
     if device.type == "cuda":
+        gpu = device.index if device.index is not None else torch.cuda.current_device()   # "cuda" -> 0
         if args.gpu_mem_fraction > 0:
-            torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction, device)
-            total = torch.cuda.get_device_properties(device).total_memory / 2**30
+            torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction, gpu)
+            total = torch.cuda.get_device_properties(gpu).total_memory / 2**30
             print(f"GPU memory cap: {args.gpu_mem_fraction:.2f} x {total:.1f} GB = {args.gpu_mem_fraction * total:.1f} GB")
-        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.reset_peak_memory_stats(gpu)
     t_start = time.time()
 
     root = os.path.abspath(args.data)
@@ -590,7 +591,7 @@ def main():
 
     metrics["train_minutes"] = round((time.time() - t_start) / 60, 1)
     if device.type == "cuda":
-        metrics["gpu_peak_gb"] = round(torch.cuda.max_memory_allocated(device) / 2**30, 2)
+        metrics["gpu_peak_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
         metrics["gpu_mem_fraction"] = args.gpu_mem_fraction or None
     with open(os.path.join(args.out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
