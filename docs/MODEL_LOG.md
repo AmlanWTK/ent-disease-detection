@@ -605,7 +605,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 ## external_zenodo: external test on Sri Lankan phone photos (no new models)
 
 - **Date:** 2026-12-08 (code; waiting for the remote run). Script: `scripts/external_eval.py`, the `[external]` step of
-  run_mouth.bat after the paper steps (`EXTERNAL=0` skips it; skipped automatically while
+  run_mouth.bat after the paper steps (`EXT_TEST=0` skips it; skipped automatically while
   `data/external/zenodo_oral_cancer/Imagewise_Data.csv` is missing). Results in `results/paper/external/zenodo/`
   (`external_table.md`, `external.json`, cached per-photo predictions).
 - **Data:** Piyarathne et al. 2024 (Oral Oncology 156:106946), Zenodo 10664056, CC BY-NC-ND 4.0, access granted
@@ -625,7 +625,31 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Fix before the first run:** for 7-class models the predicted class is the model's own top class with MC/OC renamed
   "cancer"; p(MC) + p(OC) is used only as the cancer score for AUROC. Taking the top of the summed probabilities would
   have favoured cancer. Confidence for τ is the top probability in the model's own classes.
+- **Result:** waiting for the remote run (the 2026-12-08 run_mouth.bat run wrote no external results; `run_after.bat`
+  reruns it and saves the log to `results/paper/logs/external.log`).
+
+## zenodo_leak: patient leakage on the Sri Lankan photos (6 new models)
+
+- **Date:** 2026-12-08 (code; waiting for the remote run). Script: `scripts/zenodo_leak.py`, run by
+  `run_after.bat` / `scripts/run_and_push.py`. Models in `models/zenodo_leak/`; results in
+  `results/paper/zenodo_leak/` (`zenodo_leak_table.md`, `zenodo_leak.json`, per-run metrics and predictions with image
+  names only).
+- **Why:** every MOD leak number comes from one dataset; the CBM benchmarking found that accepted leakage audits show
+  the effect on more than one dataset. This is the realistic leak (other photos of the same patient), not synthetic
+  copies.
+- **Data:** the Zenodo 10664056 photos (3,000, 714 patients; patient = image name before the last "-"), the dataset's
+  own 4 categories Healthy / Benign / OPMD / OCA. Training on these photos is separate from `external_zenodo`, which
+  only tests the MOD models.
+- **Splits:** 70/15/15 stratified by category, seed = split seed = training seed (42, 43, 44): `image` = every photo
+  at random; `patient` = all photos of a patient in one split (stratified by the patient's most common category).
+- **Recipe:** DINOv2-base, AdamW, lr 3e-4 / 3e-5 (backbone x0.1), up to 30 epochs, early stop on val macro F1, 224 px,
+  gradient checkpointing, no TTA: the MOD sweep recipe.
+- **Reported:** accuracy and macro F1 with 95% intervals from a bootstrap over test patients (both splits); accuracy on
+  test photos whose patient is in training vs not; count of test photos with a near-identical training photo (dHash
+  <= 6, any flip/rotation); the paired gap per seed.
 - **Result:** waiting for the remote run.
+
+---
 
 ## paper_stats: statistics for the paper (no new models)
 

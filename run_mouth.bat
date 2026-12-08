@@ -52,7 +52,7 @@ set PAPER=1
 REM TRAIN_WORKERS=2 uses fewer data-loading processes (each takes ~1-2 GB of RAM/page file; fixes "WinError 1455: paging file too small")
 REM GPU_MEM_FRACTION=0.55 caps each training run at 55% of the GPU memory (shared GPU; PowerShell: $env:GPU_MEM_FRACTION="0.55"; .\run_mouth.bat)
 REM SWEEP=0 skips the paper's architecture x seed sweep (scripts\arch_sweep.py, models in models\paper_sweep, ~5 h)
-REM EXTERNAL=0 skips the external test on the Sri Lankan Zenodo photos (runs only if data\external\zenodo_oral_cancer\Imagewise_Data.csv exists)
+REM EXT_TEST=0 skips the external test on the Sri Lankan Zenodo photos (runs only if data\external\zenodo_oral_cancer\Imagewise_Data.csv exists)
 
 cd /d "%~dp0"
 
@@ -199,7 +199,7 @@ python scripts\paper_figures.py || goto :fail
 
 echo.
 echo [external] External test on the Sri Lankan oral photos in data\external\zenodo_oral_cancer (Zenodo 10664056; inference only, cached)...
-if "%EXTERNAL%"=="0" (echo   skipped: EXTERNAL=0& goto :done_ext)
+if "%EXT_TEST%"=="0" (echo   skipped: EXT_TEST=0& goto :done_ext)
 if not exist "data\external\zenodo_oral_cancer\Imagewise_Data.csv" (echo   skipped: no data\external\zenodo_oral_cancer\Imagewise_Data.csv& goto :done_ext)
 python scripts\external_eval.py --mod "%DATA%" --split "%SPLIT%\split.csv"
 if errorlevel 1 echo   external test FAILED - see the message above; the rest of the run continues

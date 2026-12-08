@@ -183,8 +183,8 @@ if [ "${PAPER:-1}" = 1 ]; then
   "$PY" scripts/paper_figures.py
 else echo "  skipped: PAPER=0"; fi
 
-echo; echo "[external] External test on the Sri Lankan oral photos in data/external/zenodo_oral_cancer (Zenodo 10664056; inference only, cached; EXTERNAL=0 skips)..."
-if [ "${EXTERNAL:-1}" != 1 ]; then echo "  skipped: EXTERNAL=0"
+echo; echo "[external] External test on the Sri Lankan oral photos in data/external/zenodo_oral_cancer (Zenodo 10664056; inference only, cached; EXT_TEST=0 skips)..."
+if [ "${EXT_TEST:-1}" != 1 ]; then echo "  skipped: EXT_TEST=0"
 elif [ ! -f data/external/zenodo_oral_cancer/Imagewise_Data.csv ]; then echo "  skipped: no data/external/zenodo_oral_cancer/Imagewise_Data.csv"
 else "$PY" scripts/external_eval.py --mod "$DATA" --split "$SPLIT/split.csv" || echo "  external test FAILED - see above; the rest of the run continues"; fi
 

@@ -121,7 +121,7 @@ Then `scripts/arch_sweep.py` (the `[sweep]` step, ~5 h the first time, `SWEEP=0`
 photo and our split v1, with one recipe: `results\paper\sweep\sweep_table.md`, figure `fig5_sweep`. It needs
 `timm` (in requirements.txt) for InceptionResNetV2.
 
-**External test (Sri Lanka).** `scripts/external_eval.py` (the `[external]` step, inference only, `EXTERNAL=0` skips it)
+**External test (Sri Lanka).** `scripts/external_eval.py` (the `[external]` step, inference only, `EXT_TEST=0` skips it)
 tests our models on 3,000 phone photos of 714 Sri Lankan patients (Piyarathne et al., Oral Oncology 156:106946, 2024;
 Zenodo record 10664056, access on request, CC BY-NC-ND 4.0: never upload or share these images). Put
 `Imagewise_Data.csv`, `Annotation.json` and the extracted `Images.zip` in `data\external\zenodo_oral_cancer\`; the
@@ -131,6 +131,17 @@ planus, candidiasis, aphthous ulcers), on the whole photo and on a crop around t
 that resample patients. Healthy photos and diseases MOD does not have (e.g. submucous fibrosis) are reported apart:
 our models have no "healthy" or "other" class, so they show how often the model would still name a disease.
 Output: `results\paper\external\zenodo\external_table.md`.
+
+**Patient leakage on the Sri Lankan photos.** `scripts/zenodo_leak.py` repeats the leak question on a second dataset:
+the same 3,000 photos split 70/15/15 at random by photo (a patient's photos on both sides) and by patient, DINOv2-base,
+3 seeds, the dataset's own 4 categories (Healthy / Benign / OPMD / OCA), 95% intervals over patients. Output:
+`results\paper\zenodo_leak\zenodo_leak_table.md`.
+
+**Unattended run with automatic push.** `.\run_after.bat` (= `python scripts\run_and_push.py`) runs the missing sweep
+runs, the external test, the patient-leak replication and the figures. Before each GPU step it waits until the GPU has
+5 GB free (shared PC; `$env:MIN_FREE_GB` changes that), saves each step's output to `results\paper\logs\`, and at the
+end commits `results\` and pushes it to GitHub (pulling first if GitHub has newer commits). Don't run `git pull` or
+run_mouth.bat while it runs.
 
 ### Improved models and the model log
 
