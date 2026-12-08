@@ -522,7 +522,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ## paper_leak_released (4 models): the dataset authors' own augmented release
 
-- **Date:** 2026-12-08 (code; waiting for the download + remote run). Scripts: `scripts/released_mod.py`, called by
+- **Date:** 2026-12-08 (run on the remote PC, RTX 3080). Scripts: `scripts/released_mod.py`, called by
   `scripts/leak_experiment.py --released data/mouth/mod_released` in the `[paper]` step.
 - **Why:** pre-submission review item A1. `aug_random` / `aug_group` use augmented copies we made ourselves; the
   published papers used the authors' release (~5,143 images, Training / Validation / Testing, 60/20/20). Without it,
@@ -541,7 +541,37 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Tested** on a fake release (flips plus random-angle rotations): hash matching, audit, both splits, training,
   photo-level intervals and the figure all work. With the meaningless test embedder, random-angle rotations stay
   unmatched; the real run uses DINOv2, and the audit warns if more than 5% stay unmatched.
-- **Results:** not run yet.
+- **First run failed (fixed in 67890e9):** (1) `CUBLAS_STATUS_NOT_SUPPORTED` at the first training step: the tracing
+  kept DINOv2-small on the GPU in the parent process; tracing now runs as its own process. (2) Hash + embedding traced
+  only 544 of 5,143 images (10.6%): the release's zoomed / sheared copies are beyond dHash, and their DINOv2 cosine
+  (0.63–0.97) is below tau 0.984. Fix: the release uses Keras file names (`<original>_<index>_<random>.jpg`, e.g.
+  `a_101_0_1635.jpg` → `a_101`), so images are now also grouped by name stem, joined with the matched originals by
+  union-find.
+- **Audit of the release** (`results/paper/leak/audit.txt`, `released_match.csv`):
+  - 526 name stems, median 10 images each (max 13), none spanning two classes; **512 of 526 stems have images in
+    more than one split folder**.
+  - Check of the name grouping: of 25 stems with 2+ hash-matched images, 22 point to one original (88%); the 3
+    disagreements are single 1-vs-1 matches (b_120, b_129, p_1251; two of them also carry a label conflict, so they
+    look like hash false matches). 54 of 464 matched originals are matched from more than one stem (MOD itself has
+    near-duplicate photos). 468 joined groups.
+  - **Released test images whose original photo also has images in Training/Validation: 1028 of 1028 (100%)**; the
+    1028 test images come from 452 photos. Validation: 1028 of 1028. Hash/embedding alone found only 21 (a loose lower
+    bound). 5 released images carry a different label from their matched original.
+  - rel_v1: 7 groups without a matched original split 70/15/15; 3 groups join originals from different v1 splits
+    (majority split used).
+- **Results** (`results/paper/leak/leak_table.md`, intervals resample photos):
+
+  | Split | Classes | Train / val / test | Test photos | Accuracy (95% CI) | Macro F1 (95% CI) |
+  |---|---|---|---|---|---|
+  | rel_shipped (as published) | 7 | 3087 / 1028 / 1028 | 452 | **99.6%** (98.9–100.0) | 0.996 (0.99–1.00) |
+  | rel_v1 (regrouped by photo) | 7 | 3629 / 773 / 741 | 72 | **70.6%** (61–80) | 0.712 (0.60–0.79) |
+  | rel_shipped (as published) | 6 | 3087 / 1028 / 1028 | 452 | **99.6%** (98.9–100.0) | 0.996 (0.99–1.00) |
+  | rel_v1 (regrouped by photo) | 6 | 3629 / 773 / 741 | 72 | **73.3%** (64–82) | 0.728 (0.63–0.81) |
+
+- **Verdict:** the authors' own release reproduces the published ~99% (99.6%) and the same files regrouped by photo
+  give 70.6% / 73.3%: **+29.0 / +26.3 points**, matching our simulated aug_random vs aug_group (+30.3). Review item A1
+  is answered. Caveat: the leak count rests on the Keras-name grouping (88% agreement with the hash where checkable);
+  the hash alone already shows 21 leaked test images.
 
 ---
 

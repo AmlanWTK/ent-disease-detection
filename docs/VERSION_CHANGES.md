@@ -48,6 +48,11 @@ shipped test photos (26%) have a copy in training. 95% intervals resample photos
 random split 99.6–100%. Statistics (`results/paper/stats/`): on the 74 test photos no two of our models differ
 significantly (0 of 37 after Holm), so versions are chosen on CV. Details in MODEL_LOG.
 
+`paper_leak_released` (2026-12-08): the same model on the dataset authors' own augmented release (5,143 images).
+Every released test image belongs to an original photo that also has images in its Training/Validation folders (1028
+of 1028, grouped by Keras file name + hash). Its own folders: **99.6%**; the same files regrouped by photo: **70.6%**
+(7 classes) / **73.3%** (6 classes), +29.0 / +26.3 points.
+
 ## Bleeding detector (YOLO11n)
 
 "Caught" = bleeding frames that raise the alarm. "Clean OK" = clean frames without alarm.

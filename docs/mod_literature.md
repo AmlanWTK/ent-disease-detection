@@ -65,6 +65,10 @@ classes (MC + OC merged). For the paper we also need the 7-class number (v1 base
 - Same DINOv2-base recipe: augmented MOD split at random 99.9% accuracy (matches the published 97.9–99.9%), the same
   images split by group 69.6%; shipped folders 83–85%, our group split 74.3%. Of the "what we must add" list above,
   the leak count, the same-model table and the 7-class results are done; the full texts are still needed.
+- The authors' own augmented release (2026-12-08): all 1028 of its test images come from photos that also have
+  images in its Training/Validation folders; the same model scores 99.6% on its folders and 70.6% (7 classes) /
+  73.3% (6 classes) when the same files are regrouped by photo. The published number is reproduced and explained on
+  the data the papers used.
 - Statistics (`results/paper/stats/`): on the 74 honest test photos no two models differ significantly (McNemar, Holm),
   so model ranking rests on CV; v9 with an out-of-fold confidence threshold answers 42% of test photos at 100%.
 

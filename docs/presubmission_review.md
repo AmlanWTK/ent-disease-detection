@@ -193,7 +193,9 @@ requests would allow external testing; until then, state it as the main limitati
 
 ## The five issues most likely to cause rejection
 
-1. **A1:** the "as published" result uses our own augmented copies, not the released augmented MOD.
+1. ~~**A1:** the "as published" result uses our own augmented copies, not the released augmented MOD.~~ Resolved
+   2026-12-08: on the release itself, 99.6% (its folders) vs 70.6% (regrouped by photo). Remaining: show the
+   Keras-name grouping is right (88% agreement with the hash where checkable; inspect pairs, roadmap item 3).
 2. **C1/D5:** one architecture, one seed; the published model (InceptionResNetV2) is not reproduced.
 3. **A3:** the published splits are not verified, while the paper says those results are artifacts.
 4. **B1/B2:** the copy detector is unvalidated, and photos of the same lesion may still cross splits, so "leakage-free" is not shown.
@@ -203,7 +205,7 @@ requests would allow external testing; until then, state it as the main limitati
 
 | # | What | Type | Needs permission? | Cost |
 |---|---|---|---|---|
-| 1 | Released augmented MOD: audit + its shipped split vs group split (A1, D1). **Code done 2026-12-08** (`released_mod.py`); waiting for the run | E | No (GitHub zip, 48 MB) | download + ~1 h GPU |
+| 1 | Released augmented MOD: audit + its shipped split vs group split (A1, D1). **Done 2026-12-08:** 1028/1028 released test images leaked; 99.6% on its folders vs 70.6% / 73.3% regrouped by photo | E | No (GitHub zip, 48 MB) | download + ~1 h GPU |
 | 2 | 3 seeds × InceptionResNetV2 / ResNet-50 / ViT-B / DINOv2 × {random, group} (C1, D5, B3) | E | No | ~1 night |
 | 3 | Copy-detector validation: labelled pairs, planted copies, threshold sweep; embedding audit (B1, B2) | E | No | 1 day (mostly looking at pairs) |
 | 4 | Standard-baseline benchmark with repeated group CV over 501 photos (C2, C3) | E | No | ~1 night |
