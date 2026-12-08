@@ -148,7 +148,10 @@ def main():
         if args.gpu_mem_fraction > 0:
             print(f"[sweep] GPU memory cap per run: {args.gpu_mem_fraction:.2f} of the card")
         for k, (p, a, s, name, out) in enumerate(todo, 1):
-            print(f"\n[sweep {k}/{len(todo)}] {name}: {ARCH_TEXT.get(a, a)}, seed {s}, {PROTO_TEXT.get(p, p)}...")
+            n_done = len(plan) - len(todo) + k - 1
+            print(f"\n[sweep {k}/{len(todo)}, overall {n_done}/{len(plan)} = {100 * n_done / len(plan):.0f}% done] "
+                  f"{name}: {ARCH_TEXT.get(a, a)}, seed {s}, {PROTO_TEXT.get(p, p)} "
+                  f"(epochs: up to {args.epochs}, early stop when val stops improving)...", flush=True)
             cmd = [sys.executable, os.path.join(REPO, "src", "mouth", "train_classifier.py"), "--data", root,
                    "--split", csvs[p], "--out", out, "--arch", a, "--img", str(IMG.get(a, 224)),
                    "--epochs", str(args.epochs), "--seed", str(s), "--lr", "3e-4", "--backbone-lr-mult", "0.1",
