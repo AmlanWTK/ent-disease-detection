@@ -59,7 +59,8 @@ from PIL import Image, ImageOps
 from torch.utils.data import DataLoader, Dataset
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ARCHS, Ensemble, build_model, eval_transform, head_of, pick_device, train_transform  # noqa: E402
+from common import (ARCHS, Ensemble, build_model, enable_grad_checkpoint, eval_transform, head_of,  # noqa: E402
+                    pick_device, train_transform)
 
 
 class CsvImages(Dataset):
@@ -263,9 +264,8 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
 
     model = build_model(args.arch, len(classes), pretrained=not args.no_pretrained).to(device)
     if args.grad_checkpoint:   # recompute activations in the backward pass: much less GPU memory, ~30% slower
-        if not hasattr(getattr(model, "backbone", None), "gradient_checkpointing_enable"):
-            sys.exit("--grad-checkpoint is only supported for the dinov2_* networks")
-        model.backbone.gradient_checkpointing_enable()
+        if not enable_grad_checkpoint(model):
+            sys.exit("--grad-checkpoint is only supported for the dinov2_* and vit_b_16 networks")
     per_ep = max(len(train_dl), 1)
     freeze = min(args.freeze_epochs, args.epochs - 1)
     if freeze > 0:   # stage 1: only the new last layer learns, the pretrained body is kept as is
@@ -316,8 +316,9 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
         vf1 = macro_f1(cm)[0]
         vacc = np.trace(cm) / max(cm.sum(), 1)
         sec = time.time() - t0
+        mem = f" | GPU peak {torch.cuda.max_memory_allocated(device) / 2**30:.1f} GB" if device.type == "cuda" else ""
         print(f"ep {ep:3d}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
-              f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s")
+              f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s{mem}", flush=True)
         with open(hist_path, "a", newline="") as f:
             csv.writer(f).writerow([ep, round(tl / tn, 4), round(tc / tn, 4), round(vl, 4), round(vacc, 4),
                                     round(vf1, 4), opt.param_groups[0]["lr"], round(sec, 1)])
@@ -379,9 +380,13 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--wd", type=float, default=0.05)
     ap.add_argument("--grad-checkpoint", action="store_true",
-                    help="Save GPU memory (DINOv2 only), e.g. for --img 336 on a 10 GB GPU; same results, slower")
+                    help="Save GPU memory (DINOv2, ViT-B/16), e.g. for --img 336 or a shared GPU; same results, slower")
     ap.add_argument("--backbone-lr-mult", type=float, default=1.0,
                     help="Learning rate of the pretrained body = lr x this (e.g. 0.1 for DINOv2)")
+    ap.add_argument("--gpu-mem-fraction", type=float, default=float(os.environ.get("GPU_MEM_FRACTION") or 0),
+                    help="Cap this job's GPU memory at this fraction of the card (e.g. 0.55 = 5.5 of 10 GB) so another "
+                         "job keeps the rest; going over raises out-of-memory instead of slowing the whole GPU. "
+                         "Default: environment variable GPU_MEM_FRACTION, else no cap")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
     ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
@@ -413,6 +418,12 @@ def main():
         # (train acc 90%, val stuck at chance). CUDA and CPU are fine.
         print("note: DINOv2 training is broken on Apple MPS, using the CPU instead")
         device = torch.device("cpu")
+    if device.type == "cuda":
+        if args.gpu_mem_fraction > 0:
+            torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction, device)
+            total = torch.cuda.get_device_properties(device).total_memory / 2**30
+            print(f"GPU memory cap: {args.gpu_mem_fraction:.2f} x {total:.1f} GB = {args.gpu_mem_fraction * total:.1f} GB")
+        torch.cuda.reset_peak_memory_stats(device)
     t_start = time.time()
 
     root = os.path.abspath(args.data)
@@ -578,6 +589,9 @@ def main():
         print(f"ONNX export skipped: {e}")
 
     metrics["train_minutes"] = round((time.time() - t_start) / 60, 1)
+    if device.type == "cuda":
+        metrics["gpu_peak_gb"] = round(torch.cuda.max_memory_allocated(device) / 2**30, 2)
+        metrics["gpu_mem_fraction"] = args.gpu_mem_fraction or None
     with open(os.path.join(args.out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
     print(f"\nSaved to {args.out}")
