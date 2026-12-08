@@ -150,6 +150,22 @@ def assign_patients(items, root, id_cols):
         print(f"[patients] Patientwise_Data.csv: {ref_n} rows, columns {cols[:8]}")
         for c in cols:
             ref_ids |= {norm(r[c]) for r in prow if r.get(c)}
+    if ref_ids:   # names like C-27-7-1 (patient C-27): the longest "-" prefix that is a listed patient ID
+        def listed_prefix(n):
+            parts = n.split("-")
+            for k in range(len(parts) - 1, 0, -1):
+                if norm("-".join(parts[:k])) in ref_ids:
+                    return "-".join(parts[:k])
+            return None
+        found = {it["name"]: listed_prefix(it["name"]) for it in items}
+        hit = sum(v is not None for v in found.values())
+        print(f"[patients] rule longest prefix listed in Patientwise_Data.csv: matches {hit} of {len(items)} photos")
+        if hit >= 0.9 * len(items):
+            for it in items:
+                it["patient"] = found[it["name"]] or PATIENT_RULES["before the last '-'"](it["name"])
+            print(f"[patients] using it: {len({it['patient'] for it in items})} patients (Patientwise_Data.csv has "
+                  f"{ref_n} rows; unmatched photos use the part before the last '-')")
+            return
     best, best_key = None, None
     for rule, fn in PATIENT_RULES.items():
         ids = {norm(fn(it["name"])) for it in items}
