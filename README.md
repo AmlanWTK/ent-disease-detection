@@ -121,6 +121,17 @@ Then `scripts/arch_sweep.py` (the `[sweep]` step, ~5 h the first time, `SWEEP=0`
 photo and our split v1, with one recipe: `results\paper\sweep\sweep_table.md`, figure `fig5_sweep`. It needs
 `timm` (in requirements.txt) for InceptionResNetV2.
 
+**External test (Sri Lanka).** `scripts/external_eval.py` (the `[external]` step, inference only, `EXTERNAL=0` skips it)
+tests our models on 3,000 phone photos of 714 Sri Lankan patients (Piyarathne et al., Oral Oncology 156:106946, 2024;
+Zenodo record 10664056, access on request, CC BY-NC-ND 4.0: never upload or share these images). Put
+`Imagewise_Data.csv`, `Annotation.json` and the extracted `Images.zip` in `data\external\zenodo_oral_cancer\`; the
+step is skipped while that folder is missing. Photos that are copies of MOD photos are removed first (hash). It reports
+cancer-vs-rest AUROC, sensitivity and specificity, and accuracy on the four diseases both sets share (cancer, lichen
+planus, candidiasis, aphthous ulcers), on the whole photo and on a crop around the outlined lesion, with 95% intervals
+that resample patients. Healthy photos and diseases MOD does not have (e.g. submucous fibrosis) are reported apart:
+our models have no "healthy" or "other" class, so they show how often the model would still name a disease.
+Output: `results\paper\external\zenodo\external_table.md`.
+
 ### Improved models and the model log
 
 `run_mouth.bat` also trains improved versions in new folders, so older models are never overwritten:

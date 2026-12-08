@@ -183,6 +183,11 @@ if [ "${PAPER:-1}" = 1 ]; then
   "$PY" scripts/paper_figures.py
 else echo "  skipped: PAPER=0"; fi
 
+echo; echo "[external] External test on the Sri Lankan oral photos in data/external/zenodo_oral_cancer (Zenodo 10664056; inference only, cached; EXTERNAL=0 skips)..."
+if [ "${EXTERNAL:-1}" != 1 ]; then echo "  skipped: EXTERNAL=0"
+elif [ ! -f data/external/zenodo_oral_cancer/Imagewise_Data.csv ]; then echo "  skipped: no data/external/zenodo_oral_cancer/Imagewise_Data.csv"
+else "$PY" scripts/external_eval.py --mod "$DATA" --split "$SPLIT/split.csv" || echo "  external test FAILED - see above; the rest of the run continues"; fi
+
 echo; echo "[stats] Paper statistics: per-image predictions of every disease model (once), then intervals, McNemar, abstention..."
 for M in models/mouth_mod_*; do
   [ -f "$M/best.pt" ] || continue
@@ -216,6 +221,7 @@ echo "  bleeding v4     : $BLEED_MODEL4/test_report.txt"
 echo "  bleeding v5     : $BLEED_MODEL5/test_report.txt"
 echo "  paper leak test: results/paper/leak/leak_table.md  (audit: results/paper/leak/audit.txt)"
 echo "  paper sweep    : results/paper/sweep/sweep_table.md  (4 networks x 3 seeds)"
+echo "  external test  : results/paper/external/zenodo/external_table.md  (Sri Lanka, Zenodo 10664056)"
 echo "  paper stats    : results/paper/stats/stats.md  (intervals, McNemar, abstention, coverage.png)"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 

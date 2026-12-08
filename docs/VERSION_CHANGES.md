@@ -53,6 +53,11 @@ Every released test image belongs to an original photo that also has images in i
 of 1028, grouped by Keras file name + hash). Its own folders: **99.6%**; the same files regrouped by photo: **70.6%**
 (7 classes) / **73.3%** (6 classes), +29.0 / +26.3 points.
 
+`external_zenodo` (code 2026-12-08, waiting for the remote run): external test of v9, v7 and the paper_leak models on
+3,000 Sri Lankan phone photos (714 patients; Zenodo 10664056). No training. Cancer-vs-rest AUROC and accuracy on the
+four shared diseases, patient-level 95% intervals; healthy photos and non-MOD diseases reported apart. Details in
+MODEL_LOG.
+
 ## Bleeding detector (YOLO11n)
 
 "Caught" = bleeding frames that raise the alarm. "Clean OK" = clean frames without alarm.

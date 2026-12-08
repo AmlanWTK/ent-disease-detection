@@ -602,6 +602,31 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ---
 
+## external_zenodo: external test on Sri Lankan phone photos (no new models)
+
+- **Date:** 2026-12-08 (code; waiting for the remote run). Script: `scripts/external_eval.py`, the `[external]` step of
+  run_mouth.bat after the paper steps (`EXTERNAL=0` skips it; skipped automatically while
+  `data/external/zenodo_oral_cancer/Imagewise_Data.csv` is missing). Results in `results/paper/external/zenodo/`
+  (`external_table.md`, `external.json`, cached per-photo predictions).
+- **Data:** Piyarathne et al. 2024 (Oral Oncology 156:106946), Zenodo 10664056, CC BY-NC-ND 4.0, access granted
+  2026-12-08. 3,000 photos, 714 patients; categories Healthy 729, Benign 748, OPMD 1394, OCA 129, plus the clinical
+  diagnosis per photo and COCO lesion outlines.
+- **Label mapping to MOD:** OCA → cancer; lichen planus (incl. erosive) → OLP; candidiasis → OT (thrush);
+  RAU / aphthous ulcer → CaS (canker sore); normal mucosa → healthy; OLP/lichenoid reaction kept apart; everything
+  else (submucous fibrosis, leukoplakia, ...) → "other". Healthy, other and OLP/LR are out of scope for MOD and are
+  reported as "how often the model still names each class".
+- **Models:** v9 (in use), v7, paper_leak honest_6cls, rel_v1_6cls, rel_shipped_6cls, aug_random_6cls. The last three
+  show whether a model trained on a leaky split transfers worse.
+- **Views:** whole photo (MOD photos are close-ups, so this is a harder domain shift) and a square crop around the
+  union of lesion outlines (+15% margin).
+- **Safeguards:** photos with a MOD copy (dHash distance ≤ 6 to any split-v1 photo) are removed first. 95% intervals
+  from 1,000 bootstrap resamples of patients. The abstention threshold τ is each model's own 90%-target threshold
+  from its out-of-fold predictions (no external photos used to tune anything).
+- **Fix before the first run:** for 7-class models the predicted class is the model's own top class with MC/OC renamed
+  "cancer"; p(MC) + p(OC) is used only as the cancer score for AUROC. Taking the top of the summed probabilities would
+  have favoured cancer. Confidence for τ is the top probability in the model's own classes.
+- **Result:** waiting for the remote run.
+
 ## paper_stats: statistics for the paper (no new models)
 
 - **Date:** 2026-12-07 (code; batch step `[stats]`). Scripts: `src/mouth/predict_test.py`, `scripts/paper_stats.py`.
