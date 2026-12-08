@@ -117,9 +117,53 @@ def load_dataset(root):
         if path is None:
             missing += 1
             continue
-        out.append({"name": name, "patient": name.rsplit("-", 1)[0], "category": r[k_cat].strip(),
+        out.append({"name": name, "patient": None, "category": r[k_cat].strip(), "row": r,
                     "diagnosis": r[k_diag].strip(), "target": target_of(r[k_cat], r[k_diag]), "path": path})
+    assign_patients(out, root, [k for k in rows[0] if "patient" in norm(k)])
+    for it in out:
+        it.pop("row")
     return out, missing, len(rows)
+
+
+PATIENT_RULES = {"before the last '-'": lambda n: n.rsplit("-", 1)[0], "before the first '-'": lambda n: n.split("-")[0],
+                 "before the first '_'": lambda n: n.split("_")[0]}
+
+
+def assign_patients(items, root, id_cols):
+    """Patient ID of every photo: a patient column of Imagewise_Data.csv if there is one; otherwise the image-name
+    rule whose patients match Patientwise_Data.csv best (IDs in common, else closest count). Prints what it chose, so
+    a wrong grouping shows up in the log. Patients split too finely would leak photos of one patient across splits."""
+    print(f"[patients] example image names: {[it['name'] for it in items[:6]]}")
+    if id_cols:
+        k = id_cols[0]
+        for it in items:
+            it["patient"] = (it["row"].get(k) or "").strip() or it["name"]
+        print(f"[patients] from the Imagewise column '{k}': {len({it['patient'] for it in items})} patients")
+        return
+    pw = glob.glob(os.path.join(root, "**", "*atientwise*.csv"), recursive=True)
+    ref_ids, ref_n = set(), None
+    if pw:
+        with open(pw[0], newline="", encoding="utf-8-sig") as f:
+            prow = list(csv.DictReader(f))
+        ref_n = len(prow)
+        cols = list(prow[0]) if prow else []
+        print(f"[patients] Patientwise_Data.csv: {ref_n} rows, columns {cols[:8]}")
+        for c in cols:
+            ref_ids |= {norm(r[c]) for r in prow if r.get(c)}
+    best, best_key = None, None
+    for rule, fn in PATIENT_RULES.items():
+        ids = {norm(fn(it["name"])) for it in items}
+        overlap = len(ids & ref_ids) / len(ids) if ids else 0
+        closeness = -abs(len(ids) - ref_n) if ref_n else 0
+        key = (overlap, closeness if len(ids) >= 50 else -10 ** 9, rule == "before the last '-'")
+        print(f"[patients] rule {rule}: {len(ids)} patients" + (f", {overlap:.0%} of them in Patientwise_Data.csv"
+                                                                  if ref_ids else ""))
+        if best_key is None or key > best_key:
+            best, best_key = rule, key
+    for it in items:
+        it["patient"] = PATIENT_RULES[best](it["name"])
+    print(f"[patients] using the rule {best}: {len({it['patient'] for it in items})} patients"
+          + (f" (Patientwise_Data.csv has {ref_n} rows)" if ref_n else ""))
 
 
 def lesion_boxes(root):
