@@ -1,0 +1,20 @@
+# external: python.exe scripts/external_eval.py --mod data/mouth/mod --split data/mouth/mod/split_v1/split.csv
+# started 2026-12-08 18:43
+[external] 3000 images in the CSV, 3000 found on disk, 0 missing
+[external] annotation categories: ['Lesion', 'Oral Cavity']; lesion boxes for 2271 images
+Traceback (most recent call last):
+  File "E:\ent-disease-detection\scripts\external_eval.py", line 446, in <module>
+    main()
+  File "E:\ent-disease-detection\scripts\external_eval.py", line 369, in main
+    copies = mod_copies(items, args.mod, args.split) if os.path.exists(args.split) else {}
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\ent-disease-detection\scripts\external_eval.py", line 181, in mod_copies
+    h = mgs.dihedral_dhashes(ImageOps.exif_transpose(im).convert("RGB"), 0.8)[0]
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageOps.py", line 757, in exif_transpose
+    image.load()
+  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageFile.py", line 422, in load
+    raise OSError(msg)
+OSError: image file is truncated (30 bytes not processed)
+
+# exit code 1, 6.1 min

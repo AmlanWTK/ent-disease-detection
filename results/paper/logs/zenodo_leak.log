@@ -1,0 +1,27 @@
+# zenodo_leak: python.exe scripts/zenodo_leak.py
+# started 2026-12-08 18:54
+[zenodo_leak] 3000 rows in the CSV, 3000 photos used (0 missing), 850 patients; categories: Benign 748, Healthy 729, OCA 129, OPMD 1394
+[zenodo_leak] photos per patient: median 3, max 18
+[zenodo_leak] patients with photos in more than one category: 192
+[zenodo_leak] hashing photos for the near-copy count (cached)...
+  hashed 500/3000
+  hashed 1000/3000
+  hashed 1500/3000
+  hashed 2000/3000
+  hashed 2500/3000
+Traceback (most recent call last):
+  File "E:\ent-disease-detection\scripts\zenodo_leak.py", line 337, in <module>
+    main()
+  File "E:\ent-disease-detection\scripts\zenodo_leak.py", line 209, in main
+    hashes = image_hashes(rows, os.path.join(args.work, "dhash_cache.json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\ent-disease-detection\scripts\zenodo_leak.py", line 118, in image_hashes
+    have[r["name"]] = [int(h) for h in mgs.dihedral_dhashes(ImageOps.exif_transpose(im).convert("RGB"), 0.8)]
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageOps.py", line 757, in exif_transpose
+    image.load()
+  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageFile.py", line 422, in load
+    raise OSError(msg)
+OSError: image file is truncated (30 bytes not processed)
+
+# exit code 1, 3.7 min
