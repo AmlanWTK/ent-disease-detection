@@ -633,6 +633,62 @@
       "ci_method": "bootstrap over photo groups"
     },
     {
+      "protocol": "rel_v1",
+      "arch": "inception_resnet_v2",
+      "seed": 43,
+      "name": "rel_v1_inception_resnet_v2_s43",
+      "model_dir": "models\\paper_sweep\\rel_v1_inception_resnet_v2_s43",
+      "n_train": 3629,
+      "n_test": 741,
+      "test_accuracy": 0.6005,
+      "test_macro_f1": 0.596,
+      "best_epoch": 11,
+      "train_minutes": 13.6,
+      "gpu_peak_gb": 3.67,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 741,
+      "acc_without_copy": 0.6005,
+      "test_photo_groups": 72,
+      "test_accuracy_ci95": [
+        0.4959,
+        0.6947
+      ],
+      "test_macro_f1_ci95": [
+        0.4758,
+        0.6792
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1",
+      "arch": "inception_resnet_v2",
+      "seed": 44,
+      "name": "rel_v1_inception_resnet_v2_s44",
+      "model_dir": "models\\paper_sweep\\rel_v1_inception_resnet_v2_s44",
+      "n_train": 3629,
+      "n_test": 741,
+      "test_accuracy": 0.6127,
+      "test_macro_f1": 0.6132,
+      "best_epoch": 4,
+      "train_minutes": 7.1,
+      "gpu_peak_gb": 3.67,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 741,
+      "acc_without_copy": 0.6127,
+      "test_photo_groups": 72,
+      "test_accuracy_ci95": [
+        0.52,
+        0.7014
+      ],
+      "test_macro_f1_ci95": [
+        0.5002,
+        0.6947
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
       "protocol": "honest",
       "arch": "dinov2_base",
       "seed": 42,
@@ -986,7 +1042,9 @@
       "44": 43.58
     },
     "inception_resnet_v2": {
-      "42": 39.37
+      "42": 39.37,
+      "43": 38.1,
+      "44": 36.78
     }
   }
 }

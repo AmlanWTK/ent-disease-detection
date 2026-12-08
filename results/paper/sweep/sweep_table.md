@@ -10,7 +10,7 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 | DINOv2-base (self-supervised ViT-B/14) | 99.6 ± 0.1% (99.5-99.7) | 69.6 ± 3.0% (66.3-72.1) | 68.5 ± 5.5% (63.5-74.3) | 3 |
 | ViT-B/16 (ImageNet) | 99.5 ± 0.1% (99.3-99.6) | 66.3 ± 0.7% (65.5-66.7) | 64.9 ± 1.4% (63.5-66.2) | 3 |
 | ResNet-50 (ImageNet) | 98.7 ± 0.1% (98.6-98.8) | 59.3 ± 3.9% (55.1-62.6) | 53.2 ± 2.1% (51.3-55.4) | 3 |
-| InceptionResNetV2 (ImageNet, 299 px) | 98.0 ± 0.3% (97.7-98.2) | 58.3% | 56.8 ± 2.3% (55.4-59.5) | 3 |
+| InceptionResNetV2 (ImageNet, 299 px) | 98.0 ± 0.3% (97.7-98.2) | 59.9 ± 1.5% (58.3-61.3) | 56.8 ± 2.3% (55.4-59.5) | 3 |
 
 ## Test macro F1
 
@@ -19,7 +19,7 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 | DINOv2-base (self-supervised ViT-B/14) | 0.996 ± 0.001 | 0.694 ± 0.038 | 0.684 ± 0.059 |
 | ViT-B/16 (ImageNet) | 0.995 ± 0.001 | 0.654 ± 0.002 | 0.630 ± 0.012 |
 | ResNet-50 (ImageNet) | 0.987 ± 0.001 | 0.582 ± 0.036 | 0.527 ± 0.023 |
-| InceptionResNetV2 (ImageNet, 299 px) | 0.981 ± 0.002 | 0.577 | 0.560 ± 0.023 |
+| InceptionResNetV2 (ImageNet, 299 px) | 0.981 ± 0.002 | 0.595 ± 0.018 | 0.560 ± 0.023 |
 
 ## Leak gap: released folders minus regrouped by photo (same network, same seed)
 
@@ -28,9 +28,9 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 | DINOv2-base (self-supervised ViT-B/14) | s42: +29.0, s43: +33.2, s44: +27.6 | **+30.0** | +27.6 |
 | ViT-B/16 (ImageNet) | s42: +34.2, s43: +32.6, s44: +32.8 | **+33.2** | +32.6 |
 | ResNet-50 (ImageNet) | s42: +38.6, s43: +36.0, s44: +43.6 | **+39.4** | +36.0 |
-| InceptionResNetV2 (ImageNet, 299 px) | s42: +39.4 | **+39.4** | +39.4 |
+| InceptionResNetV2 (ImageNet, 299 px) | s42: +39.4, s43: +38.1, s44: +36.8 | **+38.1** | +36.8 |
 
-Over all 10 network x seed pairs: gap +27.6 to +43.6 points (mean +34.7).
+Over all 12 network x seed pairs: gap +27.6 to +43.6 points (mean +35.2).
 
 ## Honest split (74 test photos)
 
@@ -63,6 +63,8 @@ Seed-to-seed SD within one network: 1.4-5.5 points, which is the noise floor for
 | rel_v1_resnet50_s43 | 3629 / 741 | 72 | 62.6% (52-73) | 0.613 | 0 of 741 | 19 | 10.5 | 1.68 |
 | rel_v1_resnet50_s44 | 3629 / 741 | 72 | 55.1% (45-65) | 0.542 | 0 of 741 | 4 | 5.4 | 1.68 |
 | rel_v1_inception_resnet_v2_s42 | 3629 / 741 | 72 | 58.3% (49-68) | 0.577 | 0 of 741 | 5 | 156.6 | 3.67 |
+| rel_v1_inception_resnet_v2_s43 | 3629 / 741 | 72 | 60.1% (50-69) | 0.596 | 0 of 741 | 11 | 13.6 | 3.67 |
+| rel_v1_inception_resnet_v2_s44 | 3629 / 741 | 72 | 61.3% (52-70) | 0.613 | 0 of 741 | 4 | 7.1 | 3.67 |
 | honest_dinov2_base_s42 | 351 / 74 | 74 | 74.3% (64-84) | 0.745 | 0 of 74 | 20 | 5.8 | - |
 | honest_dinov2_base_s43 | 351 / 74 | 74 | 63.5% (53-74) | 0.627 | 0 of 74 | 23 | 3.7 | 1.68 |
 | honest_dinov2_base_s44 | 351 / 74 | 74 | 67.6% (57-78) | 0.679 | 0 of 74 | 15 | 1.8 | 1.68 |
