@@ -317,7 +317,7 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
         vacc = np.trace(cm) / max(cm.sum(), 1)
         sec = time.time() - t0
         mem = f" | GPU peak {torch.cuda.max_memory_allocated(device) / 2**30:.1f} GB" if device.type == "cuda" else ""
-        print(f"ep {ep:3d}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
+        print(f"ep {ep:3d}/{args.epochs}  train loss {tl / tn:.3f} acc {tc / tn:.3f} | "
               f"val loss {vl:.3f} acc {vacc:.3f} macroF1 {vf1:.3f} | {sec:.0f}s{mem}", flush=True)
         with open(hist_path, "a", newline="") as f:
             csv.writer(f).writerow([ep, round(tl / tn, 4), round(tc / tn, 4), round(vl, 4), round(vacc, 4),
