@@ -3,6 +3,8 @@
   fig2_splits.png / .pdf    (a) the same model on four splits of MOD, test accuracy with 95% intervals over photos;
                             (b) the shipped test folder: test images with a copy in training vs the rest
   fig4_pipeline.png / .pdf  how the leakage-free split is built (hashing -> groups -> split -> evaluation)
+  fig5_sweep.png / .pdf     four networks x seeds on the released augmented MOD: its folders vs regrouped by photo
+                            (only if results/paper/sweep/sweep.json exists: scripts/arch_sweep.py)
 
 Usage (repo root):  python scripts/paper_figures.py [--classes 7]
 """
@@ -155,9 +157,48 @@ def fig_pipeline(leak, out):
     plt.close(fig)
 
 
+SWEEP_ARCH = {"dinov2_base": "DINOv2-base", "vit_b_16": "ViT-B/16", "resnet50": "ResNet-50",
+              "inception_resnet_v2": "InceptionResNetV2"}
+
+
+def fig_sweep(sweep, out):
+    archs = [a for a in sweep["archs"] if any(r["arch"] == a for r in sweep["runs"])]
+    pairs = [("rel_shipped", LEAKY, "Released folders (as published)"), ("rel_v1", CLEAN, "Same files, regrouped by photo")]
+    fig, ax = plt.subplots(figsize=(7.5, 0.75 * len(archs) + 1.4))
+    ys = list(range(len(archs)))[::-1]
+    for y, a in zip(ys, archs):
+        for k, (p, c, _) in enumerate(pairs):
+            xs = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] == a and r["protocol"] == p]
+            if not xs:
+                continue
+            yy = y + (0.14 if k == 0 else -0.14)
+            ax.scatter(xs, [yy] * len(xs), s=64, color=c, edgecolor="white", linewidth=2, zorder=3)
+            mean = sum(xs) / len(xs)
+            ax.plot([mean, mean], [yy - 0.11, yy + 0.11], color=INK, lw=2, zorder=4)
+            ax.text(max(xs) + 0.015, yy, f"{100 * mean:.1f}%", va="center", ha="left", fontsize=8.5, color=INK)
+    ax.set_yticks(ys, [SWEEP_ARCH.get(a, a) for a in archs])
+    vals = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] in archs and r["protocol"] in ("rel_shipped", "rel_v1")]
+    lo = min(0.4, math.floor(10 * min(vals, default=0.4)) / 10)
+    ax.set_xlim(lo, 1.08)
+    ticks = [t / 10 for t in range(round(10 * lo), 11)]
+    ax.set_xticks(ticks, [f"{100 * t:.0f}%" for t in ticks])
+    ax.set_xlabel("Test accuracy (dots: seeds; bar: mean)")
+    n_words = {1: "one network", 2: "two networks", 3: "three networks", 4: "four networks"}
+    ax.set_title(f"Released augmented MOD: {n_words.get(len(archs), f'{len(archs)} networks')}, same recipe", loc="left", fontsize=10, color=INK)
+    style(ax)
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(color=c, label=t) for _, c, t in pairs], loc="lower center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, 0.005), fontsize=8.5)
+    fig.subplots_adjust(left=0.2, right=0.95, top=0.88, bottom=0.3 if len(archs) <= 2 else 0.2)
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{out}.{ext}", dpi=300)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
+    ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep", "sweep.json"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "figures"))
     ap.add_argument("--classes", type=int, default=7, help="Which run set to plot in figure 2 (7 or 6)")
     args = ap.parse_args()
@@ -166,7 +207,12 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     fig_splits(leak, args.classes, os.path.join(args.out, "fig2_splits"))
     fig_pipeline(leak, os.path.join(args.out, "fig4_pipeline"))
-    print(f"Saved fig2_splits and fig4_pipeline (.png, .pdf) to {args.out}")
+    made = "fig2_splits and fig4_pipeline"
+    if os.path.exists(args.sweep):
+        with open(args.sweep) as f:
+            fig_sweep(json.load(f), os.path.join(args.out, "fig5_sweep"))
+        made += " and fig5_sweep"
+    print(f"Saved {made} (.png, .pdf) to {args.out}")
 
 
 if __name__ == "__main__":

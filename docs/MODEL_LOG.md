@@ -575,6 +575,27 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ---
 
+## paper_sweep (33 new models): four networks x three seeds
+
+- **Date:** 2026-12-08 (code; waiting for the remote run, ~5 h). Script: `scripts/arch_sweep.py`, the `[sweep]` step
+  of run_mouth.bat after the leak experiment (`SWEEP=0` skips it). Models in `models/paper_sweep/`, results in
+  `results/paper/sweep/` (`sweep_table.md`, `sweep.json`, `runs/`), figure `results/paper/figures/fig5_sweep`.
+- **Why:** pre-submission review C1 / D5 / B3: every leak result so far is one network (DINOv2-base) and one seed,
+  and the original MOD paper used InceptionResNetV2. A reviewer can say the gap is a quirk of one model or one run.
+- **What:** DINOv2-base, ViT-B/16 (torchvision, ImageNet), ResNet-50 (torchvision, ImageNet V2 weights) and
+  InceptionResNetV2 (timm, ImageNet, 299 px; input converted from ImageNet to Inception normalisation inside the
+  model) x seeds 42 / 43 / 44 x three splits: rel_shipped, rel_v1, honest. 7 classes. One recipe for all: AdamW,
+  lr 3e-4 for the new last layer and 3e-5 for the pretrained body, up to 30 epochs, early stop on val macro F1,
+  batch 32, single network, no TTA. DINOv2-base seed 42 is reused from paper_leak (same recipe, all three splits): 36 runs, 33 new.
+- **Reported:** mean ± SD over seeds per network and split; the leak gap (rel_shipped − rel_v1) per network and
+  seed; seed-to-seed SD on the 74 honest test photos as the noise floor for comparing networks; per-run photo-level
+  95% intervals.
+- **Tested** on fake data (untrained ResNet-50 / InceptionResNetV2, 1 epoch): training, reuse of the paper_leak run,
+  summary table and figure work. ViT-B/16 and InceptionResNetV2 forward passes checked.
+- **Results:** not run yet.
+
+---
+
 ## paper_stats: statistics for the paper (no new models)
 
 - **Date:** 2026-12-07 (code; batch step `[stats]`). Scripts: `src/mouth/predict_test.py`, `scripts/paper_stats.py`.

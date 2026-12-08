@@ -116,6 +116,11 @@ to `data\mouth\mod_released\` (an extra `Teeth_Dataset\` folder inside is fine).
 these images anywhere. `scripts/leak_experiment.py` then traces every released image to its original photo (hash,
 then DINOv2 image similarity), audits the release and trains two more runs: its own folders vs regrouped by photo.
 
+Then `scripts/arch_sweep.py` (the `[sweep]` step, ~5 h the first time, `SWEEP=0` skips it) trains four networks
+(DINOv2-base, ViT-B/16, ResNet-50, InceptionResNetV2) x 3 seeds on the released folders, the same files regrouped by
+photo and our split v1, with one recipe: `results\paper\sweep\sweep_table.md`, figure `fig5_sweep`. It needs
+`timm` (in requirements.txt) for InceptionResNetV2.
+
 ### Improved models and the model log
 
 `run_mouth.bat` also trains improved versions in new folders, so older models are never overwritten:

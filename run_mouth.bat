@@ -49,6 +49,7 @@ set CAMERA=0
 set FORCE=0
 REM PAPER=1 runs the leak experiment for the paper (scripts\leak_experiment.py, models in models\paper_leak)
 set PAPER=1
+REM SWEEP=0 skips the paper's architecture x seed sweep (scripts\arch_sweep.py, models in models\paper_sweep, ~5 h)
 
 cd /d "%~dp0"
 
@@ -187,6 +188,9 @@ echo.
 echo [paper] Leak experiment: audit of the shipped MOD folders + the same model on 4 splits (+2 on the augmented release in data\mouth\mod_released, if present) x 7/6 classes (GPU, ~2 h the first time; finished runs are skipped)...
 if not "%PAPER%"=="1" (echo   skipped: PAPER=0& goto :done_paper)
 python scripts\leak_experiment.py --data "%DATA%" --split "%SPLIT%\split.csv" --epochs %EPOCHS% || goto :fail
+echo.
+echo [sweep] 4 networks x 3 seeds on the released MOD (folders vs regrouped) + our split (~5 h the first time; finished runs are skipped; set SWEEP=0 to skip)...
+if "%SWEEP%"=="0" (echo   skipped: SWEEP=0) else (python scripts\arch_sweep.py --data "%DATA%" --epochs %EPOCHS% || goto :fail)
 python scripts\paper_figures.py || goto :fail
 :done_paper
 
@@ -226,6 +230,7 @@ echo    live demo uses  : %LIVE_DISEASE%  +  %LIVE_BLEED%
 echo.
 echo    Results of every model are copied to results\ (INDEX.md = all versions). To save them on GitHub, run:
 echo    paper leak test : results\paper\leak\leak_table.md   (audit: results\paper\leak\audit.txt)
+echo    paper sweep     : results\paper\sweep\sweep_table.md   (4 networks x 3 seeds)
 echo    paper stats     : results\paper\stats\stats.md   (intervals, McNemar, abstention, coverage.png)
 echo.
 echo      git add results docs\model_results.md

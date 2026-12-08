@@ -178,6 +178,8 @@ echo; echo "[paper] Leak experiment: audit + the same model on 4 splits x 7/6 cl
 if [ "${PAPER:-1}" = 1 ]; then
   # shellcheck disable=SC2086
   "$PY" scripts/leak_experiment.py --data "$DATA" --split "$SPLIT/split.csv" --epochs "$EPOCHS" ${LEAK_ARGS:-}
+  echo; echo "[sweep] 4 networks x 3 seeds on the released MOD (folders vs regrouped) + our split (~5 h the first time; SWEEP=0 skips)..."
+  if [ "${SWEEP:-1}" = 1 ]; then "$PY" scripts/arch_sweep.py --data "$DATA" --epochs "$EPOCHS"; else echo "  skipped: SWEEP=0"; fi
   "$PY" scripts/paper_figures.py
 else echo "  skipped: PAPER=0"; fi
 
@@ -213,6 +215,7 @@ echo "  bleeding v2    : $BLEED_MODEL2/test_report.txt"
 echo "  bleeding v4     : $BLEED_MODEL4/test_report.txt"
 echo "  bleeding v5     : $BLEED_MODEL5/test_report.txt"
 echo "  paper leak test: results/paper/leak/leak_table.md  (audit: results/paper/leak/audit.txt)"
+echo "  paper sweep    : results/paper/sweep/sweep_table.md  (4 networks x 3 seeds)"
 echo "  paper stats    : results/paper/stats/stats.md  (intervals, McNemar, abstention, coverage.png)"
 echo "  live demo uses : $LIVE_DISEASE + $LIVE_BLEED"
 

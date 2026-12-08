@@ -27,8 +27,10 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 # dinov2_small / dinov2_base: DINOv2 vision transformers (Meta, Apache-2.0) pretrained on 142M images
 # without labels. Known to transfer well to small medical datasets. Need `pip install transformers`
 # and a GPU for training; weights are downloaded once from Hugging Face.
+# vit_b_16 (torchvision, ImageNet-1k) and inception_resnet_v2 (timm, ImageNet-1k; the network of the original MOD
+# paper, native input 299 px) are for the paper's architecture sweep (scripts/arch_sweep.py), not the live demo.
 ARCHS = ("mobilenet_v3_large", "efficientnet_b0", "efficientnet_b2", "convnext_tiny", "resnet50",
-         "dinov2_small", "dinov2_base")
+         "dinov2_small", "dinov2_base", "vit_b_16", "inception_resnet_v2")
 DINOV2 = {"dinov2_small": "facebook/dinov2-small", "dinov2_base": "facebook/dinov2-base"}
 
 
@@ -50,6 +52,26 @@ class DinoV2Classifier(nn.Module):
         return self.fc(torch.cat([h[:, 0], h[:, 1:].mean(1)], dim=1))
 
 
+class TimmInception(nn.Module):
+    """timm inception_resnet_v2. Our transforms normalise with ImageNet mean/std; Inception weights expect
+    (x - 0.5) / 0.5, so the input is converted first. The new last layer is self.fc (for head_of)."""
+
+    def __init__(self, num_classes, pretrained=True):
+        super().__init__()
+        try:
+            import timm
+        except ImportError as e:
+            raise SystemExit("inception_resnet_v2 needs:  pip install timm") from e
+        self.body = timm.create_model("inception_resnet_v2", pretrained=pretrained, num_classes=0)
+        self.fc = nn.Linear(self.body.num_features, num_classes)
+        mean, std = torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1), torch.tensor(IMAGENET_STD).view(1, 3, 1, 1)
+        self.register_buffer("scale", std / 0.5)
+        self.register_buffer("shift", (mean - 0.5) / 0.5)
+
+    def forward(self, x):
+        return self.fc(self.body(x * self.scale + self.shift))
+
+
 def build_model(arch, num_classes, pretrained=True):
     if arch == "mobilenet_v3_large":
         m = models.mobilenet_v3_large(weights="IMAGENET1K_V2" if pretrained else None)
@@ -68,6 +90,11 @@ def build_model(arch, num_classes, pretrained=True):
     elif arch == "resnet50":
         m = models.resnet50(weights="IMAGENET1K_V2" if pretrained else None)
         m.fc = nn.Linear(m.fc.in_features, num_classes)
+    elif arch == "vit_b_16":
+        m = models.vit_b_16(weights="IMAGENET1K_V1" if pretrained else None)
+        m.heads.head = nn.Linear(m.heads.head.in_features, num_classes)
+    elif arch == "inception_resnet_v2":
+        m = TimmInception(num_classes, pretrained)
     else:
         raise ValueError(f"Unknown arch {arch!r}, choose from {ARCHS}")
     return m
@@ -75,7 +102,11 @@ def build_model(arch, num_classes, pretrained=True):
 
 def head_of(model):
     """The final (new) layers, trained alone during the first stage of two-stage training."""
-    return model.fc if hasattr(model, "fc") else model.classifier
+    if hasattr(model, "fc"):
+        return model.fc
+    if hasattr(model, "heads"):        # torchvision ViT
+        return model.heads.head
+    return model.classifier
 
 
 class Ensemble(nn.Module):

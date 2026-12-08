@@ -16,7 +16,7 @@ Usage (Windows, from the repo root):
     python src\\mouth\\train_classifier.py --data ... --split ... --out models\\tmp --epochs 1 --limit 64
 
 Main options:
-    --arch mobilenet_v3_large | efficientnet_b0 | efficientnet_b2 | convnext_tiny | resnet50 |
+    --arch mobilenet_v3_large | efficientnet_b0 | efficientnet_b2 | convnext_tiny | resnet50 | vit_b_16 | inception_resnet_v2 |
            dinov2_small | dinov2_base   (DINOv2: pip install transformers; use a GPU)
     --backbone-lr-mult 0.1    pretrained body learns 10x slower than the new last layer (for DINOv2)
     --img 224                 input size (320 sees more detail, ~2x slower)
