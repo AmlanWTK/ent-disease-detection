@@ -42,6 +42,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections import Counter, defaultdict
 
 import numpy as np
@@ -248,10 +249,34 @@ def mod_copies(items, mod_root, split_csv):
 
 # ------------------------------------------------------------------ prediction
 
-def predict_model(ckpt_path, items, boxes, view, cache, device, bs):
+_VIEWS = {}   # (view, img size) -> uint8 tensor N x 3 x S x S: each photo is decoded and resized once, not per model
+
+
+def view_tensor(items, boxes, view, size):
     import torch
-    from common import eval_transform
-    from tune_cancer import load_members
+    from torchvision import transforms
+    key = (view, size, len(items))
+    if key not in _VIEWS:
+        tf = transforms.Compose([transforms.Resize(int(size * 1.14)), transforms.CenterCrop(size),
+                                 transforms.PILToTensor()])      # = common.eval_transform without the float/normalise
+        X = torch.empty((len(items), 3, size, size), dtype=torch.uint8)
+        t0 = time.time()
+        for i, it in enumerate(items):
+            X[i] = tf(open_view(it["path"], boxes.get(it["name"].lower()) if view == "crop" else None))
+            if (i + 1) % 250 == 0 or i + 1 == len(items):
+                print(f"\r  decoding photos [{view}, {size} px] {i + 1}/{len(items)} ({time.time() - t0:.0f} s)",
+                      end="", flush=True)
+        print()
+        _VIEWS[key] = X
+    return _VIEWS[key]
+
+
+def predict_model(ckpt_path, items, boxes, view, cache, device, bs):
+    """Probabilities of every photo. Ensemble members are loaded onto the GPU ONE AT A TIME (a 10-network ensemble
+    does not fit next to other people's jobs on a shared card; when GPU memory runs out Windows moves it to RAM and
+    everything crawls). Photos are decoded once per view (view_tensor)."""
+    import torch
+    from common import IMAGENET_MEAN, IMAGENET_STD, build_model
     if os.path.exists(cache):
         with open(cache, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
@@ -259,23 +284,32 @@ def predict_model(ckpt_path, items, boxes, view, cache, device, bs):
         if {r["name"] for r in rows} >= {it["name"] for it in items}:
             P = {r["name"]: np.array([float(r[f"p_{c}"]) for c in classes]) for r in rows}
             return classes, np.stack([P[it["name"]] for it in items])
-    ck = torch.load(ckpt_path, map_location=device)
+    ck = torch.load(ckpt_path, map_location="cpu")
     classes = ck["classes"]
-    members = load_members(ck, device)
     tta = bool(ck.get("args", {}).get("tta"))
-    tf = eval_transform(ck["img"])
-    out = []
-    with torch.no_grad():
-        for i in range(0, len(items), bs):
-            x = torch.stack([tf(open_view(it["path"], boxes.get(it["name"].lower()) if view == "crop" else None))
-                             for it in items[i:i + bs]]).to(device)
-            views = [x, x.flip(3), x.flip(2), x.flip(2).flip(3)] if tta else [x]
-            p = sum(torch.softmax(m(v), 1) for m in members for v in views) / (len(members) * len(views))
-            out.append(p.float().cpu().numpy())
-            print(f"\r  {os.path.basename(os.path.dirname(ckpt_path))} [{view}] {min(i + bs, len(items))}/{len(items)}",
-                  end="", flush=True)
+    X = view_tensor(items, boxes, view, ck["img"])
+    mean = torch.tensor(IMAGENET_MEAN, device=device).view(1, 3, 1, 1)
+    std = torch.tensor(IMAGENET_STD, device=device).view(1, 3, 1, 1)
+    sds = ck["members"] if "members" in ck else [ck["model"]]
+    P = torch.zeros((len(items), len(classes)), dtype=torch.float64)
+    name = os.path.basename(os.path.dirname(ckpt_path))
+    t0 = time.time()
+    for k, sd in enumerate(sds, 1):
+        m = build_model(ck["arch"], len(classes), pretrained=False)
+        m.load_state_dict(sd)
+        m = m.to(device).eval()
+        with torch.no_grad():
+            for i in range(0, len(items), bs):
+                x = (X[i:i + bs].to(device).float() / 255 - mean) / std
+                views = [x, x.flip(3), x.flip(2), x.flip(2).flip(3)] if tta else [x]
+                P[i:i + bs] += sum(torch.softmax(m(v), 1) for v in views).double().cpu() / len(views)
+                print(f"\r  {name} [{view}] network {k}/{len(sds)}: {min(i + bs, len(items))}/{len(items)} "
+                      f"({time.time() - t0:.0f} s)", end="", flush=True)
+        del m
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
     print()
-    P = np.concatenate(out)
+    P = (P / len(sds)).numpy()
     with open(cache, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["name", "target"] + [f"p_{c}" for c in classes])
