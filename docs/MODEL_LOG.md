@@ -598,7 +598,13 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   run can be capped with `GPU_MEM_FRACTION` / `--gpu-mem-fraction`, peak GPU memory is logged (`gpu_peak_gb`), and a
   failed run no longer stops the sweep. rel_shipped dinov2_base s43 (99.5%) was trained before this change, without
   checkpointing; same recipe otherwise.
-- **Results:** not run yet.
+- **Results** (run 2026-12-08, all 36 runs; `results/paper/sweep/sweep_table.md`, `sweep.json`, figure `fig5_sweep`):
+  accuracy mean of 3 seeds, released folders / regrouped by photo / our split v1:
+  DINOv2-base 99.6 / 69.6 / 68.5%, ViT-B/16 99.5 / 66.3 / 64.9%, ResNet-50 98.7 / 59.3 / 53.2%,
+  InceptionResNetV2 98.0 / 59.9 / 56.8%. Leak gap +27.6 to +43.6 points over 12 network x seed pairs (mean +35.2);
+  every pair shows it. Seed-to-seed SD on the honest split 1.4-5.5 points. Two InceptionResNetV2 runs failed at first
+  (out of GPU memory on the shared PC) and were rerun by `run_after.bat`; rel_v1_inception_resnet_v2_s42 took 157 min
+  because the GPU memory spilled into RAM, same result otherwise.
 
 ---
 
@@ -625,8 +631,16 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - **Fix before the first run:** for 7-class models the predicted class is the model's own top class with MC/OC renamed
   "cancer"; p(MC) + p(OC) is used only as the cancer score for AUROC. Taking the top of the summed probabilities would
   have favoured cancer. Confidence for τ is the top probability in the model's own classes.
-- **Result:** waiting for the remote run (the 2026-12-08 run_mouth.bat run wrote no external results; `run_after.bat`
-  reruns it and saves the log to `results/paper/logs/external.log`).
+- **Result** (run 2026-12-09, `results/paper/external/zenodo/external_table.md`): 14 photos removed as MOD copies
+  (3 match the same MOD image, so mostly chance matches), 2,986 left. Cancer vs rest AUROC, whole photo / crop:
+  v9 0.856 / 0.845, v7 0.861 / 0.847, honest_6cls 0.853 / 0.817, rel_v1_6cls 0.812 / 0.825, rel_shipped_6cls
+  0.787 / 0.767, aug_random_6cls 0.804 / 0.814 (leaky-split models transfer worse; intervals overlap). v9 whole:
+  sensitivity 80.6%, specificity 72.8%; 4-disease accuracy 59.9% (crop 64.4%): cancer 80.6%, OLP 69.9%, thrush
+  13.6%, canker sore 12.8% (crop 48.9%). Healthy mucosa: v9 calls 60% OLP, 20% OT, 11% cancer; the OOF 90% threshold
+  still answers 50% of healthy and 37% of other-lesion photos (58% of matched diseases). This run grouped patients by
+  name before the last "-" (850 groups); predictions are cached, and `python scripts/run_and_push.py --steps
+  external` recomputes the intervals with the 714 patient IDs. The old code loaded all 10 v9 networks at once (5.9 GB
+  on the shared GPU, crawled overnight); now one network at a time.
 
 ## zenodo_leak: patient leakage on the Sri Lankan photos (6 new models)
 
