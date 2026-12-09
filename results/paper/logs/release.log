@@ -1,0 +1,9 @@
+# release: python.exe scripts/make_release.py
+# started 2026-12-09 22:41
+[release] split: 501 photographs
+[release] hashes: 501 photographs
+[release] released-MOD matches: 5143 images
+[release] predictions: 57 models
+[release] written to release/ (62 files); checks passed
+
+# exit code 0, 0.1 min

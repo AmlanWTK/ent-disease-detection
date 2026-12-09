@@ -1,0 +1,25 @@
+method,test_photo,train_or_val_photo,score
+hash,Testing/CaS/_400.jpg,Training/CaS/_420.jpg,hash distance 7
+hash,Testing/OT/_404.jpg,Training/OLP/_451.jpg,hash distance 8
+hash,Training/CaS/_458.jpg,Training/OT/_415.jpg,hash distance 8
+hash,Training/CaS/_458.jpg,Training/OT/_414.jpg,hash distance 9
+hash,Validation/OT/_406.jpg,Training/OT/_428.jpg,hash distance 9
+hash,Training/CaS/_455.jpg,Training/MC/_424.jpg,hash distance 10
+hash,Training/MC/_443.jpg,Training/CoS/_456.jpg,hash distance 10
+hash,Training/Gum/_416.jpg,Training/OT/_415.jpg,hash distance 10
+hash,Training/MC/_443.jpg,Training/CoS/_418.jpg,hash distance 10
+hash,Training/OT/_406.jpg,Training/MC/_441.jpg,hash distance 10
+hash,Training/OLP/_407.jpg,Training/MC/_445.jpg,hash distance 11
+hash,Training/Gum/_413.jpg,Training/OT/_415.jpg,hash distance 11
+embedding,Validation/CoS/_400.jpg,Training/CoS/_457.jpg,cosine 0.990 (tau 0.984)
+embedding,Testing/CaS/_400.jpg,Training/CaS/_420.jpg,cosine 0.974 (tau 0.984)
+embedding,Training/CaS/_421.jpg,Training/CaS/_460.jpg,cosine 0.967 (tau 0.984)
+embedding,Training/CaS/_421.jpg,Training/CaS/_450.jpg,cosine 0.967 (tau 0.984)
+embedding,Testing/CaS/_403.jpg,Training/CaS/_448.jpg,cosine 0.965 (tau 0.984)
+embedding,Testing/OC/_403.jpg,Training/OC/_422.jpg,cosine 0.954 (tau 0.984)
+embedding,Training/CoS/_400.jpg,Training/CoS/_421.jpg,cosine 0.953 (tau 0.984)
+embedding,Training/OLP/_458.jpg,Training/OLP/_457.jpg,cosine 0.952 (tau 0.984)
+embedding,Training/CaS/_428.jpg,Training/CaS/_410.jpg,cosine 0.945 (tau 0.984)
+embedding,Training/Gum/_426.jpg,Training/Gum/_424.jpg,cosine 0.943 (tau 0.984)
+embedding,Testing/OT/_401.jpg,Training/OT/_407.jpg,cosine 0.926 (tau 0.984)
+embedding,Training/CaS/_409.jpg,Testing/CaS/_406.jpg,cosine 0.926 (tau 0.984)

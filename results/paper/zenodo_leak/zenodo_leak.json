@@ -28,7 +28,12 @@
    "test_patient_not_in_train": 43,
    "acc_patient_not_in_train": 0.6279,
    "test_near_copy_in_train": 10,
-   "acc_near_copy": 0.8
+   "acc_near_copy": 0.8,
+   "test_balanced_accuracy": 0.7497,
+   "test_balanced_accuracy_ci95": [
+    0.684,
+    0.8069
+   ]
   },
   {
    "protocol": "patient",
@@ -56,7 +61,12 @@
    "test_patient_not_in_train": 424,
    "acc_patient_not_in_train": 0.6486,
    "test_near_copy_in_train": 1,
-   "acc_near_copy": 0.0
+   "acc_near_copy": 0.0,
+   "test_balanced_accuracy": 0.5808,
+   "test_balanced_accuracy_ci95": [
+    0.5148,
+    0.6385
+   ]
   },
   {
    "protocol": "image",
@@ -84,7 +94,12 @@
    "test_patient_not_in_train": 33,
    "acc_patient_not_in_train": 0.697,
    "test_near_copy_in_train": 12,
-   "acc_near_copy": 0.6667
+   "acc_near_copy": 0.6667,
+   "test_balanced_accuracy": 0.7429,
+   "test_balanced_accuracy_ci95": [
+    0.6677,
+    0.8055
+   ]
   },
   {
    "protocol": "patient",
@@ -112,7 +127,12 @@
    "test_patient_not_in_train": 669,
    "acc_patient_not_in_train": 0.722,
    "test_near_copy_in_train": 4,
-   "acc_near_copy": 0.5
+   "acc_near_copy": 0.5,
+   "test_balanced_accuracy": 0.7285,
+   "test_balanced_accuracy_ci95": [
+    0.6383,
+    0.791
+   ]
   },
   {
    "protocol": "image",
@@ -140,7 +160,12 @@
    "test_patient_not_in_train": 33,
    "acc_patient_not_in_train": 0.5152,
    "test_near_copy_in_train": 11,
-   "acc_near_copy": 0.8182
+   "acc_near_copy": 0.8182,
+   "test_balanced_accuracy": 0.7303,
+   "test_balanced_accuracy_ci95": [
+    0.6581,
+    0.7873
+   ]
   },
   {
    "protocol": "patient",
@@ -168,7 +193,12 @@
    "test_patient_not_in_train": 418,
    "acc_patient_not_in_train": 0.5885,
    "test_near_copy_in_train": 1,
-   "acc_near_copy": 1.0
+   "acc_near_copy": 1.0,
+   "test_balanced_accuracy": 0.6034,
+   "test_balanced_accuracy_ci95": [
+    0.5132,
+    0.7042
+   ]
   }
  ],
  "gaps_accuracy": [
@@ -180,6 +210,11 @@
   0.14649999999999996,
   0.09300000000000008,
   0.14760000000000006
+ ],
+ "gaps_balanced_accuracy": [
+  0.16890000000000005,
+  0.014399999999999968,
+  0.1268999999999999
  ],
  "failed": []
 }
