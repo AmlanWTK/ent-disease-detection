@@ -88,3 +88,13 @@ the real test.
 
 After each remote run: add the new row (built from, the one change, numbers, verdict), and change "In use" if the
 live demo switched. The numbers come from `results/INDEX.md` / `results/models/<version>/test_report.txt`.
+
+## 2026-12-09: pre-submission checks (no new models)
+
+- `scripts/detector_check.py` (step `detector`): plants 12 kinds of copies of each of the 501 MOD photographs and
+  measures how many the dHash finds at thresholds 0-16 (and the DINOv2-small embedding at its tau), false links between
+  different photographs, how many split-v1 test photographs have a training photograph within each threshold, and the
+  closest test-vs-training pairs (names in results/, contact sheet in data/ only). Review items B1, B2.
+- `scripts/mod_cancer_stats.py` (step `cancer_stats`): cancer-vs-rest AUROC, sensitivity, specificity on the 74 honest
+  MOD test photographs with photo-level intervals, and temperature scaling fitted on out-of-fold predictions. Items C4, D3.
+- Both tested here on synthetic data only; real numbers come from the training PC.
