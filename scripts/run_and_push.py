@@ -8,6 +8,7 @@ the next one still runs):
   zenodo_leak  scripts/zenodo_leak.py         patient-leak replication on the Zenodo photos (6 training runs)
   sweep_stats  scripts/sweep_stats.py         seed- and photo-level tests on the sweep (CPU, a minute)
   detector     scripts/detector_check.py      how well the copy detector finds planted copies (CPU, minutes)
+  nn_test      scripts/nn_test.py             1-NN on frozen embeddings: is the leaky score copy lookup? (minutes)
   cancer_stats scripts/mod_cancer_stats.py    cancer AUROC and temperature scaling on the MOD test (CPU, seconds)
   figures      scripts/paper_figures.py       redraws the paper figures with the new results
   release      scripts/make_release.py        builds release/ (split, hashes, predictions; checks for images/paths)
@@ -48,6 +49,8 @@ STEPS = {
                  [PY, "scripts/detector_check.py"]),
     "cancer_stats": ("Cancer detection and calibration on the honest MOD test", False,
                      [PY, "scripts/mod_cancer_stats.py"]),
+    "nn_test": ("Nearest-neighbour test: frozen DINOv2 lookup of the closest training image (minutes)", False,
+                [PY, "scripts/nn_test.py"]),
     "figures": ("Paper figures", False, [PY, "scripts/paper_figures.py"]),
     "release": ("Data release: split, hashes, predictions (no images)", False, [PY, "scripts/make_release.py"]),
     # False: cv_benchmark waits for GPU memory itself, run by run, and uses whatever is free
