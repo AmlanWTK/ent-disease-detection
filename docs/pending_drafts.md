@@ -97,3 +97,30 @@ Source: `results/paper/cv_benchmark/cv_benchmark.md`
 
 Main text, end of 4.4, one sentence: "Repeated cross-validation over all 501 photographs gives the same picture
 (Supplementary Table S8): {{one-line summary}}."
+
+## Main text 4.2 and Supplement S9: nearest-neighbour test
+
+Source: `results/paper/nn_test/nn_test.md` (run `python scripts\run_and_push.py --steps nn_test --no-wait` on the PC
+after cv_benchmark has pushed). Add one sentence at the end of 4.2, and a line to Methods 3.7.
+
+Methods 3.7, new bullet:
+
+> - **Nearest-neighbour test:** with frozen DINOv2-small embeddings and no training, each test image takes the class of
+>   its most similar training image (cosine); intervals resample photographs.
+
+4.2, last sentence. **A** (expected: the lookup nearly matches the fine-tuned model on the released folders):
+
+> A classifier with no training at all, which gives each test image the label of its most similar training image,
+> scored {{acc_shipped}} on the released folders, where the nearest training image was a copy of the same photograph
+> for {{share_own}} of test images, but {{acc_v1}} on the same files regrouped by photograph (Supplementary Table S9):
+> the released split rewards finding the copy, not recognising the disease.
+
+**B** (if the lookup stays well below the fine-tuned model on the released folders):
+
+> A classifier with no training, which gives each test image the label of its most similar training image, scored
+> {{acc_shipped}} on the released folders and {{acc_v1}} regrouped by photograph (Supplementary Table S9); the nearest
+> training image was a copy of the same photograph for {{share_own}} of released test images, so copies explain part,
+> but not all, of the fine-tuned score.
+
+Supplement S9 lead: "Frozen DINOv2-small, 1-nearest neighbour (cosine), no training. Intervals resample photographs.
+Fine-tuned DINOv2-base accuracy is the mean of three seeds from Supplementary Table S2." Paste the table as it is.
