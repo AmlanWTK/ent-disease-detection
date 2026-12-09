@@ -13,6 +13,10 @@ dataset: an audit and an honest benchmark* (submitted; preprint link to come).
 - The same DINOv2-base model scores 99.6% on the released split and 70.6% when the same files are regrouped by photograph.
 - Four networks and three seeds all lose 27.6-43.6 points.
 - On a photo-level split, MOD supports about 70-80% accuracy.
+- On 2,986 independent Sri Lankan photographs, the model trained on the released split detects cancer worse than the
+  same network trained on our split (AUROC 0.79 vs 0.85, difference 95% CI -0.11 to -0.03).
+- On those photographs, which have patient IDs, splitting by photograph instead of by patient raises balanced accuracy
+  by about 10 points: the problem is not limited to augmented copies.
 
 **Using our split.** `release/mod_split_v1.csv` lists the 501 distinct original photographs of the Kaggle download, with
 their photo group and split (351 train / 76 val / 74 test). Train on `train`, select on `val`, report `test` once, and
