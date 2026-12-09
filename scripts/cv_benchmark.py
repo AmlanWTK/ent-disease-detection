@@ -56,6 +56,41 @@ K = 5
 
 # ------------------------------------------------------------------ folds
 
+# GPU memory per run (GB, PyTorch peak at batch 32 with mixed precision; ViT-B and DINOv2-base use gradient
+# checkpointing). Starting guesses; replaced by the peaks the finished runs record. The CUDA context comes on top.
+NEED_GB = {"mobilenet_v3_large": 1.0, "efficientnet_b0": 1.6, "resnet50": 2.6, "vit_b_16": 1.8,
+           "dinov2_small": 1.2, "dinov2_base": 1.8}
+CUDA_CONTEXT_GB, MARGIN_GB, WAIT_S, MAX_TRIES = 0.5, 0.3, 300, 3
+
+
+def gpu_free_gb():
+    """(free, total) GB of the GPU from nvidia-smi, or (None, None) if it cannot be read."""
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.total,memory.used", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
+        total, used = (float(x) for x in out[0].split(","))
+        return (total - used) / 1024, total / 1024
+    except Exception:
+        return None, None
+
+
+def learn_need(runs_dir, need):
+    """Sets each network's need to 1.1 x the largest peak its finished runs recorded."""
+    peaks = defaultdict(float)
+    if os.path.isdir(runs_dir):
+        for d in os.listdir(runs_dir):
+            try:
+                with open(os.path.join(runs_dir, d, "metrics.json")) as f:
+                    pk = json.load(f).get("gpu_peak_gb")
+            except (OSError, ValueError):
+                continue
+            a = d.rsplit("_r", 1)[0]
+            if pk and a in need:
+                peaks[a] = max(peaks[a], pk)
+    for a, pk in peaks.items():
+        need[a] = round(pk * 1.1, 2)
+
+
 def make_folds(rows, repeat, k=K):
     """Group-level, class-stratified fold of every photograph for one repeat. Deterministic in `repeat`."""
     groups = defaultdict(list)
@@ -275,8 +310,7 @@ def main():
 
     if not args.stats_only:
         os.makedirs(args.work, exist_ok=True)
-        total = len(archs) * args.repeats * K
-        done_n, failed, t_start = 0, [], time.time()
+        pending = []
         for rep in range(args.repeats):
             fold_of = make_folds(rows, rep)
             for k in range(K):
@@ -284,33 +318,66 @@ def main():
                 write_fold_csv(rows, fold_of, k, csv_path)
                 for a in archs:
                     name = f"{a}_r{rep}_f{k}"
-                    keep = os.path.join(runs_dir, name)
-                    done_n += 1
-                    if os.path.exists(os.path.join(keep, "test_predictions.csv")):
+                    if not os.path.exists(os.path.join(runs_dir, name, "test_predictions.csv")):
+                        pending.append((a, rep, k, name, csv_path))
+        total, t_start, n_done, failed = len(pending), time.time(), 0, []
+        need = dict(NEED_GB)
+        learn_need(runs_dir, need)
+        tries = defaultdict(int)
+        print(f"[cv_benchmark] {total} runs to do" + ("" if args.gpu_mem_fraction else
+              "; each starts when enough GPU memory is free and takes what is free then"), flush=True)
+        while pending:
+            cap = args.gpu_mem_fraction or None
+            pick = 0
+            if not args.gpu_mem_fraction:
+                free, tot = gpu_free_gb()
+                if free is not None:
+                    usable = free - CUDA_CONTEXT_GB - MARGIN_GB
+                    fits = [i for i, r in enumerate(pending) if need[r[0]] <= usable]
+                    if not fits:
+                        smallest = min(need[r[0]] for r in pending)
+                        print(f"  {time.strftime('%H:%M')} GPU: {free:.1f} of {tot:.1f} GB free; the smallest remaining "
+                              f"run needs about {smallest + CUDA_CONTEXT_GB + MARGIN_GB:.1f} GB. Checking again in "
+                              f"{WAIT_S // 60} min (Ctrl+C to stop; finished runs are kept).", flush=True)
+                        time.sleep(WAIT_S)
                         continue
-                    out = os.path.join(args.models, name)
-                    print(f"\n[cv_benchmark] {done_n}/{total} {name}  (elapsed {(time.time() - t_start) / 3600:.1f} h)",
-                          flush=True)
-                    cmd = [sys.executable, os.path.join(REPO, "src", "mouth", "train_classifier.py"),
-                           "--data", args.data, "--split", csv_path, "--out", out, "--arch", a,
-                           "--img", str(IMG.get(a, 224)), "--epochs", str(args.epochs), "--seed", str(42 + rep),
-                           "--lr", "3e-4", "--backbone-lr-mult", "0.1", "--merge", "MC,OC=cancer",
-                           "--note", f"cv benchmark: {a}, repeat {rep}, fold {k}"]
-                    if a in CHECKPOINTED:
-                        cmd.append("--grad-checkpoint")
-                    if args.gpu_mem_fraction > 0:
-                        cmd += ["--gpu-mem-fraction", str(args.gpu_mem_fraction)]
-                    cmd += shlex.split(args.train_args, posix=(os.name != "nt"))
-                    if subprocess.run(cmd).returncode != 0 or not os.path.exists(os.path.join(out, "test_predictions.csv")):
-                        failed.append(name)
-                        print(f"[cv_benchmark] FAILED {name} (rerun the script to retry)", flush=True)
-                        continue
-                    os.makedirs(keep, exist_ok=True)
-                    for fn in ("test_predictions.csv", "metrics.json", "test_report.txt"):
-                        if os.path.exists(os.path.join(out, fn)):
-                            shutil.copy2(os.path.join(out, fn), os.path.join(keep, fn))
-                    if not args.keep_models:
-                        shutil.rmtree(out, ignore_errors=True)
+                    pick = max(fits, key=lambda i: need[pending[i][0]])   # big runs take big windows
+                    cap = round(min(0.95, usable / tot), 3)
+            a, rep, k, name, csv_path = pending.pop(pick)
+            keep, out = os.path.join(runs_dir, name), os.path.join(args.models, name)
+            print(f"\n[cv_benchmark] {n_done + 1}/{total} {name}  (elapsed {(time.time() - t_start) / 3600:.1f} h"
+                  + (f", GPU cap {cap:.2f}" if cap else "") + ")", flush=True)
+            cmd = [sys.executable, os.path.join(REPO, "src", "mouth", "train_classifier.py"),
+                   "--data", args.data, "--split", csv_path, "--out", out, "--arch", a,
+                   "--img", str(IMG.get(a, 224)), "--epochs", str(args.epochs), "--seed", str(42 + rep),
+                   "--lr", "3e-4", "--backbone-lr-mult", "0.1", "--merge", "MC,OC=cancer",
+                   "--note", f"cv benchmark: {a}, repeat {rep}, fold {k}"]
+            if a in CHECKPOINTED:
+                cmd.append("--grad-checkpoint")
+            if cap:
+                cmd += ["--gpu-mem-fraction", str(cap)]
+            cmd += shlex.split(args.train_args, posix=(os.name != "nt"))
+            if subprocess.run(cmd).returncode != 0 or not os.path.exists(os.path.join(out, "test_predictions.csv")):
+                tries[name] += 1
+                if cap and not args.gpu_mem_fraction:     # most likely out of memory: ask for more next time
+                    need[a] = max(need[a], cap * gpu_free_gb()[1] * 1.15 if gpu_free_gb()[1] else need[a] * 1.3)
+                if tries[name] < MAX_TRIES:
+                    pending.append((a, rep, k, name, csv_path))
+                    print(f"[cv_benchmark] FAILED {name} (try {tries[name]} of {MAX_TRIES}); will retry when about "
+                          f"{need[a] + CUDA_CONTEXT_GB + MARGIN_GB:.1f} GB is free", flush=True)
+                else:
+                    failed.append(name)
+                    print(f"[cv_benchmark] FAILED {name} {MAX_TRIES} times; skipped (rerun the script later)", flush=True)
+                shutil.rmtree(out, ignore_errors=True)
+                continue
+            n_done += 1
+            os.makedirs(keep, exist_ok=True)
+            for fn in ("test_predictions.csv", "metrics.json", "test_report.txt"):
+                if os.path.exists(os.path.join(out, fn)):
+                    shutil.copy2(os.path.join(out, fn), os.path.join(keep, fn))
+            if not args.keep_models:
+                shutil.rmtree(out, ignore_errors=True)
+            learn_need(runs_dir, need)
         if failed:
             print(f"\n[cv_benchmark] {len(failed)} runs failed: {', '.join(failed)}")
     stats(runs_dir, archs, args.repeats, ratio, args.out)

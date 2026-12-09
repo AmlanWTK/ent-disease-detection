@@ -124,3 +124,12 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   in the per-seed gaps. The random and by-patient splits have different test mixes (seed 43: 451 photos / 20 OCA vs
   669 / 11 OCA), which moves accuracy and macro F1 but not balanced accuracy. Rerunning the step skips trained runs and
   only rebuilds the table.
+
+## 2026-12-09: cv_benchmark uses whatever GPU memory is free
+
+- `scripts/cv_benchmark.py`: before each run it reads free GPU memory (nvidia-smi) and starts the largest pending run
+  that fits, capped at what is free (`--gpu-mem-fraction`), so small networks train while the shared GPU is busy and
+  big ones take big windows. When nothing fits it checks again every 5 minutes. A failed run raises that network's
+  memory estimate and is retried up to 3 times; needs are learned from the peaks finished runs record. Training recipe
+  unchanged. An explicit `--gpu-mem-fraction` keeps the old fixed behaviour.
+- `scripts/run_and_push.py`: the cv_benchmark step no longer waits for 5 GB before starting.
