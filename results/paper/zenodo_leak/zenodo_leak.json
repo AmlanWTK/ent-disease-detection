@@ -1,0 +1,185 @@
+{
+ "photos": 3000,
+ "patients": 714,
+ "runs": [
+  {
+   "protocol": "image",
+   "seed": 42,
+   "name": "image_dinov2_base_s42",
+   "n_train": 2100,
+   "n_test": 451,
+   "test_patients": 291,
+   "test_accuracy": 0.7228,
+   "test_macro_f1": 0.7328,
+   "best_epoch": 18,
+   "train_minutes": 94.6,
+   "test_photo_groups": 291,
+   "test_accuracy_ci95": [
+    0.6673,
+    0.779
+   ],
+   "test_macro_f1_ci95": [
+    0.6692,
+    0.7904
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 408,
+   "acc_patient_in_train": 0.7328,
+   "test_patient_not_in_train": 43,
+   "acc_patient_not_in_train": 0.6279,
+   "test_near_copy_in_train": 10,
+   "acc_near_copy": 0.8
+  },
+  {
+   "protocol": "patient",
+   "seed": 42,
+   "name": "patient_dinov2_base_s42",
+   "n_train": 2140,
+   "n_test": 424,
+   "test_patients": 98,
+   "test_accuracy": 0.6486,
+   "test_macro_f1": 0.5863,
+   "best_epoch": 15,
+   "train_minutes": 88.8,
+   "test_photo_groups": 98,
+   "test_accuracy_ci95": [
+    0.5881,
+    0.7048
+   ],
+   "test_macro_f1_ci95": [
+    0.5048,
+    0.6436
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 0,
+   "acc_patient_in_train": null,
+   "test_patient_not_in_train": 424,
+   "acc_patient_not_in_train": 0.6486,
+   "test_near_copy_in_train": 1,
+   "acc_near_copy": 0.0
+  },
+  {
+   "protocol": "image",
+   "seed": 43,
+   "name": "image_dinov2_base_s43",
+   "n_train": 2100,
+   "n_test": 451,
+   "test_patients": 287,
+   "test_accuracy": 0.7605,
+   "test_macro_f1": 0.7164,
+   "best_epoch": 27,
+   "train_minutes": 177.2,
+   "test_photo_groups": 287,
+   "test_accuracy_ci95": [
+    0.7127,
+    0.803
+   ],
+   "test_macro_f1_ci95": [
+    0.6467,
+    0.7714
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 418,
+   "acc_patient_in_train": 0.7656,
+   "test_patient_not_in_train": 33,
+   "acc_patient_not_in_train": 0.697,
+   "test_near_copy_in_train": 12,
+   "acc_near_copy": 0.6667
+  },
+  {
+   "protocol": "patient",
+   "seed": 43,
+   "name": "patient_dinov2_base_s43",
+   "n_train": 1929,
+   "n_test": 669,
+   "test_patients": 98,
+   "test_accuracy": 0.722,
+   "test_macro_f1": 0.6234,
+   "best_epoch": 14,
+   "train_minutes": 192.0,
+   "test_photo_groups": 98,
+   "test_accuracy_ci95": [
+    0.6523,
+    0.7643
+   ],
+   "test_macro_f1_ci95": [
+    0.5457,
+    0.6769
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 0,
+   "acc_patient_in_train": null,
+   "test_patient_not_in_train": 669,
+   "acc_patient_not_in_train": 0.722,
+   "test_near_copy_in_train": 4,
+   "acc_near_copy": 0.5
+  },
+  {
+   "protocol": "image",
+   "seed": 44,
+   "name": "image_dinov2_base_s44",
+   "n_train": 2100,
+   "n_test": 451,
+   "test_patients": 290,
+   "test_accuracy": 0.7339,
+   "test_macro_f1": 0.7045,
+   "best_epoch": 25,
+   "train_minutes": 236.4,
+   "test_photo_groups": 290,
+   "test_accuracy_ci95": [
+    0.6847,
+    0.7762
+   ],
+   "test_macro_f1_ci95": [
+    0.6343,
+    0.7574
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 418,
+   "acc_patient_in_train": 0.7512,
+   "test_patient_not_in_train": 33,
+   "acc_patient_not_in_train": 0.5152,
+   "test_near_copy_in_train": 11,
+   "acc_near_copy": 0.8182
+  },
+  {
+   "protocol": "patient",
+   "seed": 44,
+   "name": "patient_dinov2_base_s44",
+   "n_train": 2137,
+   "n_test": 418,
+   "test_patients": 98,
+   "test_accuracy": 0.5885,
+   "test_macro_f1": 0.5569,
+   "best_epoch": 8,
+   "train_minutes": 34.8,
+   "test_photo_groups": 98,
+   "test_accuracy_ci95": [
+    0.5112,
+    0.6638
+   ],
+   "test_macro_f1_ci95": [
+    0.4577,
+    0.6403
+   ],
+   "ci_method": "bootstrap over patients",
+   "test_patient_in_train": 0,
+   "acc_patient_in_train": null,
+   "test_patient_not_in_train": 418,
+   "acc_patient_not_in_train": 0.5885,
+   "test_near_copy_in_train": 1,
+   "acc_near_copy": 1.0
+  }
+ ],
+ "gaps_accuracy": [
+  0.07420000000000004,
+  0.03849999999999998,
+  0.14539999999999997
+ ],
+ "gaps_macro_f1": [
+  0.14649999999999996,
+  0.09300000000000008,
+  0.14760000000000006
+ ],
+ "failed": []
+}

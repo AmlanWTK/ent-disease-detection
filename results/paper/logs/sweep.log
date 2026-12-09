@@ -1,5 +1,5 @@
 # sweep: python.exe scripts/arch_sweep.py --data data/mouth/mod
-# started 2026-12-08 22:01
+# started 2026-12-09 07:07
 
 [sweep] 36 runs (4 networks x 3 seeds x 3 splits), 36 already done
 [sweep] GPU memory cap per run: 0.55 of the card
@@ -85,4 +85,4 @@ Seed-to-seed SD within one network: 1.4-5.5 points, which is the noise floor for
 
 Saved results\paper\sweep/sweep_table.md and sweep.json
 
-# exit code 0, 0.2 min
+# exit code 0, 0.4 min
