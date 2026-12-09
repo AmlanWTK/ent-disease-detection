@@ -295,7 +295,9 @@ def main():
     ap.add_argument("--models", default=os.path.join("models", "cv_benchmark"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "cv_benchmark"))
     ap.add_argument("--work", default=os.path.join("data", "mouth", "cv_benchmark"))
-    ap.add_argument("--gpu-mem-fraction", type=float, default=float(os.environ.get("GPU_MEM_FRACTION") or 0))
+    # Not read from GPU_MEM_FRACTION on purpose: that variable is often left set in the shell, and a fixed cap turns
+    # off the per-run scheduling by free memory. Pass it explicitly to force a fixed cap.
+    ap.add_argument("--gpu-mem-fraction", type=float, default=0.0)
     ap.add_argument("--train-args", default="", help="extra arguments for train_classifier.py")
     ap.add_argument("--keep-models", action="store_true")
     ap.add_argument("--stats-only", action="store_true")
