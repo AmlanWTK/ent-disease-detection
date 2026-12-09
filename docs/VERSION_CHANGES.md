@@ -133,3 +133,11 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   memory estimate and is retried up to 3 times; needs are learned from the peaks finished runs record. Training recipe
   unchanged. An explicit `--gpu-mem-fraction` keeps the old fixed behaviour.
 - `scripts/run_and_push.py`: the cv_benchmark step no longer waits for 5 GB before starting.
+
+## 2026-12-09: nearest-neighbour test (no new models)
+- `scripts/nn_test.py` (CBM benchmark item 6): frozen DINOv2-small embeddings, each test image takes the class of its
+  nearest training image (1-NN, cosine). On rel_shipped, rel_v1 and honest: 1-NN accuracy with photo-level intervals,
+  the share of test images whose nearest training image is a copy of the same photograph, and the fine-tuned
+  DINOv2-base accuracy from the sweep for comparison. Writes `results/paper/nn_test/`; embeddings cached locally in
+  `data/mouth/nn_test/` (git-ignored). No training.
+- `scripts/run_and_push.py`: new step `nn_test`.
