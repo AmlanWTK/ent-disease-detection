@@ -5,6 +5,8 @@
   fig4_pipeline.png / .pdf  how the leakage-free split is built (hashing -> groups -> split -> evaluation)
   fig5_sweep.png / .pdf     four networks x seeds on the released augmented MOD: its folders vs regrouped by photo
                             (only if results/paper/sweep/sweep.json exists: scripts/arch_sweep.py)
+  fig6_external.png / .pdf  cancer-vs-rest AUROC of each model on the Sri Lankan photos, whole photo and lesion crop,
+                            with patient-level 95% intervals (only if results/paper/external/zenodo/external.json exists)
 
 Usage (repo root):  python scripts/paper_figures.py [--classes 7]
 """
@@ -195,10 +197,55 @@ def fig_sweep(sweep, out):
     plt.close(fig)
 
 
+EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (our best, 10 networks)", False),
+              ("mouth_mod_v7_dinov2_base", "v7 (5 networks)", False),
+              ("honest_6cls", "Trained on our group split", False),
+              ("rel_v1_6cls", "Released files, regrouped by photo", False),
+              ("rel_shipped_6cls", "Released folders (99.6% on its test)", True),
+              ("aug_random_6cls", "Augmented, random split (99.9%)", True)]
+
+
+def fig_external(ext, out):
+    res = {(r["model"], r["view"]): r for r in ext["results"]}
+    rows = [m for m in EXT_MODELS if any((m[0], v) in res for v in ("whole", "crop"))]
+    fig, ax = plt.subplots(figsize=(7.5, 0.55 * len(rows) + 1.5))
+    ys = list(range(len(rows)))[::-1]
+    for y, (key, _, leaky) in zip(ys, rows):
+        c = LEAKY if leaky else CLEAN
+        for k, (view, marker) in enumerate((("whole", "o"), ("crop", "D"))):
+            r = res.get((key, view))
+            if r is None or r["point"].get("auroc") is None:
+                continue
+            v, (lo, hi) = r["point"]["auroc"], r["ci95"]["auroc"]
+            yy = y + (0.13 if k == 0 else -0.13)
+            ax.errorbar(v, yy, xerr=[[v - lo], [hi - v]], fmt="none", ecolor=INK2, elinewidth=1.1, capsize=2.5, zorder=2)
+            ax.scatter([v], [yy], s=52 if marker == "o" else 40, marker=marker, color=c, edgecolor="white",
+                       linewidth=1.5, zorder=3)
+            ax.text(hi + 0.006, yy, f"{v:.3f}", va="center", ha="left", fontsize=8, color=INK)
+    ax.set_yticks(ys, [t for _, t, _ in rows])
+    ax.set_xlim(0.65, 0.97)
+    ax.set_xlabel("Cancer vs everything else, AUROC (95% interval over patients)")
+    n = ext.get("n_images")
+    ax.set_title(f"External test: {n:,} Sri Lankan phone photos" if n else "External test", loc="left", fontsize=10,
+                 color=INK)
+    style(ax)
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    handles = [Patch(color=CLEAN, label="trained without leakage"), Patch(color=LEAKY, label="trained on a leaky split"),
+               Line2D([], [], marker="o", ls="", color=INK2, label="whole photo"),
+               Line2D([], [], marker="D", ls="", color=INK2, label="lesion crop")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.005), fontsize=8)
+    fig.subplots_adjust(left=0.32, right=0.95, top=0.9, bottom=0.2)
+    for ext_ in ("png", "pdf"):
+        fig.savefig(f"{out}.{ext_}", dpi=300)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
     ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep", "sweep.json"))
+    ap.add_argument("--external", default=os.path.join("results", "paper", "external", "zenodo", "external.json"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "figures"))
     ap.add_argument("--classes", type=int, default=7, help="Which run set to plot in figure 2 (7 or 6)")
     args = ap.parse_args()
@@ -212,6 +259,10 @@ def main():
         with open(args.sweep) as f:
             fig_sweep(json.load(f), os.path.join(args.out, "fig5_sweep"))
         made += " and fig5_sweep"
+    if os.path.exists(args.external):
+        with open(args.external) as f:
+            fig_external(json.load(f), os.path.join(args.out, "fig6_external"))
+        made += " and fig6_external"
     print(f"Saved {made} (.png, .pdf) to {args.out}")
 
 
