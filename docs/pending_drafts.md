@@ -33,6 +33,14 @@ Source: `results/paper/zenodo_leak/zenodo_leak_table.md`
 
 If **B**, also soften the abstract and the conclusion so they do not claim that patient leakage generalises.
 
+**Caveat to add either way.** The two test sets differ in size and mix: seed 43 had 451 photos (20 OCA, 110 Healthy) in
+the random split against 669 (11 OCA, 200 Healthy) in the patient split. Splitting whole patients cannot hit the
+category quotas exactly. So the accuracy gap is partly a change of test mix. Lead with macro F1 next to accuracy, and add:
+
+> Because whole patients were kept together, the patient-level test sets differ in size and category mix from the
+> random ones ({{n_test_patient}} vs {{n_test_image}} photographs; {{oca_patient}} vs {{oca_image}} cancers), so we
+> report macro F1 alongside accuracy.
+
 ## Main text, after 4.6: cancer versus the rest on MOD
 
 Source: `results/paper/stats/cancer_calibration.md`
