@@ -98,3 +98,15 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/mod_cancer_stats.py` (step `cancer_stats`): cancer-vs-rest AUROC, sensitivity, specificity on the 74 honest
   MOD test photographs with photo-level intervals, and temperature scaling fitted on out-of-fold predictions. Items C4, D3.
 - Both tested here on synthetic data only; real numbers come from the training PC.
+
+## 2026-12-09: submission tooling (no new models)
+
+- `scripts/cv_benchmark.py` (step `cv_benchmark`, GPU, about one night): 6 networks x 3 repeats x 5-fold group CV over
+  all 501 MOD photos, 6 classes; corrected repeated k-fold t-test (Nadeau-Bengio) with Holm. Review items C2, C3.
+  Model weights are deleted after each fold; predictions kept in results/paper/cv_benchmark/runs/.
+- `scripts/make_release.py` (step `release`): builds release/ (split, dHash per photo, released-image mapping,
+  per-model predictions, MANIFEST with SHA-256). Refuses to write if it finds images, model files, home paths or
+  e-mail addresses. Docs in docs/release/ (README, REPRODUCE: every paper number -> script -> file).
+- `scripts/manuscript_docx.py`: manuscript Markdown export -> submission/manuscript.docx (double-spaced, line
+  numbers, page numbers, title page, word counts), highlights.docx, cover_letter.docx. submission/ is git-ignored.
+- All three tested here on synthetic data / the current draft only.
