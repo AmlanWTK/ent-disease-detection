@@ -1,20 +1,28 @@
 # external: python.exe scripts/external_eval.py --mod data/mouth/mod --split data/mouth/mod/split_v1/split.csv
-# started 2026-12-08 18:43
+# started 2026-12-08 22:01
+[patients] example image names: ['R-01-01', 'R-01-02', 'R-01-03', 'R-02-01', 'R-02-02', 'R-02-03']
+[patients] Patientwise_Data.csv: 714 rows, columns ['Patient ID', 'Age', 'Gender', 'Smoking', 'Chewing_Betel_Quid ', 'Alcohol', 'Image Count']
+[patients] rule before the last '-': 850 patients, 79% of them in Patientwise_Data.csv
+[patients] rule before the first '-': 5 patients, 0% of them in Patientwise_Data.csv
+[patients] rule before the first '_': 3000 patients, 0% of them in Patientwise_Data.csv
+[patients] using the rule before the last '-': 850 patients (Patientwise_Data.csv has 714 rows)
 [external] 3000 images in the CSV, 3000 found on disk, 0 missing
 [external] annotation categories: ['Lesion', 'Oral Cavity']; lesion boxes for 2271 images
-Traceback (most recent call last):
-  File "E:\ent-disease-detection\scripts\external_eval.py", line 446, in <module>
-    main()
-  File "E:\ent-disease-detection\scripts\external_eval.py", line 369, in main
-    copies = mod_copies(items, args.mod, args.split) if os.path.exists(args.split) else {}
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "E:\ent-disease-detection\scripts\external_eval.py", line 181, in mod_copies
-    h = mgs.dihedral_dhashes(ImageOps.exif_transpose(im).convert("RGB"), 0.8)[0]
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageOps.py", line 757, in exif_transpose
-    image.load()
-  File "~\AppData\Local\Programs\Python\Python311\Lib\site-packages\PIL\ImageFile.py", line 422, in load
-    raise OSError(msg)
-OSError: image file is truncated (30 bytes not processed)
+[external] copies of MOD photos dropped: 14 [('N-158-04', ('Training\\OT\\_415.jpg', 4)), ('N-246-04', ('Training\\OT\\_415.jpg', 6)), ('C-27-7-1', ('Training\\OT\\_415.jpg', 6)), ('C-28-4-2', ('Training\\Gum\\_444.jpg', 6)), ('C-29-4-3', ('Training\\OLP\\_419.jpg', 4))]
+[external] images per group: other 1510, healthy 721, OLP 362, cancer 129, OLP/LR 129, OT 88, CaS 47
+W1208 22:08:08.488000 4660 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
 
-# exit code 1, 6.1 min
+  mouth_mod_v9_dinov2_base_x10 [whole] 32/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 64/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 96/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 128/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 160/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 192/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 224/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 256/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 288/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 320/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 352/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 384/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 416/2986
+  mouth_mod_v9_dinov2_base_x10 [whole] 448/2986
