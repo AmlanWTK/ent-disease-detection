@@ -100,3 +100,18 @@ Acharya 2025, Kalyani 2026. Excluded: a transformer-ensemble segmentation paper 
 segmentation only); "Canker and cold sore classification using Xception" (J Mach Learn Deep Learn 2025: its own two-class
 "MD" dataset). Semantic Scholar's public API returned HTTP 429 (shared rate limit) for two of three queries; its third
 query added nothing new. Records: 8 studies from the searches plus Meta-SAM and NFR-EDL from other routes = 10.
+
+## Full-text checks (2026-12-09)
+
+Open-access copies found through OpenAlex; the other Table 1 papers (OralTransNet, Meta-SAM, NFR-EDL, CFI-Net,
+Kalyani 2026) are closed access and still need library copies.
+
+- **Rashid et al. 2024 (MTAP, dataset paper):** section 3.4 "Dataset splitting": a 60:20:20 split of 5,143 images;
+  Table 4 is titled "MOD dataset splitting after applying data augmentation techniques". Matches the released folders
+  (3,087 / 1,028 / 1,028). Augmentation before splitting: confirmed, high leak risk.
+- **Sulochana & Sumathi 2026 (Acta Polytechnica, SV-OnionNet):** section 2.6: 517 photos expanded by rotation,
+  cropping and flipping to 5,170 images "for training and validation", then five-fold cross-validation on the dataset.
+  Augmentation before cross-validation: high leak risk.
+- **Asif et al. 2025 (AI Review, SFI-ensemble):** section 3.1 describes 517 photos and an 80/20 train/test split, but
+  the results report a test set of 1,028 images, the size of the released test folder (20% of 517 would be ~103).
+  Most likely the released folders: high leak risk (likely).
