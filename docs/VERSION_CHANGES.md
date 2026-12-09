@@ -117,3 +117,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/paper_figures.py`: new `graphical_abstract` (same files, two splits, 99.6% vs 70.6%; sweep range if present).
   Produced by the `figures` step.
 - `docs/pending_drafts.md`: fill-in texts for 4.8, cancer on MOD, S3, S5c, S6, S7, S8, with A/B wording for either outcome.
+
+## 2026-12-09: balanced accuracy in the Sri Lankan patient-leak table
+
+- `scripts/zenodo_leak.py`: balanced accuracy (mean per-class recall) with a bootstrap over test patients, per run and
+  in the per-seed gaps. The random and by-patient splits have different test mixes (seed 43: 451 photos / 20 OCA vs
+  669 / 11 OCA), which moves accuracy and macro F1 but not balanced accuracy. Rerunning the step skips trained runs and
+  only rebuilds the table.

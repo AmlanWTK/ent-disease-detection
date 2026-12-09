@@ -35,11 +35,13 @@ If **B**, also soften the abstract and the conclusion so they do not claim that 
 
 **Caveat to add either way.** The two test sets differ in size and mix: seed 43 had 451 photos (20 OCA, 110 Healthy) in
 the random split against 669 (11 OCA, 200 Healthy) in the patient split. Splitting whole patients cannot hit the
-category quotas exactly. So the accuracy gap is partly a change of test mix. Lead with macro F1 next to accuracy, and add:
+category quotas exactly. So the accuracy gap is partly a change of test mix. Lead with **balanced accuracy** (mean
+recall per class, now in the table; it does not depend on the mix). Macro F1 is not mix-free either: OCA precision
+falls when cancers are rarer in the test set. Then add:
 
 > Because whole patients were kept together, the patient-level test sets differ in size and category mix from the
 > random ones ({{n_test_patient}} vs {{n_test_image}} photographs; {{oca_patient}} vs {{oca_image}} cancers), so we
-> report macro F1 alongside accuracy.
+> lead with balanced accuracy (mean recall per class), which does not depend on the mix.
 
 ## Main text, after 4.6: cancer versus the rest on MOD
 
