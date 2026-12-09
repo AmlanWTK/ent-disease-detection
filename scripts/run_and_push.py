@@ -50,7 +50,8 @@ STEPS = {
                      [PY, "scripts/mod_cancer_stats.py"]),
     "figures": ("Paper figures", False, [PY, "scripts/paper_figures.py"]),
     "release": ("Data release: split, hashes, predictions (no images)", False, [PY, "scripts/make_release.py"]),
-    "cv_benchmark": ("Repeated group cross-validation of standard networks (about one night)", True,
+    # False: cv_benchmark waits for GPU memory itself, run by run, and uses whatever is free
+    "cv_benchmark": ("Repeated group cross-validation of standard networks (about one night)", False,
                      [PY, "scripts/cv_benchmark.py"]),
 }
 
