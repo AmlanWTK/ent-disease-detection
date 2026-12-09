@@ -2,6 +2,31 @@
 
 Deep learning for detecting diseases from images of the **ear**, **nose** and **mouth**.
 
+## Paper: leakage on the MOD dataset
+
+This repository also holds the code and results of the paper *Leakage inflates oral disease classification on the MOD
+dataset: an audit and an honest benchmark* (submitted; preprint link to come).
+
+**Findings in brief**
+
+- Every test image in the authors' augmented MOD release has an augmented copy of the same photograph in training.
+- The same DINOv2-base model scores 99.6% on the released split and 70.6% when the same files are regrouped by photograph.
+- Four networks and three seeds all lose 27.6-43.6 points.
+- On a photo-level split, MOD supports about 70-80% accuracy.
+
+**Using our split.** `release/mod_split_v1.csv` lists the 501 distinct original photographs of the Kaggle download, with
+their photo group and split (351 train / 76 val / 74 test). Train on `train`, select on `val`, report `test` once, and
+augment only after splitting. `release/README.md` describes every file. No images are included; download MOD yourself.
+
+**Reproducing the paper.** `release/REPRODUCE.md` maps every number in the paper to the script that computes it and
+the results file it lands in. Most steps run through `python scripts/run_and_push.py --steps <step>` (see the list at
+the top of that script). The results are in `results/paper/`.
+
+**Citing.** Cite the paper (reference to come) and the datasets: Rashid et al., *Multimedia Tools and Applications*
+2024;83:33903 (MOD), and Piyarathne et al., *Oral Oncology* 2024;156:106946 (Sri Lankan photographs, Zenodo 10664056).
+
+The rest of this README covers the wider project: ear, nose and mouth models and a live endoscope demo.
+
 ## Folder structure
 
 ```

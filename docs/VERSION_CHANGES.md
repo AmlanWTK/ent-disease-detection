@@ -110,3 +110,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/manuscript_docx.py`: manuscript Markdown export -> submission/manuscript.docx (double-spaced, line
   numbers, page numbers, title page, word counts), highlights.docx, cover_letter.docx. submission/ is git-ignored.
 - All three tested here on synthetic data / the current draft only.
+
+## 2026-12-09: README paper section, graphical abstract, fill-in drafts
+
+- README: a "Paper" section at the top (findings, how to use split v1, reproduction, citations).
+- `scripts/paper_figures.py`: new `graphical_abstract` (same files, two splits, 99.6% vs 70.6%; sweep range if present).
+  Produced by the `figures` step.
+- `docs/pending_drafts.md`: fill-in texts for 4.8, cancer on MOD, S3, S5c, S6, S7, S8, with A/B wording for either outcome.

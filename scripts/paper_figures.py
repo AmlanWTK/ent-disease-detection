@@ -241,6 +241,69 @@ def fig_external(ext, out):
     plt.close(fig)
 
 
+def fig_graphical_abstract(leak, sweep, out):
+    """One-panel summary for the journal's graphical abstract: same files, two splits, two scores."""
+    import matplotlib.patches as mp
+    runs = {r["protocol"]: r for r in leak["runs"] if r["classes"] == 7}
+    gaps = [g for d in (sweep or {}).get("gaps", {}).values() for g in d.values()]
+    fig = plt.figure(figsize=(13.3, 5.3))
+    # --- left: one photograph becomes ten files
+    ax = fig.add_axes([0.01, 0.06, 0.25, 0.86]); ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+    ax.text(5, 9.4, "MOD as distributed", ha="center", fontsize=15, fontweight="bold")
+    ax.text(5, 8.5, "~500 photographs, each shipped as\n~10 flipped, rotated, sheared copies", ha="center", va="top",
+            fontsize=10.5, color=INK2)
+    ax.add_patch(mp.FancyBboxPatch((3.6, 3.3), 2.8, 2.4, boxstyle="round,pad=0.05", fc="#d9d9d9", ec=INK, lw=1.5))
+    ax.text(5, 4.5, "1 photo", ha="center", va="center", fontsize=10.5)
+    for i, ang in enumerate((-25, -10, 10, 25)):
+        x = 1.0 + i * 2.3
+        ax.add_patch(mp.Rectangle((x, 0.8), 1.4, 1.1, angle=ang, fc="#d9d9d9", ec=INK2, lw=1))
+        ax.annotate("", xy=(x + 0.7, 2.1), xytext=(5, 3.2), arrowprops=dict(arrowstyle="->", color=INK2, lw=1))
+    ax.text(5, 0.1, "= 5,143 image files", ha="center", fontsize=10.5, color=INK2)
+    # --- middle: two ways to split the same files
+    ax = fig.add_axes([0.29, 0.06, 0.40, 0.86]); ax.set_xlim(0, 12); ax.set_ylim(0, 10); ax.axis("off")
+    ax.text(6, 9.4, "Same files, two splits", ha="center", fontsize=15, fontweight="bold")
+    photo_cols = ["#8c564b", "#7f7f7f", "#bcbd22", "#17becf", "#9467bd"]
+    def row(y, title, color, place):
+        ax.text(0.1, y + 1.95, title, fontsize=11.5, color=color, fontweight="bold")
+        for j, name in enumerate(("Train", "Test")):
+            x0 = 0.1 + j * 6.1
+            ax.add_patch(mp.FancyBboxPatch((x0, y), 5.6, 1.6, boxstyle="round,pad=0.05", fc="white", ec=color, lw=2))
+            ax.text(x0 + 0.15, y + 1.25, name, fontsize=9.5, color=INK2)
+        pos = [0.45, 0.45]
+        for photo, side, n in place:
+            for c in range(n):
+                ax.add_patch(mp.Rectangle((side * 6.1 + pos[side], y + 0.25), 0.23, 0.7, fc=photo_cols[photo], ec="none"))
+                pos[side] += 0.30
+            pos[side] += 0.18
+    row(5.3, "Released folders: copies of one photo on both sides", LEAKY,
+        [(0, 0, 3), (0, 1, 2), (1, 0, 3), (1, 1, 2), (2, 0, 4), (2, 1, 1), (3, 0, 3), (4, 1, 3)])
+    row(1.4, "Regrouped by photograph: each photo on one side only", CLEAN,
+        [(0, 0, 5), (1, 0, 5), (2, 0, 5), (3, 1, 3), (4, 1, 3)])
+    ax.text(6, 0.35, "colour = copies of one photograph", ha="center", fontsize=9.5, color=INK2)
+    # --- right: the score
+    ax = fig.add_axes([0.74, 0.30, 0.24, 0.52])
+    rs, rv = runs["rel_shipped"], runs["rel_v1"]
+    for y, r, c, lab in ((1, rs, LEAKY, "Released folders"), (0, rv, CLEAN, "Regrouped by photo")):
+        lo, hi = r["test_accuracy_ci95"]
+        ax.barh(y, 100 * r["test_accuracy"], color=c, height=0.55)
+        ax.errorbar(100 * r["test_accuracy"], y, xerr=[[100 * (r["test_accuracy"] - lo)], [100 * (hi - r["test_accuracy"])]],
+                    color=INK, capsize=4, lw=1.2)
+        ax.text(0, y + 0.42, lab, va="bottom", fontsize=10.5, color=INK)
+        ax.text(100 * hi + 1.5, y, f"{100 * r['test_accuracy']:.1f}%", va="center", fontsize=13, fontweight="bold")
+    ax.set_xlim(0, 118); ax.set_ylim(-0.5, 1.9); ax.set_yticks([]); ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Test accuracy, 7 classes (95% CI)", fontsize=10)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    fig.text(0.86, 0.90, "Same model, same recipe", ha="center", fontsize=15, fontweight="bold")
+    sub = "DINOv2-base"
+    if gaps:
+        sub += f"\n4 networks x 3 seeds:\nevery one loses {min(gaps):.0f}-{max(gaps):.0f} points"
+    fig.text(0.86, 0.17, sub, ha="center", va="top", fontsize=10.5, color=INK2)
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{out}.{ext}", dpi=200)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
@@ -255,10 +318,14 @@ def main():
     fig_splits(leak, args.classes, os.path.join(args.out, "fig2_splits"))
     fig_pipeline(leak, os.path.join(args.out, "fig4_pipeline"))
     made = "fig2_splits and fig4_pipeline"
+    sweep = None
     if os.path.exists(args.sweep):
         with open(args.sweep) as f:
-            fig_sweep(json.load(f), os.path.join(args.out, "fig5_sweep"))
+            sweep = json.load(f)
+        fig_sweep(sweep, os.path.join(args.out, "fig5_sweep"))
         made += " and fig5_sweep"
+    fig_graphical_abstract(leak, sweep, os.path.join(args.out, "graphical_abstract"))
+    made += " and graphical_abstract"
     if os.path.exists(args.external):
         with open(args.external) as f:
             fig_external(json.load(f), os.path.join(args.out, "fig6_external"))
