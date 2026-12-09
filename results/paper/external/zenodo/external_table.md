@@ -53,9 +53,9 @@ Recall = share of that disease's photos the model calls that disease (top class 
 | v7 (DINOv2-base, 5-model ensemble) | whole | Normal mucosa | 721 | OLP 55%, OT 25%, cancer 11% | 8.2% (tau 0.73; matched diseases: 9.9% answered, 72.6% correct) |
 | v7 (DINOv2-base, 5-model ensemble) | whole | Other lesion (no MOD class) | 1510 | cancer 40%, OLP 36%, Gum 12% | 2.8% (tau 0.73; matched diseases: 9.9% answered, 72.6% correct) |
 | v7 (DINOv2-base, 5-model ensemble) | whole | Lichen planus or lichenoid reaction | 129 | OLP 64%, cancer 18%, OT 12% | 9.3% (tau 0.73; matched diseases: 9.9% answered, 72.6% correct) |
-| v7 (DINOv2-base, 5-model ensemble) | crop | Normal mucosa | 721 | OLP 55%, OT 25%, cancer 11% | 8.0% (tau 0.73; matched diseases: 18.7% answered, 87.2% correct) |
-| v7 (DINOv2-base, 5-model ensemble) | crop | Other lesion (no MOD class) | 1510 | OLP 37%, cancer 35%, Gum 12% | 4.6% (tau 0.73; matched diseases: 18.7% answered, 87.2% correct) |
-| v7 (DINOv2-base, 5-model ensemble) | crop | Lichen planus or lichenoid reaction | 129 | OLP 71%, cancer 15%, OT 7% | 17.8% (tau 0.73; matched diseases: 18.7% answered, 87.2% correct) |
+| v7 (DINOv2-base, 5-model ensemble) | crop | Normal mucosa | 721 | OLP 55%, OT 25%, cancer 11% | 8.0% (tau 0.73; matched diseases: 18.8% answered, 86.4% correct) |
+| v7 (DINOv2-base, 5-model ensemble) | crop | Other lesion (no MOD class) | 1510 | OLP 37%, cancer 35%, Gum 12% | 4.6% (tau 0.73; matched diseases: 18.8% answered, 86.4% correct) |
+| v7 (DINOv2-base, 5-model ensemble) | crop | Lichen planus or lichenoid reaction | 129 | OLP 71%, cancer 15%, OT 7% | 17.8% (tau 0.73; matched diseases: 18.8% answered, 86.4% correct) |
 | Leak exp.: our group split | whole | Normal mucosa | 721 | OLP 69%, OT 14%, cancer 8% | - |
 | Leak exp.: our group split | whole | Other lesion (no MOD class) | 1510 | OLP 54%, cancer 28%, Gum 9% | - |
 | Leak exp.: our group split | whole | Lichen planus or lichenoid reaction | 129 | OLP 78%, cancer 8%, OT 6% | - |
@@ -80,6 +80,21 @@ Recall = share of that disease's photos the model calls that disease (top class 
 | Leak exp.: augmented MOD random split (99.9%) | crop | Normal mucosa | 721 | OLP 63%, OT 13%, cancer 12% | - |
 | Leak exp.: augmented MOD random split (99.9%) | crop | Other lesion (no MOD class) | 1510 | OLP 49%, cancer 26%, Gum 13% | - |
 | Leak exp.: augmented MOD random split (99.9%) | crop | Lichen planus or lichenoid reaction | 129 | OLP 71%, cancer 17%, OT 4% | - |
+
+## 4. Do models trained on leaky splits transfer worse? (paired, same photos)
+
+Difference in cancer-vs-rest AUROC (first model minus second), 95% interval and two-sided p from 2,000 bootstrap resamples of patients; p Holm-corrected over the comparisons below.
+
+| View | Comparison | AUROC difference (95% CI) | p | p (Holm) |
+|---|---|---|---|---|
+| whole | same released files: its folders (leaky) vs regrouped by photo | -0.025 (-0.066 to +0.014) | 0.199 | 0.398 |
+| whole | released folders (leaky) vs our group split | -0.066 (-0.106 to -0.027) | 0.002 | 0.008 |
+| whole | augmented MOD random split (leaky) vs our group split | -0.049 (-0.097 to -0.007) | 0.021 | 0.063 |
+| whole | v9 vs released folders (leaky) | +0.069 (+0.036 to +0.106) | 0.000 | 0.000 |
+| crop | same released files: its folders (leaky) vs regrouped by photo | -0.058 (-0.092 to -0.028) | 0.000 | 0.000 |
+| crop | released folders (leaky) vs our group split | -0.049 (-0.083 to -0.018) | 0.001 | 0.005 |
+| crop | augmented MOD random split (leaky) vs our group split | -0.003 (-0.046 to +0.036) | 0.923 | 0.923 |
+| crop | v9 vs released folders (leaky) | +0.077 (+0.046 to +0.112) | 0.000 | 0.000 |
 
 ## Confusion on the four matched diseases (rows = truth, counts of predictions)
 
