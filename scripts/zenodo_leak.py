@@ -192,6 +192,34 @@ def patient_breakdown(root, split_rows, model_dir, near):
             "test_near_copy_in_train": h["near"][1], "acc_near_copy": acc(h["near"])}
 
 
+def balanced_accuracy(root, split_rows, model_dir, n_boot=2000, seed=0):
+    """Mean per-class recall with a bootstrap over test patients. Unlike accuracy and macro F1 it does not depend on
+    the class mix of the test set, which differs between the random and the by-patient split."""
+    info = {le.key(root, r["path"]): r["patient"] for r in split_rows if r["split"] == "test"}
+    by_pat = {}
+    with open(os.path.join(model_dir, "test_predictions.csv"), newline="", encoding="utf-8") as f:
+        for p in csv.DictReader(f):
+            pat = info.get(le.key(root, p["path"]))
+            if pat is not None:
+                by_pat.setdefault(pat, []).append((p["true"], p["true"] == p["pred"]))
+
+    def score(groups):
+        hit, n = Counter(), Counter()
+        for g in groups:
+            for t, ok in g:
+                n[t] += 1
+                hit[t] += ok
+        return sum(hit[c] / n[c] for c in n) / len(n) if n else None
+    groups = list(by_pat.values())
+    if not groups:
+        return {"test_balanced_accuracy": None, "test_balanced_accuracy_ci95": None}
+    rng = random.Random(seed)
+    boots = sorted(b for b in (score(rng.choices(groups, k=len(groups))) for _ in range(n_boot)) if b is not None)
+    return {"test_balanced_accuracy": round(score(groups), 4),
+            "test_balanced_accuracy_ci95": [round(boots[int(0.025 * len(boots))], 4),
+                                            round(boots[int(0.975 * len(boots)) - 1], 4)]}
+
+
 def pct(x):
     return "-" if x is None else f"{100 * x:.1f}%"
 
@@ -294,6 +322,7 @@ def main():
         r.update(le.photo_group_ci(root, csv_path, out, {}))     # group column = patient
         r["ci_method"] = "bootstrap over patients"
         r.update(patient_breakdown(root, sr, out, near))
+        r.update(balanced_accuracy(root, sr, out))
         runs.append(r)
         dst = os.path.join(args.results, "runs", name)
         os.makedirs(dst, exist_ok=True)
@@ -318,36 +347,46 @@ def main():
          f"{args.epochs} epochs, early stop on val macro F1, 224 px, no TTA. Seed = split seed = training seed.",
          "95% intervals: bootstrap over test PATIENTS (all photos of a patient drawn together) for both splits.",
          "\"Near copy\" = a flip/rotation-invariant dHash within 6 bits of a training photo.", "",
-         "| Split | Seed | Train / val / test photos | Test patients | Accuracy (95% CI) | Macro F1 (95% CI) | "
+         "| Split | Seed | Train / val / test photos | Test patients | Accuracy (95% CI) | Balanced accuracy (95% CI) | Macro F1 (95% CI) | "
          "Test photos whose patient is in training | Accuracy on those | Accuracy on the rest | Near copies in training |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in protocols:
         for s in seeds:
             r = by.get((p, s))
             if r is None:
-                L.append(f"| {PROTO_TEXT[p]} | {s} | not run | | | | | | | |")
+                L.append(f"| {PROTO_TEXT[p]} | {s} | not run | | | | | | | | |")
                 continue
             sr = next(x[5] for x in plan if x[0] == p and x[1] == s)
             n = Counter(x["split"] for x in sr)
             ca, cf = r.get("test_accuracy_ci95") or [None, None], r.get("test_macro_f1_ci95") or [None, None]
+            cb = r.get("test_balanced_accuracy_ci95") or [None, None]
             L.append(f"| {PROTO_TEXT[p]} | {s} | {n['train']} / {n['val']} / {n['test']} | {r['test_patients']} | "
-                     f"{pct(r['test_accuracy'])} ({pct(ca[0])}-{pct(ca[1])}) | {r['test_macro_f1']:.3f} "
+                     f"{pct(r['test_accuracy'])} ({pct(ca[0])}-{pct(ca[1])}) | "
+                     f"{pct(r.get('test_balanced_accuracy'))} ({pct(cb[0])}-{pct(cb[1])}) | {r['test_macro_f1']:.3f} "
                      f"({cf[0]:.3f}-{cf[1]:.3f}) | {r['test_patient_in_train']} of {r['n_test']} | "
                      f"{pct(r['acc_patient_in_train'])} | {pct(r['acc_patient_not_in_train'])} | "
                      f"{r['test_near_copy_in_train']} |")
     L += ["", "## Gap: random split by photo minus split by patient (same seed)", ""]
-    gaps, gaps_f1 = [], []
+    gaps, gaps_f1, gaps_bal = [], [], []
     for s in seeds:
         a, b = by.get(("image", s)), by.get(("patient", s))
         if a and b:
             gaps.append(a["test_accuracy"] - b["test_accuracy"])
             gaps_f1.append(a["test_macro_f1"] - b["test_macro_f1"])
+            ba, bb = a.get("test_balanced_accuracy"), b.get("test_balanced_accuracy")
+            bal = ""
+            if ba is not None and bb is not None:
+                gaps_bal.append(ba - bb)
+                bal = f", balanced accuracy {pct(ba)} vs {pct(bb)} ({100 * gaps_bal[-1]:+.1f} points)"
             L.append(f"- seed {s}: accuracy {pct(a['test_accuracy'])} vs {pct(b['test_accuracy'])} "
-                     f"(**{100 * gaps[-1]:+.1f} points**), macro F1 {a['test_macro_f1']:.3f} vs {b['test_macro_f1']:.3f}")
+                     f"(**{100 * gaps[-1]:+.1f} points**){bal}, macro F1 {a['test_macro_f1']:.3f} vs {b['test_macro_f1']:.3f}")
     if gaps:
         L.append(f"- mean over {len(gaps)} seed(s): {100 * statistics.mean(gaps):+.1f} points accuracy "
                  f"(range {100 * min(gaps):+.1f} to {100 * max(gaps):+.1f}), "
-                 f"{statistics.mean(gaps_f1):+.3f} macro F1")
+                 f"{statistics.mean(gaps_f1):+.3f} macro F1"
+                 + (f", {100 * statistics.mean(gaps_bal):+.1f} points balanced accuracy" if gaps_bal else ""))
+        L.append("- The two splits have different test sets (whole patients cannot meet the category quotas exactly), "
+                 "so accuracy and macro F1 also move with the class mix; balanced accuracy (mean recall per class) does not.")
     L += ["", f"Mean accuracy: random by photo {mean_sd([by[('image', s)]['test_accuracy'] for s in seeds if ('image', s) in by])}, "
           f"by patient {mean_sd([by[('patient', s)]['test_accuracy'] for s in seeds if ('patient', s) in by])}."]
     if failed:
@@ -357,7 +396,7 @@ def main():
         f.write("\n".join(L) + "\n")
     with open(os.path.join(args.results, "zenodo_leak.json"), "w") as f:
         json.dump({"photos": len(rows), "patients": n_pat, "runs": runs, "gaps_accuracy": gaps,
-                   "gaps_macro_f1": gaps_f1, "failed": failed}, f, indent=1)
+                   "gaps_macro_f1": gaps_f1, "gaps_balanced_accuracy": gaps_bal, "failed": failed}, f, indent=1)
     print("\n" + "\n".join(L))
     print(f"\nSaved to {args.results}")
     if failed and not runs:
