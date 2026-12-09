@@ -123,4 +123,4 @@ Methods 3.7, new bullet:
 > but not all, of the fine-tuned score.
 
 Supplement S9 lead: "Frozen DINOv2-small, 1-nearest neighbour (cosine), no training. Intervals resample photographs.
-Fine-tuned DINOv2-base accuracy is the mean of three seeds from Supplementary Table S2." Paste the table as it is.
+Fine-tuned DINOv2-base accuracy is the mean of three seeds from the sweep (Section 4.3)." Paste the table as it is.
