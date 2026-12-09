@@ -420,6 +420,43 @@ def metrics(items, classes6, P, pred, conf, boost, tau):
             else float((pred[m & (conf >= tau)] == tgt[m & (conf >= tau)]).mean())}
 
 
+PAIRS = [("rel_shipped_6cls", "rel_v1_6cls", "same released files: its folders (leaky) vs regrouped by photo"),
+         ("rel_shipped_6cls", "honest_6cls", "released folders (leaky) vs our group split"),
+         ("aug_random_6cls", "honest_6cls", "augmented MOD random split (leaky) vs our group split"),
+         ("mouth_mod_v9_dinov2_base_x10", "rel_shipped_6cls", "v9 vs released folders (leaky)")]
+
+
+def paired_auroc_tests(items, results, boot=2000, seed=0):
+    """Paired difference in cancer-vs-rest AUROC between two models on the SAME photos, 95% interval and two-sided p
+    from a bootstrap over patients (both models scored on each resample), Holm-corrected over all comparisons."""
+    is_c = np.array([it["target"] == "cancer" for it in items])
+    pats = defaultdict(list)
+    for i, it in enumerate(items):
+        pats[it["patient"]].append(i)
+    plist = list(pats.values())
+    by = {(r["model"], r["view"]): r["_score"] for r in results}
+    rng = np.random.default_rng(seed)
+    draws = [np.concatenate([plist[j] for j in rng.integers(0, len(plist), len(plist))]) for _ in range(boot)]
+    out = []
+    for view in sorted({r["view"] for r in results}, key=lambda v: v != "whole"):
+        for a, b, text in PAIRS:
+            if (a, view) not in by or (b, view) not in by:
+                continue
+            sa, sb = by[(a, view)], by[(b, view)]
+            d0 = auroc(sa, is_c) - auroc(sb, is_c)
+            d = np.array([auroc(sa[i], is_c[i]) - auroc(sb[i], is_c[i]) for i in draws])
+            d = d[~np.isnan(d)]
+            p = min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))
+            out.append({"a": a, "b": b, "view": view, "what": text, "diff": float(d0),
+                        "ci95": [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))], "p": float(p)})
+    order = sorted(range(len(out)), key=lambda k: out[k]["p"])     # Holm step-down
+    running = 0.0
+    for rank, k in enumerate(order):
+        running = max(running, min(1.0, (len(out) - rank) * out[k]["p"]))
+        out[k]["p_holm"] = running
+    return out
+
+
 def pct(x):
     return "-" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{100 * x:.1f}%"
 
@@ -484,7 +521,7 @@ def main():
             if boost and "cancer" not in classes:
                 boost = None
             r = metrics(items, c6, P6, pred, P.max(1), boost, tau)   # confidence in the model's own classes (matches τ)
-            r.update({"model": name, "view": view, "classes": c6})
+            r.update({"model": name, "view": view, "classes": c6, "_score": P6[:, c6.index("cancer")]})
             results.append(r)
             print(f"[external] {name} [{view}]: cancer AUROC {pci(r, 'auroc', True)}, sens {pci(r, 'sens')}, "
                   f"spec {pci(r, 'spec')}, 4-class acc {pci(r, 'acc4')}")
@@ -521,6 +558,15 @@ def main():
                                                       f"{pct(r['answered_matched_at_tau'])} answered, "
                                                       f"{pct(r['acc_matched_answered'])} correct)" if r["tau"] else "")
                      + " |")
+    tests = paired_auroc_tests(items, results)
+    if tests:
+        L += ["", "## 4. Do models trained on leaky splits transfer worse? (paired, same photos)", "",
+              "Difference in cancer-vs-rest AUROC (first model minus second), 95% interval and two-sided p from 2,000 "
+              "bootstrap resamples of patients; p Holm-corrected over the comparisons below.", "",
+              "| View | Comparison | AUROC difference (95% CI) | p | p (Holm) |", "|---|---|---|---|---|"]
+        for t in tests:
+            L.append(f"| {t['view']} | {t['what']} | {t['diff']:+.3f} ({t['ci95'][0]:+.3f} to {t['ci95'][1]:+.3f}) | "
+                     f"{t['p']:.3f} | {t['p_holm']:.3f} |")
     L += ["", "## Confusion on the four matched diseases (rows = truth, counts of predictions)", ""]
     for r in results:
         L.append(f"- {MODEL_TEXT.get(r['model'], r['model'])} [{r['view']}]: " +
@@ -530,7 +576,8 @@ def main():
         f.write("\n".join(L) + "\n")
     with open(os.path.join(args.out, "external.json"), "w") as f:
         json.dump({"n_images": len(items), "n_patients": n_pat, "mod_copies": copies, "counts": counts,
-                   "missing": missing, "annotation_categories": cat_names, "results": results}, f, indent=2,
+                   "missing": missing, "annotation_categories": cat_names, "paired_auroc_tests": tests,
+                   "results": [{k: v for k, v in r.items() if not k.startswith("_")} for r in results]}, f, indent=2,
                   default=lambda o: int(o) if isinstance(o, np.integer) else str(o))
     print("\n".join(L))
     print(f"\nSaved {args.out}/external_table.md and external.json")

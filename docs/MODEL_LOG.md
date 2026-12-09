@@ -641,6 +641,10 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   name before the last "-" (850 groups); predictions are cached, and `python scripts/run_and_push.py --steps
   external` recomputes the intervals with the 714 patient IDs. The old code loaded all 10 v9 networks at once (5.9 GB
   on the shared GPU, crawled overnight); now one network at a time.
+- **Paired test (code 2026-12-09):** section 4 of external_table.md compares cancer AUROC between models on the same
+  photos (released folders vs regrouped, released folders vs our split, augmented random vs our split, v9 vs released
+  folders; whole and crop): difference, 95% interval and two-sided p from 2,000 patient bootstrap resamples, Holm over
+  the 8 comparisons. Filled in by the same rerun.
 
 ## zenodo_leak: patient leakage on the Sri Lankan photos (6 new models)
 
