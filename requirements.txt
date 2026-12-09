@@ -11,3 +11,5 @@ onnx
 onnxscript
 # bleeding detector (YOLO). Note: ultralytics is AGPL-3.0 licensed
 ultralytics
+# paper submission files (scripts/manuscript_docx.py)
+python-docx

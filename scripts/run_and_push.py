@@ -10,6 +10,8 @@ the next one still runs):
   detector     scripts/detector_check.py      how well the copy detector finds planted copies (CPU, minutes)
   cancer_stats scripts/mod_cancer_stats.py    cancer AUROC and temperature scaling on the MOD test (CPU, seconds)
   figures      scripts/paper_figures.py       redraws the paper figures with the new results
+  release      scripts/make_release.py        builds release/ (split, hashes, predictions; checks for images/paths)
+  cv_benchmark scripts/cv_benchmark.py        6 networks x 3 repeats x 5 folds over all 501 photos (GPU, a night)
 Before each GPU step it waits until the GPU has at least --min-free-gb of free memory (shared PC: other people's jobs),
 checking every 5 minutes, so it can be started now and will begin when the GPU is free.
 At the end: git add results, commit, push (if the push is refused because GitHub has newer commits: pull --rebase
@@ -47,6 +49,9 @@ STEPS = {
     "cancer_stats": ("Cancer detection and calibration on the honest MOD test", False,
                      [PY, "scripts/mod_cancer_stats.py"]),
     "figures": ("Paper figures", False, [PY, "scripts/paper_figures.py"]),
+    "release": ("Data release: split, hashes, predictions (no images)", False, [PY, "scripts/make_release.py"]),
+    "cv_benchmark": ("Repeated group cross-validation of standard networks (about one night)", True,
+                     [PY, "scripts/cv_benchmark.py"]),
 }
 
 
@@ -121,6 +126,8 @@ def git(*args, check=False):
 def push(message):
     print("\n[push] Committing results/ and pushing to GitHub...", flush=True)
     git("add", "results")
+    if os.path.isdir(os.path.join(REPO, "release")):
+        git("add", "release")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO).returncode == 0:
         print("  nothing new in results/ to commit")
     else:

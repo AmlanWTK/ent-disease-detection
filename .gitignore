@@ -33,3 +33,6 @@ runs/
 captures/
 !data/external/sources.example.csv
 !data/external/sources_olp.example.csv
+
+# Submission drafts (built by scripts/manuscript_docx.py; not public before submission)
+submission/
