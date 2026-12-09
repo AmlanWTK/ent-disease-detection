@@ -138,7 +138,8 @@ the same 3,000 photos split 70/15/15 at random by photo (a patient's photos on b
 `results\paper\zenodo_leak\zenodo_leak_table.md`.
 
 **Unattended run with automatic push.** `.\run_after.bat` (= `python scripts\run_and_push.py`) runs the missing sweep
-runs, the external test, the patient-leak replication and the figures. Before each GPU step it waits until the GPU has
+runs, the external test, the patient-leak replication, the sweep statistics (`scripts/sweep_stats.py`) and the figures
+(Figure 6: external AUROC per model). Before each GPU step it waits until the GPU has
 5 GB free (shared PC; `$env:MIN_FREE_GB` changes that), saves each step's output to `results\paper\logs\`, and at the
 end commits `results\` and pushes it to GitHub (pulling first if GitHub has newer commits). Don't run `git pull` or
 run_mouth.bat while it runs.

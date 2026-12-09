@@ -6,6 +6,7 @@ the next one still runs):
   sweep        scripts/arch_sweep.py          retries the sweep runs that are missing (finished runs are skipped)
   external     scripts/external_eval.py       MOD models tested on the Sri Lankan Zenodo photos (inference only)
   zenodo_leak  scripts/zenodo_leak.py         patient-leak replication on the Zenodo photos (6 training runs)
+  sweep_stats  scripts/sweep_stats.py         seed- and photo-level tests on the sweep (CPU, a minute)
   figures      scripts/paper_figures.py       redraws the paper figures with the new results
 Before each GPU step it waits until the GPU has at least --min-free-gb of free memory (shared PC: other people's jobs),
 checking every 5 minutes, so it can be started now and will begin when the GPU is free.
@@ -38,6 +39,7 @@ STEPS = {
                  [PY, "scripts/external_eval.py", "--mod", "data/mouth/mod",
                   "--split", "data/mouth/mod/split_v1/split.csv"]),
     "zenodo_leak": ("Patient-leak replication on the Zenodo photos", True, [PY, "scripts/zenodo_leak.py"]),
+    "sweep_stats": ("Sweep statistics (gap and network comparisons)", False, [PY, "scripts/sweep_stats.py"]),
     "figures": ("Paper figures", False, [PY, "scripts/paper_figures.py"]),
 }
 
@@ -133,7 +135,7 @@ def push(message):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    ap.add_argument("--steps", default="sweep,external,zenodo_leak,figures")
+    ap.add_argument("--steps", default="sweep,external,zenodo_leak,sweep_stats,figures")
     ap.add_argument("--min-free-gb", type=float, default=float(os.environ.get("MIN_FREE_GB") or 5),
                     help="Wait until the GPU has this much free memory before each GPU step (default 5)")
     ap.add_argument("--no-wait", action="store_true", help="Do not wait for free GPU memory")
