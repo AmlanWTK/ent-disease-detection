@@ -605,14 +605,13 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   every pair shows it. Seed-to-seed SD on the honest split 1.4-5.5 points. Two InceptionResNetV2 runs failed at first
   (out of GPU memory on the shared PC) and were rerun by `run_after.bat`; rel_v1_inception_resnet_v2_s42 took 157 min
   because the GPU memory spilled into RAM, same result otherwise.
-
----
-
 - **Statistics (code 2026-12-09, `scripts/sweep_stats.py`, step `sweep_stats` of run_and_push.py):** seed level
   (from sweep.json): gap 95% t-intervals DINOv2-base +22.7 to +37.2, ViT-B/16 +31.2 to +35.3, ResNet-50 +29.9 to
   +49.0, InceptionResNetV2 +34.9 to +41.3 points; all 12 gaps +35.2 (95% CI +32.3 to +38.0), every one positive (sign
   test p = 0.0005). Photo level (needs the per-run predictions on the training PC): each photo's correctness
   averaged over seeds, bootstrap over test photo groups, gap and honest-accuracy differences between networks, Holm.
+
+---
 
 ## external_zenodo: external test on Sri Lankan phone photos (no new models)
 
