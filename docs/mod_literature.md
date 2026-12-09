@@ -17,6 +17,9 @@ Training / Validation / Testing folders. Our grouping (`make_group_split.py --in
 | Sulochana & Sumathi 2026, *Acta Polytechnica* 66(1):98, [link](https://www.ojs.cvut.cz/ojs/index.php/ap/article/view/10652) | SV-OnionNet | **99.94%** accuracy | Not stated in the abstract. | Unknown, likely high |
 | Meta-SAM 2025, *Biomed Signal Process Control*, [link](https://www.sciencedirect.com/science/article/abs/pii/S174680942500970X) | Meta-SAM | **99.7%** headline; **91.15%** acc / 91.20% F1 on a held-out test | Paywalled. The gap between the two numbers is itself a sign of leakage in the headline figure. **Confirm in the full text.** | **High** (headline) |
 | Asif S et al. 2024, *IEEE J Biomed Health Inform* 28(9):5573, [doi](https://doi.org/10.1109/JBHI.2024.3411658) | CFI-Net (Choquet fuzzy-integral ensemble of DenseNet169 / MobileNetV1 / DenseNet201) | **99.61%** on "a mouth and oral disease dataset" | Not in the abstract; same first author as OralTransNet. Found 2026-12-09. **Confirm dataset and split in the full text.** | Unknown, likely high |
+| Asif S et al. 2025, *Artif Intell Rev* 58(11):353, [doi](https://doi.org/10.1007/s10462-025-11345-0) | SFI-ensemble (Sugeno fuzzy integral of DenseNet121 / MobileNetV1 / DenseNet169 / ResNet101V2) | **99.70%** | Not in the abstract. Same group as CFI-Net and OralTransNet. Found 2026-12-09 (OpenAlex). **Confirm.** | Unknown, likely high |
+| Acharya P, Acharya S 2025, ICAIIHI (IEEE), [doi](https://doi.org/10.1109/ICAIIHI67124.2025.11403213) | VGG16 / VGG19 / ResNet50 | **88.13%** (VGG16) | Kaggle 3,086 / 1,027 / 1,028 = the released augmented folders. Lower despite the leaky split (plain VGG). Found 2026-12-09 (OpenAlex). | High |
+| **Kalyani D et al. 2026, ICICKE (IEEE), [doi](https://doi.org/10.1109/ICICKE70053.2026.11796079)** | YOLOv8 + ConvNeXt-V2 + coordinate attention + ArcFace | **57.9%** (EfficientNet-B0 baseline 62.5%) | **Grouped near-duplicate photos, split before augmentation, 3 seeds, 72-photo test sets.** States that near-perfect MOD results "have not been checked against duplicate photographs across splits". **Closest prior work on MOD itself; cited as [27]. It does not audit the published splits.** | Low |
 | GitHub ITDSIU20094/Classification-of-MOD (not peer reviewed), [link](https://github.com/ITDSIU20094/Classification-of-MOD) | InceptionResNetV2 | 96.89% test (996/1,028), macro F1 0.97 | Shipped Training/Validation/Testing folders of the augmented set (60/20/20). | **High** |
 
 **Ours (leakage-free, near-duplicate groups, same 74 test photos every version):** v7 DINOv2-base, 5-model ensemble:
@@ -87,3 +90,13 @@ Europe PMC REST API (indexes PubMed and open-access full text), publication year
 MOD cited in related work only (aphthous-ulcer Sci Rep 2025; DeiT-CoAtNet Sci Rep 2026; transformer review BMC MIDM 2026),
 histopathology (CBA-TransNet Front AI 2026; SSDA_AOA Oral Dis 2026), other data or topic (the rest). A Crossref
 bibliographic query returned nothing relevant beyond these. Scopus and Web of Science still to search (library access).
+
+### OpenAlex search (2026-12-09)
+
+OpenAlex API, 2023-2026, four queries: `"mouth and oral diseases"` (108), `"MOD dataset" oral` (24),
+`"canker sores" "cold sores" "oral thrush" classification` (14), `"oral lichen planus" "gingivostomatitis" deep learning`
+(17): 131 distinct records, which include all 14 Europe PMC records. New MOD accuracy studies: SFI-ensemble (Asif 2025),
+Acharya 2025, Kalyani 2026. Excluded: a transformer-ensemble segmentation paper on MOD (ECCE 2025, 10.1109/ecce64574.2025.11012921:
+segmentation only); "Canker and cold sore classification using Xception" (J Mach Learn Deep Learn 2025: its own two-class
+"MD" dataset). Semantic Scholar's public API returned HTTP 429 (shared rate limit) for two of three queries; its third
+query added nothing new. Records: 8 studies from the searches plus Meta-SAM and NFR-EDL from other routes = 10.
