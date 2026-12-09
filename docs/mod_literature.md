@@ -16,6 +16,7 @@ Training / Validation / Testing folders. Our grouping (`make_group_split.py --in
 | Asif et al. 2025, *Eng Appl Artif Intell* 159:111609, [link](https://www.sciencedirect.com/science/article/abs/pii/S0952197625016112) | OralTransNet (MobileNet + transformer) | **99.03%** accuracy | Uses MOD as "5,143 images, 7 classes", i.e. the augmented set. Split not visible (paywall). | **High** (likely) |
 | Sulochana & Sumathi 2026, *Acta Polytechnica* 66(1):98, [link](https://www.ojs.cvut.cz/ojs/index.php/ap/article/view/10652) | SV-OnionNet | **99.94%** accuracy | Not stated in the abstract. | Unknown, likely high |
 | Meta-SAM 2025, *Biomed Signal Process Control*, [link](https://www.sciencedirect.com/science/article/abs/pii/S174680942500970X) | Meta-SAM | **99.7%** headline; **91.15%** acc / 91.20% F1 on a held-out test | Paywalled. The gap between the two numbers is itself a sign of leakage in the headline figure. **Confirm in the full text.** | **High** (headline) |
+| Asif S et al. 2024, *IEEE J Biomed Health Inform* 28(9):5573, [doi](https://doi.org/10.1109/JBHI.2024.3411658) | CFI-Net (Choquet fuzzy-integral ensemble of DenseNet169 / MobileNetV1 / DenseNet201) | **99.61%** on "a mouth and oral disease dataset" | Not in the abstract; same first author as OralTransNet. Found 2026-12-09. **Confirm dataset and split in the full text.** | Unknown, likely high |
 | GitHub ITDSIU20094/Classification-of-MOD (not peer reviewed), [link](https://github.com/ITDSIU20094/Classification-of-MOD) | InceptionResNetV2 | 96.89% test (996/1,028), macro F1 0.97 | Shipped Training/Validation/Testing folders of the augmented set (60/20/20). | **High** |
 
 **Ours (leakage-free, near-duplicate groups, same 74 test photos every version):** v7 DINOv2-base, 5-model ensemble:
@@ -74,3 +75,15 @@ classes (MC + OC merged). For the paper we also need the 7-class number (v1 base
 
 Search notes: Google Scholar, Europe PMC ("MOD dataset" AND oral/mouth), Crossref, publisher pages. Paywalled pages
 could not be read; their entries are marked "confirm".
+
+## Documented search (2026-12-09, for the manuscript's section 2.1)
+
+Europe PMC REST API (indexes PubMed and open-access full text), publication years 2023-2026:
+
+- A: `("Mouth and Oral Diseases" OR "MOD dataset") AND (oral OR mouth) AND (classification OR "deep learning" OR CNN)`: 12 records
+- B: `(kaggle) AND ("canker sores" OR "cold sores") AND ("oral lichen planus" OR "oral thrush") AND (classification OR "deep learning")`: 3 records
+
+14 distinct records. Included (accuracy reported on MOD): Yadav 2025 (already known) and CFI-Net 2024 (new). Excluded:
+MOD cited in related work only (aphthous-ulcer Sci Rep 2025; DeiT-CoAtNet Sci Rep 2026; transformer review BMC MIDM 2026),
+histopathology (CBA-TransNet Front AI 2026; SSDA_AOA Oral Dis 2026), other data or topic (the rest). A Crossref
+bibliographic query returned nothing relevant beyond these. Scopus and Web of Science still to search (library access).
