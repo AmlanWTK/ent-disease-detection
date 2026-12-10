@@ -351,6 +351,62 @@
         0.9906
       ],
       "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1c",
+      "arch": "dinov2_base",
+      "seed": 42,
+      "name": "rel_v1c_dinov2_base_s42",
+      "model_dir": "models\\paper_sweep\\rel_v1c_dinov2_base_s42",
+      "n_train": 3761,
+      "n_test": 623,
+      "test_accuracy": 0.6148,
+      "test_macro_f1": 0.5931,
+      "best_epoch": 21,
+      "train_minutes": 32.3,
+      "gpu_peak_gb": 1.68,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 623,
+      "acc_without_copy": 0.6148,
+      "test_photo_groups": 61,
+      "test_accuracy_ci95": [
+        0.4924,
+        0.7289
+      ],
+      "test_macro_f1_ci95": [
+        0.4667,
+        0.6868
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1c",
+      "arch": "dinov2_base",
+      "seed": 43,
+      "name": "rel_v1c_dinov2_base_s43",
+      "model_dir": "models\\paper_sweep\\rel_v1c_dinov2_base_s43",
+      "n_train": 3761,
+      "n_test": 623,
+      "test_accuracy": 0.6565,
+      "test_macro_f1": 0.6498,
+      "best_epoch": 13,
+      "train_minutes": 11.4,
+      "gpu_peak_gb": 1.68,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 623,
+      "acc_without_copy": 0.6565,
+      "test_photo_groups": 61,
+      "test_accuracy_ci95": [
+        0.5406,
+        0.7619
+      ],
+      "test_macro_f1_ci95": [
+        0.5117,
+        0.7456
+      ],
+      "ci_method": "bootstrap over photo groups"
     }
   ],
   "gaps": {}
