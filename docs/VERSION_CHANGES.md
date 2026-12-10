@@ -263,3 +263,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-10 — Figure 4: test-set reuse
 
 - `scripts/paper_figures.py`: Figure 4, step 5 now says "fixed test set, reuse reported (5.4)" instead of "test set used once" (statistics audit, problem 2). Only fig4_pipeline was regenerated. The figure still shows split v1 counts; it will be redrawn for split v1c.
+
+## 2026-12-10 — Figure 4 and graphical abstract redrawn
+
+- `scripts/figures_v1c.py` (new): Figure 4 is now a protocol diagram, the published protocol (augment, then split) against ours (find copies, group, split by group with 5-fold group CV drawn as blocks, augment training only), with split v1c counts read from `split_v1c/split.csv`. The graphical abstract shows one real MOD photograph (OC, group 271) and its released copies in both folders, the regrouped split, and DINOv2-base accuracy on the two splits read from `sweep_v1c/sweep.json`, plus the dataset authors' recipe from `rashid_repro_v1c`. Because it shows MOD photographs it is written to `submission/figures/` (git-ignored) only; `submission_package.py` uses it when present.
+- `scripts/paper_figures.py` no longer writes Figure 4. The graphical abstract's numbers are partial until the v1c sweep finishes; rerun `figures_v1c.py` then.
+- Merged `pc-v1c-results` (v9c and the first v1c sweep runs).
