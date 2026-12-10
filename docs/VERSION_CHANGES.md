@@ -184,3 +184,14 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `CITATION.cff` and `.zenodo.json` templates (authors and licence still to fill; the repository has no LICENSE file yet).
 - Licence chosen: MIT (`LICENSE`, covering code and tables only; datasets keep their own terms). `CITATION.cff`,
   `.zenodo.json` and `release/README.md` updated to match.
+
+## 2026-12-10: reproduction of the dataset authors' recipe (script ready; runs on the PC)
+
+- New `scripts/rashid_repro.py`: Rashid et al.'s InceptionResNetV2 recipe exactly as their paper states it (224 px,
+  1/255 input, Keras ImageDataGenerator augmentation from their text and Table 3, Adam 1e-4, batch 4, 50 epochs, early
+  stop on val_loss, best-val-accuracy checkpoint) on rel_shipped, rel_v1 and honest, seeds 42-44 (9 runs) ->
+  models/paper_rashid/, results/paper/rashid_repro/. Patience is not stated in the paper: 10 (option --patience).
+- New `scripts/check_keras_equivalence.py`: our loader and augmentation give pixel-identical output to Keras'
+  load_img and ImageDataGenerator.apply_transform (0 difference over 50 random transforms), and timm's weights are
+  Keras' ImageNet weights (pooled features within 3.2e-6). Result in results/paper/rashid_repro/keras_equivalence.txt.
+- `requirements.txt`: scipy added.
