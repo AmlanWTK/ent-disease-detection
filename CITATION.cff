@@ -1,6 +1,6 @@
 # Citation metadata for this repository (https://citation-file-format.github.io).
 # TODO before the repository goes public: fill in the authors (in manuscript order, with ORCID if any),
-# the licence, and, once the paper is accepted, the preferred-citation DOI and journal details.
+# and, once the paper is accepted, the preferred-citation DOI and journal details.
 cff-version: 1.2.0
 message: "If you use this code, the leakage-free split or the audit tables, please cite the paper below."
 title: "Leakage audit and leakage-free benchmark for the Mouth and Oral Diseases (MOD) dataset"
@@ -9,7 +9,7 @@ authors:
   - family-names: "[AUTHOR 1 FAMILY NAME]"
     given-names: "[AUTHOR 1 GIVEN NAMES]"
 repository-code: "https://github.com/AmlanWTK/ent-disease-detection"
-license: "[LICENCE, e.g. MIT]"
+license: MIT
 keywords:
   - data leakage
   - oral disease

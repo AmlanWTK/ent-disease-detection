@@ -182,3 +182,5 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   release/predictions) instead of the 150-dpi `results/paper/stats/coverage.png`. `scripts/leak_experiment.py` now
   saves Figure 1 (`audit_examples`) at 300 dpi plus PDF; redraw it on the PC with `--audit-only`.
 - `CITATION.cff` and `.zenodo.json` templates (authors and licence still to fill; the repository has no LICENSE file yet).
+- Licence chosen: MIT (`LICENSE`, covering code and tables only; datasets keep their own terms). `CITATION.cff`,
+  `.zenodo.json` and `release/README.md` updated to match.
