@@ -1,0 +1,80 @@
+{
+  "version": "rel_v1c_dinov2_base_s42",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-10 22:07",
+  "git_commit": "663d87e",
+  "note": "paper architecture sweep: dinov2_base, seed 42, Released augmented MOD, regrouped by split v1c (copies corrected)",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.7654,
+      "best_epoch": 21
+    }
+  ],
+  "val_macro_f1": 0.7654,
+  "best_epoch": 21,
+  "n_train": 3761,
+  "n_val": 759,
+  "n_test": 623,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\leak_experiment\\rel_v1c.csv",
+  "test_accuracy": 0.6148,
+  "test_macro_f1": 0.5931,
+  "test_accuracy_ci95": [
+    0.5746,
+    0.6517
+  ],
+  "test_macro_f1_ci95": [
+    0.5521,
+    0.6289
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.4762,
+    "CoS": 0.9667,
+    "Gum": 0.3714,
+    "MC": 0.4884,
+    "OC": 0.5645,
+    "OLP": 0.873,
+    "OT": 0.3548
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6148,
+      "macro_f1": 0.5931
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.634,
+      "macro_f1": 0.6126
+    }
+  ],
+  "train_minutes": 32.3,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": 0.55
+}
