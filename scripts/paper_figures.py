@@ -137,7 +137,7 @@ def fig_pipeline(leak, out):
              ("2. Find copies", "MD5 (identical files)\n+ dHash on the central 80%,\nminimum over 8 flips /\nrotations, distance ≤ 6"),
              ("3. Group copies", "union-find: a photo and\nall its copies = 1 group\n15 identical files dropped\n→ 501 photos"),
              ("4. Split by group", "stratified by class,\nevery group on one side\ntrain 351 / val 76 /\ntest 74 photos"),
-             ("5. Evaluate", "augment training only\n5-fold group CV (427)\nfor model choice;\ntest set used once")]
+             ("5. Evaluate", "augment training only\n5-fold group CV (427)\nfor model choice;\nfixed test set,\nreuse reported (5.4)")]
     for x, (t, b) in zip(xs, steps):
         box(ax, x, y, w, h, t, b)
     for x0, x1 in zip(xs[:-1], xs[1:]):

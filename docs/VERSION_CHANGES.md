@@ -259,3 +259,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-10 — ensemble training no longer runs out of GPU memory
 
 - `src/mouth/train_classifier.py`: finished ensemble members are moved to the CPU after their out-of-fold predictions, and `predict` moves one member at a time to the GPU. Before, all members stayed on the GPU, so memory grew by about 0.6 GB per fold, and v9c hit the 5.5 GB cap (`GPU_MEM_FRACTION=0.55`) at fold 3. Predictions are unchanged: the same average over members and flips, computed member by member.
+
+## 2026-12-10 — Figure 4: test-set reuse
+
+- `scripts/paper_figures.py`: Figure 4, step 5 now says "fixed test set, reuse reported (5.4)" instead of "test set used once" (statistics audit, problem 2). Only fig4_pipeline was regenerated. The figure still shows split v1 counts; it will be redrawn for split v1c.
