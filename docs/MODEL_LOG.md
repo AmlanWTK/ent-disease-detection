@@ -867,6 +867,22 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 - Verdict: same ranking as the 74-photo split, with enough power to separate families but not close models.
 - Files: results/paper/cv_benchmark/cv_benchmark.md, cv_benchmark.json.
 
+## paper_rashid: the dataset authors' own recipe on leaky and leak-free splits (paper, Section 4.3)
+
+- What: Rashid et al. (2024) InceptionResNetV2 recipe reproduced exactly (Keras load_img and ImageDataGenerator
+  augmentation re-implemented and checked pixel-identical, Keras ImageNet weights via timm, 224 px, 1/255, Adam 1e-4,
+  batch 4, up to 50 epochs, early stop on val_loss patience 10, best-val-accuracy checkpoint; see
+  scripts/check_keras_equivalence.py). 3 splits x seeds 42-44 = 9 runs: release folders on the RTX 3080 (PC), regrouped
+  release and split v1 on the Apple M5 GPU (Mac), finished 2026-12-10. Weights in models/paper_rashid/ (local);
+  metrics and predictions in results/paper/rashid_repro/runs/.
+- Results (test accuracy, seeds 42 / 43 / 44, 95% CI over photos): release's own folders 99.1% / 96.4% / 98.4% (mean
+  98.0%; paper reports 99.51%); same files regrouped by photo 61.1% / 66.8% / 63.8% (mean 63.9%); split v1 (501
+  originals) 51.3% / 51.3% / 50.0% (mean 50.9%). Gap folders minus regrouped +34.0 points (per seed +38.0, +29.6, +34.6).
+- Verdict: their published number is reproduced on their split, and it collapses by about 34 points when copies of a
+  photograph stay on one side, close to the 38.1-point gap of our own InceptionResNetV2 sweep. Batch 4 makes
+  validation loss swing wildly (up to 895); the best-accuracy checkpoint follows their rule.
+- Files: results/paper/rashid_repro/rashid_table.md, rashid.json, keras_equivalence.txt.
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.

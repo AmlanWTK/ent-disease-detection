@@ -234,3 +234,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   Supplement: S3e (keypoint check + eye check), S3f (sensitivity table), S11 items 20 and 30; S3 intro as a suggestion.
   number_check.py: Section 4.4 also traced against detector/sensitivity.md and residual_copies.md (533 checked, 12
   untraced, all resolved earlier).
+- Rashid reproduction complete (2026-12-10): 9 runs (PC: rel_shipped s42-44; Mac: rel_v1 and honest s42-44). Means:
+  release folders 98.0%, regrouped 63.9%, split v1 50.9%; gap +34.0. rashid_repro.py now writes prediction paths
+  relative to data/mouth/mod (portable(); no drive letters or home folders) and rewrites older prediction files in the
+  summary, so PC and Mac runs match the same copy groups. .gitignore now tracks results/paper/rashid_repro/runs/.
+  MODEL_LOG entry paper_rashid.

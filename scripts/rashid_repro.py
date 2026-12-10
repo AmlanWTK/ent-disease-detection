@@ -298,7 +298,7 @@ def run_one(args, root, split_csv, out, seed, device):
         w = csv.writer(f)
         w.writerow(["path", "true", "pred"] + [f"p_{c}" for c in classes])
         for r, t, pp in zip(by["test"], y, p):
-            w.writerow([r["path"], classes[t], classes[int(pp.argmax())]] + [round(float(v), 5) for v in pp])
+            w.writerow([portable(r["path"]), classes[t], classes[int(pp.argmax())]] + [round(float(v), 5) for v in pp])
     n = len(classes)
     cm = np.bincount(y * n + p.argmax(1), minlength=n * n).reshape(n, n)
     tp = np.diag(cm).astype(float)
@@ -323,6 +323,29 @@ def run_one(args, root, split_csv, out, seed, device):
         except OSError:
             pass
 
+
+
+def portable(p):
+    """Path relative to data/mouth/mod (e.g. ../mod_released/...), the same on every machine: no drive letters or
+    home folders in the shared prediction files."""
+    q = p.replace("\\", "/")
+    i = q.find("data/mouth/")
+    if i < 0:
+        return q
+    tail = q[i + len("data/mouth/"):]
+    return tail[len("mod/"):] if tail.startswith("mod/") else "../" + tail
+
+
+def portable_predictions(path):
+    """Rewrite the path column of a test_predictions.csv / test_groups.csv in place with portable()."""
+    if not os.path.exists(path):
+        return
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    for r in rows[1:]:
+        r[0] = portable(r[0])
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
 
 def done(out):
     return all(os.path.exists(os.path.join(out, f)) for f in ("metrics.json", "test_predictions.csv"))
@@ -389,6 +412,7 @@ def main():
             if not done(dst):            # run made on the other machine and pulled from git: use its results copy
                 continue
             out = dst
+        portable_predictions(os.path.join(out, "test_predictions.csv"))
         with open(os.path.join(out, "metrics.json")) as f:
             m = json.load(f)
         r = {"protocol": p, "seed": s, "name": name, **{k: m[k] for k in ("n_train", "n_test", "test_accuracy",
@@ -402,6 +426,7 @@ def main():
             if os.path.exists(os.path.join(out, fn)) and os.path.abspath(out) != os.path.abspath(dst):
                 with open(os.path.join(out, fn), "rb") as fi, open(os.path.join(dst, fn), "wb") as fo:
                     fo.write(fi.read())
+        portable_predictions(os.path.join(dst, "test_groups.csv"))
 
     pct = lambda v: "-" if v is None else f"{100 * v:.1f}%"  # noqa: E731
     L = ["# The dataset authors' recipe on leaky and leak-free splits", "",

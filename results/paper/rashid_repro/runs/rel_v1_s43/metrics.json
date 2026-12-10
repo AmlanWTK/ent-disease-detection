@@ -1,0 +1,39 @@
+{
+  "recipe": "Rashid et al. 2024 (InceptionResNetV2, Keras settings)",
+  "split_csv": "data/mouth/leak_experiment_mac/rel_v1.csv",
+  "seed": 43,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "n_train": 3629,
+  "n_val": 773,
+  "n_test": 741,
+  "epochs_run": 13,
+  "best_epoch": 1,
+  "best_val_accuracy": 0.6274,
+  "test_accuracy": 0.668,
+  "test_macro_f1": 0.6668,
+  "settings": {
+    "img": 224,
+    "bs": 4,
+    "lr": 0.0001,
+    "epochs": 50,
+    "patience": 10,
+    "rotation": 25.0,
+    "shift": 0.1,
+    "shear": 0.2,
+    "zoom": 0.2,
+    "brightness": [
+      0.5,
+      1.0
+    ],
+    "channel_shift": 0.05
+  },
+  "train_minutes": 41.0
+}
