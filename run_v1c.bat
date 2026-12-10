@@ -19,7 +19,7 @@ python src\mouth\train_classifier.py --data data\mouth\mod --split data\mouth\mo
 :done2
 
 echo [3/3] Four networks x three seeds on the regrouped release and the photo split, v1c...
-python scripts\arch_sweep.py --protocols rel_shipped,rel_v1c,honest_v1c --results results\paper\sweep_v1c --train-args "--resume" || goto :fail
+python scripts\arch_sweep.py --protocols rel_shipped,rel_v1c,honest_v1c --results results\paper\sweep_v1c --train-args=--resume || goto :fail
 
 echo All v1c runs finished. The auto-push window makes a final push and closes.
 type nul > logs\v1c_done.flag
