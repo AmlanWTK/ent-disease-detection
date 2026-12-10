@@ -170,7 +170,9 @@ def audit(root, title):
     return "\n".join(L), summary, examples
 
 
-def save_examples(root, examples, path):
+def save_examples(root, examples, path, pairs_per_row=3, width_in=7.48):
+    """Figure 1: each leaked test image beside its training copy, `pairs_per_row` pairs per row.
+    Width 7.48 in = 190 mm (Elsevier full page width); 300 dpi (Elsevier minimum for photographs)."""
     if not examples:
         return
     try:
@@ -179,18 +181,26 @@ def save_examples(root, examples, path):
         import matplotlib.pyplot as plt
     except ImportError:
         return
-    fig, axes = plt.subplots(len(examples), 2, figsize=(4.4, 2.2 * len(examples)), squeeze=False)
-    for r, (t, s, kind) in enumerate(examples):
-        for c, it in enumerate((t, s)):
-            ax = axes[r][c]
-            ax.axis("off")
+    rows = -(-len(examples) // pairs_per_row)
+    cell = width_in / (2 * pairs_per_row)
+    fig, axes = plt.subplots(rows, 2 * pairs_per_row, figsize=(width_in, rows * cell * 1.22), squeeze=False)
+    for ax in axes.flat:
+        ax.axis("off")
+    short = lambda p: "/".join(p.replace("\\", "/").split("/")[-2:])[:-4]  # noqa: E731  e.g. CaS/_404
+    for k, (t, s, kind) in enumerate(examples):
+        r, c0 = divmod(k, pairs_per_row)
+        for j, it in enumerate((t, s)):
+            ax = axes[r][2 * c0 + j]
             with Image.open(os.path.join(root, it["path"])) as im:
-                ax.imshow(ImageOps.exif_transpose(im).convert("RGB"))
-            ax.set_title(("TEST " if c == 0 else "TRAIN ") + it["path"].replace("\\", "/") +
-                         ("" if c == 0 else f"\n({kind})"), fontsize=6)
-    fig.tight_layout()
+                ax.imshow(ImageOps.exif_transpose(im).convert("RGB").resize((448, 448)))
+            label = ("Test " if j == 0 else "Train ") + short(it["path"])
+            if j == 1:
+                label += "\n(" + ("same file" if kind == "same file" else "flipped / near copy") + ")"
+            ax.set_title(label, fontsize=6, pad=2)
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.955, bottom=0.005, wspace=0.04, hspace=0.32)
     fig.savefig(path, dpi=300)        # Elsevier: at least 300 dpi for photographs (was 110)
     fig.savefig(os.path.splitext(path)[0] + ".pdf", dpi=300)
+    fig.savefig(os.path.splitext(path)[0] + ".tif", dpi=300, pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
 
 
