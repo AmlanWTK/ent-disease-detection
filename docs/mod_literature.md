@@ -115,3 +115,14 @@ Kalyani 2026) are closed access and still need library copies.
 - **Asif et al. 2025 (AI Review, SFI-ensemble):** section 3.1 describes 517 photos and an 80/20 train/test split, but
   the results report a test set of 1,028 images, the size of the released test folder (20% of 517 would be ~103).
   Most likely the released folders: high leak risk (likely).
+
+## Reproducible search and screening (2026-12-10)
+
+`scripts/lit_search.py` re-runs the six Europe PMC and OpenAlex queries above and writes `results/paper/literature/`
+(`search_log.md`, `records.csv`, with every record; screening decisions are in the hand-edited `decisions.csv`).
+Re-run: 132 distinct records (one more than on 9 December: Kalyani 2026, already in Table 1). Included 9: Rashid,
+Yadav, OralTransNet, Sulochana, Meta-SAM, CFI-Net, SFI-ensemble, Acharya, Kalyani. With NFR-EDL from other routes = 10.
+Excluded 123: off-topic 85, other oral/dental dataset 18, histopathology 9, reviews 6, MOD cited only 2, segmentation
+only 1, no abstract and nothing suggesting MOD 2 (BSPC 2024 feature-fusion oral cancer; LNNS 2026 fusion-based oral
+lesions). The BMJ Open 2025 ViT-CNN paper was checked in full text: it uses a different Kaggle oral-cancer set.
+Written up as Supplement S10; manuscript 2.1 updated to 132 records and 9 + 1 studies.
