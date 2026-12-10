@@ -216,3 +216,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   RAM shared by all workers; deleted after the run); `--summary-only` also reads runs made on another machine from
   results/paper/rashid_repro/runs/, so seeds can be split between the PC (42) and the Mac (43, 44). Mac benchmark
   (M5, 8-core GPU): about 2 min per epoch on the release split.
+- residual_copies.py run on the Mac (2026-12-10): 3,020 candidate pairs (cosine >= 0.85), null max 8 inliers, cut-off
+  15; 50 verified copy pairs among 69 photos, all same-class (27 train-train, 8 train-val, 2 val-val, 13 involving a
+  test photo). Agreement with the eye check 21/23 (eye A but 4-5 inliers: rows 22 and 24). Test photos with a copy:
+  10 by SIFT, 11 by eye, 12 in the union (new: Testing/OT/_404 ~ Training/OT/_436, 369 inliers). Without the 12:
+  v9 79.7% -> 75.8%, v7 81.1% -> 77.4%, leak-experiment honest model 74.3% -> 69.4%; all 12 are correct in all three.
