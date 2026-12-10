@@ -16,3 +16,4 @@ Rashid et al. (2024) report 99.51% with InceptionResNetV2 on their release's own
 
 Mean over seeds: Released augmented MOD, its own folders (as published) 98.0%; Released augmented MOD, regrouped by photo 63.9%; Our group split v1 (501 original photos) 50.9%
 Gap, release's folders minus regrouped: +34.0 points (paper's figure 99.51%).
+Gap per seed (points): seed 42 +38.0, seed 43 +29.6, seed 44 +34.5.

@@ -450,6 +450,11 @@ def main():
     if "rel_shipped" in mean and "rel_v1" in mean:
         L.append(f"Gap, release's folders minus regrouped: {100 * (mean['rel_shipped'] - mean['rel_v1']):+.1f} points "
                  f"(paper's figure {100 * PAPER_ACC:.2f}%).")
+        acc = {(r["protocol"], r["seed"]): r["test_accuracy"] for r in runs}
+        per = [f"seed {s} {100 * (acc[('rel_shipped', s)] - acc[('rel_v1', s)]):+.1f}" for s in seeds
+               if ("rel_shipped", s) in acc and ("rel_v1", s) in acc]
+        if per:
+            L.append("Gap per seed (points): " + ", ".join(per) + ".")
     os.makedirs(args.results, exist_ok=True)
     with open(os.path.join(args.results, "rashid_table.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

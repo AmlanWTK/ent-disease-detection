@@ -29,13 +29,14 @@ SUMMARY = ("Abstract", "1 Introduction", "5", "6 Conclusion", "Highlights", "Lea
 P = "results/paper/"
 ALL_PAPER = [P + "leak/*", P + "detector/*.md", P + "detector/*.json", P + "external/**/*.md",
              P + "external/**/*.json", P + "zenodo_leak/*", P + "sweep/*", P + "stats/*.md", P + "stats/*.json",
-             P + "cv_benchmark/*", P + "nn_test/*", "release/README.md", "release/MANIFEST.json"]
+             P + "cv_benchmark/*", P + "nn_test/*", "release/README.md", "release/MANIFEST.json",
+             P + "rashid_repro/*.md", P + "rashid_repro/*.json", P + "rashid_repro/*.txt"]
 SOURCES = {  # section-number prefix -> globs
     "2": ["docs/mod_literature.md", P + "literature/search_log.md"],
     "3": ALL_PAPER + ["docs/MODEL_LOG.md"],
     "4.1": [P + "leak/*", "release/README.md", "release/MANIFEST.json", P + "detector/*.md"],
     "4.2": [P + "leak/*", P + "nn_test/*", P + "stats/*.md", P + "stats/*.json", P + "sweep/*"],
-    "4.3": [P + "sweep/*"],
+    "4.3": [P + "sweep/*", P + "rashid_repro/*.md", P + "rashid_repro/*.json"],
     "4.4": ["results/models/mouth_mod_*/**/*.md", "results/models/mouth_mod_*/**/*.json",
             "results/models/mouth_mod_*/**/*.txt", "results/model_results.md", "docs/MODEL_LOG.md",
             P + "stats/*.md", P + "stats/*.json", P + "cv_benchmark/*",
