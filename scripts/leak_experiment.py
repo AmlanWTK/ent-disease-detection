@@ -67,6 +67,8 @@ PROTOCOL_TEXT = {
     "aug_random": "Augmented MOD, random split (as published)",
     "rel_shipped": "Released augmented MOD, its own folders (as published)",
     "rel_v1": "Released augmented MOD, regrouped by our split v1",
+    "rel_v1c": "Released augmented MOD, regrouped by split v1c (copies corrected)",
+    "honest_v1c": "Group split v1c (verified copies kept together)",
 }
 THRESHOLD, CROP = 6, 0.8   # the same near-duplicate settings as split v1 (run_mouth.bat step 3)
 

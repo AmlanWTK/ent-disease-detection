@@ -47,7 +47,9 @@ ARCH_TEXT = {"dinov2_base": "DINOv2-base (self-supervised ViT-B/14)", "vit_b_16"
              "resnet50": "ResNet-50 (ImageNet)", "inception_resnet_v2": "InceptionResNetV2 (ImageNet, 299 px)"}
 IMG = {"inception_resnet_v2": 299}
 CHECKPOINTED = {"dinov2_base", "vit_b_16"}      # gradient checkpointing: same results, less memory
-PROTO_TEXT = {"rel_shipped": "Released augmented MOD, its own folders (as published)",
+PROTO_TEXT = {"rel_v1c": "Released augmented MOD, regrouped by split v1c (copies corrected)",
+              "honest_v1c": "Our group split v1c (501 photos, verified copies kept together)",
+              "rel_shipped": "Released augmented MOD, its own folders (as published)",
               "rel_v1": "Released augmented MOD, regrouped by photo",
               "honest": "Our group split v1 (501 original photos)"}
 
