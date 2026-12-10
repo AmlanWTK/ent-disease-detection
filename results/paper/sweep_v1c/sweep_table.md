@@ -7,7 +7,7 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 
 | Network | Released augmented MOD, its own folders (as published) | Released augmented MOD, regrouped by split v1c (copies corrected) | Our group split v1c (501 photos, verified copies kept together) | Seeds |
 |---|---|---|---|---|
-| DINOv2-base (self-supervised ViT-B/14) | 99.6 ± 0.1% (99.5-99.7) | - | - | 3 |
+| DINOv2-base (self-supervised ViT-B/14) | 99.6 ± 0.1% (99.5-99.7) | 63.6 ± 2.9% (61.5-65.6) | - | 3 |
 | ViT-B/16 (ImageNet) | 99.5 ± 0.1% (99.3-99.6) | - | - | 3 |
 | ResNet-50 (ImageNet) | 98.7 ± 0.1% (98.6-98.8) | - | - | 3 |
 | InceptionResNetV2 (ImageNet, 299 px) | 98.0 ± 0.3% (97.7-98.2) | - | - | 3 |
@@ -16,7 +16,7 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 
 | Network | Released augmented MOD, its own folders (as published) | Released augmented MOD, regrouped by split v1c (copies corrected) | Our group split v1c (501 photos, verified copies kept together) |
 |---|---|---|---|
-| DINOv2-base (self-supervised ViT-B/14) | 0.996 ± 0.001 | - | - |
+| DINOv2-base (self-supervised ViT-B/14) | 0.996 ± 0.001 | 0.621 ± 0.040 | - |
 | ViT-B/16 (ImageNet) | 0.995 ± 0.001 | - | - |
 | ResNet-50 (ImageNet) | 0.987 ± 0.001 | - | - |
 | InceptionResNetV2 (ImageNet, 299 px) | 0.981 ± 0.002 | - | - |
@@ -37,3 +37,5 @@ Cells: mean ± SD over seeds (min-max). Per-run 95% intervals (bootstrap over te
 | rel_shipped_inception_resnet_v2_s42 | 3087 / 1028 | 452 | 97.7% (96-99) | 0.978 | 1028 of 1028 | 17 | 13.0 | 3.67 |
 | rel_shipped_inception_resnet_v2_s43 | 3087 / 1028 | 452 | 98.2% (97-99) | 0.982 | 1028 of 1028 | 13 | 10.0 | 3.67 |
 | rel_shipped_inception_resnet_v2_s44 | 3087 / 1028 | 452 | 98.0% (97-99) | 0.982 | 1028 of 1028 | 23 | 14.5 | 3.67 |
+| rel_v1c_dinov2_base_s42 | 3761 / 623 | 61 | 61.5% (49-73) | 0.593 | 0 of 623 | 21 | 32.3 | 1.68 |
+| rel_v1c_dinov2_base_s43 | 3761 / 623 | 61 | 65.6% (54-76) | 0.650 | 0 of 623 | 13 | 11.4 | 1.68 |
