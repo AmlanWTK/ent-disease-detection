@@ -1,0 +1,28 @@
+TEST  (62 images; one model; resnet50 @ 224px)
+
+class          precision    recall      f1     n
+CaS                0.500     0.286   0.364     7
+CoS                0.727     1.000   0.842     8
+Gum                0.667     0.750   0.706     8
+MC                 0.455     0.385   0.417    13
+OC                 0.250     0.667   0.364     6
+OLP                0.833     0.357   0.500    14
+OT                 0.200     0.167   0.182     6
+
+accuracy  0.500   (95% interval 0.37-0.63)
+macro F1  0.482   (95% interval 0.36-0.59)
+
+what each part adds (same test images):
+  variant                                    accuracy  macro F1
+  one model                                     0.500     0.482
+  one model + flip TTA                          0.548     0.553
+
+confusion matrix (rows = true, cols = predicted):
+  CaS CoS Gum MC OC OLP OT
+  CaS        2 1 0 2 0 0 2
+  CoS        0 8 0 0 0 0 0
+  Gum        0 0 6 0 1 0 1
+  MC         1 1 0 5 5 1 0
+  OC         0 0 2 0 4 0 0
+  OLP        1 0 0 2 5 5 1
+  OT         0 1 1 2 1 0 1

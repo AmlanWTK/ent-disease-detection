@@ -799,6 +799,230 @@
         0.6572
       ],
       "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "vit_b_16",
+      "seed": 43,
+      "name": "honest_v1c_vit_b_16_s43",
+      "model_dir": "models\\paper_sweep\\honest_v1c_vit_b_16_s43",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5484,
+      "test_macro_f1": 0.5572,
+      "best_epoch": 6,
+      "train_minutes": 6.9,
+      "gpu_peak_gb": 1.64,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5484,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.4194,
+        0.6774
+      ],
+      "test_macro_f1_ci95": [
+        0.4191,
+        0.6633
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "vit_b_16",
+      "seed": 44,
+      "name": "honest_v1c_vit_b_16_s44",
+      "model_dir": "models\\paper_sweep\\honest_v1c_vit_b_16_s44",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.6129,
+      "test_macro_f1": 0.5852,
+      "best_epoch": 15,
+      "train_minutes": 10.2,
+      "gpu_peak_gb": 1.64,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.6129,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.4839,
+        0.7419
+      ],
+      "test_macro_f1_ci95": [
+        0.4365,
+        0.6972
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "resnet50",
+      "seed": 42,
+      "name": "honest_v1c_resnet50_s42",
+      "model_dir": "models\\paper_sweep\\honest_v1c_resnet50_s42",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.4839,
+      "test_macro_f1": 0.4983,
+      "best_epoch": 16,
+      "train_minutes": 1.5,
+      "gpu_peak_gb": 1.68,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.4839,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.3548,
+        0.6129
+      ],
+      "test_macro_f1_ci95": [
+        0.3614,
+        0.607
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "resnet50",
+      "seed": 43,
+      "name": "honest_v1c_resnet50_s43",
+      "model_dir": "models\\paper_sweep\\honest_v1c_resnet50_s43",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.4677,
+      "test_macro_f1": 0.4772,
+      "best_epoch": 26,
+      "train_minutes": 1.6,
+      "gpu_peak_gb": 1.68,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.4677,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.3387,
+        0.5968
+      ],
+      "test_macro_f1_ci95": [
+        0.3361,
+        0.5865
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "resnet50",
+      "seed": 44,
+      "name": "honest_v1c_resnet50_s44",
+      "model_dir": "models\\paper_sweep\\honest_v1c_resnet50_s44",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5,
+      "test_macro_f1": 0.482,
+      "best_epoch": 23,
+      "train_minutes": 1.6,
+      "gpu_peak_gb": 1.68,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.371,
+        0.629
+      ],
+      "test_macro_f1_ci95": [
+        0.3573,
+        0.5913
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "inception_resnet_v2",
+      "seed": 42,
+      "name": "honest_v1c_inception_resnet_v2_s42",
+      "model_dir": "models\\paper_sweep\\honest_v1c_inception_resnet_v2_s42",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5323,
+      "test_macro_f1": 0.5012,
+      "best_epoch": 21,
+      "train_minutes": 7.1,
+      "gpu_peak_gb": 3.67,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5323,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.4032,
+        0.6613
+      ],
+      "test_macro_f1_ci95": [
+        0.373,
+        0.6105
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "inception_resnet_v2",
+      "seed": 43,
+      "name": "honest_v1c_inception_resnet_v2_s43",
+      "model_dir": "models\\paper_sweep\\honest_v1c_inception_resnet_v2_s43",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5323,
+      "test_macro_f1": 0.5117,
+      "best_epoch": 24,
+      "train_minutes": 7.7,
+      "gpu_peak_gb": 3.67,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5323,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.4032,
+        0.6452
+      ],
+      "test_macro_f1_ci95": [
+        0.3734,
+        0.6213
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "arch": "inception_resnet_v2",
+      "seed": 44,
+      "name": "honest_v1c_inception_resnet_v2_s44",
+      "model_dir": "models\\paper_sweep\\honest_v1c_inception_resnet_v2_s44",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.4839,
+      "test_macro_f1": 0.4586,
+      "best_epoch": 17,
+      "train_minutes": 6.5,
+      "gpu_peak_gb": 3.67,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.4839,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.371,
+        0.6129
+      ],
+      "test_macro_f1_ci95": [
+        0.3229,
+        0.5674
+      ],
+      "ci_method": "bootstrap over photo groups"
     }
   ],
   "gaps": {}
