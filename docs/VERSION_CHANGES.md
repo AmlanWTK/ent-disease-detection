@@ -169,3 +169,16 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   merging two steps (all laid as suggestions in the doc), and the S2b source naming a work file (fixed).
 - Supplement S11: CLAIM 2024 checklist (27 reported, 2 not applicable, 9 partly, 6 to add). Three quick gaps laid as
   suggestions (retrospective design, ImageNet normalisation, softmax averaging of ensembles).
+
+## 2026-12-10: failure analysis, MOD label source, Figure 3 at 300 dpi, citation files (no new models)
+
+- New `scripts/confusion_table.py` -> `results/paper/stats/confusion.md` (from the released test predictions): v9 makes
+  15 errors on the 74 test photos, 12 involving cancer; over v2-v9, 38 of 145 errors (26%) confuse lichen planus and
+  cancer, and 7 photos are wrong in every model. Added to Section 4.4 and as Supplement S5d.
+- Section 3.1 now states the MOD source and labels from Rashid et al. (dental clinics in Okara, Punjab, and dental
+  websites; expert dental practitioners; no age, sex, device or histology reported); Section 5.4 notes that no
+  inter-rater data exist. S11 now: 36 reported, 2 n/a, 3 partly, 3 to add (versions, demographics, funding).
+- `scripts/paper_figures.py` draws Figure 3 (`results/paper/figures/fig3_coverage.pdf/.png`, 300 dpi, from
+  release/predictions) instead of the 150-dpi `results/paper/stats/coverage.png`. `scripts/leak_experiment.py` now
+  saves Figure 1 (`audit_examples`) at 300 dpi plus PDF; redraw it on the PC with `--audit-only`.
+- `CITATION.cff` and `.zenodo.json` templates (authors and licence still to fill; the repository has no LICENSE file yet).

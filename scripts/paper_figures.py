@@ -2,6 +2,7 @@
 
   fig2_splits.png / .pdf    (a) the same model on four splits of MOD, test accuracy with 95% intervals over photos;
                             (b) the shipped test folder: test images with a copy in training vs the rest
+  fig3_coverage.png / .pdf  accuracy on answered test photos as low-confidence ones are skipped (v9 vs v2-v8)
   fig4_pipeline.png / .pdf  how the leakage-free split is built (hashing -> groups -> split -> evaluation)
   fig5_sweep.png / .pdf     four networks x seeds on the released augmented MOD: its folders vs regrouped by photo
                             (only if results/paper/sweep/sweep.json exists: scripts/arch_sweep.py)
@@ -304,11 +305,54 @@ def fig_graphical_abstract(leak, sweep, out):
     plt.close(fig)
 
 
+def fig_coverage(pred_dir, out, final="mouth_mod_v9_dinov2_base_x10.csv", marks=((0.676, 0.920, "90% target"), (0.419, 1.0, "95% target"))):
+    """Figure 3: accuracy on the answered test photographs as the least confident are skipped (v9 bold, v2-v8 grey).
+    Reads release/predictions/mouth_mod_v*.csv; marks are the S5b operating points (threshold chosen out of fold)."""
+    import csv
+    import glob
+    import numpy as np
+
+    def curve(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        pk = [k for k in rows[0] if k.startswith("p_")]
+        conf = np.array([max(float(r[k]) for k in pk) for r in rows])
+        ok = np.array([r["true"] == r["pred"] for r in rows])[np.argsort(-conf, kind="stable")]
+        ks = np.arange(1, len(ok) + 1)
+        return ks / len(ok), np.cumsum(ok) / ks
+
+    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    others = sorted(f for v in range(2, 9) for f in glob.glob(os.path.join(pred_dir, f"mouth_mod_v{v}_*.csv")))
+    for i, f in enumerate(others):
+        x, y = curve(f)
+        ax.plot(x, y, color="#bdbdbd", lw=1.0, zorder=1, label="v2–v8" if i == 0 else None)
+    x, y = curve(os.path.join(pred_dir, final))
+    ax.plot(x, y, color=CLEAN, lw=2.2, zorder=3, label="v9 (final model)")
+    for cx, cy, lab in marks:
+        ax.scatter([cx], [cy], s=36, color=CLEAN, edgecolor="white", linewidth=1.5, zorder=4)
+        ax.annotate(f"{lab}: {cx:.0%} answered,\n{cy:.0%} correct", (cx, cy), xytext=(8, -22), textcoords="offset points",
+                    fontsize=7.5, color=INK)
+    style(ax)
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_xlim(1.0, 0.2)
+    ax.set_ylim(0.6, 1.02)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("Test photographs answered (most confident first)")
+    ax.set_ylabel("Accuracy on answered photographs")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(f"{out}.{ext}", dpi=300)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
     ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep", "sweep.json"))
     ap.add_argument("--external", default=os.path.join("results", "paper", "external", "zenodo", "external.json"))
+    ap.add_argument("--pred", default=os.path.join("release", "predictions"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "figures"))
     ap.add_argument("--classes", type=int, default=7, help="Which run set to plot in figure 2 (7 or 6)")
     args = ap.parse_args()
@@ -330,6 +374,9 @@ def main():
         with open(args.external) as f:
             fig_external(json.load(f), os.path.join(args.out, "fig6_external"))
         made += " and fig6_external"
+    if os.path.exists(os.path.join(args.pred, "mouth_mod_v9_dinov2_base_x10.csv")):
+        fig_coverage(args.pred, os.path.join(args.out, "fig3_coverage"))
+        made += " and fig3_coverage"
     print(f"Saved {made} (.png, .pdf) to {args.out}")
 
 

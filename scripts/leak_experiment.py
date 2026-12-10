@@ -189,7 +189,8 @@ def save_examples(root, examples, path):
             ax.set_title(("TEST " if c == 0 else "TRAIN ") + it["path"].replace("\\", "/") +
                          ("" if c == 0 else f"\n({kind})"), fontsize=6)
     fig.tight_layout()
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=300)        # Elsevier: at least 300 dpi for photographs (was 110)
+    fig.savefig(os.path.splitext(path)[0] + ".pdf", dpi=300)
     plt.close(fig)
 
 
