@@ -248,3 +248,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   rel_v1c. New `run_v1c.bat` (PC). `.gitignore`: per-run folders of sweep_v1c and rashid_repro_v1c are kept.
 - Manuscript: Table 1 gets a "Source of the split description" column; the NFR-EDL placeholder is resolved as "split
   not available"; Section 4.1 says the test siblings are in the Training folder (all 1,028 by photo grouping).
+- `train_classifier.py --resume`: saves the full training state (weights, optimizer, scheduler, AMP scaler, RNG) after
+  every epoch to `last.pt` and continues from it when run again; finished models and ensemble members are marked with
+  `train_done.json` and skipped. Tested on the Mac: a run stopped after epoch 2 continued at epoch 3 with the same
+  learning-rate schedule. `run_v1c.bat` uses it for v9c and the sweep (`--train-args "--resume"`).
+- New `scripts/push_loop.py`: run_v1c.bat starts it in a second window; every hour it commits results/paper/sweep_v1c
+  and results/paper/v9c (no images, no weights) and pushes them to the branch `pc-v1c-results`, so the PC never pulls
+  during training. Stops after a final push when run_v1c.bat finishes.

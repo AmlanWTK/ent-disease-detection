@@ -282,12 +282,47 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
               else torch.cuda.amp.GradScaler(enabled=use_amp))
 
     hist_path = os.path.join(out_dir, "history.csv")
-    with open(hist_path, "w", newline="") as f:
-        csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc", "val_macro_f1", "lr", "sec"])
-
     best_f1, best_ep, bad = -1.0, 0, 0
     ckpt_path = os.path.join(out_dir, "best.pt")
-    for ep in range(1, args.epochs + 1):
+    last_path = os.path.join(out_dir, "last.pt")          # --resume: state after the latest finished epoch
+    done_path = os.path.join(out_dir, "train_done.json")  # --resume: this model finished training
+    start_ep = 1
+    if args.resume and os.path.exists(done_path) and os.path.exists(ckpt_path):
+        with open(done_path) as f:
+            d = json.load(f)
+        model.load_state_dict(torch.load(ckpt_path, map_location=device)["model"])
+        print(f"  [resume] {out_dir} already trained (best epoch {d['best_ep']}): skipped", flush=True)
+        return model.eval(), d["best_f1"], d["best_ep"]
+    if args.resume and os.path.exists(last_path):
+        st = torch.load(last_path, map_location=device, weights_only=False)
+        model.load_state_dict(st["model"])
+        if freeze > 0 and st["epoch"] >= freeze + 1:   # stage 2 had started: rebuild its optimizer first
+            for p in model.parameters():
+                p.requires_grad = True
+            opt, sched = make_optimizer(param_groups(model, args.lr, args.backbone_lr_mult), args.lr, args.wd,
+                                        (args.epochs - freeze) * per_ep)
+        opt.load_state_dict(st["opt"])
+        sched.load_state_dict(st["sched"])
+        scaler.load_state_dict(st["scaler"])
+        best_f1, best_ep, bad, start_ep = st["best_f1"], st["best_ep"], st["bad"], st["epoch"] + 1
+        random.setstate(st["rng_py"])
+        np.random.set_state(st["rng_np"])
+        torch.set_rng_state(st["rng_torch"].cpu())
+        if device.type == "cuda" and st.get("rng_cuda") is not None:
+            torch.cuda.set_rng_state_all([t.cpu() for t in st["rng_cuda"]])
+        if os.path.exists(hist_path):      # drop history rows of an epoch that ran after the last saved state
+            with open(hist_path, newline="") as f:
+                hrows = list(csv.reader(f))
+            with open(hist_path, "w", newline="") as f:
+                csv.writer(f).writerows([r for r in hrows if not r[0].isdigit() or int(r[0]) <= st["epoch"]])
+        print(f"  [resume] {out_dir}: continuing after epoch {st['epoch']} (best so far epoch {best_ep}, "
+              f"val macro-F1 {best_f1:.3f})", flush=True)
+    else:
+        with open(hist_path, "w", newline="") as f:
+            csv.writer(f).writerow(["epoch", "train_loss", "train_acc", "val_loss", "val_acc", "val_macro_f1", "lr", "sec"])
+    if start_ep > 1 and start_ep - 1 > freeze and bad >= args.patience:
+        start_ep = args.epochs + 1         # it had already stopped early; only the bookkeeping below was missing
+    for ep in range(start_ep, args.epochs + 1):
         if freeze > 0 and ep == freeze + 1:   # stage 2: everything learns
             for p in model.parameters():
                 p.requires_grad = True
@@ -328,9 +363,21 @@ def train_one(args, root, train_rows, val_rows, classes, out_dir, device, seed):
                         "epoch": ep, "val_macro_f1": vf1, "args": vars(args)}, ckpt_path)
         elif ep > freeze:
             bad += 1
-            if bad >= args.patience:
-                print(f"early stop: no val macro-F1 gain for {args.patience} epochs")
-                break
+        if args.resume:
+            tmp = last_path + ".tmp"
+            torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
+                        "scaler": scaler.state_dict(), "epoch": ep, "best_f1": best_f1, "best_ep": best_ep, "bad": bad,
+                        "rng_py": random.getstate(), "rng_np": np.random.get_state(), "rng_torch": torch.get_rng_state(),
+                        "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None}, tmp)
+            os.replace(tmp, last_path)     # atomic: a stop while saving leaves the previous epoch intact
+        if ep > freeze and bad >= args.patience:
+            print(f"early stop: no val macro-F1 gain for {args.patience} epochs")
+            break
+    if args.resume:
+        with open(done_path, "w") as f:
+            json.dump({"best_f1": best_f1, "best_ep": best_ep}, f)
+        if os.path.exists(last_path):
+            os.remove(last_path)           # ~1 GB for DINOv2-base; no longer needed
     ck = torch.load(ckpt_path, map_location=device)
     model.load_state_dict(ck["model"])
     return model.eval(), best_f1, best_ep
@@ -392,6 +439,9 @@ def main():
                          "virtual memory); lower it if you see 'WinError 1455: the paging file is too small'. "
                          "Default: environment variable TRAIN_WORKERS, else 4")
     ap.add_argument("--patience", type=int, default=8, help="Stop after N epochs without val macro-F1 gain")
+    ap.add_argument("--resume", action="store_true",
+                    help="Save the full training state after every epoch (last.pt) and, when run again with the same "
+                         "--out, continue from it; models (or ensemble members) that finished are not retrained")
     ap.add_argument("--folds", type=int, default=0, help="K>1: train a K-model ensemble on group folds of train+val")
     ap.add_argument("--repeats", type=int, default=1,
                     help="With --folds K: repeat K-fold training R times on reshuffled folds (K*R-model ensemble)")
