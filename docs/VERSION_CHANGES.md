@@ -158,3 +158,14 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - New `scripts/lit_search.py`: re-runs the Europe PMC and OpenAlex queries of manuscript section 2.1 and writes
   `results/paper/literature/` (search log, every record, screening decisions). 132 records, 9 included, 123 excluded
   with reasons; NFR-EDL added from other routes for 10 studies. No model change.
+
+## 2026-12-10: number check and CLAIM 2024 checklist (no new models)
+
+- New `scripts/number_check.py` writes `results/paper/number_check.md`: 473 manuscript numbers, Level A (Methods, Results,
+  2.1) against each section's own result files, Level B (abstract, highlights, discussion, conclusion) against the
+  Results/tables/supplement. Reports, per section, the chance that a random number would pass (high where a section's
+  sources hold many values, e.g. 4.4), so 4.1, 4.2, Table 2 and the abstract were also checked by hand. Found: abstract
+  "best model reached 79.7%" (v7 scored 81.1%), highlight "70-80%" missing the "strong models" qualifier, ref 22 wording
+  merging two steps (all laid as suggestions in the doc), and the S2b source naming a work file (fixed).
+- Supplement S11: CLAIM 2024 checklist (27 reported, 2 not applicable, 9 partly, 6 to add). Three quick gaps laid as
+  suggestions (retrospective design, ImageNet normalisation, softmax averaging of ensembles).
