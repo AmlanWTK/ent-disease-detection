@@ -30,7 +30,8 @@ P = "results/paper/"
 ALL_PAPER = [P + "leak/*", P + "detector/*.md", P + "detector/*.json", P + "external/**/*.md",
              P + "external/**/*.json", P + "zenodo_leak/*", P + "sweep/*", P + "stats/*.md", P + "stats/*.json",
              P + "cv_benchmark/*", P + "nn_test/*", "release/README.md", "release/MANIFEST.json",
-             P + "rashid_repro/*.md", P + "rashid_repro/*.json", P + "rashid_repro/*.txt"]
+             P + "rashid_repro/*.md", P + "rashid_repro/*.json", P + "rashid_repro/*.txt",
+             P + "software_versions.md"]
 SOURCES = {  # section-number prefix -> globs
     "2": ["docs/mod_literature.md", P + "literature/search_log.md"],
     "3": ALL_PAPER + ["docs/MODEL_LOG.md"],
