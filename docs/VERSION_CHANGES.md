@@ -195,3 +195,16 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   load_img and ImageDataGenerator.apply_transform (0 difference over 50 random transforms), and timm's weights are
   Keras' ImageNet weights (pooled features within 3.2e-6). Result in results/paper/rashid_repro/keras_equivalence.txt.
 - `requirements.txt`: scipy added.
+
+## 2026-12-10: eye check of the closest pairs finds residual copies in group split v1
+
+- Authors' eye check of the 24 closest test-vs-train/val pairs (`results/paper/detector/eye_check.csv`; A = same
+  photograph, C = different, ? = unsure): 13 rows A, covering 11 of the 74 test photographs; 1 unsure. All were below
+  both detector thresholds (hash distance 7-9 vs 6; DINOv2 cosine 0.926-0.990 vs tau 0.984).
+- Quick effect from the released predictions: every honest model gets the 11 flagged photos right far more often than
+  the rest (v9: 11/11 vs 48/63); without them, v9 falls from 79.7% to 76.2% and the other honest models by 1.3-6.4
+  points. Honest-split numbers are therefore upper bounds, and the leak gaps (released vs regrouped) are conservative.
+- New `scripts/residual_copies.py` (run on the PC): finds every candidate pair among the 501 photos (DINOv2 cosine
+  >= 0.85), verifies each with SIFT + RANSAC affine inliers against a different-class null, checks agreement with the
+  eye check, and recomputes every model's test accuracy without the copied test photos. Tested on synthetic photos:
+  planted 20-degree rotation, 8% zoom and mirror+rotation copies found (414-506 inliers; null max 3), no false links.
