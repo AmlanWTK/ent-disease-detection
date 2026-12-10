@@ -1,40 +1,40 @@
 # Number check
 
-Manuscript `submission/manuscript_export.md`; 533 numbers checked, 12 untraced.
+Manuscript `submission/manuscript_export.md`; 537 numbers checked, 12 untraced.
 
 Level A: checked against the section's own result files. Level B: checked against the numbers written in the Results, Methods, tables and supplement. *Chance* = share of random 'xx.x%' accuracies that would pass against the same values (lower is a stronger check).
 
 | Section | Level | Numbers | Untraced | Chance |
 |---|---|---|---|---|
-| Abstract | B | 21 | 1 | 53% |
-| 1 Introduction | B | 6 | 0 | 50% |
-| 2.1 Published results on MOD | A | 30 | 3 | 8% |
-| 2.2 Data leakage in medical imaging | A | 2 | 1 | 6% |
-| 2.3 Leakage in oral imaging | A | 3 | 0 | 7% |
-| 3.1 Datasets | A | 17 | 0 | 99% |
+| Abstract | B | 22 | 1 | 53% |
+| 1 Introduction | B | 6 | 0 | 49% |
+| 2.1 Published results on MOD | A | 30 | 3 | 7% |
+| 2.2 Data leakage in medical imaging | A | 2 | 1 | 8% |
+| 2.3 Leakage in oral imaging | A | 3 | 0 | 9% |
+| 3.1 Datasets | A | 17 | 0 | 98% |
 | 3.2 Tracing copies to photographs | A | 6 | 0 | 99% |
-| 3.3 Splits | A | 30 | 0 | 98% |
+| 3.3 Splits | A | 30 | 0 | 99% |
 | 3.4 Model and training | A | 16 | 0 | 99% |
 | 3.6 Patient leakage on a second dataset | A | 8 | 1 | 99% |
 | 3.7 Statistics | A | 11 | 0 | 98% |
-| 4.1 Every released test image has a sibling in training | A | 12 | 0 | 95% |
+| 4.1 Every released test image has a sibling in training | A | 12 | 0 | 94% |
 | 4.2 Same model, same files: the split decides the score | A | 29 | 0 | 97% |
-| 4.3 The gap holds across networks and seeds | A | 52 | 0 | 33% |
+| 4.3 The gap holds across networks and seeds | A | 52 | 0 | 29% |
 | 4.4 Honest benchmark | A | 141 | 0 | 90% |
-| 4.5 What 74 test photographs can show | A | 19 | 4 | 73% |
-| 4.6 Selective prediction | A | 28 | 0 | 76% |
-| 4.7 External test on Sri Lankan photographs | A | 47 | 1 | 44% |
-| 4.8 Patient leakage on the Sri Lankan photographs | A | 30 | 1 | 12% |
-| 5.2 What an honest MOD number is | B | 3 | 0 | 50% |
-| 5.4 Limitations | B | 5 | 0 | 50% |
-| 6 Conclusion | B | 7 | 0 | 50% |
-| Highlights | B | 10 | 0 | 51% |
+| 4.5 What 74 test photographs can show | A | 19 | 4 | 75% |
+| 4.6 Selective prediction | A | 28 | 0 | 78% |
+| 4.7 External test on Sri Lankan photographs | A | 47 | 1 | 45% |
+| 4.8 Patient leakage on the Sri Lankan photographs | A | 30 | 1 | 14% |
+| 5.2 What an honest MOD number is | B | 3 | 0 | 51% |
+| 5.4 Limitations | B | 8 | 0 | 53% |
+| 6 Conclusion | B | 7 | 0 | 54% |
+| Highlights | B | 10 | 0 | 53% |
 
 ## Untraced numbers
 
 | Section | Line | Number | Context |
 |---|---|---|---|
-| Abstract | 15 | 5,000 | (MOD) dataset, about 500 clinical photographs distributed as roughly 5,000 augmented images, is a benchmark on which st |
+| Abstract | 15 | 5,000 | (MOD) dataset, about 500 clinical photographs distributed as roughly 5,000 augmented images, has reported accuracies of |
 | 2.1 Published results on MOD | 49 | 84.00 | te on augmented copies ( ). One study in this journal reports a lower 84.00% on MOD with a fuzzy-rank CNN ensemble  ; it |
 | 2.1 Published results on MOD | 49 | 83.3 | is not stated in the abstract, and our result on the Kaggle folders (83.3–85.2%) is close to it **\[confirm the split |
 | 2.1 Published results on MOD | 49 | 85.2 | ot stated in the abstract, and our result on the Kaggle folders (83.3–85.2%) is close to it **\[confirm the split from |
