@@ -1,6 +1,6 @@
 # Number check
 
-Manuscript `submission/manuscript_export.md`; 473 numbers checked, 13 untraced.
+Manuscript `submission/manuscript_export.md`; 476 numbers checked, 13 untraced.
 
 Level A: checked against the section's own result files. Level B: checked against the numbers written in the Results, Methods, tables and supplement. *Chance* = share of random 'xx.x%' accuracies that would pass against the same values (lower is a stronger check).
 
@@ -20,15 +20,15 @@ Level A: checked against the section's own result files. Level B: checked agains
 | 4.1 Every released test image has a sibling in training | A | 12 | 0 | 94% |
 | 4.2 Same model, same files: the split decides the score | A | 29 | 0 | 96% |
 | 4.3 The gap holds across networks and seeds | A | 52 | 0 | 29% |
-| 4.4 Honest benchmark | A | 87 | 0 | 85% |
-| 4.5 What 74 test photographs can show | A | 19 | 4 | 74% |
-| 4.6 Selective prediction | A | 28 | 0 | 76% |
-| 4.7 External test on Sri Lankan photographs | A | 47 | 1 | 41% |
-| 4.8 Patient leakage on the Sri Lankan photographs | A | 30 | 1 | 14% |
-| 5.2 What an honest MOD number is | B | 3 | 0 | 51% |
-| 5.4 Limitations | B | 5 | 0 | 49% |
-| 6 Conclusion | B | 7 | 0 | 53% |
-| Highlights | B | 10 | 0 | 49% |
+| 4.4 Honest benchmark | A | 90 | 0 | 85% |
+| 4.5 What 74 test photographs can show | A | 19 | 4 | 71% |
+| 4.6 Selective prediction | A | 28 | 0 | 75% |
+| 4.7 External test on Sri Lankan photographs | A | 47 | 1 | 42% |
+| 4.8 Patient leakage on the Sri Lankan photographs | A | 30 | 1 | 16% |
+| 5.2 What an honest MOD number is | B | 3 | 0 | 49% |
+| 5.4 Limitations | B | 5 | 0 | 52% |
+| 6 Conclusion | B | 7 | 0 | 51% |
+| Highlights | B | 10 | 0 | 51% |
 
 ## Untraced numbers
 
@@ -39,7 +39,7 @@ Level A: checked against the section's own result files. Level B: checked agains
 | 2.1 Published results on MOD | 49 | 84.00 | te on augmented copies ( ). One study in this journal reports a lower 84.00% on MOD with a fuzzy-rank CNN ensemble  ; it |
 | 2.1 Published results on MOD | 49 | 83.3 | is not stated in the abstract, and our result on the Kaggle folders (83.3–85.2%) is close to it **\[confirm the split |
 | 2.1 Published results on MOD | 49 | 85.2 | ot stated in the abstract, and our result on the Kaggle folders (83.3–85.2%) is close to it **\[confirm the split from |
-| 2.2 Data leakage in medical imaging | 67 | 72.6 | leakage audit of a public dataset lowered published \~98% accuracy to 72.6%  , and a study of EEG data partitioning sho |
+| 2.2 Data leakage in medical imaging | 67 | 72.6 | blic tabular dataset found that published accuracies near 98% fell to 72.6% under duplicate-aware cross-validation  , a |
 | 3.6 Patient leakage on a second dataset | 131 | 651 | near-identical photograph (dHash distance ≤ 6) were joined (63 joins, 651 groups), so that one person cannot appear on |
 | 4.5 What 74 test photographs can show | 205 | 501 | Repeated cross-validation over all 501 photographs gives the same picture with more |
 | 4.5 What 74 test photographs can show | 205 | 74.4 | v2-base had the highest mean fold macro F1 (0.742, SD 0.049; accuracy 74.4%), followed by DINOv2-small (0.715) and ViT- |
