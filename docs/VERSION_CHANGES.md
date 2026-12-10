@@ -225,3 +225,12 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   all 40 A (same photograph), including the borderline pairs at 15 inliers. So every SIFT-verified pair was confirmed
   by eye (61 of 61 judged pairs where SIFT said copy), and 2 eye-A pairs fell below the SIFT cut-off. Final: 12 of the
   74 test photographs have a copy in training or validation; sensitivity analysis on the clean 62.
+- Sensitivity analysis written into the paper (2026-12-10). New `scripts/sensitivity_clean.py` joins the eye-check and
+  SIFT-verified pairs into copy groups (30 groups, 72 photos) and recomputes every honest result without the copied test
+  items, with photo-level bootstrap intervals: `results/paper/detector/sensitivity.md` / `.json`. Split v1: 12 of 74
+  test photos copied; 23 models lose 1.7-7.1 points (v9 79.7 -> 75.8, v7 81.1 -> 77.4). Regrouped release: 84 of 741
+  test images (8 photos) copied; 12 sweep runs lose 2.9-4.9 points (DINOv2-base s42 70.6 -> 66.8). Manuscript: 3.3
+  sentence, 3.7 bullet, 4.4 paragraph, Table 2 "clean 62" column (direct edits); 5.4 and abstract as suggestions.
+  Supplement: S3e (keypoint check + eye check), S3f (sensitivity table), S11 items 20 and 30; S3 intro as a suggestion.
+  number_check.py: Section 4.4 also traced against detector/sensitivity.md and residual_copies.md (533 checked, 12
+  untraced, all resolved earlier).
