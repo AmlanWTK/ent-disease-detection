@@ -133,8 +133,9 @@ def keras_augment(x, rng, a):
 class KerasImages:
     """Map-style dataset (module level so DataLoader workers can be spawned on Windows)."""
 
-    def __init__(self, root, rows, c2i, aug, train):
+    def __init__(self, root, rows, c2i, aug, train, cache=None):
         self.root, self.rows, self.c2i, self.aug, self.train = root, rows, c2i, aug, train
+        self.cache = cache          # uint8 array (n, img, img, 3) of the loaded images, or None
 
     def __len__(self):
         return len(self.rows)
@@ -142,11 +143,20 @@ class KerasImages:
     def __getitem__(self, i):
         import torch
         r = self.rows[i]
-        x = keras_load(os.path.join(self.root, r["path"]), self.aug.img)
+        x = (self.cache[i].astype(np.float32) if self.cache is not None
+             else keras_load(os.path.join(self.root, r["path"]), self.aug.img))
         if self.train:
             x = keras_augment(x, np.random.default_rng(np.random.randint(2**31)), self.aug)  # seeded per worker
         x = np.ascontiguousarray(x.transpose(2, 0, 1)) / 255.0    # rescale=1./255
         return torch.from_numpy(x.astype(np.float32)), self.c2i[r["class"]]
+
+
+def preload(root, rows, size, threads=8):
+    """keras_load every image once (the NEAREST resize is deterministic, so caching changes nothing)."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(threads) as ex:
+        arrs = list(ex.map(lambda r: keras_load(os.path.join(root, r["path"]), size).astype(np.uint8), rows))
+    return np.stack(arrs)
 
 
 def worker_init(wid):
@@ -191,13 +201,27 @@ def run_one(args, root, split_csv, out, seed, device):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    torch.backends.cudnn.benchmark = True
+    cache = {}
+    if not args.no_cache:
+        t_load = time.time()
+        for k in ("train", "val", "test"):
+            cache[k] = preload(root, by[k], args.img)
+        print(f"  loaded {sum(len(by[k]) for k in cache)} images into memory "
+              f"({sum(v.nbytes for v in cache.values()) / 2**30:.1f} GB, {time.time() - t_load:.0f} s)", flush=True)
     g = torch.Generator().manual_seed(seed)
     aug = argparse.Namespace(**{k: getattr(args, k) for k in ("img", "rotation", "shift", "shear", "zoom",
                                                                "brightness", "channel_shift")})
-    tr = DataLoader(KerasImages(root, by["train"], c2i, aug, True), batch_size=args.bs, shuffle=True, num_workers=args.workers,
+    tr = DataLoader(KerasImages(root, by["train"], c2i, aug, True, cache.get("train")), batch_size=args.bs, shuffle=True, num_workers=args.workers, pin_memory=True,
                     worker_init_fn=worker_init, generator=g, drop_last=False, persistent_workers=args.workers > 0)
-    mk = lambda rows: DataLoader(KerasImages(root, rows, c2i, aug, False), batch_size=32, shuffle=False, num_workers=args.workers)  # noqa: E731
-    va, te = mk(by["val"]), mk(by["test"])
+    def mk(k):
+        if k in cache:                                   # no augmentation: batches straight from memory
+            xs = torch.from_numpy(cache[k]).permute(0, 3, 1, 2)
+            ys = torch.tensor([c2i[r["class"]] for r in by[k]])
+            return [(xs[i:i + 32].float() / 255.0, ys[i:i + 32]) for i in range(0, len(ys), 32)]
+        return DataLoader(KerasImages(root, by[k], c2i, aug, False), batch_size=32, shuffle=False,
+                          num_workers=args.workers)
+    va, te = mk("val"), mk("test")
 
     if args.gpu_mem_fraction > 0 and device.type == "cuda":
         torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
@@ -221,9 +245,12 @@ def run_one(args, root, split_csv, out, seed, device):
     best_acc, best_loss, wait, best_epoch = -1.0, float("inf"), 0, 0
     for ep in range(1, args.epochs + 1):
         net.train()
-        tl, tc, tn = 0.0, 0, 0
+        tl, tc, tn, t_wait, t_step = 0.0, 0, 0, 0.0, 0.0
+        ta = time.time()
         for x, y in tr:
-            x, y = x.to(device), y.to(device)
+            tb = time.time()
+            t_wait += tb - ta
+            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
             lo = net(x)
             loss = F.cross_entropy(lo, y)
             opt.zero_grad(set_to_none=True)
@@ -232,6 +259,8 @@ def run_one(args, root, split_csv, out, seed, device):
             tl += loss.item() * len(y)
             tc += (lo.argmax(1) == y).sum().item()
             tn += len(y)
+            ta = time.time()
+            t_step += ta - tb
         vl, vacc, _, _ = evaluate(va)
         hist.append({"epoch": ep, "loss": round(tl / tn, 4), "accuracy": round(tc / tn, 4),
                      "val_loss": round(vl, 4), "val_accuracy": round(vacc, 4)})
@@ -243,7 +272,8 @@ def run_one(args, root, split_csv, out, seed, device):
         else:
             wait += 1
         print(f"  epoch {ep:>2}/{args.epochs}  loss {tl / tn:.4f} acc {tc / tn:.4f}  val_loss {vl:.4f} "
-              f"val_acc {vacc:.4f}{'  *' if best_epoch == ep else ''}  ({(time.time() - t0) / 60:.1f} min)", flush=True)
+              f"val_acc {vacc:.4f}{'  *' if best_epoch == ep else ''}  ({(time.time() - t0) / 60:.1f} min; waiting for "
+              f"data {t_wait / 60:.1f}, GPU steps {t_step / 60:.1f})", flush=True)
         if wait > args.patience:
             print(f"  early stop: val_loss has not improved for {args.patience + 1} epochs")
             break
@@ -301,7 +331,8 @@ def main():
     ap.add_argument("--zoom", type=float, default=0.2)
     ap.add_argument("--brightness", type=float, nargs=2, default=[0.5, 1.0])
     ap.add_argument("--channel-shift", dest="channel_shift", type=float, default=0.05)
-    ap.add_argument("--workers", type=int, default=int(os.environ.get("TRAIN_WORKERS") or 4))
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("TRAIN_WORKERS") or min(8, max(2, (os.cpu_count() or 4) - 2))))
+    ap.add_argument("--no-cache", action="store_true", help="Read images from disk every epoch (slower, less RAM)")
     ap.add_argument("--gpu-mem-fraction", type=float, default=float(os.environ.get("GPU_MEM_FRACTION") or 0))
     ap.add_argument("--no-pretrained", action="store_true")
     ap.add_argument("--smoke", action="store_true", help="2 epochs on 40 images per split, separate folders")
@@ -320,7 +351,7 @@ def main():
     missing = [p for p in protocols if not os.path.exists(csvs[p])]
     if missing:
         sys.exit(f"[rashid] no split CSV for {missing} in {args.work}: run scripts/leak_experiment.py first")
-    plan = [(p, s, f"{p}_s{s}", os.path.join(args.models, f"{p}_s{s}")) for p in protocols for s in seeds]
+    plan = [(p, s, f"{p}_s{s}", os.path.join(args.models, f"{p}_s{s}")) for s in seeds for p in protocols]  # seed 42 first
     print(f"[rashid] {len(plan)} runs on {device}"
           + ("" if device.type == "cuda" else "  (NO GPU: check that torch is a CUDA build)"), flush=True)
 

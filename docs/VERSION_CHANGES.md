@@ -208,3 +208,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   >= 0.85), verifies each with SIFT + RANSAC affine inliers against a different-class null, checks agreement with the
   eye check, and recomputes every model's test accuracy without the copied test photos. Tested on synthetic photos:
   planted 20-degree rotation, 8% zoom and mirror+rotation copies found (414-506 inliers; null max 3), no false links.
+- `scripts/rashid_repro.py` speed-up (same results; checked cached vs uncached on a smoke run): images are loaded and
+  resized once into memory, validation/test batches come straight from memory, more DataLoader workers, pinned
+  memory, cudnn.benchmark; each epoch line shows time waiting for data vs GPU time. Runs now go seed 42 on all three
+  splits first. First PC attempt ran at ~5.5 min/epoch on the release split.
