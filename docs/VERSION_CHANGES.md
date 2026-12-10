@@ -147,3 +147,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   MobileNetV3-Large 0.616, ResNet-50 0.566, EfficientNet-B0 0.562. Transformers beat ResNet-50 and EfficientNet-B0
   after Holm; no other pair differs. Filled into Supplement S8 and manuscript 4.4, with a Methods bullet and the
   Nadeau and Bengio reference. Details in MODEL_LOG.md (cv_benchmark).
+
+## 2026-12-10: nearest-neighbour test results (Supplement S9)
+- `nn_test` ran on the PC (3 min). 1-NN on frozen DINOv2-small: 98.6% on the released folders (nearest training image
+  is a copy of the same photo for 93.8% of test images), 57.1% regrouped by photo, 54.0% on split v1; fine-tuned
+  DINOv2-base 99.6 / 69.6 / 68.5%. Filled into manuscript 4.2 and Methods 3.7, and Supplement S9.
