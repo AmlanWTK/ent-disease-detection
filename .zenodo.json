@@ -1,0 +1,13 @@
+{
+  "title": "Leakage audit and leakage-free benchmark for the Mouth and Oral Diseases (MOD) dataset",
+  "upload_type": "software",
+  "description": "Code, leakage-free split (group split v1), audit tables, released-image-to-photograph map and test predictions for the paper 'Leakage inflates oral disease classification on the MOD dataset: an audit and an honest benchmark'. No images are included: MOD and the Sri Lankan oral cavity dataset must be obtained from their original sources under their own licences.",
+  "creators": [
+    {"name": "[FAMILY NAME, GIVEN NAMES]", "affiliation": "[AFFILIATION]"}
+  ],
+  "license": "[LICENCE ID, e.g. MIT]",
+  "keywords": ["data leakage", "oral disease", "deep learning", "benchmark", "medical imaging"],
+  "related_identifiers": [
+    {"identifier": "10.1007/s11042-023-16776-x", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}
