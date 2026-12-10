@@ -45,6 +45,7 @@ Outputs in --out:
 import argparse
 import csv
 import json
+import gc
 import os
 import random
 import subprocess
@@ -193,17 +194,24 @@ def evaluate(model, loader, device, n_cls):
 
 @torch.no_grad()
 def predict(models, loader, device, tta):
-    """Average softmax over models (ensemble) and, with tta, over 4 flips."""
+    """Average softmax over models (ensemble) and, with tta, over 4 flips.
+    Members are kept on the CPU and moved to the GPU one at a time, so a 10-model ensemble fits in a capped
+    share of a shared GPU (each member goes back to where it was afterwards)."""
+    total, Y = None, None
     for m in models:
-        m.eval()
-    P, Y = [], []
-    for x, y in loader:
-        x = x.to(device)
-        views = [x, x.flip(3), x.flip(2), x.flip(2).flip(3)] if tta else [x]
-        p = sum(torch.softmax(m(v), 1) for m in models for v in views) / (len(models) * len(views))
-        P.append(p.cpu())
-        Y.append(y)
-    return torch.cat(P).numpy(), torch.cat(Y).numpy()
+        home = next(m.parameters()).device
+        m.to(device).eval()
+        P, Ys = [], []
+        for x, y in loader:
+            x = x.to(device)
+            views = [x, x.flip(3), x.flip(2), x.flip(2).flip(3)] if tta else [x]
+            P.append((sum(torch.softmax(m(v), 1) for v in views) / len(views)).cpu())
+            Ys.append(y)
+        m.to(home)
+        p = torch.cat(P)
+        total = p if total is None else total + p
+        Y = torch.cat(Ys)
+    return (total / len(models)).numpy(), Y.numpy()
 
 
 def mix_batch(x, y, alpha=0.4):
@@ -525,6 +533,10 @@ def main():
                 dl = DataLoader(CsvImages(root, val_rows, c2i, eval_transform(args.img)), batch_size=args.bs,
                                 num_workers=args.workers)
                 p, y = predict([m], dl, device, args.tta)   # out-of-fold predictions
+                m.cpu()                                     # finished members wait on the CPU (GPU memory)
+                gc.collect()
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
                 parts.append((val_rows, p))
                 if rp == 0:
                     oof_p.append(p)
