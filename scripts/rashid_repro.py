@@ -66,7 +66,9 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src", "mouth"))
 
-PROTO_TEXT = {"rel_shipped": "Released augmented MOD, its own folders (as published)",
+PROTO_TEXT = {"rel_v1c": "Released augmented MOD, regrouped by split v1c (copies corrected)",
+              "honest_v1c": "Our group split v1c (501 photos, verified copies kept together)",
+              "rel_shipped": "Released augmented MOD, its own folders (as published)",
               "rel_v1": "Released augmented MOD, regrouped by photo",
               "honest": "Our group split v1 (501 original photos)"}
 PAPER_ACC = 0.9951
@@ -447,14 +449,16 @@ def main():
     mean = {p: statistics.mean([r["test_accuracy"] for r in runs if r["protocol"] == p])
             for p in protocols if any(r["protocol"] == p for r in runs)}
     L += ["", "Mean over seeds: " + "; ".join(f"{PROTO_TEXT[p]} {pct(v)}" for p, v in mean.items())]
-    if "rel_shipped" in mean and "rel_v1" in mean:
-        L.append(f"Gap, release's folders minus regrouped: {100 * (mean['rel_shipped'] - mean['rel_v1']):+.1f} points "
+    for rg in ("rel_v1", "rel_v1c"):
+        if "rel_shipped" not in mean or rg not in mean:
+            continue
+        L.append(f"Gap, release's folders minus regrouped ({rg}): {100 * (mean['rel_shipped'] - mean[rg]):+.1f} points "
                  f"(paper's figure {100 * PAPER_ACC:.2f}%).")
         acc = {(r["protocol"], r["seed"]): r["test_accuracy"] for r in runs}
-        per = [f"seed {s} {100 * (acc[('rel_shipped', s)] - acc[('rel_v1', s)]):+.1f}" for s in seeds
-               if ("rel_shipped", s) in acc and ("rel_v1", s) in acc]
+        per = [f"seed {s} {100 * (acc[('rel_shipped', s)] - acc[(rg, s)]):+.1f}" for s in seeds
+               if ("rel_shipped", s) in acc and (rg, s) in acc]
         if per:
-            L.append("Gap per seed (points): " + ", ".join(per) + ".")
+            L.append(f"Gap per seed ({rg}, points): " + ", ".join(per) + ".")
     os.makedirs(args.results, exist_ok=True)
     with open(os.path.join(args.results, "rashid_table.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
