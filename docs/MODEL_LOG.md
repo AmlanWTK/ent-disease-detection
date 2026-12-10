@@ -877,7 +877,7 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   metrics and predictions in results/paper/rashid_repro/runs/.
 - Results (test accuracy, seeds 42 / 43 / 44, 95% CI over photos): release's own folders 99.1% / 96.4% / 98.4% (mean
   98.0%; paper reports 99.51%); same files regrouped by photo 61.1% / 66.8% / 63.8% (mean 63.9%); split v1 (501
-  originals) 51.3% / 51.3% / 50.0% (mean 50.9%). Gap folders minus regrouped +34.0 points (per seed +38.0, +29.6, +34.6).
+  originals) 51.3% / 51.3% / 50.0% (mean 50.9%). Gap folders minus regrouped +34.0 points (per seed +38.0, +29.6, +34.5).
 - Verdict: their published number is reproduced on their split, and it collapses by about 34 points when copies of a
   photograph stay on one side, close to the 38.1-point gap of our own InceptionResNetV2 sweep. Batch 4 makes
   validation loss swing wildly (up to 895); the best-accuracy checkpoint follows their rule.
