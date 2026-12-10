@@ -126,3 +126,21 @@ Excluded 123: off-topic 85, other oral/dental dataset 18, histopathology 9, revi
 only 1, no abstract and nothing suggesting MOD 2 (BSPC 2024 feature-fusion oral cancer; LNNS 2026 fusion-based oral
 lesions). The BMJ Open 2025 ViT-CNN paper was checked in full text: it uses a different Kaggle oral-cancer set.
 Written up as Supplement S10; manuscript 2.1 updated to 132 records and 9 + 1 studies.
+
+## Full text: Nogueira and Gomes 2026, SN Comput Sci 7:530 (read 2026-12-10, open access)
+
+Ref [7] in the manuscript. **No MOD**: binary Normal vs OSCC on histopathology (Rahman et al. database, 1,224 images of
+230 patients, used via its Kaggle copy, which adds "aug_" images, as MOD's release does). Two planted leaks, 11 models
+(DenseNet121/169/201, EfficientNet-B0-B3, B0-B3 + Transformer block), Keras, one run each:
+- Scenario 1, z-score normalisation fitted on all images before the split: mean +1.8 points (mixed: some models -3 to -4,
+  two about +10).
+- Scenario 2, originals and their augmented copies pooled, then split at random: mean 95.2% vs 80.9%, **+14.3 points**,
+  up to about +18 (DenseNet121, EfficientNet-B2); MCC above 0.88 for every model; best AUC 0.995 vs 0.891.
+  Scenario 2 vs 1: +12.5 points, paired 95% CI 0.095-0.155 (their only interval).
+- The leakage-free numbers are taken from their earlier paper, not re-run; the test sets differ between conditions
+  (58+58 images leak-free/Scenario 1, 498+498 in Scenario 2). No seeds, no per-image intervals, no external test; no
+  patient IDs in the Kaggle copy (they call Scenario 2 "sample-related"). Code "available if requested".
+Our manuscript wording ("measured augmentation-before-split leakage in oral cancer histopathology") is accurate.
+How we differ: real published splits audited (not planted), same files under both splits, photo-level intervals,
+3 seeds x 4 networks, repeated CV, external test and a patient-level replication. Our gap (about 30 points) is about
+twice theirs (14.3).
