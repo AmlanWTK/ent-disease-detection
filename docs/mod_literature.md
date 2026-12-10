@@ -144,3 +144,17 @@ Our manuscript wording ("measured augmentation-before-split leakage in oral canc
 How we differ: real published splits audited (not planted), same files under both splits, photo-level intervals,
 3 seeds x 4 networks, repeated CV, external test and a patient-level replication. Our gap (about 30 points) is about
 twice theirs (14.3).
+
+## Full-text checks (2026-12-10)
+
+- Asif et al. 2025, OralTransNet [3]: data section uses MOD as released, 3087 train / 1028 validation / 1028 test
+  augmented images (the released folders). Leak risk: High.
+- AL-Rahaawi 2026, Meta-SAM [5]: results snippet: "split into three parts: 60 % for training, 20 % for validation, and
+  20 % for testing" on MOD (the released proportions); unit of splitting not stated. 99.7% vs CNN 96.2%.
+- Razmjouei et al. 2025, NFR-EDL [19] (CBM, doi 10.1016/j.compbiomed.2025.110279): 84.00% on MOD; Kaggle results by
+  5-fold CV; the MOD split is not in the preview. Still to confirm from the full text.
+- Asif et al. 2024, CFI-Net [24] (IEEE JBHI 28(9)): Mpox paper; MOD is a secondary generalizability test, described as
+  517 photographs (78/79/61/90/54/93/62 per class); split for MOD not reported ("consistent experimental settings";
+  for Mpox the training images were augmented and then split). 99.61%. Leak risk: Unknown.
+- Asif et al. 2025, SFI-ensemble [25] (Artif. Intell. Rev. 58:353): describes 517 photographs and an 80-20 split, but
+  the confusion matrices report "The test set comprised 1028 images", the size of the released test folder.
