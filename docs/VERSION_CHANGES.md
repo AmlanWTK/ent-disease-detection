@@ -221,3 +221,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   test photo). Agreement with the eye check 21/23 (eye A but 4-5 inliers: rows 22 and 24). Test photos with a copy:
   10 by SIFT, 11 by eye, 12 in the union (new: Testing/OT/_404 ~ Training/OT/_436, 369 inliers). Without the 12:
   v9 79.7% -> 75.8%, v7 81.1% -> 77.4%, leak-experiment honest model 74.3% -> 69.4%; all 12 are correct in all three.
+- Authors' eye check of the 40 verified pairs not among the first 24 (`results/paper/detector/residual_eye_check.csv`):
+  all 40 A (same photograph), including the borderline pairs at 15 inliers. So every SIFT-verified pair was confirmed
+  by eye (61 of 61 judged pairs where SIFT said copy), and 2 eye-A pairs fell below the SIFT cut-off. Final: 12 of the
+  74 test photographs have a copy in training or validation; sensitivity analysis on the clean 62.
