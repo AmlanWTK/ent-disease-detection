@@ -5,7 +5,7 @@
   "creators": [
     {"name": "[FAMILY NAME, GIVEN NAMES]", "affiliation": "[AFFILIATION]"}
   ],
-  "license": "[LICENCE ID, e.g. MIT]",
+  "license": "MIT",
   "keywords": ["data leakage", "oral disease", "deep learning", "benchmark", "medical imaging"],
   "related_identifiers": [
     {"identifier": "10.1007/s11042-023-16776-x", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}

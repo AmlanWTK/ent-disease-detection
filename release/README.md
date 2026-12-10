@@ -28,6 +28,6 @@ and compare against `mod_hashes.csv`.
 
 ## Licences
 
-- Code and these tables: the repository's licence.
+- Code and these tables: MIT (see `LICENSE` in the repository root).
 - MOD images: their authors' terms (Kaggle). Sri Lankan photographs: Zenodo record 10664056, CC BY-NC-ND 4.0, access on
   request; cite Piyarathne et al., Oral Oncology 2024;156:106946. No image from either dataset is included here.
