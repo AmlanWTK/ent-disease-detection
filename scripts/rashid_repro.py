@@ -37,12 +37,15 @@ Runs this recipe on the three splits of the architecture sweep (split CSVs from 
 Seeds 42, 43, 44. Accuracy intervals and the leaked/not-leaked breakdown use the same photo-level code as the sweep.
 
 Writes models/paper_rashid/<split>_s<seed>/ (best.pt, metrics.json, history.csv, test_predictions.csv) and
-results/paper/rashid_repro/ (rashid_table.md, rashid.json, runs/<name>/). Finished runs are skipped.
+results/paper/rashid_repro/ (rashid_table.md, rashid.json, runs/<name>/). Finished runs are skipped. Runs on an NVIDIA
+GPU (CUDA), an Apple GPU (MPS) or the CPU. Seeds can be split across machines (e.g. --seeds 42 on one, --seeds 43,44 on
+the other); after pulling both sets of results/paper/rashid_repro/runs, --summary-only builds one table from all.
 
 Usage (repo root, on the training PC):
     python scripts/rashid_repro.py
     python scripts/rashid_repro.py --protocols rel_shipped --seeds 42        # one run
     python scripts/rashid_repro.py --smoke                                    # 2 epochs on 40 images, to test
+    python scripts/rashid_repro.py --summary-only                             # table from all finished runs
 """
 
 import argparse
@@ -133,9 +136,9 @@ def keras_augment(x, rng, a):
 class KerasImages:
     """Map-style dataset (module level so DataLoader workers can be spawned on Windows)."""
 
-    def __init__(self, root, rows, c2i, aug, train, cache=None):
+    def __init__(self, root, rows, c2i, aug, train, cache_path=None):
         self.root, self.rows, self.c2i, self.aug, self.train = root, rows, c2i, aug, train
-        self.cache = cache          # uint8 array (n, img, img, 3) of the loaded images, or None
+        self.cache_path, self.cache = cache_path, None   # .npy of the loaded images (opened per worker, shared)
 
     def __len__(self):
         return len(self.rows)
@@ -143,7 +146,9 @@ class KerasImages:
     def __getitem__(self, i):
         import torch
         r = self.rows[i]
-        x = (self.cache[i].astype(np.float32) if self.cache is not None
+        if self.cache_path and self.cache is None:
+            self.cache = np.load(self.cache_path, mmap_mode="r")   # memory-mapped: one copy in RAM for all workers
+        x = (np.asarray(self.cache[i], dtype=np.float32) if self.cache is not None
              else keras_load(os.path.join(self.root, r["path"]), self.aug.img))
         if self.train:
             x = keras_augment(x, np.random.default_rng(np.random.randint(2**31)), self.aug)  # seeded per worker
@@ -202,21 +207,26 @@ def run_one(args, root, split_csv, out, seed, device):
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.backends.cudnn.benchmark = True
-    cache = {}
+    cache, cache_files = {}, {}
+    os.makedirs(out, exist_ok=True)
     if not args.no_cache:
         t_load = time.time()
         for k in ("train", "val", "test"):
-            cache[k] = preload(root, by[k], args.img)
-        print(f"  loaded {sum(len(by[k]) for k in cache)} images into memory "
-              f"({sum(v.nbytes for v in cache.values()) / 2**30:.1f} GB, {time.time() - t_load:.0f} s)", flush=True)
+            cache_files[k] = os.path.join(out, f"cache_{k}.npy")
+            np.save(cache_files[k], preload(root, by[k], args.img))
+            cache[k] = np.load(cache_files[k], mmap_mode="r")
+        print(f"  loaded {sum(len(by[k]) for k in cache)} images once "
+              f"({sum(v.nbytes for v in cache.values()) / 2**30:.1f} GB on disk, memory-mapped; "
+              f"{time.time() - t_load:.0f} s)", flush=True)
     g = torch.Generator().manual_seed(seed)
     aug = argparse.Namespace(**{k: getattr(args, k) for k in ("img", "rotation", "shift", "shear", "zoom",
                                                                "brightness", "channel_shift")})
-    tr = DataLoader(KerasImages(root, by["train"], c2i, aug, True, cache.get("train")), batch_size=args.bs, shuffle=True, num_workers=args.workers, pin_memory=True,
+    tr = DataLoader(KerasImages(root, by["train"], c2i, aug, True, cache_files.get("train")), batch_size=args.bs, shuffle=True, num_workers=args.workers,
+                    pin_memory=device.type == "cuda",
                     worker_init_fn=worker_init, generator=g, drop_last=False, persistent_workers=args.workers > 0)
     def mk(k):
         if k in cache:                                   # no augmentation: batches straight from memory
-            xs = torch.from_numpy(cache[k]).permute(0, 3, 1, 2)
+            xs = torch.from_numpy(np.ascontiguousarray(cache[k])).permute(0, 3, 1, 2)
             ys = torch.tensor([c2i[r["class"]] for r in by[k]])
             return [(xs[i:i + 32].float() / 255.0, ys[i:i + 32]) for i in range(0, len(ys), 32)]
         return DataLoader(KerasImages(root, by[k], c2i, aug, False), batch_size=32, shuffle=False,
@@ -306,6 +316,12 @@ def run_one(args, root, split_csv, out, seed, device):
     with open(os.path.join(out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=2)
     print(f"  test accuracy {tacc:.4f}, macro F1 {f1:.4f} (best val epoch {best_epoch})")
+    del tr, va, te, cache
+    for fp in cache_files.values():
+        try:
+            os.remove(fp)
+        except OSError:
+            pass
 
 
 def done(out):
@@ -343,7 +359,9 @@ def main():
 
     import torch
     import leak_experiment as le
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available()
+                          else "mps" if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available()
+                          else "cpu")
     root = os.path.abspath(args.data)
     protocols = [p for p in args.protocols.split(",") if p]
     seeds = [int(s) for s in args.seeds.split(",") if s]
@@ -353,7 +371,7 @@ def main():
         sys.exit(f"[rashid] no split CSV for {missing} in {args.work}: run scripts/leak_experiment.py first")
     plan = [(p, s, f"{p}_s{s}", os.path.join(args.models, f"{p}_s{s}")) for s in seeds for p in protocols]  # seed 42 first
     print(f"[rashid] {len(plan)} runs on {device}"
-          + ("" if device.type == "cuda" else "  (NO GPU: check that torch is a CUDA build)"), flush=True)
+          + ("" if device.type != "cpu" else "  (NO GPU: check that torch is a CUDA build)"), flush=True)
 
     if not args.summary_only:
         for k, (p, s, name, out) in enumerate(plan, 1):
@@ -366,8 +384,11 @@ def main():
     _, group, _ = le.copy_groups(root)
     runs = []
     for p, s, name, out in plan:
+        dst = os.path.join(args.results, "runs", name)
         if not done(out):
-            continue
+            if not done(dst):            # run made on the other machine and pulled from git: use its results copy
+                continue
+            out = dst
         with open(os.path.join(out, "metrics.json")) as f:
             m = json.load(f)
         r = {"protocol": p, "seed": s, "name": name, **{k: m[k] for k in ("n_train", "n_test", "test_accuracy",
@@ -376,10 +397,9 @@ def main():
         r.update(le.leak_breakdown(root, csvs[p], out, group) or {})
         r.update(le.photo_group_ci(root, csvs[p], out, group))
         runs.append(r)
-        dst = os.path.join(args.results, "runs", name)
         os.makedirs(dst, exist_ok=True)
         for fn in ("metrics.json", "history.csv", "test_predictions.csv", "test_groups.csv"):
-            if os.path.exists(os.path.join(out, fn)):
+            if os.path.exists(os.path.join(out, fn)) and os.path.abspath(out) != os.path.abspath(dst):
                 with open(os.path.join(out, fn), "rb") as fi, open(os.path.join(dst, fn), "wb") as fo:
                     fo.write(fi.read())
 
