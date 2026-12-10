@@ -152,3 +152,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `nn_test` ran on the PC (3 min). 1-NN on frozen DINOv2-small: 98.6% on the released folders (nearest training image
   is a copy of the same photo for 93.8% of test images), 57.1% regrouped by photo, 54.0% on split v1; fine-tuned
   DINOv2-base 99.6 / 69.6 / 68.5%. Filled into manuscript 4.2 and Methods 3.7, and Supplement S9.
+
+## 2026-12-10: reproducible literature search (Supplement S10)
+
+- New `scripts/lit_search.py`: re-runs the Europe PMC and OpenAlex queries of manuscript section 2.1 and writes
+  `results/paper/literature/` (search log, every record, screening decisions). 132 records, 9 included, 123 excluded
+  with reasons; NFR-EDL added from other routes for 10 studies. No model change.

@@ -1,0 +1,133 @@
+key,title,decision,reason
+doi:10.17135/jdhs.2023.23.4.302,A Study on the Network Text Analysis about Oral Health in Aging-Well,excluded,Not image classification of oral disease
+doi:10.1145/3581784.3607104,Data Flow Lifecycles for Optimizing Workflow Coordination,excluded,Not image classification of oral disease
+doi:10.3390/app132111758,Development and Proposal of a Novel Scoring System to Classify Dry Mouth Severity,excluded,Not image classification of oral disease
+doi:10.1007/s11042-023-16776-x,Mouth and oral disease classification using InceptionResNetV2 method,included,Reports classification accuracy on MOD
+doi:10.32832/abdidos.v7i3.1835,NATIONAL DENTAL HEALTH MONTH PROGRAM 2022 SCHOOL HEALTH PROGRAM WITH ITS KINDERGARTEN,excluded,Not image classification of oral disease
+doi:10.5281/zenodo.8006297,REVIEW OF COMMON DENTAL PROBLEMS AND USE OF DIFFERENT HERBAL FORMULATIONS,excluded,Not image classification of oral disease
+doi:10.1111/srt.13524,Segmentation and classification of skin lesions using hybrid deep learning method in the Internet of Medical Things,excluded,Not image classification of oral disease
+doi:10.1016/j.ijpharm.2023.123407,Stability and cytotoxicity of biopolymer-coated liposomes for use in the oral cavity,excluded,Not image classification of oral disease
+doi:10.1016/j.jbc.2024.106226,Abstract 2162 Uncovering Cryptic Allosteric Sites in Malate Dehydrogenases from the Oral Pathogens P. gingivalis and C. ,excluded,Not image classification of oral disease
+doi:10.1049/cit2.12278,AML‐Net: Attention‐based multi‐scale lightweight model for brain tumour segmentation in internet of medical things,excluded,Not image classification of oral disease
+doi:10.53555/ajbr.v27i3s.7221,"Assessment Of Oral Health Knowledge, Perception, Attitude, Oral Health Practices and Habits - A Questionnaire Based Cros",excluded,Not image classification of oral disease
+doi:10.1109/access.2024.3468438,Automatic Estuarine Fish Species Classification System Based on Deep Learning Techniques,excluded,Not image classification of oral disease
+doi:10.1111/odi.15219,Burning Mouth Syndrome Underlying Factors: A Roadmap From a Network Perspective,excluded,Not image classification of oral disease
+doi:10.1109/jbhi.2024.3411658,CFI-Net: A Choquet Fuzzy Integral Based Ensemble Network With PSO-Optimized Fuzzy Measures for Diagnosing Multiple Skin ,included,Reports classification accuracy on MOD
+doi:10.22514/jofph.2024.019,Changes in salivary biomarkers of burning mouth syndrome patients after clonazepam treatment,excluded,Not image classification of oral disease
+doi:10.1371/journal.pone.0304995,Classification of Alzheimer disease using DenseNet-201 based on deep transfer learning technique,excluded,Not image classification of oral disease
+doi:10.1111/odi.14959,Clinical characteristics and salivary biomarkers of burning mouth syndrome.,excluded,Not image classification of oral disease
+doi:10.7759/cureus.67129,"Clinical Features, Etiopathogenesis, and Therapeutic Approaches of Acute Gingival Lesions: A Narrative Review",excluded,Not image classification of oral disease
+doi:10.3389/fdmed.2024.1390188,Editorial: The interaction between the oral microbiota and systemic diseases,excluded,Not image classification of oral disease
+doi:10.1111/srt.13611,Evidence for the gut‐skin axis: Common genetic structures in inflammatory bowel disease and psoriasis,excluded,Not image classification of oral disease
+doi:10.36557/2674-8169.2024v6n11p2979-2996,"FIBROMA EM VENTRE LINGUAL ANTERIOR, EXCISÃO CIRÚRGICA: RELATO DE CASO",excluded,Not image classification of oral disease
+doi:10.48550/arxiv.2409.09702,GFlowNet Pretraining with Inexpensive Rewards,excluded,Not image classification of oral disease
+doi:10.1111/odi.15236,Investigating the Influence of Birth Month on the Incidence of Burning Mouth Syndrome,excluded,Not image classification of oral disease
+doi:10.1007/s00520-024-08632-x,Necessity and influencing factors for integrating oral health in cancer care for older people: a narrative review,excluded,Not image classification of oral disease
+doi:10.1016/j.bspc.2024.106437,Oral cancer detection using feature-level fusion and novel self-attention mechanisms,excluded,No abstract indexed; title and venue do not indicate MOD
+title:oral manifestations and low intensity laser therapy in patients with sj gren s syndrome in cascavel pr,Oral manifestations and low-intensity laser therapy in patients with Sjögren’s Syndrome in Cascavel- PR,excluded,Not image classification of oral disease
+doi:10.1007/s10894-024-00413-y,Risk-Aware Framework Development for Disruption Prediction: Alcator C-Mod and DIII-D Survival Analysis,excluded,Not image classification of oral disease
+doi:10.46889/jcim.2024.5203,Role of Oral Microbiota in Preserving Health and Disease Management,excluded,Not image classification of oral disease
+title:saliva em adultos saud veis e com condi es associadas a hipossaliva o,Saliva em adultos saudáveis e com condições associadas a hipossalivação,excluded,Not image classification of oral disease
+doi:10.17582/journal.jahp/2025/13.1.88.105,Status of Ethno-Veterinary Medicine in the Management of Dairy Animals in Nigeria,excluded,Not image classification of oral disease
+doi:10.1111/odi.15201,Taste Perception and Saliva Composition Are Not Altered in Burning Mouth Syndrome,excluded,Not image classification of oral disease
+doi:10.5281/zenodo.21796616,The Complete Guide to Oral Health and Dentistry,excluded,Not image classification of oral disease
+doi:10.1016/j.arr.2024.102360,The oral organ: A new vision of the mouth as a whole for a gerophysiological approach to healthy aging,excluded,Not image classification of oral disease
+doi:10.1007/s40496-024-00383-2,Unraveling the Connection Between Stress-induced Oral Diseases and Salivary Alpha-amylase Levels: a Systematic Review an,excluded,Not image classification of oral disease
+doi:10.1049/cit2.12351,WaveSeg‐UNet model for overlapped nuclei segmentation from multi‐organ histopathology images,excluded,Histopathology or cytology images
+doi:10.1002/ima.70065,A Novel Transfer Learning Approach for Skin Cancer Classification on ISIC 2024 3D Total Body Photographs,excluded,Not image classification of oral disease
+doi:10.1016/j.mex.2025.103626,Advancing throat cancer detection using an iterative multimodal machine learning approach for enhanced diagnostic accura,excluded,Not image classification of oral disease
+doi:10.53555//ajbr.v27i3s.7221,African Journal of Biomedical Research,excluded,Not image classification of oral disease
+doi:10.1038/s41415-025-9007-6,An annotated clinical image dataset for AI classification of malignant and potentially malignant oral lesions,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.22266/ijies2025.0331.05,An Effective Approach for Medical Cancer Image Classification Based on Dense Neural Network with Residual Block Techniqu,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.3389/fmed.2025.1684863,Application of sugar-free cola solution based on the ICOCFAS score in oral care of non-artificial airway patients with s,excluded,Not image classification of oral disease
+doi:10.1016/j.identj.2025.100883,Artificial Intelligence in Detecting Periodontal Disease From Intraoral Photographs: A Systematic Review.,excluded,Review or dataset survey (no new MOD experiment)
+doi:10.3390/diagnostics15081024,Artificial Intelligence in Oral Diagnosis: Detecting Coated Tongue with Convolutional Neural Networks,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.5281/zenodo.17940148,Assessment of oral Health status and oral hygiene practices of school children studying in selected schools of the city,excluded,Not image classification of oral disease
+doi:10.1159/000550143,Burning Mouth Syndrome and the Oral Microbiome: Unveiling Potential Links,excluded,Not image classification of oral disease
+doi:10.22514/jofph.2025.064,Burning mouth syndrome: updates on pathogenesis and diagnostic algorithms,excluded,Not image classification of oral disease
+doi:10.58011/7gkr-4389,Caracterización clínica-epidemiológica de pacientes diagnosticados con Síndrome de Boca Urente atendidos en la clínica d,excluded,Not image classification of oral disease
+doi:10.1038/s41746-025-01818-5,"Characteristics, licensing, and ethical considerations of openly accessible oral-maxillofacial imaging datasets: a syste",excluded,Review or dataset survey (no new MOD experiment)
+doi:10.1038/s41598-025-08092-1,Classifying and diagnosing Alzheimer’s disease with deep learning using 6735 brain MRI images,excluded,Not image classification of oral disease
+doi:10.54392/irjmt2544,Comparative Analysis of Suitability of Deep Learning Models in Quality Assurance of Fabrics,excluded,Not image classification of oral disease
+doi:10.1016/j.imu.2025.101658,DeepPatchNet: A deep learning model for enhanced screening and diagnosis of oral cancer,excluded,Histopathology or cytology images
+doi:10.1007/s42452-025-06514-3,Detection of oral squamous cell carcinoma cancer using AlexNet on histopathological images,excluded,Histopathology or cytology images
+doi:10.31534/engmod.2025.1.ri.05m,Early Detection and Classification of Cancer Histology Images Using Artificial Intelligence Techniques: A Review,excluded,Histopathology or cytology images
+doi:10.62610/rjor.2025.2.17.24,EFFICACY OF DIFFERENT TOPICAL AMITRIPTYLINE CONCENTRATIONS IN THE TREATMENT OF PRIMARY BURNING MOUTH SYNDROME,excluded,Not image classification of oral disease
+doi:10.1111/1556-4029.70143,Enhanced image‐splicing classification: A resilient and scale‐invariant approach utilizing edge‐weighted local texture f,excluded,Not image classification of oral disease
+doi:10.1038/s41368-025-00382-8,Expert consensus on the prevention and treatment of radiochemotherapy-induced oral mucositis,excluded,Not image classification of oral disease
+doi:10.1038/s41598-025-87627-y,Explainable label guided lightweight network with axial transformer encoder for early detection of oral cancer.,included,Reports classification accuracy on MOD
+doi:10.1155/acis/8442143,Fake Fingerprint Classification Using Hybrid Features Learning With Gradient Boosting,excluded,Not image classification of oral disease
+doi:10.38124/ijisrt/25sep396,Garbage Detection Using Deep Learning Methods (GD-DLM),excluded,Not image classification of oral disease
+doi:10.7717/peerj-cs.3174,Hybrid deep layered network model based on multi-scale feature extraction and deep feature optimization for acute lympho,excluded,Not image classification of oral disease
+doi:10.1038/s41598-025-10062-6,Hybrid deep learning framework for heart disease prediction using ECG signal images.,excluded,Not image classification of oral disease
+doi:10.1109/icaiihi67124.2025.11403213,Image-Based Classification of Oral Diseases Using Deep Learning,included,Reports classification accuracy on MOD
+doi:10.1007/s12672-025-03501-3,Improved brain tumor classification through DenseNet121 based transfer learning,excluded,Not image classification of oral disease
+doi:10.1111/joor.14053,Intraoral Factors Modulating Pain in Burning Mouth Syndrome,excluded,Not image classification of oral disease
+doi:10.1186/s12917-025-04872-z,Knowledge of companion animals’ practitioners on stem-cell based therapies in a clinical context: a questionnaire-based ,excluded,Not image classification of oral disease
+doi:10.1016/j.bspc.2025.108459,Meta-SAM: a novel deep learning architecture for oral disease classification,included,Reports classification accuracy on MOD
+doi:10.20944/preprints202504.0003.v2,Mining Hierarchical Oral Disease Prototypes: Oral Disease Diagnosis Using a Novel Dynamic Compositional Prototype Learni,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1111/joor.70051,Morpho‐Histo‐Cytological Evaluation of Oral Tissues in Burning Mouth Syndrome: A Systematic Review,excluded,Not image classification of oral disease
+doi:10.1038/s41598-025-06951-5,Neural network models for diagnosing recurrent aphthous ulcerations from clinical oral images.,excluded,MOD cited in related work only
+doi:10.1111/joor.13945,"Oral Dysaesthetic and Perceptual Disorder, A Distinct Subset of Chronic Orofacial Pain Without Burning Symptoms: A Case–",excluded,Not image classification of oral disease
+title:oral health,Oral Health,excluded,Not image classification of oral disease
+doi:10.1016/j.engappai.2025.111609,OralTransNet: A novel hybrid model integrating transformer attention and CNN features for accurate diagnosis of mouth an,included,Reports classification accuracy on MOD
+doi:10.7417/ct.2025.5283,Pathological Conditions of the Oral Cavity: Clinical and Therapeutic Perspectives.,excluded,Not image classification of oral disease
+doi:10.1136/bmjopen-2025-102741,Performance evaluation and clinical application exploration of a ViT-CNN ensemble model for multiclass oral mucosal dise,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.22214/ijraset.2025.67804,Review of Classification and Early of Oral and Mouth Diseases by Using Advanced Deep Learning Methods,excluded,Review or dataset survey (no new MOD experiment)
+doi:10.1007/s10462-025-11345-0,SFI-ensemble: Sugeno fuzzy integral-based ensemble of CNN models with meta-heuristic fuzzy measures for mouth and oral d,included,Reports classification accuracy on MOD
+doi:10.1111/joor.13964,The Role of Stress in Burning Mouth Syndrome Triggered by Dental Treatments: A Two‐Step Hypothesis,excluded,Not image classification of oral disease
+doi:10.1109/ecce64574.2025.11012921,Transformer-Based Ensemble Model for Binary and Multiclass Oral Cancer Segmentation,excluded,Uses MOD for segmentation only
+doi:10.3390/healthcare13050448,“Lessons to Be Learned After the Storm”—A Retrospective Study on the Characteristics and Management of Dental Emergency ,excluded,Not image classification of oral disease
+doi:10.1038/s41598-026-59480-0,A compact texture frequency spatial gating network for oral cancer classification from clinical oral images,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.26437/8b98a021,A comparative analysis of machine learning and deep learning models for early oral cancer detection using multi-risk epi,excluded,Not image classification of oral disease
+doi:10.3991/ijoe.v22i08.62322,A Hybrid U-Net and Vision Transformer Framework with Dimensionality Reduction for Automated Detection of Throat Cancer M,excluded,Histopathology or cytology images
+doi:10.36548/jiip.2026.1.013,A Novel Optimized Hybrid ResNextTransform for Dental Diseases Classification with Crested Porcupine Optimizer,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1038/s41598-026-75059-1,A robust and reliable method for malware classification using hybrid features and gradient boosting,excluded,Not image classification of oral disease
+doi:10.1177/20552076261481593,A scoping review of AI in the classification of oral cancer and oral potentially malignant disorders from visible-light ,excluded,Review or dataset survey (no new MOD experiment)
+doi:10.1038/s41746-026-02859-0,An Interpretable AI System for Oral Leukoplakia Progression: From Early Screening to Lesion Delineation.,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.22514/jofph.2026.063,Association between central sensitization inventory and taste alterations in patients with burning mouth syndrome: a cro,excluded,Not image classification of oral disease
+doi:10.3389/frai.2026.1751520,Attention-aided hybrid transformer network for oral squamous cell carcinoma classification using histopathology images.,excluded,Histopathology or cytology images
+doi:10.51878/academia.v6i3.15212,"BURNING MOUTH SYNDROME: PATHOPHYSIOLOGY, CLINICAL CHARACTERISTICS, AND MANAGEMENT",excluded,Not image classification of oral disease
+doi:10.48550/arxiv.2604.23718,Caries DETR: Tooth Structure-aware Prior and Lesion-aware Dynamic Loss Refinement for DETR Based Caries Detection,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.3390/diagnostics16193218,"Case-Based Diagnostic Performance, Challenges and Tool Development in Identifying Orofacial Conditions Among Pediatric D",excluded,Not image classification of oral disease
+doi:10.12677/jcpm.2026.55387,Clinical Efficacy of Modified Gancao Xiexin Decoction for Burning Mouth Syndrome and Its Effects on Serum IL-6 and TNF-α,excluded,Not image classification of oral disease
+doi:10.1111/odi.70446,Comment on “Can Large Artificial Intelligence‐Based Linguistic Models Help to Obtain Information About Burning Mouth Syn,excluded,Not image classification of oral disease
+doi:10.1016/j.identj.2026.109575,Context-Guided Mixture-of-Experts with Multimodal LLMs for Lesion Detection in Buccal Mucosa Images,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.36378/jtos.v9i1.5723,Dental and Oral Disease Image Classification Using MobileViT Architecture on Imbalanced Datasets,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.3389/fpls.2026.1852592,DFA-YOLO: an enhanced YOLOv11-OBB and knowledge distillation-based maize stomata detection system,excluded,Not image classification of oral disease
+doi:10.1016/j.jdent.2026.106986,Digital oral health beyond professional dental care settings: A scoping review of technologies and applications from pre,excluded,Review or dataset survey (no new MOD experiment)
+doi:10.1111/odi.70505,Does Artificial Intelligence Flag Retractions for Common Queries Relating to Dentistry?,excluded,Not image classification of oral disease
+doi:10.5753/sbcas.2026.20718,Evaluation of Machine Learning Methods for Oral Cavity Histopathological Cancer Classification in a Brazilian Cohort,excluded,Histopathology or cytology images
+doi:10.1038/s41598-026-45808-3,Explainable detection of goldenhar syndrome using an OD-Mamba backbone for rare craniofacial disorder diagnosis,excluded,Not image classification of oral disease
+doi:10.38124/ijsrmt.v5i9.1682,Face Skin Disease Classification Using Deep Learning Method (FSDC-DLM),excluded,Not image classification of oral disease
+doi:10.62527/joiv.10.5.4822,Genetic Algorithm-Based Weighted Ensemble of Deep CNN Models for Dental Disease Detection,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.59543/jidmis.v3.1142,Hybrid-ResNet-C-Deep: An Explainable Framework for Intelligent Dental Caries Localization and Diagnosis Decision,excluded,"Oral or dental images, other dataset (not MOD)"
+title:iii congreso internacional multidisciplinario de empat a facultad de enfermer a y terapia ocupacional universidad de ext,III Congreso Internacional Multidisciplinario de Empatía. Facultad de Enfermería y Terapia Ocupacional Universidad de Ex,excluded,Not image classification of oral disease
+doi:10.1038/s41598-025-32514-9,Improving dental disease diagnosis using a cross attention based hybrid model of DeiT and CoAtNet.,excluded,MOD cited in related work only
+doi:10.1016/j.iswa.2026.200716,Intelligent diagnosis of periapical pathologies in dental radiographs using an optimized triple-ensemble deep learning f,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1111/joor.70275,Is Capsaicin Effective in Relieving the Symptoms of Burning Mouth Syndrome? A Systematic Review,excluded,Not image classification of oral disease
+doi:10.22514/jofph.2026.001,Management strategies for burning mouth syndrome: a comprehensive review,excluded,Not image classification of oral disease
+doi:10.1177/00220345261424242,MetaDent: Labeling Clinical Images for Vision-Language Models in Dentistry,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1038/s41598-026-52264-6,MultiDentNet: a unified deep learning framework for multi-class dental condition screening and preliminary oral lesion t,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.5281/zenodo.22882095,NHOS Clinical Symptom Intelligence: Comprehensive Technical Reference (Research Prototype),excluded,Not image classification of oral disease
+doi:10.14311/ap.2026.66.0098,Optimised deep learning for oral cancer classification,included,Reports classification accuracy on MOD
+doi:10.1007/s10791-026-10113-0,Optimizing lung disease classification with enhanced accuracy through transfer learning using InceptionResNetV2,excluded,Not image classification of oral disease
+doi:10.3389/fdmed.2026.1995582,Oral health trajectories in nursing home residents with dementia: protocol for the ORAL.DEM study within the 5-d trial,excluded,Not image classification of oral disease
+doi:10.1007/978-981-96-8309-3_27,Oral Lesions Classification Using Fusion-Based Deep Learning,excluded,No abstract indexed; title and venue do not indicate MOD
+doi:10.3390/jmp7040043,Oral Microbiota and Dysbiosis in the Context of Inflammasome Activation and Inflammation Regulation,excluded,Not image classification of oral disease
+doi:10.22266/ijies2026.1231.06,PDC-Mask R-CNN: Pixel Difference Convolution for Enhanced Instance Segmentation of Multi-label Oral Lesions in Intraoral,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1007/s44345-026-00076-6,Preliminary biochemical and in-silico study of Spondias mombin phytocompounds as druggable candidate for managing human ,excluded,Not image classification of oral disease
+doi:10.1111/odi.70459,Psychophysical Assessment of Gustatory Function in Burning Mouth Syndrome: A Systematic Review,excluded,Not image classification of oral disease
+doi:10.1038/s41598-026-48669-y,RDE-DR: robust deep ensemble CNNs for automated diabetic retinopathy detection from fundus images,excluded,Not image classification of oral disease
+doi:10.1186/s12903-026-08552-8,Research on the efficacy of hybrid deep learning models for image-based classification of common oral conditions,excluded,"Oral or dental images, other dataset (not MOD)"
+doi:10.1155/js/5594275,Rylene Imide‐Based Bio‐Sensing Platform for the Detection of Cortisol and Uric Acid,excluded,Not image classification of oral disease
+doi:10.48550/arxiv.2609.32291,ScentGen: Hierarchical Multimodal Olfactory Semantic Modeling for Molecular Odor Description Generation,excluded,Not image classification of oral disease
+doi:10.22514/jofph.2026.057,Source-bound perceptual persistence in chronic orofacial symptoms: a hypothesis framework,excluded,Not image classification of oral disease
+doi:10.1111/odi.70210,SSDA_AOA: Stacked Sparse Denoising Autoencoder With Archimedes Optimization Algorithm Based Oral Cancer Detection on His,excluded,Histopathology or cytology images
+doi:10.48550/arxiv.2604.01797,The IAEA Fusion Data Lake Project -- Accelerating AI and Big Data Applications through Open Science and FAIR Data,excluded,Not image classification of oral disease
+title:the mouth as a mirror of health unraveling the hidden link between systemic diseases and oral disorders,THE MOUTH AS A MIRROR OF HEALTH: UNRAVELING THE HIDDEN LINK BETWEEN SYSTEMIC DISEASES AND ORAL DISORDERS,excluded,Not image classification of oral disease
+title:the role of reassurance messages in pediatric oncology,The Role of Reassurance Messages in Pediatric Oncology,excluded,Not image classification of oral disease
+doi:10.1016/j.neubiorev.2026.106604,The stress–pain connection in chronic primary pain: A systematic review and meta-analysis of physiological stress marker,excluded,Not image classification of oral disease
+doi:10.25258/ijddt.16.88s.138,Towards Interpretable Early Oral Cancer Detection: A Hybrid CNNTransformer Architecture with Explainable AI,excluded,Histopathology or cytology images
+doi:10.1186/s12911-026-03627-6,Transformer-based models in dentistry: a systematic review.,excluded,Review or dataset survey (no new MOD experiment)
+doi:10.1109/icicke70053.2026.11796079,You Only Look Once Version 8 and Coordinate Attention with ArcFace Classification for Oral Disease Detection,included,Reports classification accuracy on MOD
