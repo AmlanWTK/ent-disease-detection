@@ -212,3 +212,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   resized once into memory, validation/test batches come straight from memory, more DataLoader workers, pinned
   memory, cudnn.benchmark; each epoch line shows time waiting for data vs GPU time. Runs now go seed 42 on all three
   splits first. First PC attempt ran at ~5.5 min/epoch on the release split.
+- `scripts/rashid_repro.py`: runs on Apple GPUs (MPS) too; the image cache is a memory-mapped .npy per run (one copy in
+  RAM shared by all workers; deleted after the run); `--summary-only` also reads runs made on another machine from
+  results/paper/rashid_repro/runs/, so seeds can be split between the PC (42) and the Mac (43, 44). Mac benchmark
+  (M5, 8-core GPU): about 2 min per epoch on the release split.
