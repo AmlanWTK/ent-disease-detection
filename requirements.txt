@@ -13,3 +13,4 @@ onnxscript
 ultralytics
 # paper submission files (scripts/manuscript_docx.py)
 python-docx
+scipy          # Keras-style affine augmentation in scripts/rashid_repro.py
