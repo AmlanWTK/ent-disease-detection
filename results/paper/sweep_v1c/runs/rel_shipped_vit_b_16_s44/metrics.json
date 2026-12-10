@@ -1,0 +1,80 @@
+{
+  "version": "rel_shipped_vit_b_16_s44",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-08 10:53",
+  "git_commit": "47c5bdb",
+  "note": "paper architecture sweep: vit_b_16, seed 44, Released augmented MOD, its own folders (as published)",
+  "arch": "vit_b_16",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.997,
+      "best_epoch": 19
+    }
+  ],
+  "val_macro_f1": 0.997,
+  "best_epoch": 19,
+  "n_train": 3087,
+  "n_val": 1028,
+  "n_test": 1028,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\leak_experiment\\rel_shipped.csv",
+  "test_accuracy": 0.9951,
+  "test_macro_f1": 0.9947,
+  "test_accuracy_ci95": [
+    0.9903,
+    0.999
+  ],
+  "test_macro_f1_ci95": [
+    0.9894,
+    0.9989
+  ],
+  "test_recall_per_class": {
+    "CaS": 1.0,
+    "CoS": 1.0,
+    "Gum": 1.0,
+    "MC": 0.9944,
+    "OC": 0.963,
+    "OLP": 1.0,
+    "OT": 1.0
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.9951,
+      "macro_f1": 0.9947
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.9951,
+      "macro_f1": 0.9947
+    }
+  ],
+  "train_minutes": 10.4,
+  "gpu_peak_gb": 1.64,
+  "gpu_mem_fraction": 0.55
+}
