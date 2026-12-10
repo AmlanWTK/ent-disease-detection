@@ -38,3 +38,6 @@ captures/
 
 # Submission drafts (built by scripts/manuscript_docx.py; not public before submission)
 submission/
+
+# Figure 1 shows MOD photographs (research use only): never commit it
+results/paper/leak/audit_examples*
