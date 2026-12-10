@@ -883,6 +883,22 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   validation loss swing wildly (up to 895); the best-accuracy checkpoint follows their rule.
 - Files: results/paper/rashid_repro/rashid_table.md, rashid.json, keras_equivalence.txt.
 
+## paper_v1c: main results retrained on split v1c (professor review, issue 1)
+
+- **Why:** a keypoint search after split v1 was built found edited copies (crops, colour changes) crossing partitions:
+  12 of the 74 test photos have a copy in training or validation. The sensitivity analysis dropped them; the review
+  asked for a split in which every verified copy group sits in one partition, used as the primary result.
+- **Split v1c** (`scripts/make_split_v1c.py`, `results/paper/split_v1c/`): split v1 groups + 63 copy links (eye check
+  and keypoint-verified), each spanning group moved to train (else val). 18 photos move; train 366 / val 73 / test 62
+  (the 62 clean test photos of the sensitivity analysis). Regrouped release `rel_v1c`: train 3,761 / val 759 / test 623.
+  (Folder name v1c because `split_v2` is the v6 external-photo split.)
+- **Runs:** PC `run_v1c.bat`: v9 recipe on v1c (`models/mouth_mod_v9c_dinov2_base_x10`) and the 4 networks x 3 seeds
+  sweep on rel_v1c and honest_v1c (`results/paper/sweep_v1c`). Mac: the dataset authors' recipe on rel_v1c and
+  honest_v1c, seeds 42-44 (`results/paper/rashid_repro_v1c`).
+- **Expected (before training):** gaps similar to split v1 (copied photos were 12 of 74; the clean-62 analysis lowered
+  accuracy by 2-7 points and widened the gaps); the honest ensemble around 72-77% on 62 photos.
+- **Result:** [pending]
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.

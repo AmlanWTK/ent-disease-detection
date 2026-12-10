@@ -239,3 +239,12 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   relative to data/mouth/mod (portable(); no drive letters or home folders) and rewrites older prediction files in the
   summary, so PC and Mac runs match the same copy groups. .gitignore now tracks results/paper/rashid_repro/runs/.
   MODEL_LOG entry paper_rashid.
+
+## 2026-12-10: Split v1c and professor review fixes
+
+- New `scripts/make_split_v1c.py`: split v1 with every verified copy group in one partition (18 photos moved; test
+  74 -> 62); writes `data/mouth/mod/split_v1c/`, `rel_v1c.csv`, `honest_v1c.csv`, `results/paper/split_v1c/`.
+- `arch_sweep.py`, `rashid_repro.py`, `leak_experiment.py`: v1c protocols; Rashid summary reports gaps for rel_v1 and
+  rel_v1c. New `run_v1c.bat` (PC). `.gitignore`: per-run folders of sweep_v1c and rashid_repro_v1c are kept.
+- Manuscript: Table 1 gets a "Source of the split description" column; the NFR-EDL placeholder is resolved as "split
+  not available"; Section 4.1 says the test siblings are in the Training folder (all 1,028 by photo grouping).
