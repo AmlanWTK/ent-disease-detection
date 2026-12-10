@@ -1,0 +1,113 @@
+{
+  "settings": {
+    "data": "data\\mouth\\mod",
+    "work": "data\\mouth\\leak_experiment",
+    "models": "models\\paper_rashid",
+    "results": "results\\paper\\rashid_repro",
+    "protocols": "rel_shipped,rel_v1,honest",
+    "seeds": "42,43,44",
+    "img": 224,
+    "bs": 4,
+    "lr": 0.0001,
+    "epochs": 50,
+    "patience": 10,
+    "rotation": 25.0,
+    "shift": 0.1,
+    "shear": 0.2,
+    "zoom": 0.2,
+    "brightness": [
+      0.5,
+      1.0
+    ],
+    "channel_shift": 0.05,
+    "workers": 2,
+    "no_cache": false,
+    "gpu_mem_fraction": 0.55,
+    "no_pretrained": false,
+    "smoke": false,
+    "summary_only": true
+  },
+  "runs": [
+    {
+      "protocol": "rel_shipped",
+      "seed": 42,
+      "name": "rel_shipped_s42",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.9912,
+      "test_macro_f1": 0.9906,
+      "best_epoch": 28,
+      "epochs_run": 39,
+      "train_minutes": 140.8,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.9912,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9845,
+        0.997
+      ],
+      "test_macro_f1_ci95": [
+        0.9835,
+        0.9966
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_shipped",
+      "seed": 43,
+      "name": "rel_shipped_s43",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.964,
+      "test_macro_f1": 0.9662,
+      "best_epoch": 7,
+      "epochs_run": 17,
+      "train_minutes": 30.5,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.964,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9483,
+        0.978
+      ],
+      "test_macro_f1_ci95": [
+        0.9512,
+        0.9792
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_shipped",
+      "seed": 44,
+      "name": "rel_shipped_s44",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.9835,
+      "test_macro_f1": 0.9831,
+      "best_epoch": 7,
+      "epochs_run": 18,
+      "train_minutes": 150.5,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.9835,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9727,
+        0.993
+      ],
+      "test_macro_f1_ci95": [
+        0.972,
+        0.9926
+      ],
+      "ci_method": "bootstrap over photo groups"
+    }
+  ],
+  "mean_accuracy": {
+    "rel_shipped": 0.9795666666666667
+  }
+}
