@@ -141,3 +141,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
   DINOv2-base accuracy from the sweep for comparison. Writes `results/paper/nn_test/`; embeddings cached locally in
   `data/mouth/nn_test/` (git-ignored). No training.
 - `scripts/run_and_push.py`: new step `nn_test`.
+
+## 2026-12-10: cv_benchmark results (Supplement S8)
+- 90 runs finished (452 min). Fold macro F1: DINOv2-base 0.742, DINOv2-small 0.715, ViT-B/16 0.707,
+  MobileNetV3-Large 0.616, ResNet-50 0.566, EfficientNet-B0 0.562. Transformers beat ResNet-50 and EfficientNet-B0
+  after Holm; no other pair differs. Filled into Supplement S8 and manuscript 4.4, with a Methods bullet and the
+  Nadeau and Bengio reference. Details in MODEL_LOG.md (cv_benchmark).
