@@ -360,8 +360,8 @@ def main():
         leak = json.load(f)
     os.makedirs(args.out, exist_ok=True)
     fig_splits(leak, args.classes, os.path.join(args.out, "fig2_splits"))
-    fig_pipeline(leak, os.path.join(args.out, "fig4_pipeline"))
-    made = "fig2_splits and fig4_pipeline"
+    # Figure 4 is now drawn by scripts/figures_v1c.py (split v1c); fig_pipeline here is the old split v1 version
+    made = "fig2_splits"
     sweep = None
     if os.path.exists(args.sweep):
         with open(args.sweep) as f:
