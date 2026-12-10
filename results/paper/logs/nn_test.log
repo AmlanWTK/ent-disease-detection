@@ -1,0 +1,35 @@
+# nn_test: python.exe scripts/nn_test.py
+# started 2026-12-10 06:39
+W1210 06:39:20.020000 20616 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 223/223 [00:00<00:00, 3402.59it/s]
+[nn] embedding 5415 images with dinov2_small on cuda
+[nn]   256/5415
+[nn]   512/5415
+[nn]   768/5415
+[nn]   1024/5415
+[nn]   1280/5415
+[nn]   1536/5415
+[nn]   1792/5415
+[nn]   2048/5415
+[nn]   2304/5415
+[nn]   2560/5415
+[nn]   2816/5415
+[nn]   3072/5415
+[nn]   3328/5415
+[nn]   3584/5415
+[nn]   3840/5415
+[nn]   4096/5415
+[nn]   4352/5415
+[nn]   4608/5415
+[nn]   4864/5415
+[nn]   5120/5415
+[nn]   5376/5415
+[nn]   5415/5415
+[nn] rel_shipped: 1-NN 98.6% (95% CI 97.6%-99.5%); nearest training image is the same photo for 93.8% of test images
+[nn] rel_v1: 1-NN 57.1% (95% CI 48.7%-66.2%); nearest training image is the same photo for 0.0% of test images
+[nn] honest: 1-NN 54.0% (95% CI 43.2%-64.9%); nearest training image is the same photo for 0.0% of test images
+[nn] wrote results\paper\nn_test\nn_test.md
+
+# exit code 0, 2.5 min
