@@ -184,7 +184,7 @@ def main():
               "Corresponding author: [name, postal address, e-mail]"):
         add_runs(doc.add_paragraph(), t)
     skip, main_words, in_main = False, 0, False
-    abstract_words = words([l for l in body("Abstract") if not l.startswith("Keywords")])
+    abstract_words = words([l for l in body("Abstract") if not l.lstrip("*_ ").startswith("Keywords")])
     stats_par = doc.add_paragraph()
     doc.add_page_break()
     for lvl, h, lines in secs:
