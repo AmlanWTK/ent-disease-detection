@@ -853,6 +853,20 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
 
 ---
 
+## cv_benchmark: repeated group cross-validation of six networks (paper, Supplement S8)
+
+- What: 6 networks (MobileNetV3-Large, EfficientNet-B0, ResNet-50, ViT-B/16, DINOv2-small, DINOv2-base) x 3 repeats x
+  5-fold group CV over the 501 MOD photographs of split v1 (6 classes, MC + OC merged). Test = one fold, validation =
+  the next, training = the other three; the paper's recipe for all. 90 runs, 452 min on the RTX 3080 (shared,
+  memory-aware scheduling), finished 2026-12-10. Weights deleted after each fold; predictions in
+  results/paper/cv_benchmark/runs/ (PC).
+- Results (fold macro F1, mean (SD) / accuracy): DINOv2-base 0.742 (0.049) / 74.4%; DINOv2-small 0.715 / 71.9%;
+  ViT-B/16 0.707 / 70.7%; MobileNetV3-Large 0.616 / 61.7%; ResNet-50 0.566 / 58.0%; EfficientNet-B0 0.562 / 56.9%.
+- Tests (corrected repeated k-fold t-test, ratio 0.33, Holm over 15): each transformer beats ResNet-50 and
+  EfficientNet-B0 (Holm p 0.011-0.045); no other pair differs.
+- Verdict: same ranking as the 74-photo split, with enough power to separate families but not close models.
+- Files: results/paper/cv_benchmark/cv_benchmark.md, cv_benchmark.json.
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
