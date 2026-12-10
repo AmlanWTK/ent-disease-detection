@@ -255,3 +255,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - New `scripts/push_loop.py`: run_v1c.bat starts it in a second window; every hour it commits results/paper/sweep_v1c
   and results/paper/v9c (no images, no weights) and pushes them to the branch `pc-v1c-results`, so the PC never pulls
   during training. Stops after a final push when run_v1c.bat finishes.
+
+## 2026-12-10 — ensemble training no longer runs out of GPU memory
+
+- `src/mouth/train_classifier.py`: finished ensemble members are moved to the CPU after their out-of-fold predictions, and `predict` moves one member at a time to the GPU. Before, all members stayed on the GPU, so memory grew by about 0.6 GB per fold, and v9c hit the 5.5 GB cap (`GPU_MEM_FRACTION=0.55`) at fold 3. Predictions are unchanged: the same average over members and flips, computed member by member.
