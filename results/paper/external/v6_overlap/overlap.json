@@ -6,10 +6,10 @@
  "v6_images_with_dhash_le10": 676,
  "min_cos": 0.85,
  "candidates": 58455,
- "candidates_checked": 5000,
+ "candidates_checked": 5151,
  "null_max_inliers": 11,
  "inlier_cut": 15,
- "verified_copies": 134,
+ "verified_copies": 139,
  "pairs": [
   {
    "v6": "roboflow_pangil\\valid\\images\\R-79-04_jpg.rf.59645364067a66f172da98dbd961c8b0.jpg",
@@ -822,6 +822,15 @@
    "copy": true
   },
   {
+   "v6": "roboflow_pangil\\train\\images\\R-215-02_jpg.rf.63c6a8a91aa6d000ea8548d28320db70.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-215-02.jpg",
+   "cosine": 0.8715,
+   "dhash": 5,
+   "inliers": 90,
+   "copy": true
+  },
+  {
    "v6": "roboflow_pangil\\train\\images\\N-198-01_jpg.rf.686a2a87bb4a70e5144a08543391032c.jpg",
    "source": "roboflow_pangil",
    "sri_lanka": "N-198-01.jpg",
@@ -867,6 +876,15 @@
    "copy": true
   },
   {
+   "v6": "roboflow_pangil\\train\\images\\R-78-01_jpg.rf.fc5f7349bb8f1d326dab2ca0b2e52b2c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-78-01.jpg",
+   "cosine": 0.8817,
+   "dhash": 6,
+   "inliers": 83,
+   "copy": true
+  },
+  {
    "v6": "roboflow_pangil\\train\\images\\R-200-02_jpg.rf.3c104a94a3642103b40147a01cbe92d2.jpg",
    "source": "roboflow_pangil",
    "sri_lanka": "R-200-01.jpg",
@@ -899,6 +917,15 @@
    "sri_lanka": "R-176-02.jpg",
    "cosine": 0.9246,
    "dhash": 7,
+   "inliers": 78,
+   "copy": true
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\N-277-13_jpg.rf.f2881be923c69528f9688263c9a8c868.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-277-13.jpg",
+   "cosine": 0.8367,
+   "dhash": 6,
    "inliers": 78,
    "copy": true
   },
@@ -1011,6 +1038,15 @@
    "copy": true
   },
   {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.4f1a1c89c2964084e4cc75abaebc69a0.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-264-03.jpg",
+   "cosine": 0.8367,
+   "dhash": 3,
+   "inliers": 62,
+   "copy": true
+  },
+  {
    "v6": "roboflow_pangil\\train\\images\\R-04-01_jpg.rf.79d72a68ae8236c6491a7beaed10ca70.jpg",
    "source": "roboflow_pangil",
    "sri_lanka": "R-04-01.jpg",
@@ -1044,6 +1080,15 @@
    "cosine": 0.9101,
    "dhash": 18,
    "inliers": 58,
+   "copy": true
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.724c0b635b217239ab3b4dfeee99e241.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-264-03.jpg",
+   "cosine": 0.8501,
+   "dhash": 5,
+   "inliers": 55,
    "copy": true
   },
   {
@@ -2942,6 +2987,15 @@
    "sri_lanka": "R-192-04.jpg",
    "cosine": 0.8848,
    "dhash": 31,
+   "inliers": 5,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.6279,
+   "dhash": 6,
    "inliers": 5,
    "copy": false
   },
@@ -10025,6 +10079,123 @@
    "sri_lanka": "R-94-04.jpg",
    "cosine": 0.8848,
    "dhash": 25,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.8315,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.df382fb24f8519bd7a4228a47f144d31.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.733,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\_425_jpg.rf.3edab99974143d530207aae2b47ce1a4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-085-04.jpg",
+   "cosine": 0.7073,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.6344,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\-5-_jpg.rf.6f821f3b3dc6c15fca223f836a7de988.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-8-12-2.jpg",
+   "cosine": 0.6339,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-19-_jpg.rf.37e766ca26b6c62ba495f5772f929863.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.6322,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-19-_jpg.rf.a2972816ce77fbde94ab8b45665b0a85.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.6137,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.724c0b635b217239ab3b4dfeee99e241.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.6112,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.724c0b635b217239ab3b4dfeee99e241.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.607,
+   "dhash": 5,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.724c0b635b217239ab3b4dfeee99e241.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "K-023-03.jpg",
+   "cosine": 0.583,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.4668,
+   "dhash": 5,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\273_jpg.rf.920f07044c274be21a4d0d0ccf78a6d5.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-37-04.jpg",
+   "cosine": 0.4021,
+   "dhash": 6,
+   "inliers": 4,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2401_67_-_-_jpg.rf.d63e0a0a3e87ce1edea8dbba11246192.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-090-02.jpg",
+   "cosine": 0.2886,
+   "dhash": 6,
    "inliers": 4,
    "copy": false
   },
@@ -36714,6 +36885,789 @@
    "copy": false
   },
   {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9924d146e880cc786d4e5627067c78c4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.8152,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-133-_jpg.rf.5649f11c4aa20e92a9f9668db8cb1a6d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.8025,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9924d146e880cc786d4e5627067c78c4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-24-05.jpg",
+   "cosine": 0.8023,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\-1250-_jpg.rf.039955ff62f67dcb0f4288324c53c289.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.8005,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.5325c0303dad026b6b73ce1f6f59b24c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-266-02.jpg",
+   "cosine": 0.7725,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.5dba0083c0afbce88fd134ab77820c7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.7695,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.5dba0083c0afbce88fd134ab77820c7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.7695,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\_425_jpg.rf.34a15d2cfc10c9af8afe60566d77bc7a.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-085-04.jpg",
+   "cosine": 0.7691,
+   "dhash": 4,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7595,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7584,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.5dba0083c0afbce88fd134ab77820c7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-37-8-8.jpg",
+   "cosine": 0.7571,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.7515,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\_436_jpg.rf.272ec131d50e35462ed5e9ea0f805a7f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.7479,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.5325c0303dad026b6b73ce1f6f59b24c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7471,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9924d146e880cc786d4e5627067c78c4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7466,
+   "dhash": 4,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-174-_jpg.rf.1effb8794b9024fe49ada69646333a47.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.744,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.c61adf2aaea9c917d684f354a84e8ea2.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-84-01.jpg",
+   "cosine": 0.7342,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.006ab7acf697336ad9272558ad19212d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.7259,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\25_jpeg_jpg.rf.cdd90caae2bc73bd42aaf769f70ba6e0.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-276-05.jpg",
+   "cosine": 0.6991,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6807,
+   "dhash": 3,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-135-_jpg.rf.a8d1bae04086d046d02c069fc00ca98c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-22-01.jpg",
+   "cosine": 0.6805,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\3-74_jpg.rf.7c77a9cf44dc20f91665866a4e69aba4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-224-06.jpg",
+   "cosine": 0.675,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-47-01.jpg",
+   "cosine": 0.6734,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.5325c0303dad026b6b73ce1f6f59b24c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6701,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\_425_jpg.rf.fbc73c6ecd13b4cfeae0f7f9bb3bd44b.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-085-04.jpg",
+   "cosine": 0.6682,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2401_67_-_-_jpg.rf.e4aa1b00f158bac525765c3adfcff1eb.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-355-11.jpg",
+   "cosine": 0.668,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.34e95255be71458ac3d8765a4a3d2a1d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.6666,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\3-275_jpg.rf.8ce65104ecc3cec731773cd8f021a614.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6658,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-19-_jpg.rf.a2972816ce77fbde94ab8b45665b0a85.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6653,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.6622,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.661,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\273_jpg.rf.600e978822200df191b8c4a8f697d233.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-47-02.jpg",
+   "cosine": 0.6598,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6589,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.7a6864cb8eaf5d55a09ec4969981fbff.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.6558,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.7a6864cb8eaf5d55a09ec4969981fbff.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.6558,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6537,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-090-02.jpg",
+   "cosine": 0.653,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-8-3.jpg",
+   "cosine": 0.6489,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-355-11.jpg",
+   "cosine": 0.6467,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.7a6864cb8eaf5d55a09ec4969981fbff.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.6456,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\-1250-_jpg.rf.039955ff62f67dcb0f4288324c53c289.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-090-02.jpg",
+   "cosine": 0.6349,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.6287,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.8cd0cc83505e230d7ca851c26ce55290.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-39-1-1.jpg",
+   "cosine": 0.6277,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.6274,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\-13-_jpg.rf.5b7a6d30408ad7a1bde51b98a2a583e9.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-8-12-2.jpg",
+   "cosine": 0.6249,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\r-train-7-_jpg.rf.0857aa90e6442f0d498734550c34802b.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-47-1-1.jpg",
+   "cosine": 0.6191,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.6143,
+   "dhash": 4,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2146_54_-_-_jpg.rf.517f90932ca19f61200f436569be0df5.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-197-01.jpg",
+   "cosine": 0.613,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.c7eefc2b77ba890ccb8a8e497a231b3f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.6044,
+   "dhash": 4,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-37-8-8.jpg",
+   "cosine": 0.6036,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\BT-31-_jpg.rf.0c71ec698a012e2b11f0816044e673ae.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-84-01.jpg",
+   "cosine": 0.6027,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\gingivitis_gingivitis444_jpg.rf.10a301f600c7ac7a893ef2bcb54d87ec.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-277-13.jpg",
+   "cosine": 0.6013,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.5325c0303dad026b6b73ce1f6f59b24c.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.5989,
+   "dhash": 3,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.4f1a1c89c2964084e4cc75abaebc69a0.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.5977,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.5dba0083c0afbce88fd134ab77820c7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.5958,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.2c062887d6d075f77b048fe253e93e0b.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-257-05.jpg",
+   "cosine": 0.5919,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\N-277-13_jpg.rf.f2881be923c69528f9688263c9a8c868.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-01.jpg",
+   "cosine": 0.5873,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-257-05.jpg",
+   "cosine": 0.5862,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-355-10.jpg",
+   "cosine": 0.5856,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9924d146e880cc786d4e5627067c78c4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-264-03.jpg",
+   "cosine": 0.5813,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.5801,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-19-_jpg.rf.3bb4b91455f0dc5b116f3645271eadc2.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-145-04.jpg",
+   "cosine": 0.5792,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.4f1a1c89c2964084e4cc75abaebc69a0.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.5751,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-47-1-1.jpg",
+   "cosine": 0.5724,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.8d3f68a600c12bacbe9e2928ee7f296d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.5628,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-245-04.jpg",
+   "cosine": 0.5571,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\R-264-03_jpg.rf.4f1a1c89c2964084e4cc75abaebc69a0.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "K-023-03.jpg",
+   "cosine": 0.5571,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.8cd0cc83505e230d7ca851c26ce55290.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.5558,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-37-8-8.jpg",
+   "cosine": 0.554,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.006ab7acf697336ad9272558ad19212d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.5447,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-23-_jpg.rf.27e23098efd95762255e17e490003cfe.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-47-01.jpg",
+   "cosine": 0.5423,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.5418,
+   "dhash": 3,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-202-04.jpg",
+   "cosine": 0.5252,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.0c20a0bcaac89b93009bc7056490be46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-156-03.jpg",
+   "cosine": 0.5216,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-51-_jpg.rf.59433fbe2da98f1278e6b375e4883928.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-158-04.jpg",
+   "cosine": 0.5174,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.c61adf2aaea9c917d684f354a84e8ea2.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-36-01.jpg",
+   "cosine": 0.5081,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\1287_jpg.rf.61317fa119620e87a1c753c934ee3bea.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-62-04.jpg",
+   "cosine": 0.4871,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-19-_jpg.rf.3bb4b91455f0dc5b116f3645271eadc2.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.4779,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\test\\images\\1548_jpg.rf.f7e714d89d252587cda96bb0d61328f7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-197-01.jpg",
+   "cosine": 0.4756,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\N-356-02_jpg.rf.1d7d916339bce84a6eb46649963c3805.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.4738,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-59-_jpg.rf.3780699654f902f8afe88c827a0c6841.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-11-12-6.jpg",
+   "cosine": 0.4521,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-51-_jpg.rf.59433fbe2da98f1278e6b375e4883928.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.4395,
+   "dhash": 4,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\N-277-13_jpg.rf.f2881be923c69528f9688263c9a8c868.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-20-05.jpg",
+   "cosine": 0.4228,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.5b318222e9dcff1ab7a06b0be872cd7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-37-8-8.jpg",
+   "cosine": 0.3761,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\33_jpeg_jpg.rf.ae38ccdf3f253891b5fda5bf8de4395d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "S-62-04.jpg",
+   "cosine": 0.3404,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2401_67_-_-_jpg.rf.d63e0a0a3e87ce1edea8dbba11246192.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-202-04.jpg",
+   "cosine": 0.2391,
+   "dhash": 6,
+   "inliers": 3,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2401_67_-_-_jpg.rf.d63e0a0a3e87ce1edea8dbba11246192.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.2124,
+   "dhash": 5,
+   "inliers": 3,
+   "copy": false
+  },
+  {
    "v6": "roboflow_pangil\\valid\\images\\R-42-02_jpg.rf.c290d8d067bd8d7caf4dd2c1185bb3b2.jpg",
    "source": "roboflow_pangil",
    "sri_lanka": "R-41-02.jpg",
@@ -45010,6 +45964,411 @@
    "dhash": 23,
    "inliers": 0,
    "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-174-_jpg.rf.1effb8794b9024fe49ada69646333a47.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.8491,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\1287_jpg.rf.0eb823e732e024df82b27fc694a3c2dd.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-36-8-8.jpg",
+   "cosine": 0.7908,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-169_jpg.rf.7530e1eab2fbe66d27a3d5864621f4b5.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-279-04.jpg",
+   "cosine": 0.7824,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-37-_jpg.rf.66a3bf73b2e233e63fade88d9a8f6322.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-14-7-6.jpg",
+   "cosine": 0.7616,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-45-8-7.jpg",
+   "cosine": 0.7524,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-169_jpg.rf.2e95b11485ec77fa30a8876a5f629580.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-279-04.jpg",
+   "cosine": 0.7467,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.7452,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-25-_jpg.rf.ef46be676a7210930fde02957edd3017.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-45-8-7.jpg",
+   "cosine": 0.7433,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9700d57f0cee454b9148f6329291d718.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.7409,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9700d57f0cee454b9148f6329291d718.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.7409,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9924d146e880cc786d4e5627067c78c4.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.7377,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-37-_jpg.rf.570d527c99c4bfde20b13eb1fd20c64f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.7338,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-37-_jpg.rf.570d527c99c4bfde20b13eb1fd20c64f.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.7338,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-17-_jpg.rf.42f019ccce32371c22de2c7b4a3bda1b.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-14-7-6.jpg",
+   "cosine": 0.7268,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.5dba0083c0afbce88fd134ab77820c7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-41-8-8.jpg",
+   "cosine": 0.7239,
+   "dhash": 4,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-134-_jpg.rf.c61adf2aaea9c917d684f354a84e8ea2.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.7234,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-25-_jpg.rf.ef46be676a7210930fde02957edd3017.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7186,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9700d57f0cee454b9148f6329291d718.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.7162,
+   "dhash": 3,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2330_50_-_-_jpg.rf.9700d57f0cee454b9148f6329291d718.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-163-04.jpg",
+   "cosine": 0.7157,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-37-8-8.jpg",
+   "cosine": 0.7022,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.6901,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.6901,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-119-_jpg.rf.d131dc74b7c0b7548601ef655802c6b5.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-28-4-2.jpg",
+   "cosine": 0.678,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-232-06.jpg",
+   "cosine": 0.6509,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\enamel-hypoplasia_jpg.rf.834c6b23f7b5a14612678750feab9ae8.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-264-03.jpg",
+   "cosine": 0.6388,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-133-_jpg.rf.5649f11c4aa20e92a9f9668db8cb1a6d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-090-02.jpg",
+   "cosine": 0.6301,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\LINE_ALBUM_-60-_240108_11_jpg.rf.caee8c0a1db2322dcdb63b800308b114.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.6162,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\48_jpeg_jpg.rf.7a6864cb8eaf5d55a09ec4969981fbff.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.5986,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\50_jpeg_jpg.rf.377642cd43d344d048e3e5312d2fc449.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "K-001-02.jpg",
+   "cosine": 0.5973,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\3-275_jpg.rf.3fa751b97041118738367c26f8a18002.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-29-4-3.jpg",
+   "cosine": 0.5941,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-25-_jpg.rf.d148ebc81d93dfbf70127f136e3059d1.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-51-06.jpg",
+   "cosine": 0.5595,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-36-01.jpg",
+   "cosine": 0.5391,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-291-07.jpg",
+   "cosine": 0.5339,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-246-04.jpg",
+   "cosine": 0.5239,
+   "dhash": 3,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\2-83_jpg.rf.96c9a5ec4b239bd3aa55261dde3c03c7.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-38-1-1.jpg",
+   "cosine": 0.5176,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-0969_68_-_-_jpg.rf.5c306a7bf850e17f8c073b2bc6d3fd46.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-205-01.jpg",
+   "cosine": 0.4882,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\3-284_jpg.rf.04d36d381d05033b23b2afd93b5d3bbb.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-6-9-4.jpg",
+   "cosine": 0.4707,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\3-284_jpg.rf.102c60ca0acaa0938ca291cde873b208.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-6-9-4.jpg",
+   "cosine": 0.4601,
+   "dhash": 5,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\images-25-_jpg.rf.db244c8fd5ceef3b3e0f67f0a6499c4d.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-141-04.jpg",
+   "cosine": 0.4282,
+   "dhash": 4,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.5b318222e9dcff1ab7a06b0be872cd7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-25-8-6.jpg",
+   "cosine": 0.3892,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.5b318222e9dcff1ab7a06b0be872cd7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-21-4-4.jpg",
+   "cosine": 0.3582,
+   "dhash": 4,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.5b318222e9dcff1ab7a06b0be872cd7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "C-34-4-4.jpg",
+   "cosine": 0.3582,
+   "dhash": 4,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-43-_jpg.rf.7319d153a91c9383cf76c4c851d11b6e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "R-264-03.jpg",
+   "cosine": 0.3434,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\BT-49-_jpg.rf.5b318222e9dcff1ab7a06b0be872cd7e.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-276-09.jpg",
+   "cosine": 0.2269,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
+  },
+  {
+   "v6": "roboflow_pangil\\train\\images\\-2401_67_-_-_jpg.rf.d63e0a0a3e87ce1edea8dbba11246192.jpg",
+   "source": "roboflow_pangil",
+   "sri_lanka": "N-355-10.jpg",
+   "cosine": 0.2212,
+   "dhash": 6,
+   "inliers": 0,
+   "copy": false
   }
  ],
  "closest": [
@@ -45135,5 +46494,22 @@
   }
  ],
  "max_cosine": 0.9990999698638916,
- "min_dhash": 0
+ "min_dhash": 0,
+ "name_matches": 156,
+ "name_matches_by_source": {
+  "roboflow_pangil": [
+   2605,
+   156
+  ],
+  "mendeley_oral_images/Oral Images Dataset/original_data/malignant_lesions": [
+   158,
+   0
+  ]
+ },
+ "sl_photos_in_v6_sources": 71,
+ "sl_patients_in_v6_sources": 53,
+ "v6_training_rows": 628,
+ "v6_training_rows_from_sri_lanka": 15,
+ "v6_training_sl_photos": 7,
+ "v6_training_sl_patients": 4
 }
