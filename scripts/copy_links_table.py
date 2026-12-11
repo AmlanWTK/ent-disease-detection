@@ -118,9 +118,15 @@ def main():
         w.writeheader()
         w.writerows(rows)
     n_eye = sum(l["found_by"] == "eye check" for l in links)
+    eye_pairs = {frozenset((l["a"], l["b"])) for l in links if l["found_by"] == "eye check"}
+    kp_pairs = {frozenset((l["a"], l["b"])) for l in links if l["found_by"] != "eye check"}
+    assert len(eye_pairs) + len(kp_pairs) - len(eye_pairs & kp_pairs) == len(pairs)
     lines = ["# Copy links behind split v1c", "",
-             f"{len(links)} links ({n_eye} from the eye check of the 24 closest pairs, {len(links) - n_eye} keypoint-"
-             f"verified), {len(pairs)} distinct photo pairs ({both} pairs found by both routes). "
+             f"{len(links)} links: {n_eye} from the eye check of the 24 closest pairs, covering {len(eye_pairs)} distinct "
+             f"pairs (the closest pairs were ranked by hash and by embedding, so a pair can be listed twice), and "
+             f"{len(links) - n_eye} keypoint-verified pairs ({len(kp_pairs)} distinct). {len(eye_pairs & kp_pairs)} pairs "
+             f"were found by both routes, so {len(eye_pairs)} + {len(kp_pairs)} - {len(eye_pairs & kp_pairs)} = "
+             f"{len(pairs)} distinct photo pairs. "
              f"{within_v1} links joined photos already in one v1 group; the others joined "
              f"{sum(len({v1[p]['group'] for p in c}) for c in merged)} v1 groups into {len(merged)} merged groups "
              f"(" + ", ".join(f"{n} groups of {k}" for k, n in sorted(sizes.items())) + " v1 groups).", "",
