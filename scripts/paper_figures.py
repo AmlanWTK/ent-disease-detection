@@ -164,9 +164,9 @@ SWEEP_ARCH = {"dinov2_base": "DINOv2-base", "vit_b_16": "ViT-B/16", "resnet50": 
               "inception_resnet_v2": "InceptionResNetV2"}
 
 
-def fig_sweep(sweep, out):
+def fig_sweep(sweep, out, regroup="rel_v1"):
     archs = [a for a in sweep["archs"] if any(r["arch"] == a for r in sweep["runs"])]
-    pairs = [("rel_shipped", LEAKY, "Released folders (as published)"), ("rel_v1", CLEAN, "Same files, regrouped by photo")]
+    pairs = [("rel_shipped", LEAKY, "Released folders (as published)"), (regroup, CLEAN, "Same files, regrouped by photo")]
     fig, ax = plt.subplots(figsize=(7.5, 0.75 * len(archs) + 1.4))
     ys = list(range(len(archs)))[::-1]
     for y, a in zip(ys, archs):
@@ -180,7 +180,7 @@ def fig_sweep(sweep, out):
             ax.plot([mean, mean], [yy - 0.11, yy + 0.11], color=INK, lw=2, zorder=4)
             ax.text(max(xs) + 0.015, yy, f"{100 * mean:.1f}%", va="center", ha="left", fontsize=8.5, color=INK)
     ax.set_yticks(ys, [SWEEP_ARCH.get(a, a) for a in archs])
-    vals = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] in archs and r["protocol"] in ("rel_shipped", "rel_v1")]
+    vals = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] in archs and r["protocol"] in ("rel_shipped", regroup)]
     lo = min(0.4, math.floor(10 * min(vals, default=0.4)) / 10)
     ax.set_xlim(lo, 1.08)
     ticks = [t / 10 for t in range(round(10 * lo), 11)]
@@ -350,7 +350,8 @@ def fig_coverage(pred_dir, out, final="mouth_mod_v9_dinov2_base_x10.csv", marks=
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
-    ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep", "sweep.json"))
+    ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep_v1c", "sweep.json"))
+    ap.add_argument("--regroup", default="rel_v1c", help="Regrouped protocol in the sweep (rel_v1 for split v1)")
     ap.add_argument("--external", default=os.path.join("results", "paper", "external", "zenodo", "external.json"))
     ap.add_argument("--pred", default=os.path.join("release", "predictions"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "figures"))
@@ -366,7 +367,7 @@ def main():
     if os.path.exists(args.sweep):
         with open(args.sweep) as f:
             sweep = json.load(f)
-        fig_sweep(sweep, os.path.join(args.out, "fig5_sweep"))
+        fig_sweep(sweep, os.path.join(args.out, "fig5_sweep"), args.regroup)
         made += " and fig5_sweep"
     fig_graphical_abstract(leak, sweep, os.path.join(args.out, "graphical_abstract"))
     made += " and graphical_abstract"

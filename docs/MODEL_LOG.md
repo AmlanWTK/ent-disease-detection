@@ -897,7 +897,20 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
   honest_v1c, seeds 42-44 (`results/paper/rashid_repro_v1c`).
 - **Expected (before training):** gaps similar to split v1 (copied photos were 12 of 74; the clean-62 analysis lowered
   accuracy by 2-7 points and widened the gaps); the honest ensemble around 72-77% on 62 photos.
-- **Result:** [pending]
+- **Result (2026-12-11):**
+  - **v9c** (10-model DINOv2-base ensemble, flip TTA): test 72.6% (95% CI 61-84), macro F1 0.699 (0.56-0.81) on 62
+    photos; CV (5 folds x 2, 439 photos) macro F1 0.801, accuracy 80.2%. Without TTA 74.2% / 0.728 (TTA fixed in
+    advance, so the TTA row is the one reported). v9 on the same 62 photos: 75.8%.
+  - **Sweep** (`results/paper/sweep_v1c/sweep_table.md`, `sweep_stats.md`): released folders 98.0-99.6%; regrouped by
+    v1c 50.8-62.8% (DINOv2-base 62.8, ViT-B/16 59.1, InceptionResNetV2 55.3, ResNet-50 50.8); our split v1c 48.4-58.6%.
+    Gaps per network +36.8 (DINOv2-base), +40.4 (ViT-B/16), +42.6 (InceptionResNetV2), +47.9 (ResNet-50) points; all
+    12 network-seed gaps positive, +33.9 to +48.6. Photo-level bootstrap: every gap p < 0.001 (Holm). **No pair of
+    networks differs after Holm**, neither in gap nor on our split (split v1 had DINOv2-base beating ResNet-50).
+  - **Dataset authors' recipe** (`results/paper/rashid_repro_v1c`): released folders 98.0%, regrouped 55.5%, our split
+    56.5%; gap +42.4 points (+40.4 / +44.5 / +42.3 by seed).
+  - **Verdict:** as expected, the gaps widened against split v1 (DINOv2-base 29.9 -> 36.8, authors' recipe 34.0 ->
+    42.4): the residual copies in split v1 had inflated the leak-free side. The ensemble lost 3 points on the same 62
+    photos. Split v1c becomes the primary result in the paper.
 
 ## Ideas not tried yet (biggest expected gain first)
 

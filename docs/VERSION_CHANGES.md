@@ -269,3 +269,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/figures_v1c.py` (new): Figure 4 is now a protocol diagram, the published protocol (augment, then split) against ours (find copies, group, split by group with 5-fold group CV drawn as blocks, augment training only), with split v1c counts read from `split_v1c/split.csv`. The graphical abstract shows one real MOD photograph (OC, group 271) and its released copies in both folders, the regrouped split, and DINOv2-base accuracy on the two splits read from `sweep_v1c/sweep.json`, plus the dataset authors' recipe from `rashid_repro_v1c`. Because it shows MOD photographs it is written to `submission/figures/` (git-ignored) only; `submission_package.py` uses it when present.
 - `scripts/paper_figures.py` no longer writes Figure 4. The graphical abstract's numbers are partial until the v1c sweep finishes; rerun `figures_v1c.py` then.
 - Merged `pc-v1c-results` (v9c and the first v1c sweep runs).
+
+## 2026-12-11 — split v1c results in; sweep statistics without pooling
+
+- Merged the final `pc-v1c-results` push (24 sweep runs on rel_v1c / honest_v1c, v9c). MODEL_LOG `paper_v1c` filled in.
+- `scripts/sweep_stats.py`: `--sweep-dir`, `--regroup`, `--honest` (split v1c: `--sweep-dir results/paper/sweep_v1c --regroup rel_v1c --honest honest_v1c`); reads per-run predictions from `<sweep dir>/runs/` when `models/` is not on this computer. The 12 network-seed gaps are now reported as a range only, without the pooled interval and sign test (statistics audit, problem 1).
+- `scripts/paper_figures.py`: Figure 5 now plots `sweep_v1c` (`--sweep`, `--regroup rel_v1c`); the graphical abstract (`figures_v1c.py`) was redrawn with the final sweep.
