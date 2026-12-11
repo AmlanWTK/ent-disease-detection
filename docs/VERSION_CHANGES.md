@@ -342,3 +342,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Re-run (`results/paper/external/v6_overlap/`): 139 verified pairs (5 more from checking every dHash <= 6 pair; the other 146 hash matches had at most 5 inliers, i.e. chance). PANGIL: 156 of 2,605 files keep a Sri Lankan file name; with the copies, 71 Sri Lankan photos of 53 patients. 15 of v6's 628 training rows came from 7 of them (4 patients). Mendeley: 0 of 158. The 15 copies with a different name pair a PANGIL file with another shot of the same patient (e.g. R-252-03 vs R-252-02).
 - Doc suggestions: Section 3.5 and the Table 2 caption corrected (the Roboflow collection is in part a re-upload of the Sri Lankan set; external results unaffected); checklist item 7 "check an external test set against every training source".
+
+## 2026-12-11 — professor's remaining checks accepted; Word files rebuilt
+
+- Accepted on the user's word: model-identity wording (3.4, 3.5 Models bullet, 4.7, abstract "our split v1", Figure 6 caption), copy-link counts (52 distinct pairs; 66 -> 30 groups) in 3.3 and the Figure 2 caption, the v6 re-upload correction (3.5, Table 2 caption), checklist item 7, and Supplement S3g. Abstract 250 words, main text 7,306. Word files and `submission/CBM_package/` rebuilt.
