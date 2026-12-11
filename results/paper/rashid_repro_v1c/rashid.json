@@ -1,0 +1,271 @@
+{
+  "settings": {
+    "data": "data/mouth/mod",
+    "work": "data/mouth/leak_experiment_mac",
+    "models": "models/paper_rashid",
+    "results": "results/paper/rashid_repro_v1c",
+    "protocols": "rel_shipped,rel_v1c,honest_v1c",
+    "seeds": "42,43,44",
+    "img": 224,
+    "bs": 4,
+    "lr": 0.0001,
+    "epochs": 50,
+    "patience": 10,
+    "rotation": 25.0,
+    "shift": 0.1,
+    "shear": 0.2,
+    "zoom": 0.2,
+    "brightness": [
+      0.5,
+      1.0
+    ],
+    "channel_shift": 0.05,
+    "workers": 8,
+    "no_cache": false,
+    "gpu_mem_fraction": 0.0,
+    "no_pretrained": false,
+    "smoke": false,
+    "summary_only": false
+  },
+  "runs": [
+    {
+      "protocol": "rel_shipped",
+      "seed": 42,
+      "name": "rel_shipped_s42",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.9912,
+      "test_macro_f1": 0.9906,
+      "best_epoch": 28,
+      "epochs_run": 39,
+      "train_minutes": 140.8,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.9912,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9845,
+        0.997
+      ],
+      "test_macro_f1_ci95": [
+        0.9835,
+        0.9966
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1c",
+      "seed": 42,
+      "name": "rel_v1c_s42",
+      "n_train": 3761,
+      "n_test": 623,
+      "test_accuracy": 0.5875,
+      "test_macro_f1": 0.5646,
+      "best_epoch": 6,
+      "epochs_run": 13,
+      "train_minutes": 46.4,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 623,
+      "acc_without_copy": 0.5875,
+      "test_photo_groups": 61,
+      "test_accuracy_ci95": [
+        0.4819,
+        0.6937
+      ],
+      "test_macro_f1_ci95": [
+        0.4418,
+        0.654
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "seed": 42,
+      "name": "honest_v1c_s42",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5484,
+      "test_macro_f1": 0.5567,
+      "best_epoch": 5,
+      "epochs_run": 14,
+      "train_minutes": 4.8,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5484,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.4355,
+        0.6613
+      ],
+      "test_macro_f1_ci95": [
+        0.4113,
+        0.6598
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_shipped",
+      "seed": 43,
+      "name": "rel_shipped_s43",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.964,
+      "test_macro_f1": 0.9662,
+      "best_epoch": 7,
+      "epochs_run": 17,
+      "train_minutes": 30.5,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.964,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9483,
+        0.978
+      ],
+      "test_macro_f1_ci95": [
+        0.9512,
+        0.9792
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1c",
+      "seed": 43,
+      "name": "rel_v1c_s43",
+      "n_train": 3761,
+      "n_test": 623,
+      "test_accuracy": 0.5185,
+      "test_macro_f1": 0.4625,
+      "best_epoch": 14,
+      "epochs_run": 14,
+      "train_minutes": 96.8,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 623,
+      "acc_without_copy": 0.5185,
+      "test_photo_groups": 61,
+      "test_accuracy_ci95": [
+        0.3984,
+        0.6305
+      ],
+      "test_macro_f1_ci95": [
+        0.3443,
+        0.5556
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "seed": 43,
+      "name": "honest_v1c_s43",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.629,
+      "test_macro_f1": 0.6249,
+      "best_epoch": 4,
+      "epochs_run": 12,
+      "train_minutes": 3.7,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.629,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.5161,
+        0.7419
+      ],
+      "test_macro_f1_ci95": [
+        0.4907,
+        0.73
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_shipped",
+      "seed": 44,
+      "name": "rel_shipped_s44",
+      "n_train": 3087,
+      "n_test": 1028,
+      "test_accuracy": 0.9835,
+      "test_macro_f1": 0.9831,
+      "best_epoch": 7,
+      "epochs_run": 18,
+      "train_minutes": 150.5,
+      "test_with_copy_in_train": 1028,
+      "acc_with_copy": 0.9835,
+      "test_without_copy": 0,
+      "acc_without_copy": null,
+      "test_photo_groups": 452,
+      "test_accuracy_ci95": [
+        0.9727,
+        0.993
+      ],
+      "test_macro_f1_ci95": [
+        0.972,
+        0.9926
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "rel_v1c",
+      "seed": 44,
+      "name": "rel_v1c_s44",
+      "n_train": 3761,
+      "n_test": 623,
+      "test_accuracy": 0.5602,
+      "test_macro_f1": 0.5481,
+      "best_epoch": 14,
+      "epochs_run": 22,
+      "train_minutes": 85.3,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 623,
+      "acc_without_copy": 0.5602,
+      "test_photo_groups": 61,
+      "test_accuracy_ci95": [
+        0.4572,
+        0.665
+      ],
+      "test_macro_f1_ci95": [
+        0.4334,
+        0.6364
+      ],
+      "ci_method": "bootstrap over photo groups"
+    },
+    {
+      "protocol": "honest_v1c",
+      "seed": 44,
+      "name": "honest_v1c_s44",
+      "n_train": 366,
+      "n_test": 62,
+      "test_accuracy": 0.5161,
+      "test_macro_f1": 0.5165,
+      "best_epoch": 16,
+      "epochs_run": 36,
+      "train_minutes": 11.4,
+      "test_with_copy_in_train": 0,
+      "acc_with_copy": null,
+      "test_without_copy": 62,
+      "acc_without_copy": 0.5161,
+      "test_photo_groups": 62,
+      "test_accuracy_ci95": [
+        0.3871,
+        0.6452
+      ],
+      "test_macro_f1_ci95": [
+        0.3766,
+        0.625
+      ],
+      "ci_method": "bootstrap over photo groups"
+    }
+  ],
+  "mean_accuracy": {
+    "rel_shipped": 0.9795666666666667,
+    "rel_v1c": 0.5554,
+    "honest_v1c": 0.5645
+  }
+}

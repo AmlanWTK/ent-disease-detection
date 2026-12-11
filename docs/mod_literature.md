@@ -152,7 +152,11 @@ twice theirs (14.3).
 - AL-Rahaawi 2026, Meta-SAM [5]: results snippet: "split into three parts: 60 % for training, 20 % for validation, and
   20 % for testing" on MOD (the released proportions); unit of splitting not stated. 99.7% vs CNN 96.2%.
 - Razmjouei et al. 2025, NFR-EDL [19] (CBM, doi 10.1016/j.compbiomed.2025.110279): 84.00% on MOD; Kaggle results by
-  5-fold CV; the MOD split is not in the preview. Still to confirm from the full text.
+  5-fold CV. Full text (2026-12-10): Table 1 splits the 516 original MOD images 80/20 by image, stratified
+  (train 416 originals, augmented to 1,200; test 100 = 15/15/12/18/10/18/12), augmentation only within training
+  folds; 84.00% = 84 of 100. Says images of one patient were grouped, but MOD has no patient IDs and copies among
+  the originals (15 identical files, 30 edited-copy groups) are not mentioned. The one MOD study that split before
+  augmenting. Leak risk: Low to moderate (residual copies only). Manuscript Section 2.1 updated.
 - Asif et al. 2024, CFI-Net [24] (IEEE JBHI 28(9)): Mpox paper; MOD is a secondary generalizability test, described as
   517 photographs (78/79/61/90/54/93/62 per class); split for MOD not reported ("consistent experimental settings";
   for Mpox the training images were augmented and then split). 99.61%. Leak risk: Unknown.

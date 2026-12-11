@@ -46,7 +46,9 @@ def main():
               ("supplement.docx", "06_supplementary_material.docx")]
     for src, dst in copies:
         shutil.copy2(os.path.join(SUB, src), os.path.join(out, dst))
-    ga = os.path.join(FIG, "graphical_abstract")
+    ga = os.path.join(SUB, "figures", "graphical_abstract")   # with MOD photographs (scripts/figures_v1c.py)
+    if not os.path.exists(ga + ".png"):
+        ga = os.path.join(FIG, "graphical_abstract")            # older drawn version in the repository
     tif(ga + ".png", os.path.join(out, "04_graphical_abstract.tif"))
     shutil.copy2(ga + ".pdf", os.path.join(out, "04_graphical_abstract.pdf"))
 
