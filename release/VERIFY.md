@@ -4,7 +4,7 @@ Release: `release/`. 0 check(s) failed.
 
 | Result | Check | Detail |
 |---|---|---|
-| pass | every file matches MANIFEST.json (SHA-256) | 126 files, commit 3d24c40ed6 |
+| pass | every file matches MANIFEST.json (SHA-256) | 223 files, commit f1cf17ae35 |
 | pass | split v1: each photograph listed once | 501 rows |
 | pass | split v1: every photo group in one partition | 0 of 469 groups cross |
 | pass | split v1c: each photograph listed once | 501 rows |
@@ -35,7 +35,12 @@ Release: `release/`. 0 check(s) failed.
 | pass | released test images with a training sibling: paper says 1028 | files give 1028 |
 | pass | release regrouped by split v1: all images of one photograph in one partition | 0 of 468 photographs cross |
 | pass | release regrouped by split v1c: every image placed, and all images of one photograph or copy group in one partition | 0 of 897 groups cross; train/val/test (3761, 759, 623) |
-| pass | Sri Lankan patient-level splits | not in this release yet (built on the training PC) |
+| pass | Sri Lankan image_s42.csv (split by photo, the leaky protocol): patients do cross | 384 of 651 patient groups on more than one side |
+| pass | Sri Lankan image_s43.csv (split by photo, the leaky protocol): patients do cross | 392 of 651 patient groups on more than one side |
+| pass | Sri Lankan image_s44.csv (split by photo, the leaky protocol): patients do cross | 399 of 651 patient groups on more than one side |
+| pass | Sri Lankan patient_s42.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
+| pass | Sri Lankan patient_s43.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
+| pass | Sri Lankan patient_s44.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
 | pass | every external prediction file covers the same photographs | 12 files |
 | pass | external photographs: paper says 2986 | files give 2986 |
 | pass | external patients: paper says 714 | files give 714 |
