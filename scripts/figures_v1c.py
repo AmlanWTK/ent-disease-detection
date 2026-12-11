@@ -36,7 +36,8 @@ W_IN = 7.48   # 190 mm
 ARCH_ORDER = ["dinov2_base", "vit_b_16", "resnet50", "inception_resnet_v2"]
 
 
-COPY_LINKS = 63   # verified copy links merged into split v1c (13 by eye, 50 by keypoint matching; Section 3.3)
+COPY_PAIRS = 52   # distinct verified copy pairs merged into split v1c (63 links: 13 by eye, 50 by keypoints, 10 pairs both;
+                  # results/paper/split_v1c/copy_links.md)
 
 
 def load_split(path):
@@ -104,7 +105,7 @@ def fig_pipeline(sp, out):
          CLEAN)
     step(ax, xb[1], yb, wb[1], hb, "2  Group copies",
          (f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\n↓ hash links\n"
-          f"{sp['groups_hash']} groups\n↓ {COPY_LINKS} verified copy\nlinks merged\n{sp['groups']} groups"
+          f"{sp['groups_hash']} groups\n↓ {COPY_PAIRS} verified copy\npairs merged\n{sp['groups']} groups"
           if "groups_hash" in sp else
           f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\nin {sp['groups']} groups"), CLEAN_BG,
          CLEAN)

@@ -206,10 +206,10 @@ def fig_sweep(sweep, out, regroup="rel_v1"):
     plt.close(fig)
 
 
-EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (development, 10 networks)", False),
-              ("mouth_mod_v7_dinov2_base", "v7 (5 networks)", False),
-              ("honest_6cls", "Trained on our group split", False),
-              ("rel_v1_6cls", "Released files, regrouped by photo", False),
+EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (development, split v1)", False),
+              ("mouth_mod_v7_dinov2_base", "v7 (development, split v1)", False),
+              ("honest_6cls", "Our group split v1", False),
+              ("rel_v1_6cls", "Released files, regrouped by split v1", False),
               ("rel_shipped_6cls", "Released folders (99.6% on its test)", True),
               ("aug_random_6cls", "Augmented, random split (99.9%)", True)]
 
