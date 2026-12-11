@@ -13,9 +13,13 @@ Two levels:
           each family of comparisons. The released folders and the regrouped split have different test images, so
           their groups are resampled independently in each draw.
 
-Writes results/paper/sweep/sweep_stats.md and sweep_stats.json.
+Writes <sweep dir>/sweep_stats.md and sweep_stats.json.
 
 Usage (repo root):  python scripts/sweep_stats.py
+                    python scripts/sweep_stats.py --sweep-dir results/paper/sweep_v1c --regroup rel_v1c --honest honest_v1c
+Per-run predictions are read from models/ (training PC) or, failing that, from <sweep dir>/runs/<run name>/.
+The 12 network x seed gaps are reported as a range only: they share one training and one test set, so they are not
+pooled into one interval or test (statistics audit, results/paper/stats_audit.md).
 """
 
 import csv
@@ -63,10 +67,15 @@ def norm_path(p):
     return os.path.normcase(os.path.normpath(p.replace("\\", "/")))
 
 
-def load_correct(model_dir):
+RUNS_DIR = None   # <sweep dir>/runs, set in main()
+
+
+def load_correct(model_dir, name=None):
     """{photo path: 1/0 correct}, {photo path: group} for one run, or None if the files are not here."""
     pc = os.path.join(REPO, model_dir.replace("\\", os.sep), "test_predictions.csv")
     gc = os.path.join(REPO, model_dir.replace("\\", os.sep), "test_groups.csv")
+    if not (os.path.exists(pc) and os.path.exists(gc)) and name and RUNS_DIR:
+        pc, gc = (os.path.join(RUNS_DIR, name, f) for f in ("test_predictions.csv", "test_groups.csv"))
     if not (os.path.exists(pc) and os.path.exists(gc)):
         return None
     with open(pc, newline="", encoding="utf-8") as f:
@@ -76,13 +85,13 @@ def load_correct(model_dir):
     return corr, grp
 
 
-def photo_level(runs, archs, boot=2000, seed=0):
+def photo_level(runs, archs, boot=2000, seed=0, REG="rel_v1", HON="honest"):
     """Bootstrap over test photo groups; returns None when predictions are missing."""
     data = {}       # (protocol, arch) -> (paths, groups, mean correctness over seeds)
-    for p in ("rel_shipped", "rel_v1", "honest"):
+    for p in ("rel_shipped", REG, HON):
         for a in archs:
             rs = [r for r in runs if r["protocol"] == p and r["arch"] == a]
-            loaded = [load_correct(r["model_dir"]) for r in rs]
+            loaded = [load_correct(r["model_dir"], r.get("name")) for r in rs]
             if not rs or any(x is None for x in loaded):
                 return None
             paths = sorted(set.intersection(*[set(c) for c, _ in loaded]))
@@ -90,7 +99,7 @@ def photo_level(runs, archs, boot=2000, seed=0):
             data[(p, a)] = (paths, [loaded[0][1].get(x, x) for x in paths], acc)
     # one group index per protocol (same test images for every network of a protocol)
     idx = {}
-    for p in ("rel_shipped", "rel_v1", "honest"):
+    for p in ("rel_shipped", REG, HON):
         paths, groups, _ = data[(p, archs[0])]
         g = defaultdict(list)
         for i, gname in enumerate(groups):
@@ -109,13 +118,13 @@ def photo_level(runs, archs, boot=2000, seed=0):
         d = {p: draw(p) for p in idx}
         for a in archs:
             acc = {p: data[(p, a)][2][d[p]].mean() for p in idx}
-            B[("gap", a)].append(acc["rel_shipped"] - acc["rel_v1"])
-            B[("honest", a)].append(acc["honest"])
+            B[("gap", a)].append(acc["rel_shipped"] - acc[REG])
+            B[("honest", a)].append(acc[HON])
     point = {}
     for a in archs:
         acc = {p: data[(p, a)][2].mean() for p in idx}
-        point[("gap", a)] = acc["rel_shipped"] - acc["rel_v1"]
-        point[("honest", a)] = acc["honest"]
+        point[("gap", a)] = acc["rel_shipped"] - acc[REG]
+        point[("honest", a)] = acc[HON]
 
     def test(k1, k2=None):
         b = np.array(B[k1]) - (np.array(B[k2]) if k2 else 0)
@@ -135,7 +144,17 @@ def photo_level(runs, archs, boot=2000, seed=0):
 
 
 def main():
-    path = os.path.join(REPO, "results", "paper", "sweep", "sweep.json")
+    global RUNS_DIR
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    ap.add_argument("--sweep-dir", default=os.path.join("results", "paper", "sweep"))
+    ap.add_argument("--regroup", default="rel_v1", help="Protocol of the released files regrouped by photo")
+    ap.add_argument("--honest", default="honest", help="Protocol of our photo-level split")
+    args = ap.parse_args()
+    REG, HON = args.regroup, args.honest
+    sweep_dir = os.path.join(REPO, args.sweep_dir)
+    RUNS_DIR = os.path.join(sweep_dir, "runs")
+    path = os.path.join(sweep_dir, "sweep.json")
     with open(path) as f:
         sw = json.load(f)
     runs, archs = sw["runs"], sw["archs"]
@@ -148,21 +167,22 @@ def main():
     res = {"seed_level": {}}
     all_gaps = []
     for a in archs:
-        gaps = [100 * (acc[("rel_shipped", a, s)] - acc[("rel_v1", a, s)]) for s in seeds
-                if ("rel_shipped", a, s) in acc and ("rel_v1", a, s) in acc]
+        gaps = [100 * (acc[("rel_shipped", a, s)] - acc[(REG, a, s)]) for s in seeds
+                if ("rel_shipped", a, s) in acc and (REG, a, s) in acc]
         all_gaps += gaps
-        hon = [100 * acc[("honest", a, s)] for s in seeds if ("honest", a, s) in acc]
+        hon = [100 * acc[(HON, a, s)] for s in seeds if (HON, a, s) in acc]
         g, h = t_ci(gaps), t_ci(hon)
         res["seed_level"][a] = {"gaps": gaps, "gap_mean_ci": g, "honest": hon, "honest_mean_ci": h}
         L.append(f"| {ARCH_TEXT.get(a, a)} | +{g[0]:.1f} ({g[1]:+.1f} to {g[2]:+.1f}) | {h[0]:.1f}% "
                  f"({h[1]:.1f} to {h[2]:.1f}) |")
-    g = t_ci(all_gaps)
-    res["seed_level"]["pooled_gap"] = {"n": len(all_gaps), "mean_ci": g, "min": min(all_gaps), "max": max(all_gaps)}
-    L += ["", f"All {len(all_gaps)} network x seed gaps: mean +{g[0]:.1f} points (95% CI {g[1]:+.1f} to {g[2]:+.1f}), "
-          f"range +{min(all_gaps):.1f} to +{max(all_gaps):.1f}; every one is positive (sign test p = "
-          f"{2 * 0.5 ** len(all_gaps):.4f})."]
+    res["seed_level"]["all_gaps"] = {"n": len(all_gaps), "mean": statistics.mean(all_gaps), "min": min(all_gaps),
+                                     "max": max(all_gaps), "all_positive": all(x > 0 for x in all_gaps)}
+    L += ["", f"All {len(all_gaps)} network x seed gaps: range +{min(all_gaps):.1f} to +{max(all_gaps):.1f} points "
+          f"(mean +{statistics.mean(all_gaps):.1f}); {'every one is positive' if all(x > 0 for x in all_gaps) else 'not all positive'}. "
+          "The runs share one training set and one test set, so they are not pooled into an interval or test; the "
+          "seed-level intervals reflect training randomness only."]
 
-    ph = photo_level(runs, archs)
+    ph = photo_level(runs, archs, REG=REG, HON=HON)
     res["photo_level"] = ph
     if ph is None:
         L += ["", "## Photo level", "", "Per-run predictions are not on this computer (they are on the training PC, "
@@ -170,7 +190,7 @@ def main():
     else:
         L += ["", "## Photo level (each photo's correctness averaged over 3 seeds; bootstrap over test photo groups)", "",
               f"Test photo groups: released folders {ph['n_groups']['rel_shipped']}, regrouped "
-              f"{ph['n_groups']['rel_v1']}, honest split {ph['n_groups']['honest']}. p two-sided, Holm within each "
+              f"{ph['n_groups'][REG]}, honest split {ph['n_groups'][HON]}. p two-sided, Holm within each "
               "table. These intervals hold the trained models fixed (seed variation is in the seed-level table).", "", "| Network | Leak gap (95% CI), points | p | p (Holm) |", "|---|---|---|---|"]
         for a in archs:
             t = ph["gap"][a]
@@ -184,7 +204,7 @@ def main():
                 a, b = k.split("|")
                 L.append(f"| {ARCH_TEXT.get(a, a)} vs {ARCH_TEXT.get(b, b)} | {100 * t['diff']:+.1f} "
                          f"({100 * t['ci95'][0]:+.1f} to {100 * t['ci95'][1]:+.1f}) | {fp(t['p'])} | {fp(t['p_holm'])} |")
-    out = os.path.join(REPO, "results", "paper", "sweep")
+    out = sweep_dir
     with open(os.path.join(out, "sweep_stats.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     with open(os.path.join(out, "sweep_stats.json"), "w") as f:
