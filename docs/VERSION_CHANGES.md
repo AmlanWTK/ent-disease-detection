@@ -301,3 +301,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - All 44 open suggestions accepted on the user's word (35 in the manuscript: split v1c results, statistics audit, test-reuse disclosure; 9 in the supplement). Rebuilt `submission/manuscript.docx`, `highlights.docx`, `cover_letter.docx`, `supplement.docx` (25 tables) and `submission/CBM_package/`.
 - Abstract is now 273 words (the manuscript builder flags anything over 250).
+
+## 2026-12-11 — abstract to 249 words; Figure 2 at page width
+
+- Abstract shortened from 273 to 249 words (direct edit on the user's word, no result dropped): "kept apart", the split v1c clause folded into the DINOv2-base sentence, "On that split" and "95% CI of the" removed.
+- `scripts/paper_figures.py`: Figure 2 is now 190 mm wide (7.48 in, 2244 x 1290 px at 300 dpi; was 267 mm) with smaller fonts (6.5-8 pt); panel titles placed as figure text so (b) is not cut off. Package rebuilt.
