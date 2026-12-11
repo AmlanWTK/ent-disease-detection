@@ -167,6 +167,187 @@
    0.8708255923912853
   ]
  },
+ "Without the 4 patients whose photos reached v6": {
+  "n_images": 2960,
+  "n_patients": 710,
+  "n_cancer": 129,
+  "max_auroc_change": 0.0016246789190437205,
+  "same_significance": false,
+  "auroc": {
+   "mouth_mod_v9_dinov2_base_x10|whole": [
+    0.8573366849306816,
+    0.8174560497724914,
+    0.8982162191063869
+   ],
+   "mouth_mod_v7_dinov2_base|whole": [
+    0.8623161618733896,
+    0.8200190177942825,
+    0.9047274475161862
+   ],
+   "honest_6cls|whole": [
+    0.8534757762206359,
+    0.8203782025516357,
+    0.8846971625427967
+   ],
+   "rel_v1_6cls|whole": [
+    0.81357150485078,
+    0.7807521437318883,
+    0.8533396623112535
+   ],
+   "rel_shipped_6cls|whole": [
+    0.7877006782603457,
+    0.7340828424552356,
+    0.8425248882885957
+   ],
+   "aug_random_6cls|whole": [
+    0.8048392794065701,
+    0.7510236828975259,
+    0.8517568615404295
+   ],
+   "mouth_mod_v9_dinov2_base_x10|crop": [
+    0.8464248259168289,
+    0.80636852148791,
+    0.8845146031570253
+   ],
+   "mouth_mod_v7_dinov2_base|crop": [
+    0.8483388508730856,
+    0.8050238781209951,
+    0.8922185514596533
+   ],
+   "honest_6cls|crop": [
+    0.8181867967875049,
+    0.7753816728067021,
+    0.8600741284007754
+   ],
+   "rel_v1_6cls|crop": [
+    0.8270066456918009,
+    0.7845079126586811,
+    0.8756070017780229
+   ],
+   "rel_shipped_6cls|crop": [
+    0.7678567027839617,
+    0.7168482162725732,
+    0.8234198336573814
+   ],
+   "aug_random_6cls|crop": [
+    0.8153253431690667,
+    0.7582754647791631,
+    0.8690800153893823
+   ]
+  },
+  "tests": [
+   {
+    "a": "rel_shipped_6cls",
+    "b": "rel_v1_6cls",
+    "view": "whole",
+    "what": "same released files: its folders (leaky) vs regrouped by photo",
+    "diff": -0.02587082659043427,
+    "ci95": [
+     -0.06655411191630185,
+     0.013627798391127249
+    ],
+    "p": 0.167,
+    "p_holm": 0.334
+   },
+   {
+    "a": "rel_shipped_6cls",
+    "b": "honest_6cls",
+    "view": "whole",
+    "what": "released folders (leaky) vs our group split",
+    "diff": -0.06577509796029013,
+    "ci95": [
+     -0.10713058201829558,
+     -0.024394220282234435
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "a": "aug_random_6cls",
+    "b": "honest_6cls",
+    "view": "whole",
+    "what": "augmented MOD random split (leaky) vs our group split",
+    "diff": -0.04863649681406579,
+    "ci95": [
+     -0.09852756867421295,
+     -0.005800696729679772
+    ],
+    "p": 0.016,
+    "p_holm": 0.048
+   },
+   {
+    "a": "mouth_mod_v9_dinov2_base_x10",
+    "b": "rel_shipped_6cls",
+    "view": "whole",
+    "what": "v9 vs released folders (leaky)",
+    "diff": 0.06963600667033587,
+    "ci95": [
+     0.03598066212751061,
+     0.10934961978654906
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "a": "rel_shipped_6cls",
+    "b": "rel_v1_6cls",
+    "view": "crop",
+    "what": "same released files: its folders (leaky) vs regrouped by photo",
+    "diff": -0.05914994290783926,
+    "ci95": [
+     -0.09033721335385093,
+     -0.03104788009544919
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "a": "rel_shipped_6cls",
+    "b": "honest_6cls",
+    "view": "crop",
+    "what": "released folders (leaky) vs our group split",
+    "diff": -0.05033009400354327,
+    "ci95": [
+     -0.08339021209019754,
+     -0.016714936999069775
+    ],
+    "p": 0.002,
+    "p_holm": 0.008
+   },
+   {
+    "a": "aug_random_6cls",
+    "b": "honest_6cls",
+    "view": "crop",
+    "what": "augmented MOD random split (leaky) vs our group split",
+    "diff": -0.002861453618438259,
+    "ci95": [
+     -0.049036269755746396,
+     0.03749121461041289
+    ],
+    "p": 0.905,
+    "p_holm": 0.905
+   },
+   {
+    "a": "mouth_mod_v9_dinov2_base_x10",
+    "b": "rel_shipped_6cls",
+    "view": "crop",
+    "what": "v9 vs released folders (leaky)",
+    "diff": 0.07856812313286721,
+    "ci95": [
+     0.04735327178174126,
+     0.11215907323933745
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   }
+  ],
+  "excluded_patients": [
+   "N-232",
+   "N-235",
+   "N-277",
+   "R-79"
+  ]
+ },
  "Without the 53 patients found in PANGIL": {
   "n_images": 2759,
   "n_patients": 661,
