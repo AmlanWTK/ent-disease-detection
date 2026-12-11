@@ -254,7 +254,8 @@ def fig_abstract(sweep_path, rashid_path, match_csv, root, out, example=("OC", "
 def photo_ci(pred_csv, split_csv, n_boot=2000, seed=0):
     """Accuracy with a 95% bootstrap interval over test photo groups (column `group` of split_csv)."""
     import numpy as np
-    norm = lambda q: os.path.normcase(q.replace("\\", "/"))
+    def norm(q):   # last three path parts: predictions may hold absolute paths, the split relative ones
+        return "/".join(os.path.normcase(q.replace("\\", "/")).split("/")[-3:])
     with open(split_csv, newline="", encoding="utf-8") as f:
         grp = {norm(r["path"]): r["group"] for r in csv.DictReader(f)}
     with open(pred_csv, newline="", encoding="utf-8") as f:

@@ -285,3 +285,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `results/paper/v9c/oof_predictions.csv` (439 train+val photos), written on the PC by `src/mouth/predict_test.py` from the saved models (no retraining).
 - `results/paper/v9c/stats.*`, `cancer_calibration.*` rerun with it: threshold 0.58 for 90% target accuracy (58% of test photos answered, 88.9% correct), 0.81 for 95% (23%, all correct); temperature T = 0.74, Brier 0.370 -> 0.357, ECE 0.113 -> 0.119.
 - `scripts/paper_figures.py`: `fig_coverage` now takes the final model's predictions and reference curves; Figure 3 shows v9c with v9 (split v1) dashed, and the operating-point labels no longer overlap the curve.
+
+## 2026-12-11 — Figure 2 on split v1c
+
+- `scripts/leak_aug_v1c.py` (PC): augmented-MOD group split on v1c, 70.2% (62 photos, 95% CI 60-80). Results in `results/paper/leak_v1c/runs/aug_group_v1c_7cls` (the `.gitignore` rule `runs/` needs `git add -f`).
+- `scripts/figures_v1c.py`: `fig_splits_v1c` draws Figure 2 with the split-dependent rows on v1c (aug_group_v1c; rel_v1c and honest_v1c from the seed-42 sweep runs); the Kaggle folders, the random split and the release's own folders are unchanged. Photo-level intervals match prediction paths on their last three parts (the PC writes absolute paths).
+- `scripts/paper_figures.py`: panel (b) of Figure 2 names the split from the row label.

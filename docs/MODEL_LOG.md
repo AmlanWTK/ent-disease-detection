@@ -908,6 +908,9 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     networks differs after Holm**, neither in gap nor on our split (split v1 had DINOv2-base beating ResNet-50).
   - **Dataset authors' recipe** (`results/paper/rashid_repro_v1c`): released folders 98.0%, regrouped 55.5%, our split
     56.5%; gap +42.4 points (+40.4 / +44.5 / +42.3 by seed).
+  - **Leak experiment row on v1c** (`aug_group_v1c_7cls`, `scripts/leak_aug_v1c.py`, PC, 2026-12-11): DINOv2-base, one
+    model, seed 42, 7 classes, our x10 augmentation split by v1c groups: 70.2% (95% CI 60-80 over 62 photos; 72.7% with
+    flip TTA, not used), against 99.9% for the random split of the same images (+29.7; split v1: 69.6%, +30.3).
   - **Verdict:** as expected, the gaps widened against split v1 (DINOv2-base 29.9 -> 36.8, authors' recipe 34.0 ->
     42.4): the residual copies in split v1 had inflated the leak-free side. The ensemble lost 3 points on the same 62
     photos. Split v1c becomes the primary result in the paper.
