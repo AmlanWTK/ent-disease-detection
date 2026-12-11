@@ -16,12 +16,12 @@ ROOT = os.path.dirname(HERE)
 SUB = os.path.join(ROOT, "submission")
 FIG = os.path.join(ROOT, "results", "paper", "figures")
 
-FIGURES = [  # (number, source stem, caption short name)
+FIGURES = [  # (number, source stem, caption short name); numbered in order of first citation in the text
     (1, os.path.join(SUB, "figures", "Figure1"), "leaked test images beside their training copies"),
-    (2, os.path.join(FIG, "fig2_splits"), "same model on six split protocols"),
-    (3, os.path.join(FIG, "fig3_coverage"), "coverage against accuracy"),
-    (4, os.path.join(FIG, "fig4_pipeline"), "pipeline"),
-    (5, os.path.join(FIG, "fig5_sweep"), "four networks x three seeds"),
+    (2, os.path.join(FIG, "fig4_pipeline"), "published protocol against ours (split v1c)"),
+    (3, os.path.join(FIG, "fig2_splits"), "same model on six split protocols"),
+    (4, os.path.join(FIG, "fig5_sweep"), "four networks x three seeds"),
+    (5, os.path.join(FIG, "fig3_coverage"), "coverage against accuracy"),
     (6, os.path.join(FIG, "fig6_external"), "external test on Sri Lankan photographs"),
 ]
 
