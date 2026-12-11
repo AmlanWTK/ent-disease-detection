@@ -1,0 +1,80 @@
+{
+  "version": "aug_group_v1c_7cls",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-11 10:08",
+  "git_commit": "f4147bf",
+  "note": "paper leak experiment on split v1c: augmented MOD, group split, 7 classes",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": false,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.7583,
+      "best_epoch": 18
+    }
+  ],
+  "val_macro_f1": 0.7583,
+  "best_epoch": 18,
+  "n_train": 3660,
+  "n_val": 730,
+  "n_test": 620,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "E:\\ent-disease-detection\\data\\mouth\\leak_experiment_v1c\\aug_group.csv",
+  "test_accuracy": 0.7016,
+  "test_macro_f1": 0.699,
+  "test_accuracy_ci95": [
+    0.6661,
+    0.7355
+  ],
+  "test_macro_f1_ci95": [
+    0.6625,
+    0.7319
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.5286,
+    "CoS": 0.9375,
+    "Gum": 0.625,
+    "MC": 0.5077,
+    "OC": 0.75,
+    "OLP": 0.8143,
+    "OT": 0.8
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.7016,
+      "macro_f1": 0.699
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.7274,
+      "macro_f1": 0.7231
+    }
+  ],
+  "train_minutes": 28.2,
+  "gpu_peak_gb": 4.47,
+  "gpu_mem_fraction": 0.55
+}
