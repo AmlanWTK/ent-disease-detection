@@ -355,3 +355,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-11 — professor's round 3 accepted; Word files rebuilt
 
 - Accepted on the user's word: manuscript card (independence wording, four pairs / six leakage comparisons, 62.8% vs 61.5%, qualified transfer claims, audit framing) and Supplement S6d. Abstract 250 words, main text 7,622; supplement 27 tables. `submission/CBM_package/` rebuilt.
+
+## 2026-12-11 — four-patient exclusion: list script for the PC
+
+- `scripts/v6_training_sl_photos.py` (new): reads split_v2 (PC only) and writes the names of the Sri Lankan photos whose Roboflow re-uploads were v6 training rows, with their patients, to `results/paper/external/v6_overlap/v6_training_photos.json` (names only).
+- `scripts/external_exclusion.py` now also runs the exclusion for those patients when that file exists. The 53-patient rerun's largest AUROC change is 0.0135 (manuscript said 0.013; to correct to 0.014).
