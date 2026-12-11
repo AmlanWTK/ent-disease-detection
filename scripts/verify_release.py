@@ -1,7 +1,7 @@
 """verify_release.py - Check the released split manifests and counts, using only the files in release/.
 
 Anyone can run this without the images. It checks that:
-  1. every file matches the SHA-256 in MANIFEST.json;
+  1. every file matches the SHA-256 in MANIFEST.json (text files compared with LF line endings);
   2. split v1 and split v1c each list the same 501 photographs once, with one partition per photograph and every
      photo group inside one partition; v1c only merges v1 groups, and moves.csv lists exactly the photos it moved;
   3. no two photographs in different partitions of split v1c are within the copy threshold of the flip/rotation-
@@ -33,7 +33,7 @@ EXPECTED = {
     "copy links": 63, "eye-check links": 13, "eye-check distinct pairs": 12, "keypoint pairs": 50,
     "pairs found both ways": 10, "distinct copy pairs": 52, "v1 groups merged": 66, "merged groups": 30,
     "released images": 5143, "released test images": 1028, "released test images with a training sibling": 1028,
-    "external photographs": 2986, "external patients": 714,
+    "external photographs": 2986, "external patients": 714, "Sri Lankan patient groups": 651,
     "Roboflow overlap photos": 71, "Roboflow overlap patients": 53, "v6 photos": 7, "v6 patients": 4,
 }
 HASH_COPY = 6
@@ -88,7 +88,10 @@ def main():
         if not os.path.exists(p):
             bad.append(f"missing {name}")
             continue
-        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        data = open(p, "rb").read()
+        if p.lower().endswith((".csv", ".md", ".json", ".txt")):      # as make_release.py: LF-normalised text
+            data = data.replace(b"\r\n", b"\n")
+        h = hashlib.sha256(data).hexdigest()
         if h != info["sha256"]:
             bad.append(f"changed {name}")
     extra = [os.path.relpath(p, R).replace(os.sep, "/") for p in glob.glob(os.path.join(R, "**", "*"), recursive=True)
@@ -200,6 +203,8 @@ def main():
                 pg[r["patient_group"]].add(r["split"])
             cross = sum(len(v) > 1 for v in pg.values())
             name = os.path.basename(p)
+            if name == os.path.basename(zl[0]):
+                rep.expect("Sri Lankan patient groups", len(pg))
             if name.startswith("patient"):
                 rep.check(cross == 0, f"Sri Lankan {name}: no patient group in more than one partition",
                           f"{len(rows)} photos, {len(pg)} patient groups")

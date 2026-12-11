@@ -396,3 +396,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Supplement suggestion: S6d rebuilt — primary vs (a) without the 4 v6 patients vs (b) without the 53 PANGIL patients, side by side with 95% intervals for every AUROC and paired difference, both exclusion lists (patient and photo IDs), and an interpretation (0.014 vs ±0.04 intervals; largest changes are increases; (b) removes 16 of 129 cancer photos; significant leakage comparisons 3/6 primary and (b), 4/6 in (a); primary analysis stays all 714 patients).
 - Manuscript suggestions: Section 3.5 calls the exclusions secondary analyses and points to S6d; new limitation "No untouched test set or second clinical cohort" (teacher's packages 1–3 as future work: independent cohort, two-specialist labels with adjudication, locked protocol); data-availability statement lists the full release.
+
+## 2026-12-12 — Sri Lankan splits added to the release
+
+- Merged origin/pc-v1c-results (ffc24eb): `release/sri_lanka_splits/` (image and patient splits, seeds 42–44; 3,000 photos, 651 patient groups), the cross-validation predictions held on the PC, and a copy of the v9c predictions.
+- MANIFEST checksums now normalise text files to LF (`make_release.py`, `verify_release.py`): the PC's CRLF checkout had made README, REPRODUCE and mod_hashes fail on the Mac. verify_release now also checks the 651 patient groups. All checks pass (patient splits: no group crosses; photo splits: 384–399 of 651 groups cross, as expected).

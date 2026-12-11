@@ -52,12 +52,17 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 HOME_PATH = re.compile(r"([A-Za-z]:\\Users\\|/Users/|/home/)[^\s,\"]+")
 
 
+TEXT_EXT = (".csv", ".md", ".json", ".txt")
+
+
 def sha256(path):
-    h = hashlib.sha256()
+    """SHA-256 of the file; text files with line endings normalised to LF, so the manifest verifies on Windows and
+    Unix checkouts alike (git may convert line endings on checkout)."""
     with open(path, "rb") as f:
-        for b in iter(lambda: f.read(1 << 20), b""):
-            h.update(b)
-    return h.hexdigest()
+        data = f.read()
+    if path.lower().endswith(TEXT_EXT):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def rel_path(p):
