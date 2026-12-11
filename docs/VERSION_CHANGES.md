@@ -383,3 +383,11 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Accepted on the user's word: round-4 manuscript card (copy-pair count, selective prediction, abstract external sentence, independence wording, honest range) and supplement card (S3e/S3g counts). Manuscript doc rev 769, supplement rev 163. Abstract 250 words, main text 7,867; supplement 28 tables.
 - Re-frozen: `submission/frozen_2026-12-12/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12`. The 2026-12-11 tag and folder are kept as a record and superseded.
 - 02_manuscript.docx sha256 2b1fd439…; 06_supplementary_material.docx sha256 6199dc20….
+
+## 2026-12-12 — reproducibility package (teacher's work package 4)
+
+- `release/` rebuilt on the Mac (`make_release.py --update --no-hashes`: keeps the hashes and v1 predictions built on the PC). New: `mod_split_v1c.csv` (primary split), `mod_copy_links.csv`, `mod_split_v1c_moves.csv`, `rel_v1c_split` column in `released_mod_to_photo.csv` (from the sweep's own rel_v1c.csv: 3,761 / 759 / 623), v1c predictions (sweep_v1c, leak_v1c, authors' recipe v1c, v9c), external predictions (photo IDs only), `sri_lanka_roboflow_overlap.csv`, `results_table.csv`. Release CSVs now written with LF endings.
+- `scripts/results_table.py` (new): 225 rows of main results read from the result JSONs.
+- `scripts/verify_release.py` (new): 40 checks on release/ without images (manifest hashes; splits; no cross-partition hash pair in v1c; copy links inside groups, 12 + 50 − 10 = 52; 1,028 leaked test images; both regroupings; Sri Lankan patient splits when present; external photo/patient counts; overlap counts). All pass; report in `release/VERIFY.md`.
+- `docs/release/README.md` and `REPRODUCE.md` updated to the current paper (split v1c primary, current figure and section numbers, new scripts).
+- Still to add from the PC: `sri_lanka_splits/` (from data/external/zenodo_leak) via `python scripts/make_release.py --update --no-hashes`.
