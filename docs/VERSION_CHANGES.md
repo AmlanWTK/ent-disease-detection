@@ -325,3 +325,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-11 — review round 2 and figure renumbering accepted; Word files rebuilt
 
 - Accepted on the user's word: the five review-round-2 fixes (v6 sources + refs 29-30, photo/group counts, paired-bootstrap detail, v9/v9c wording, ref 8 + Table 1 wording) and the figure renumbering with the new "Figure captions" section. Figures are first cited in order 1-6; abstract 250 words, main text 7,058. Word files and `submission/CBM_package/` rebuilt with the new figure order.
+
+## 2026-12-11 — professor's remaining checks: model identity, copy-link audit, v6 vs Sri Lankan overlap
+
+- New `scripts/copy_links_table.py` -> `results/paper/split_v1c/copy_links.{csv,md}`: all 63 links (13 eye, 50 keypoints) = 52 distinct pairs (10 found both ways); 66 v1 groups merged into 30 (24 of 2, 6 of 3); 469 -> 433 groups checked against split_v1c/split.csv; 1 pair of v1 groups joined only through a chain; 34 links crossed v1 partitions; no cross-class links.
+- Figure 2 (fig4_pipeline): "52 verified copy pairs merged" instead of "63 links". Figure 6: models labelled with their training split ("development, split v1", "Our group split v1", "regrouped by split v1").
+- New `scripts/v6_external_overlap.py` (PC run pending): v6 source images vs the 2,986 Sri Lankan photos by MD5, invariant dHash, DINOv2-small cosine and SIFT+RANSAC; tested on fake data with a planted mirror and crop (both found).
