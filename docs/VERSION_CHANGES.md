@@ -391,3 +391,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/verify_release.py` (new): 40 checks on release/ without images (manifest hashes; splits; no cross-partition hash pair in v1c; copy links inside groups, 12 + 50 − 10 = 52; 1,028 leaked test images; both regroupings; Sri Lankan patient splits when present; external photo/patient counts; overlap counts). All pass; report in `release/VERIFY.md`.
 - `docs/release/README.md` and `REPRODUCE.md` updated to the current paper (split v1c primary, current figure and section numbers, new scripts).
 - Still to add from the PC: `sri_lanka_splits/` (from data/external/zenodo_leak) via `python scripts/make_release.py --update --no-hashes`.
+
+## 2026-12-12 — sensitivity reporting (teacher's work package 5); limitations and data availability drafted
+
+- Supplement suggestion: S6d rebuilt — primary vs (a) without the 4 v6 patients vs (b) without the 53 PANGIL patients, side by side with 95% intervals for every AUROC and paired difference, both exclusion lists (patient and photo IDs), and an interpretation (0.014 vs ±0.04 intervals; largest changes are increases; (b) removes 16 of 129 cancer photos; significant leakage comparisons 3/6 primary and (b), 4/6 in (a); primary analysis stays all 714 patients).
+- Manuscript suggestions: Section 3.5 calls the exclusions secondary analyses and points to S6d; new limitation "No untouched test set or second clinical cohort" (teacher's packages 1–3 as future work: independent cohort, two-specialist labels with adjudication, locked protocol); data-availability statement lists the full release.
