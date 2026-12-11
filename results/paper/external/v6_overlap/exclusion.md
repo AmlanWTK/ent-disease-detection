@@ -1,10 +1,14 @@
-# External results without the patients found in PANGIL
+# External results without overlapping Sri Lankan patients
 
-Removed every Sri Lankan patient with a photo found in the Roboflow PANGIL collection: 53 patients (71 matched photos; all their photos removed). Left: 2759 of 2986 photos, 661 of 714 patients, 113 of 129 cancer photos. No externally tested model was trained on PANGIL; this checks that the results do not depend on these patients.
+No externally tested model was trained on PANGIL; these checks show the results do not depend on the patients it shares with the Sri Lankan set.
 
-## Cancer-vs-rest AUROC (95% CI, bootstrap over patients)
+## Without the 53 patients found in PANGIL
 
-| Model | View | All 714 patients | Without PANGIL patients |
+Removed every Sri Lankan patient with a photo found in the Roboflow PANGIL collection (71 matched photos; all photos of these patients removed). Left: 2759 of 2986 photos, 661 of 714 patients, 113 of 129 cancer photos.
+
+### Cancer-vs-rest AUROC (95% CI, bootstrap over patients)
+
+| Model | View | All 714 patients | Without these patients |
 |---|---|---|---|
 | v9 (development model, 10-model ensemble) | whole | 0.856 (0.82-0.90) | 0.869 (0.83-0.90) |
 | v7 (DINOv2-base, 5-model ensemble) | whole | 0.861 (0.82-0.90) | 0.869 (0.83-0.91) |
@@ -19,9 +23,9 @@ Removed every Sri Lankan patient with a photo found in the Roboflow PANGIL colle
 | Leak exp.: released MOD folders (as published, 99.6%) | crop | 0.767 (0.72-0.82) | 0.764 (0.70-0.82) |
 | Leak exp.: augmented MOD random split (99.9%) | crop | 0.814 (0.76-0.87) | 0.814 (0.75-0.87) |
 
-## Paired comparisons (Holm over the same 8)
+### Paired comparisons (Holm over the same 8)
 
-| View | Comparison | All: difference, Holm p | Without PANGIL patients: difference (95% CI), Holm p |
+| View | Comparison | All: difference, Holm p | Without these patients: difference (95% CI), Holm p |
 |---|---|---|---|
 | whole | same released files: its folders (leaky) vs regrouped by photo | -0.025, 0.398 | -0.034 (-0.073 to +0.002), 0.183 |
 | whole | released folders (leaky) vs our group split | -0.066, 0.008 | -0.063 (-0.110 to -0.020), 0.015 |
@@ -31,3 +35,6 @@ Removed every Sri Lankan patient with a photo found in the Roboflow PANGIL colle
 | crop | released folders (leaky) vs our group split | -0.049, 0.005 | -0.052 (-0.090 to -0.014), 0.020 |
 | crop | augmented MOD random split (leaky) vs our group split | -0.003, 0.923 | -0.002 (-0.047 to +0.038), 0.973 |
 | crop | v9 vs released folders (leaky) | +0.077, 0.000 | +0.089 (+0.055 to +0.124), 0.000 |
+
+Largest AUROC change: 0.014. Every comparison on the same side of p = 0.05: True.
+
