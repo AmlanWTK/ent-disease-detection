@@ -206,7 +206,7 @@ def fig_sweep(sweep, out, regroup="rel_v1"):
     plt.close(fig)
 
 
-EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (our best, 10 networks)", False),
+EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (development, 10 networks)", False),
               ("mouth_mod_v7_dinov2_base", "v7 (5 networks)", False),
               ("honest_6cls", "Trained on our group split", False),
               ("rel_v1_6cls", "Released files, regrouped by photo", False),
