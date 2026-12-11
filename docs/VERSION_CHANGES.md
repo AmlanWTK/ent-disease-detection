@@ -275,3 +275,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Merged the final `pc-v1c-results` push (24 sweep runs on rel_v1c / honest_v1c, v9c). MODEL_LOG `paper_v1c` filled in.
 - `scripts/sweep_stats.py`: `--sweep-dir`, `--regroup`, `--honest` (split v1c: `--sweep-dir results/paper/sweep_v1c --regroup rel_v1c --honest honest_v1c`); reads per-run predictions from `<sweep dir>/runs/` when `models/` is not on this computer. The 12 network-seed gaps are now reported as a range only, without the pooled interval and sign test (statistics audit, problem 1).
 - `scripts/paper_figures.py`: Figure 5 now plots `sweep_v1c` (`--sweep`, `--regroup rel_v1c`); the graphical abstract (`figures_v1c.py`) was redrawn with the final sweep.
+
+## 2026-12-11 — v9c test statistics
+
+- `results/paper/v9c/stats.*` and `cancer_calibration.*`: `paper_stats.py` and `mod_cancer_stats.py` run on the v9c test predictions (62 photos). Per-class recall, errors, coverage curve, cancer AUROC 0.919 (0.84-0.98), sensitivity 79%, specificity 84%, ECE 0.113. The out-of-fold threshold and temperature scaling need `oof_predictions.csv`, which is still on the PC.
