@@ -360,3 +360,39 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - `scripts/v6_training_sl_photos.py` (new): reads split_v2 (PC only) and writes the names of the Sri Lankan photos whose Roboflow re-uploads were v6 training rows, with their patients, to `results/paper/external/v6_overlap/v6_training_photos.json` (names only).
 - `scripts/external_exclusion.py` now also runs the exclusion for those patients when that file exists. The 53-patient rerun's largest AUROC change is 0.0135 (manuscript said 0.013; to correct to 0.014).
+
+## 2026-12-11 — four-patient exclusion run
+
+- PC list (`v6_overlap/v6_training_photos.json`): 15 of 628 v6 rows from 7 photos of patients N-232, N-235, N-277, R-79; matches the overlap run.
+- Without these 4 patients (26 photos, no cancer): AUROCs and paired differences move at most 0.002. The augmented-random-split vs group-split comparison on whole photos (-0.049) moves from Holm p 0.063 to 0.048 (bootstrap p at the threshold; estimate unchanged). Without all 53 PANGIL patients: max AUROC change 0.014 (0.0135), no significance change.
+- Doc suggestions: Section 3.5 and limitations reworded with both checks (0.013 corrected to 0.014); Supplement S6d gets the four-patient table.
+
+## 2026-12-11 — manuscript frozen for submission
+
+- Accepted on the user's word: four-patient exclusion text (Section 3.5, limitations; 0.013 corrected to 0.014) and the S6d four-patient table. Manuscript doc rev 734, supplement doc rev 156. Abstract 250 words, main text 7,691; supplement 28 tables.
+- Frozen: `submission/CBM_package/` rebuilt and copied, with both exports and SHA256 checksums, to `submission/frozen_2026-12-11/` (local, git-ignored). Git tag `manuscript-freeze-2026-12-11`. From here on, no scientific changes; only submission items (declarations, authors, title, repository URL and DOI, removing the Draft status and Submission materials sections).
+- 02_manuscript.docx sha256 fd57d5e3…; 06_supplementary_material.docx sha256 72aa3e86….
+
+## 2026-12-12 — professor's round 4: five fixes drafted (freeze reopened)
+
+- Copy-pair arithmetic: the 13 eye-check links cover 12 distinct pairs (the closest-pair list ranks by hash and by embedding, so Testing/CaS/_400–Training/CaS/_420 appears twice); 12 + 50 − 10 = 52 is correct. `scripts/copy_links_table.py` now states and asserts this; copy_links.csv unchanged.
+- Doc suggestions: Section 3.3 and Supplement S3e/S3g counts; Section 5.2 selective prediction (v1c: 36/62 at 88.9%, below target; 14/62 at 100%); abstract external sentence (significant vs our group split; same-files only on crops; word count unchanged); Section 4.7 "independent external evaluation, with one disclosed exception"; honest range 70–80% replaced by 48–59% single networks (v1c sweep, 7 classes) and ~70–75% strongest models (v9c 72.6% test; DINOv2-base 74.4% CV, 6 classes) in 5.2, conclusion and highlight.
+
+## 2026-12-12 — round 4 accepted; manuscript re-frozen
+
+- Accepted on the user's word: round-4 manuscript card (copy-pair count, selective prediction, abstract external sentence, independence wording, honest range) and supplement card (S3e/S3g counts). Manuscript doc rev 769, supplement rev 163. Abstract 250 words, main text 7,867; supplement 28 tables.
+- Re-frozen: `submission/frozen_2026-12-12/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12`. The 2026-12-11 tag and folder are kept as a record and superseded.
+- 02_manuscript.docx sha256 2b1fd439…; 06_supplementary_material.docx sha256 6199dc20….
+
+## 2026-12-12 — reproducibility package (teacher's work package 4)
+
+- `release/` rebuilt on the Mac (`make_release.py --update --no-hashes`: keeps the hashes and v1 predictions built on the PC). New: `mod_split_v1c.csv` (primary split), `mod_copy_links.csv`, `mod_split_v1c_moves.csv`, `rel_v1c_split` column in `released_mod_to_photo.csv` (from the sweep's own rel_v1c.csv: 3,761 / 759 / 623), v1c predictions (sweep_v1c, leak_v1c, authors' recipe v1c, v9c), external predictions (photo IDs only), `sri_lanka_roboflow_overlap.csv`, `results_table.csv`. Release CSVs now written with LF endings.
+- `scripts/results_table.py` (new): 225 rows of main results read from the result JSONs.
+- `scripts/verify_release.py` (new): 40 checks on release/ without images (manifest hashes; splits; no cross-partition hash pair in v1c; copy links inside groups, 12 + 50 − 10 = 52; 1,028 leaked test images; both regroupings; Sri Lankan patient splits when present; external photo/patient counts; overlap counts). All pass; report in `release/VERIFY.md`.
+- `docs/release/README.md` and `REPRODUCE.md` updated to the current paper (split v1c primary, current figure and section numbers, new scripts).
+- Still to add from the PC: `sri_lanka_splits/` (from data/external/zenodo_leak) via `python scripts/make_release.py --update --no-hashes`.
+
+## 2026-12-12 — sensitivity reporting (teacher's work package 5); limitations and data availability drafted
+
+- Supplement suggestion: S6d rebuilt — primary vs (a) without the 4 v6 patients vs (b) without the 53 PANGIL patients, side by side with 95% intervals for every AUROC and paired difference, both exclusion lists (patient and photo IDs), and an interpretation (0.014 vs ±0.04 intervals; largest changes are increases; (b) removes 16 of 129 cancer photos; significant leakage comparisons 3/6 primary and (b), 4/6 in (a); primary analysis stays all 714 patients).
+- Manuscript suggestions: Section 3.5 calls the exclusions secondary analyses and points to S6d; new limitation "No untouched test set or second clinical cohort" (teacher's packages 1–3 as future work: independent cohort, two-specialist labels with adjudication, locked protocol); data-availability statement lists the full release.

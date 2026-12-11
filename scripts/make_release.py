@@ -41,6 +41,11 @@ PRED_SOURCES = [
     ("models/paper_leak/*/test_predictions.csv", "paper_leak_{}"),            # leak experiment protocols
     ("results/paper/sweep/runs/*/test_predictions.csv", "sweep_{}"),          # architecture x seed sweep
     ("results/paper/cv_benchmark/runs/*/test_predictions.csv", "cv_{}"),      # repeated group CV
+    ("results/paper/sweep_v1c/runs/*/test_predictions.csv", "sweep_v1c_{}"),  # sweep on split v1c (primary)
+    ("results/paper/leak_v1c/runs/*/test_predictions.csv", "leak_v1c_{}"),    # our augmentation, group split v1c
+    ("results/paper/rashid_repro_v1c/runs/*/test_predictions.csv", "authors_recipe_v1c_{}"),
+    ("results/paper/v9c/test_predictions.csv", "mouth_mod_v9c"),             # final model on split v1c
+    ("results/paper/external/zenodo/predictions_*.csv", "external_{}"),      # Sri Lankan photos (IDs only)
 ]
 FORBIDDEN_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp", ".pt", ".pth", ".onnx", ".zip"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -66,7 +71,7 @@ def copy_csv(src, dst, drop_cols=()):
         return 0
     cols = [c for c in rows[0] if c not in drop_cols]
     with open(dst, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in rows:
             for c in ("path", "released", "original"):
@@ -102,15 +107,73 @@ def main():
     ap.add_argument("--split", default=os.path.join("data", "mouth", "mod", "split_v1", "split.csv"))
     ap.add_argument("--out", default="release")
     ap.add_argument("--no-hashes", action="store_true", help="skip hashing (no MOD photos on this machine)")
+    ap.add_argument("--update", action="store_true",
+                    help="start from the existing release/ and replace only what can be rebuilt on this machine "
+                         "(keeps the hashes and predictions made elsewhere)")
     args = ap.parse_args()
 
     out = args.out
     tmp = out + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
-    os.makedirs(os.path.join(tmp, "predictions"))
+    if args.update and os.path.isdir(out):
+        shutil.copytree(out, tmp)
+        for fn in ("MANIFEST.json", "VERIFY.md"):      # rebuilt below / written by verify_release.py
+            if os.path.exists(os.path.join(tmp, fn)):
+                os.remove(os.path.join(tmp, fn))
+    os.makedirs(os.path.join(tmp, "predictions"), exist_ok=True)
 
     n_split = copy_csv(args.split, os.path.join(tmp, "mod_split_v1.csv"))
     print(f"[release] split: {n_split} photographs")
+
+    # split v1c (primary), the copy links that define it and the photos it moved
+    v1c = os.path.join(os.path.dirname(args.split), "..", "split_v1c", "split.csv")
+    if os.path.exists(v1c):
+        print(f"[release] split v1c: {copy_csv(v1c, os.path.join(tmp, 'mod_split_v1c.csv'))} photographs")
+    for src, dst in (("results/paper/split_v1c/copy_links.csv", "mod_copy_links.csv"),
+                     ("results/paper/split_v1c/moves.csv", "mod_split_v1c_moves.csv")):
+        if os.path.exists(src):
+            print(f"[release] {dst}: {copy_csv(src, os.path.join(tmp, dst))} rows")
+
+    # Sri Lankan patient-leak splits (photo IDs and patient groups only), made on the training PC
+    zl = sorted(glob.glob(os.path.join("data", "external", "zenodo_leak", "*_s*.csv")))
+    if zl:
+        os.makedirs(os.path.join(tmp, "sri_lanka_splits"), exist_ok=True)
+        for src in zl:
+            with open(src, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            with open(os.path.join(tmp, "sri_lanka_splits", os.path.basename(src)), "w", newline="",
+                      encoding="utf-8") as f:
+                w = csv.writer(f, lineterminator="\n")
+                w.writerow(["photo", "class", "patient_group", "split"])
+                for r in rows:
+                    w.writerow([os.path.splitext(os.path.basename(rel_path(r["path"])))[0], r["class"], r["group"],
+                                r["split"]])
+        print(f"[release] Sri Lankan splits: {len(zl)} files")
+
+    # Sri Lankan photos re-uploaded in the Roboflow collection, and those that reached v6 (IDs only)
+    ov = os.path.join("results", "paper", "external", "v6_overlap", "overlap.json")
+    if os.path.exists(ov):
+        with open(ov) as f:
+            d = json.load(f)
+        hits = {}
+        for p in d["pairs"]:
+            if p["copy"]:
+                k = os.path.splitext(p["sri_lanka"])[0]
+                hits[k] = hits.get(k, 0) + 1
+        v6 = os.path.join(os.path.dirname(ov), "v6_training_photos.json")
+        in_v6 = set(json.load(open(v6))["photos"]) if os.path.exists(v6) else set()
+        with open(os.path.join(tmp, "sri_lanka_roboflow_overlap.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["photo", "patient", "verified_copies_in_roboflow", "in_v6_training"])
+            for k in sorted(hits):
+                w.writerow([k, "-".join(k.split("-")[:2]), hits[k], k in in_v6])
+            for k in sorted(in_v6 - set(hits)):
+                w.writerow([k, "-".join(k.split("-")[:2]), 0, True])
+        print(f"[release] Roboflow overlap: {len(set(hits) | in_v6)} Sri Lankan photos")
+
+    rt = os.path.join("results", "paper", "results_table.csv")
+    if os.path.exists(rt):
+        shutil.copy2(rt, os.path.join(tmp, "results_table.csv"))
 
     if not args.no_hashes:
         import make_group_split as mgs
@@ -118,7 +181,7 @@ def main():
         with open(args.split, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         with open(os.path.join(tmp, "mod_hashes.csv"), "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
+            w = csv.writer(f, lineterminator="\n")
             w.writerow(["path", "md5"] + [f"dhash_{i}" for i in range(8)])
             for r in rows:
                 p = os.path.join(args.data, r["path"].replace("\\", os.sep).replace("/", os.sep))
@@ -130,12 +193,36 @@ def main():
     rm = os.path.join("results", "paper", "leak", "released_match.csv")
     if os.path.exists(rm):
         print(f"[release] released-MOD matches: {copy_csv(rm, os.path.join(tmp, 'released_mod_to_photo.csv'))} images")
+    # add each released image's side in the release regrouped by split v1c (the paper's primary comparison), from the
+    # split file the sweep trained on (make_split_v1c.py: images follow their source photo's v1c partition; images
+    # matched to no original keep their v1 side)
+    rp = os.path.join(tmp, "released_mod_to_photo.csv")
+    rv = os.path.join("data", "mouth", "leak_experiment", "rel_v1c.csv")
+    if os.path.exists(rp) and os.path.exists(rv):
+        def tail(p):
+            p = rel_path(p)
+            return p[p.index("Teeth_Dataset/"):] if "Teeth_Dataset/" in p else p
+        with open(rv, newline="", encoding="utf-8") as f:
+            side = {tail(r["path"]): r["split"] for r in csv.DictReader(f)}
+        with open(rp, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        cols = [c for c in rows[0] if c != "rel_v1c_split"] + ["rel_v1c_split"]
+        for r in rows:
+            r["rel_v1c_split"] = side.get(tail(r["released"]), "")
+        with open(rp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        print(f"[release] regrouped by v1c: {sum(1 for r in rows if r['rel_v1c_split'])} of {len(rows)} images")
 
     n_pred = 0
     for pattern, name in PRED_SOURCES:
         for src in sorted(glob.glob(pattern)):
             model = os.path.basename(os.path.dirname(src))
-            dst = os.path.join(tmp, "predictions", (name.format(model) if name else model) + ".csv")
+            if os.path.basename(src).startswith("predictions_"):          # external: one file per model and view
+                model = os.path.splitext(os.path.basename(src))[0][len("predictions_"):]
+            out_name = name.format(model) if name and "{}" in name else (name or model)
+            dst = os.path.join(tmp, "predictions", out_name + ".csv")
             copy_csv(src, dst)
             n_pred += 1
     print(f"[release] predictions: {n_pred} models")
