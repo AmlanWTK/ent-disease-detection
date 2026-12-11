@@ -401,3 +401,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Merged origin/pc-v1c-results (ffc24eb): `release/sri_lanka_splits/` (image and patient splits, seeds 42–44; 3,000 photos, 651 patient groups), the cross-validation predictions held on the PC, and a copy of the v9c predictions.
 - MANIFEST checksums now normalise text files to LF (`make_release.py`, `verify_release.py`): the PC's CRLF checkout had made README, REPRODUCE and mod_hashes fail on the Mac. verify_release now also checks the 651 patient groups. All checks pass (patient splits: no group crosses; photo splits: 384–399 of 651 groups cross, as expected).
+
+## 2026-12-12 — packages 4 and 5 accepted; manuscript re-frozen
+
+- Accepted on the user's word: manuscript card (3.5 secondary-analysis wording, new limitation, data availability) and supplement card (S6d rebuilt). Manuscript doc rev 782, supplement rev 176. Abstract 250 words, main text 8,032; supplement 27 tables.
+- Re-frozen: `submission/frozen_2026-12-12b/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12b`. Release verified (all checks pass) at the same commit.
+- 02_manuscript.docx sha256 ad121e1e…; 06_supplementary_material.docx sha256 65481883….
