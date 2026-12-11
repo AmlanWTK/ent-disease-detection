@@ -251,6 +251,56 @@ def fig_abstract(sweep_path, rashid_path, match_csv, root, out, example=("OC", "
     plt.close(fig)
 
 
+def photo_ci(pred_csv, split_csv, n_boot=2000, seed=0):
+    """Accuracy with a 95% bootstrap interval over test photo groups (column `group` of split_csv)."""
+    import numpy as np
+    norm = lambda q: os.path.normcase(q.replace("\\", "/"))
+    with open(split_csv, newline="", encoding="utf-8") as f:
+        grp = {norm(r["path"]): r["group"] for r in csv.DictReader(f)}
+    with open(pred_csv, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    ok, ids, gid = [], [], {}
+    for i, r in enumerate(rows):
+        ok.append(r["true"] == r["pred"])
+        ids.append(gid.setdefault(grp.get(norm(r["path"]), f"__{i}"), len(gid)))
+    ok, ids = np.array(ok, float), np.array(ids)
+    members = [np.where(ids == g)[0] for g in range(len(gid))]
+    rng = np.random.default_rng(seed)
+    accs = [ok[np.concatenate([members[g] for g in rng.integers(0, len(members), len(members))])].mean()
+            for _ in range(n_boot)]
+    return float(ok.mean()), [float(np.percentile(accs, 2.5)), float(np.percentile(accs, 97.5))], len(rows), len(gid)
+
+
+def fig_splits_v1c(leak_path, sweep_path, aug_dir, out):
+    """Figure 2 on split v1c: the split v1 leak figure with its three split-dependent rows replaced by split v1c runs
+    (same DINOv2-base recipe, seed 42, 7 classes): honest_v1c and rel_v1c from the v1c sweep, aug_group_v1c from
+    scripts/leak_aug_v1c.py. The Kaggle folders, the random split of our augmentation and the release's own folders
+    do not depend on our split and are taken from the split v1 leak experiment."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import paper_figures as pf
+    with open(leak_path) as f:
+        leak = json.load(f)
+    with open(sweep_path) as f:
+        sweep = json.load(f)
+    runs = [r for r in leak["runs"] if r["classes"] == 7 and r["protocol"] in ("shipped", "aug_random", "rel_shipped")]
+    for r in sweep["runs"]:
+        if r["arch"] == "dinov2_base" and r["seed"] == 42 and r["protocol"] in ("honest_v1c", "rel_v1c"):
+            runs.append(dict(r, classes=7, protocol={"honest_v1c": "honest", "rel_v1c": "rel_v1"}[r["protocol"]]))
+    acc, ci, n, g = photo_ci(os.path.join(aug_dir, "test_predictions.csv"), os.path.join(aug_dir, "aug_group.csv"))
+    runs.append({"protocol": "aug_group", "classes": 7, "test_accuracy": acc, "test_accuracy_ci95": ci, "n_test": n,
+                 "test_photo_groups": g, "test_with_copy_in_train": 0})
+    label = dict(pf.LABEL)
+    pf.LABEL.update({"honest": "Our group split v1c\n(leakage-free)", "aug_group": "Augmented MOD,\ngroup split v1c",
+                     "rel_v1": "Released augmented MOD,\nregrouped by split v1c"})
+    try:
+        pf.fig_splits({"runs": runs, "audit": leak["audit"]}, 7, out)
+    finally:
+        pf.LABEL.clear()
+        pf.LABEL.update(label)
+    return runs
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--split", default=os.path.join("data", "mouth", "mod", "split_v1c", "split.csv"))
@@ -261,9 +311,16 @@ def main():
     ap.add_argument("--fig-out", default=os.path.join("results", "paper", "figures"))
     ap.add_argument("--sub-out", default=os.path.join("submission", "figures"))
     ap.add_argument("--no-abstract", action="store_true")
+    ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
+    ap.add_argument("--aug", default=os.path.join("results", "paper", "leak_v1c", "runs", "aug_group_v1c_7cls"))
     args = ap.parse_args()
     fig_pipeline(load_split(args.split), os.path.join(args.fig_out, "fig4_pipeline"))
     print(f"Saved {args.fig_out}/fig4_pipeline (.png, .pdf)")
+    if os.path.exists(os.path.join(args.aug, "test_predictions.csv")):
+        for r in fig_splits_v1c(args.leak, args.sweep, args.aug, os.path.join(args.fig_out, "fig2_splits")):
+            print(f"  fig2 {r['protocol']}: {100 * r['test_accuracy']:.1f}% {r['test_accuracy_ci95']} "
+                  f"({r['n_test']} images / {r['test_photo_groups']} photos)")
+        print(f"Saved {args.fig_out}/fig2_splits (.png, .pdf)")
     if not args.no_abstract:
         os.makedirs(args.sub_out, exist_ok=True)
         fig_abstract(args.sweep, args.rashid, args.match, args.released,

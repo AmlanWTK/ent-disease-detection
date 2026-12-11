@@ -93,7 +93,7 @@ def fig_splits(leak, nc, out):
     k_l, k_r = round(sh["acc_with_copy"] * n_l), round(sh["acc_without_copy"] * n_r)
     rows = [(f"Shipped test images with\na copy in training (n={n_l})", k_l / n_l, *wilson(k_l, n_l), LEAKY),
             (f"Shipped test images\nwithout a copy (n={n_r})", k_r / n_r, *wilson(k_r, n_r), CLEAN),
-            (f"Our group split\n(n={ho['n_test']})", ho["test_accuracy"], *ho["test_accuracy_ci95"], CLEAN)]
+            (f"{LABEL['honest'].splitlines()[0]}\n(n={ho['n_test']})", ho["test_accuracy"], *ho["test_accuracy_ci95"], CLEAN)]
     ys = list(range(len(rows)))[::-1]
     for y, (lab, v, lo, hi, c) in zip(ys, rows):
         hbar(ax2, y, v, lo, hi, c, f"{100 * v:.1f}%")
