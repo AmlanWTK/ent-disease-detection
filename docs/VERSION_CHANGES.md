@@ -291,3 +291,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `scripts/leak_aug_v1c.py` (PC): augmented-MOD group split on v1c, 70.2% (62 photos, 95% CI 60-80). Results in `results/paper/leak_v1c/runs/aug_group_v1c_7cls` (the `.gitignore` rule `runs/` needs `git add -f`).
 - `scripts/figures_v1c.py`: `fig_splits_v1c` draws Figure 2 with the split-dependent rows on v1c (aug_group_v1c; rel_v1c and honest_v1c from the seed-42 sweep runs); the Kaggle folders, the random split and the release's own folders are unchanged. Photo-level intervals match prediction paths on their last three parts (the PC writes absolute paths).
 - `scripts/paper_figures.py`: panel (b) of Figure 2 names the split from the row label.
+
+## 2026-12-11 — nearest-neighbour test and supplement on split v1c
+
+- `scripts/nn_test.py`: split v1c protocols (`rel_v1c`, `honest_v1c`), the gap line uses `rel_v1c` when present, and split CSVs written on the PC (absolute `E:\...` paths) are mapped into this repository. Run on the Mac: `--splits rel_shipped,rel_v1c,honest_v1c --sweep results/paper/sweep_v1c/sweep.json --out results/paper/nn_test_v1c`. 1-NN: released folders 98.6%, regrouped by v1c 50.2% (40-60), split v1c 46.8% (34-60); gap 48.4 points against 36.8 for fine-tuned DINOv2-base (split v1: 41.6 and 30.0).
+- Supplement S3e/S3f, S4, S4b, S5a-d and S9 updated to split v1c as suggestions in the doc (not accepted yet).
