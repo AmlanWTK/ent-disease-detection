@@ -296,3 +296,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - `scripts/nn_test.py`: split v1c protocols (`rel_v1c`, `honest_v1c`), the gap line uses `rel_v1c` when present, and split CSVs written on the PC (absolute `E:\...` paths) are mapped into this repository. Run on the Mac: `--splits rel_shipped,rel_v1c,honest_v1c --sweep results/paper/sweep_v1c/sweep.json --out results/paper/nn_test_v1c`. 1-NN: released folders 98.6%, regrouped by v1c 50.2% (40-60), split v1c 46.8% (34-60); gap 48.4 points against 36.8 for fine-tuned DINOv2-base (split v1: 41.6 and 30.0).
 - Supplement S3e/S3f, S4, S4b, S5a-d and S9 updated to split v1c as suggestions in the doc (not accepted yet).
+
+## 2026-12-11 — split v1c accepted in the manuscript and supplement; Word files and package rebuilt
+
+- All 44 open suggestions accepted on the user's word (35 in the manuscript: split v1c results, statistics audit, test-reuse disclosure; 9 in the supplement). Rebuilt `submission/manuscript.docx`, `highlights.docx`, `cover_letter.docx`, `supplement.docx` (25 tables) and `submission/CBM_package/`.
+- Abstract is now 273 words (the manuscript builder flags anything over 250).
