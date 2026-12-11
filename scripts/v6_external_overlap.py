@@ -130,6 +130,8 @@ def main():
     order = np.argsort(-S[ii, jj], kind="stable")
     n_cand = len(order)
     cand = [(int(ii[k]), int(jj[k])) for k in order[:args.max_cand]]
+    seen = set(cand)
+    cand += [(int(i), int(j)) for i, j in zip(*np.nonzero(D <= 6)) if (int(i), int(j)) not in seen]   # always verify hash hits
     print(f"[embed] {n_cand} candidate pairs (cosine >= {args.min_cos} or dHash <= 10); keypoint-checking "
           f"{len(cand)}", flush=True)
 
@@ -175,12 +177,46 @@ def main():
                for i, j in (np.unravel_index(k, S.shape) for k in flat)]
 
     copies = [c for c in verified if c["copy"]]
+
+    # ---- 4) file names: Roboflow keeps the original name before "_jpg.rf." / "_png.rf."
+    import re
+    stem = lambda n: re.split(r"_(?:jpe?g|png)\.rf\.", os.path.basename(n.replace("\\", "/")), flags=re.I)[0].lower()
+    sl_stems = {os.path.splitext(os.path.basename(p))[0].lower(): p for p in sl}
+    pat = lambda n: n.rsplit("-", 1)[0]
+    name_hits = [(p, src, stem(p)) for p, src in v6 if stem(p) in sl_stems]
+    by_src = {}
+    for p, src in v6:
+        by_src.setdefault(src, [0, 0])
+        by_src[src][0] += 1
+    for _, src, _ in name_hits:
+        by_src[src][1] += 1
+    # the photos v6 actually trained on: split_v2 rows marked extra (crops are named <folder>__<path parts>)
+    used = {"rows": 0, "from_sri_lanka": 0, "sl_photos": set()}
+    v2 = os.path.join("data", "mouth", "mod", "split_v2", "split.csv")
+    if os.path.exists(v2):
+        with open(v2, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("split") != "extra":
+                    continue
+                used["rows"] += 1
+                base = os.path.basename(r["path"].replace("\\", "/")).split("__")[-1]
+                st = stem(base)
+                if st in sl_stems:
+                    used["from_sri_lanka"] += 1
+                    used["sl_photos"].add(st)
+    copy_sl = {os.path.splitext(c["sri_lanka"])[0].lower() for c in copies}
+    all_sl = copy_sl | {h[2] for h in name_hits}
     os.makedirs(args.out, exist_ok=True)
     res = {"n_v6_source_images": len(v6), "n_sri_lanka": len(sl), "identical_md5": len(identical),
            "dhash_le6": len(hash6), "v6_images_with_dhash_le10": hash10, "min_cos": args.min_cos,
            "candidates": n_cand, "candidates_checked": len(cand), "null_max_inliers": int(max(null)), "inlier_cut": int(cut),
            "verified_copies": len(copies), "pairs": verified, "closest": closest,
-           "max_cosine": float(S.max()), "min_dhash": int(D.min())}
+           "max_cosine": float(S.max()), "min_dhash": int(D.min()),
+           "name_matches": len(name_hits), "name_matches_by_source": by_src,
+           "sl_photos_in_v6_sources": len(all_sl), "sl_patients_in_v6_sources": len({pat(x) for x in all_sl}),
+           "v6_training_rows": used["rows"], "v6_training_rows_from_sri_lanka": used["from_sri_lanka"],
+           "v6_training_sl_photos": len(used["sl_photos"]),
+           "v6_training_sl_patients": len({pat(x) for x in used["sl_photos"]})}
     with open(os.path.join(args.out, "overlap.json"), "w") as f:
         json.dump(res, f, indent=1)
     lines = ["# v6 external training photos against the Sri Lankan test photos", "",
@@ -193,9 +229,16 @@ def main():
              f"| Smallest dHash distance | {int(D.min())} |",
              f"| Highest DINOv2-small cosine (best of 8 orientations) | {S.max():.3f} |",
              f"| Candidate pairs (cosine >= {args.min_cos} or dHash <= 10) | {n_cand} (keypoint-checked: the "
-             f"{len(cand)} closest) |",
+             f"{args.max_cand} closest, plus every pair at dHash <= 6: {len(cand)}) |",
              f"| Keypoint cut-off (max of {args.null} random pairs + 1, at least {args.min_inliers}) | {cut} inliers |",
-             f"| Verified copies (SIFT + RANSAC) | **{len(copies)}** |", ""]
+             f"| Verified copies (SIFT + RANSAC) | **{len(copies)}** |",
+             f"| v6 source files carrying a Sri Lankan file name | {len(name_hits)} "
+             f"({', '.join(f'{k}: {v[1]} of {v[0]}' for k, v in by_src.items())}) |",
+             f"| Sri Lankan photos found in the v6 sources (copies or names) | {len(all_sl)} photos, "
+             f"{len({pat(x) for x in all_sl})} patients |",
+             f"| v6 training photos (split_v2 'extra') from a Sri Lankan photo | {used['from_sri_lanka']} of "
+             f"{used['rows']} ({len(used['sl_photos'])} photos, {len({pat(x) for x in used['sl_photos']})} patients) |",
+             ""]
     if verified:
         lines += ["## Candidate pairs", "", "| v6 image | Sri Lankan photo | Cosine | dHash | Inliers | Copy |",
                   "|---|---|---|---|---|---|"]
