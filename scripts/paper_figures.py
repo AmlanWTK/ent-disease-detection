@@ -2,7 +2,7 @@
 
   fig2_splits.png / .pdf    (a) the same model on four splits of MOD, test accuracy with 95% intervals over photos;
                             (b) the shipped test folder: test images with a copy in training vs the rest
-  fig3_coverage.png / .pdf  accuracy on answered test photos as low-confidence ones are skipped (v9 vs v2-v8)
+  fig3_coverage.png / .pdf  accuracy on answered test photos as low-confidence ones are skipped (v9c, v9 for comparison)
   fig4_pipeline.png / .pdf  how the leakage-free split is built (hashing -> groups -> split -> evaluation)
   fig5_sweep.png / .pdf     four networks x seeds on the released augmented MOD: its folders vs regrouped by photo
                             (only if results/paper/sweep/sweep.json exists: scripts/arch_sweep.py)
@@ -93,7 +93,7 @@ def fig_splits(leak, nc, out):
     k_l, k_r = round(sh["acc_with_copy"] * n_l), round(sh["acc_without_copy"] * n_r)
     rows = [(f"Shipped test images with\na copy in training (n={n_l})", k_l / n_l, *wilson(k_l, n_l), LEAKY),
             (f"Shipped test images\nwithout a copy (n={n_r})", k_r / n_r, *wilson(k_r, n_r), CLEAN),
-            (f"Our group split\n(n={ho['n_test']})", ho["test_accuracy"], *ho["test_accuracy_ci95"], CLEAN)]
+            (f"{LABEL['honest'].splitlines()[0]}\n(n={ho['n_test']})", ho["test_accuracy"], *ho["test_accuracy_ci95"], CLEAN)]
     ys = list(range(len(rows)))[::-1]
     for y, (lab, v, lo, hi, c) in zip(ys, rows):
         hbar(ax2, y, v, lo, hi, c, f"{100 * v:.1f}%")
@@ -137,7 +137,7 @@ def fig_pipeline(leak, out):
              ("2. Find copies", "MD5 (identical files)\n+ dHash on the central 80%,\nminimum over 8 flips /\nrotations, distance ≤ 6"),
              ("3. Group copies", "union-find: a photo and\nall its copies = 1 group\n15 identical files dropped\n→ 501 photos"),
              ("4. Split by group", "stratified by class,\nevery group on one side\ntrain 351 / val 76 /\ntest 74 photos"),
-             ("5. Evaluate", "augment training only\n5-fold group CV (427)\nfor model choice;\ntest set used once")]
+             ("5. Evaluate", "augment training only\n5-fold group CV (427)\nfor model choice;\nfixed test set,\nreuse reported (5.4)")]
     for x, (t, b) in zip(xs, steps):
         box(ax, x, y, w, h, t, b)
     for x0, x1 in zip(xs[:-1], xs[1:]):
@@ -164,9 +164,9 @@ SWEEP_ARCH = {"dinov2_base": "DINOv2-base", "vit_b_16": "ViT-B/16", "resnet50": 
               "inception_resnet_v2": "InceptionResNetV2"}
 
 
-def fig_sweep(sweep, out):
+def fig_sweep(sweep, out, regroup="rel_v1"):
     archs = [a for a in sweep["archs"] if any(r["arch"] == a for r in sweep["runs"])]
-    pairs = [("rel_shipped", LEAKY, "Released folders (as published)"), ("rel_v1", CLEAN, "Same files, regrouped by photo")]
+    pairs = [("rel_shipped", LEAKY, "Released folders (as published)"), (regroup, CLEAN, "Same files, regrouped by photo")]
     fig, ax = plt.subplots(figsize=(7.5, 0.75 * len(archs) + 1.4))
     ys = list(range(len(archs)))[::-1]
     for y, a in zip(ys, archs):
@@ -180,7 +180,7 @@ def fig_sweep(sweep, out):
             ax.plot([mean, mean], [yy - 0.11, yy + 0.11], color=INK, lw=2, zorder=4)
             ax.text(max(xs) + 0.015, yy, f"{100 * mean:.1f}%", va="center", ha="left", fontsize=8.5, color=INK)
     ax.set_yticks(ys, [SWEEP_ARCH.get(a, a) for a in archs])
-    vals = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] in archs and r["protocol"] in ("rel_shipped", "rel_v1")]
+    vals = [r["test_accuracy"] for r in sweep["runs"] if r["arch"] in archs and r["protocol"] in ("rel_shipped", regroup)]
     lo = min(0.4, math.floor(10 * min(vals, default=0.4)) / 10)
     ax.set_xlim(lo, 1.08)
     ticks = [t / 10 for t in range(round(10 * lo), 11)]
@@ -305,11 +305,13 @@ def fig_graphical_abstract(leak, sweep, out):
     plt.close(fig)
 
 
-def fig_coverage(pred_dir, out, final="mouth_mod_v9_dinov2_base_x10.csv", marks=((0.676, 0.920, "90% target"), (0.419, 1.0, "95% target"))):
-    """Figure 3: accuracy on the answered test photographs as the least confident are skipped (v9 bold, v2-v8 grey).
-    Reads release/predictions/mouth_mod_v*.csv; marks are the S5b operating points (threshold chosen out of fold)."""
+def fig_coverage(final, out, final_label="v9c (final model, split v1c, 62 photos)",
+                 refs=(("release/predictions/mouth_mod_v9_dinov2_base_x10.csv", "v9 (split v1, 74 photos)"),),
+                 marks=((0.581, 0.889, "90% target"), (0.226, 1.0, "95% target"))):
+    """Figure 3: accuracy on the answered test photographs as the least confident are skipped. `final` (bold) is the
+    final model's test_predictions.csv; `refs` are drawn thin and grey for comparison. Marks are the operating points of
+    thresholds chosen on out-of-fold predictions (results/paper/v9c/stats.md, section 3)."""
     import csv
-    import glob
     import numpy as np
 
     def curve(path):
@@ -322,25 +324,26 @@ def fig_coverage(pred_dir, out, final="mouth_mod_v9_dinov2_base_x10.csv", marks=
         return ks / len(ok), np.cumsum(ok) / ks
 
     fig, ax = plt.subplots(figsize=(5.2, 3.6))
-    others = sorted(f for v in range(2, 9) for f in glob.glob(os.path.join(pred_dir, f"mouth_mod_v{v}_*.csv")))
-    for i, f in enumerate(others):
-        x, y = curve(f)
-        ax.plot(x, y, color="#bdbdbd", lw=1.0, zorder=1, label="v2–v8" if i == 0 else None)
-    x, y = curve(os.path.join(pred_dir, final))
-    ax.plot(x, y, color=CLEAN, lw=2.2, zorder=3, label="v9 (final model)")
-    for cx, cy, lab in marks:
+    for path, lab in refs:
+        if os.path.exists(path):
+            x, y = curve(path)
+            ax.plot(x, y, color="#9e9e9e", lw=1.2, ls="--", zorder=1, label=lab)
+    x, y = curve(final)
+    ax.plot(x, y, color=CLEAN, lw=2.2, zorder=3, label=final_label)
+    offsets = [(10, -30), (-95, -62)]
+    for (cx, cy, lab), off in zip(marks, offsets):
         ax.scatter([cx], [cy], s=36, color=CLEAN, edgecolor="white", linewidth=1.5, zorder=4)
-        ax.annotate(f"{lab}: {cx:.0%} answered,\n{cy:.0%} correct", (cx, cy), xytext=(8, -22), textcoords="offset points",
+        ax.annotate(f"{lab}: {cx:.0%} answered,\n{cy:.0%} correct", (cx, cy), xytext=off, textcoords="offset points",
                     fontsize=7.5, color=INK)
     style(ax)
     ax.yaxis.grid(True, color=GRID, lw=0.8)
     ax.set_xlim(1.0, 0.2)
-    ax.set_ylim(0.6, 1.02)
+    ax.set_ylim(0.6, 1.03)
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     ax.set_xlabel("Test photographs answered (most confident first)")
     ax.set_ylabel("Accuracy on answered photographs")
-    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower left")
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(f"{out}.{ext}", dpi=300)
@@ -350,7 +353,8 @@ def fig_coverage(pred_dir, out, final="mouth_mod_v9_dinov2_base_x10.csv", marks=
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leak", default=os.path.join("results", "paper", "leak", "leak.json"))
-    ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep", "sweep.json"))
+    ap.add_argument("--sweep", default=os.path.join("results", "paper", "sweep_v1c", "sweep.json"))
+    ap.add_argument("--regroup", default="rel_v1c", help="Regrouped protocol in the sweep (rel_v1 for split v1)")
     ap.add_argument("--external", default=os.path.join("results", "paper", "external", "zenodo", "external.json"))
     ap.add_argument("--pred", default=os.path.join("release", "predictions"))
     ap.add_argument("--out", default=os.path.join("results", "paper", "figures"))
@@ -360,13 +364,13 @@ def main():
         leak = json.load(f)
     os.makedirs(args.out, exist_ok=True)
     fig_splits(leak, args.classes, os.path.join(args.out, "fig2_splits"))
-    fig_pipeline(leak, os.path.join(args.out, "fig4_pipeline"))
-    made = "fig2_splits and fig4_pipeline"
+    # Figure 4 is now drawn by scripts/figures_v1c.py (split v1c); fig_pipeline here is the old split v1 version
+    made = "fig2_splits"
     sweep = None
     if os.path.exists(args.sweep):
         with open(args.sweep) as f:
             sweep = json.load(f)
-        fig_sweep(sweep, os.path.join(args.out, "fig5_sweep"))
+        fig_sweep(sweep, os.path.join(args.out, "fig5_sweep"), args.regroup)
         made += " and fig5_sweep"
     fig_graphical_abstract(leak, sweep, os.path.join(args.out, "graphical_abstract"))
     made += " and graphical_abstract"
@@ -374,8 +378,10 @@ def main():
         with open(args.external) as f:
             fig_external(json.load(f), os.path.join(args.out, "fig6_external"))
         made += " and fig6_external"
-    if os.path.exists(os.path.join(args.pred, "mouth_mod_v9_dinov2_base_x10.csv")):
-        fig_coverage(args.pred, os.path.join(args.out, "fig3_coverage"))
+    v9c = os.path.join("results", "paper", "v9c", "test_predictions.csv")
+    if os.path.exists(v9c):
+        fig_coverage(v9c, os.path.join(args.out, "fig3_coverage"),
+                     refs=((os.path.join(args.pred, "mouth_mod_v9_dinov2_base_x10.csv"), "v9 (split v1, 74 photos)"),))
         made += " and fig3_coverage"
     print(f"Saved {made} (.png, .pdf) to {args.out}")
 

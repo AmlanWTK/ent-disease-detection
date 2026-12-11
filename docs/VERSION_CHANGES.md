@@ -259,3 +259,29 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-10 — ensemble training no longer runs out of GPU memory
 
 - `src/mouth/train_classifier.py`: finished ensemble members are moved to the CPU after their out-of-fold predictions, and `predict` moves one member at a time to the GPU. Before, all members stayed on the GPU, so memory grew by about 0.6 GB per fold, and v9c hit the 5.5 GB cap (`GPU_MEM_FRACTION=0.55`) at fold 3. Predictions are unchanged: the same average over members and flips, computed member by member.
+
+## 2026-12-10 — Figure 4: test-set reuse
+
+- `scripts/paper_figures.py`: Figure 4, step 5 now says "fixed test set, reuse reported (5.4)" instead of "test set used once" (statistics audit, problem 2). Only fig4_pipeline was regenerated. The figure still shows split v1 counts; it will be redrawn for split v1c.
+
+## 2026-12-10 — Figure 4 and graphical abstract redrawn
+
+- `scripts/figures_v1c.py` (new): Figure 4 is now a protocol diagram, the published protocol (augment, then split) against ours (find copies, group, split by group with 5-fold group CV drawn as blocks, augment training only), with split v1c counts read from `split_v1c/split.csv`. The graphical abstract shows one real MOD photograph (OC, group 271) and its released copies in both folders, the regrouped split, and DINOv2-base accuracy on the two splits read from `sweep_v1c/sweep.json`, plus the dataset authors' recipe from `rashid_repro_v1c`. Because it shows MOD photographs it is written to `submission/figures/` (git-ignored) only; `submission_package.py` uses it when present.
+- `scripts/paper_figures.py` no longer writes Figure 4. The graphical abstract's numbers are partial until the v1c sweep finishes; rerun `figures_v1c.py` then.
+- Merged `pc-v1c-results` (v9c and the first v1c sweep runs).
+
+## 2026-12-11 — split v1c results in; sweep statistics without pooling
+
+- Merged the final `pc-v1c-results` push (24 sweep runs on rel_v1c / honest_v1c, v9c). MODEL_LOG `paper_v1c` filled in.
+- `scripts/sweep_stats.py`: `--sweep-dir`, `--regroup`, `--honest` (split v1c: `--sweep-dir results/paper/sweep_v1c --regroup rel_v1c --honest honest_v1c`); reads per-run predictions from `<sweep dir>/runs/` when `models/` is not on this computer. The 12 network-seed gaps are now reported as a range only, without the pooled interval and sign test (statistics audit, problem 1).
+- `scripts/paper_figures.py`: Figure 5 now plots `sweep_v1c` (`--sweep`, `--regroup rel_v1c`); the graphical abstract (`figures_v1c.py`) was redrawn with the final sweep.
+
+## 2026-12-11 — v9c test statistics
+
+- `results/paper/v9c/stats.*` and `cancer_calibration.*`: `paper_stats.py` and `mod_cancer_stats.py` run on the v9c test predictions (62 photos). Per-class recall, errors, coverage curve, cancer AUROC 0.919 (0.84-0.98), sensitivity 79%, specificity 84%, ECE 0.113. The out-of-fold threshold and temperature scaling need `oof_predictions.csv`, which is still on the PC.
+
+## 2026-12-11 — v9c out-of-fold predictions, selective prediction, Figure 3
+
+- `results/paper/v9c/oof_predictions.csv` (439 train+val photos), written on the PC by `src/mouth/predict_test.py` from the saved models (no retraining).
+- `results/paper/v9c/stats.*`, `cancer_calibration.*` rerun with it: threshold 0.58 for 90% target accuracy (58% of test photos answered, 88.9% correct), 0.81 for 95% (23%, all correct); temperature T = 0.74, Brier 0.370 -> 0.357, ECE 0.113 -> 0.119.
+- `scripts/paper_figures.py`: `fig_coverage` now takes the final model's predictions and reference curves; Figure 3 shows v9c with v9 (split v1) dashed, and the operating-point labels no longer overlap the curve.
