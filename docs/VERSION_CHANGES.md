@@ -346,3 +346,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-11 — professor's remaining checks accepted; Word files rebuilt
 
 - Accepted on the user's word: model-identity wording (3.4, 3.5 Models bullet, 4.7, abstract "our split v1", Figure 6 caption), copy-link counts (52 distinct pairs; 66 -> 30 groups) in 3.3 and the Figure 2 caption, the v6 re-upload correction (3.5, Table 2 caption), checklist item 7, and Supplement S3g. Abstract 250 words, main text 7,306. Word files and `submission/CBM_package/` rebuilt.
+
+## 2026-12-11 — professor's round 3: PANGIL sensitivity check; five fixes drafted
+
+- `scripts/external_exclusion.py` (new): reruns the external AUROCs and the 8 paired comparisons from the saved per-photo predictions without the 53 Sri Lankan patients found in PANGIL (227 photos; 2,759 photos / 661 patients / 113 cancer left). Reproduces the published numbers on all 714 patients. Without them: no AUROC moves more than 0.013; every comparison stays on the same side of p = 0.05. Output `results/paper/external/v6_overlap/exclusion.{md,json}`. Patient ID = first two '-' parts of the name (gives 714).
+- Doc suggestions: independence wording (3.5, 4.7, limitations, Figure 6 caption) separates the six tested models from v6's exposure; Methods lists the four pairs and the Results count six leakage comparisons plus the v9 pair; 61.5% (one seed, leak recipe) vs 62.8% (three-seed mean, sweep recipe, 7 classes) explained; external transfer claims qualified in abstract, introduction, conclusion, highlights and cover letter; conclusion says the study is an audit, not an architecture ranking. Supplement S6d added. Abstract stays at 250 words.
