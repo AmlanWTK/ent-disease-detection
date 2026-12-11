@@ -366,3 +366,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - PC list (`v6_overlap/v6_training_photos.json`): 15 of 628 v6 rows from 7 photos of patients N-232, N-235, N-277, R-79; matches the overlap run.
 - Without these 4 patients (26 photos, no cancer): AUROCs and paired differences move at most 0.002. The augmented-random-split vs group-split comparison on whole photos (-0.049) moves from Holm p 0.063 to 0.048 (bootstrap p at the threshold; estimate unchanged). Without all 53 PANGIL patients: max AUROC change 0.014 (0.0135), no significance change.
 - Doc suggestions: Section 3.5 and limitations reworded with both checks (0.013 corrected to 0.014); Supplement S6d gets the four-patient table.
+
+## 2026-12-11 — manuscript frozen for submission
+
+- Accepted on the user's word: four-patient exclusion text (Section 3.5, limitations; 0.013 corrected to 0.014) and the S6d four-patient table. Manuscript doc rev 734, supplement doc rev 156. Abstract 250 words, main text 7,691; supplement 28 tables.
+- Frozen: `submission/CBM_package/` rebuilt and copied, with both exports and SHA256 checksums, to `submission/frozen_2026-12-11/` (local, git-ignored). Git tag `manuscript-freeze-2026-12-11`. From here on, no scientific changes; only submission items (declarations, authors, title, repository URL and DOI, removing the Draft status and Submission materials sections).
+- 02_manuscript.docx sha256 fd57d5e3…; 06_supplementary_material.docx sha256 72aa3e86….
