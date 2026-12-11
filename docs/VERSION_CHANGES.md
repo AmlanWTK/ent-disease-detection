@@ -310,3 +310,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-11 — professor points 3 and 4 accepted; Word files rebuilt
 
 - Accepted on the user's word: novelty paragraph against ref 22 (Section 2.2), "Not a screening tool" limitation (replaces the screening sentence in "External set differs in task"), screening sentences in the abstract conclusion and Section 6. Abstract 250 words, main text 6,761 words. Word files and `submission/CBM_package/` rebuilt.
+
+## 2026-12-11 — professor review round 2: five fixes drafted as suggestions
+
+- Checked: v6's 628 external photos came from Mendeley mhjyrn35p4 (157 malignant, Karnataka, India) and Roboflow PANGIL (471 thrush crops), per `results/data/mouth/mod/split_v2/import_summary.txt`; none from the Sri Lankan set; v9 and all external-test models use split v1 without them. `paired_auroc_tests` in `scripts/external_eval.py`: same photos, patient resamples shared by both models, Holm over 8 comparisons, thresholds from MOD OOF.
+- `scripts/figures_v1c.py`: Figure 4 step 2 now shows 501 photographs -> 469 groups by hash -> 63 verified copy links -> 433 groups; step 3 says all 501 assigned, each group kept whole (`COPY_LINKS`, `groups_hash` from split_v1).
+- Manuscript suggestions (not yet accepted): v6 sources + refs 29-30; photo/group counts in 3.3; paired-bootstrap detail in 3.7; v9 = development model / v9c / 62-photo set not fresh / Sri Lankan set the only independent test (abstract stays 250 words); ref 8 cited as its code repository with full author names; Table 1 leak-risk wording for inferred and abstract-only entries.

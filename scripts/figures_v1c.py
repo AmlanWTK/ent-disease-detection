@@ -36,12 +36,21 @@ W_IN = 7.48   # 190 mm
 ARCH_ORDER = ["dinov2_base", "vit_b_16", "resnet50", "inception_resnet_v2"]
 
 
+COPY_LINKS = 63   # verified copy links merged into split v1c (13 by eye, 50 by keypoint matching; Section 3.3)
+
+
 def load_split(path):
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     n = Counter(r["split"] for r in rows)
-    return {"photos": len(rows), "groups": len({r["group"] for r in rows}), "train": n["train"], "val": n["val"],
-            "test": n["test"]}
+    out = {"photos": len(rows), "groups": len({r["group"] for r in rows}), "train": n["train"], "val": n["val"],
+           "test": n["test"]}
+    # groups before the verified copy links were merged: split v1 (hash links only), next to split v1c
+    v1 = os.path.join(os.path.dirname(os.path.dirname(path)), "split_v1", "split.csv")
+    if os.path.exists(v1) and os.path.abspath(v1) != os.path.abspath(path):
+        with open(v1, newline="", encoding="utf-8") as f:
+            out["groups_hash"] = len({r["group"] for r in csv.DictReader(f)})
+    return out
 
 
 def rbox(ax, x, y, w, h, fc, ec, lw=1.0):
@@ -94,17 +103,21 @@ def fig_pipeline(sp, out):
          "identical files (MD5)\n\nflip- and rotation-\ninvariant hash\n\nkeypoint matching,\nchecked by eye", CLEAN_BG,
          CLEAN)
     step(ax, xb[1], yb, wb[1], hb, "2  Group copies",
-         f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\nin {sp['groups']} groups", CLEAN_BG,
+         (f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\n↓ hash links\n"
+          f"{sp['groups_hash']} groups\n↓ {COPY_LINKS} verified copy\nlinks merged\n{sp['groups']} groups"
+          if "groups_hash" in sp else
+          f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\nin {sp['groups']} groups"), CLEAN_BG,
          CLEAN)
     # step 3: split drawn as blocks
     x3, w3 = xb[2], wb[2]
     rbox(ax, x3, yb, w3, hb, CLEAN_BG, CLEAN)
     ax.text(x3 + w3 / 2, yb + hb - 0.035, "3  Split by group, then cross-validate", ha="center", va="top", fontsize=7.6,
             weight="bold")
-    ax.text(x3 + w3 / 2, yb + hb - 0.105, "stratified by class; every group on one side", ha="center", va="top",
-            fontsize=6.6)
+    ax.text(x3 + w3 / 2, yb + hb - 0.088, f"stratified by class; all {sp['photos']} photographs assigned,\n"
+            f"each of the {sp['groups']} groups kept whole on one side", ha="center", va="top", fontsize=6.4,
+            linespacing=1.15)
     n_tr, n_va, n_te = sp["train"], sp["val"], sp["test"]
-    bx0, bw, by, bh = x3 + 0.015, w3 - 0.03, yb + 0.265, 0.065
+    bx0, bw, by, bh = x3 + 0.015, w3 - 0.03, yb + 0.245, 0.065
     tot = n_tr + n_va + n_te
     seg = [(n_tr, TRAIN_C, f"train {n_tr}"), (n_va, VAL_C, f"val {n_va}"), (n_te, TEST_C, f"test {n_te}")]
     x = bx0
