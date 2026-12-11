@@ -82,7 +82,7 @@ Upload order in Editorial Manager (item types as Elsevier names them). Rebuild w
 | 03_highlights.docx | Highlights | Ready (5 bullets, each <= 85 characters) |
 | 04_graphical_abstract.tif | Graphical Abstract | Ready (PDF version also here) |
 | 05_figures/Figure1-6.tif | Figure | Ready, 300 dpi; PDF versions (vector for Figs 2-6) also here |
-| 06_supplementary_material.docx | Supplementary Material | Ready (S1-S11, 24 tables) |
+| 06_supplementary_material.docx | Supplementary Material | Ready (S1-S11, 25 tables) |
 | Declaration of interest | Declaration of Interest Statement | TO DO: make with Elsevier's declaration tool, save here as 07_declaration_of_interest.docx |
 
 Figures:
