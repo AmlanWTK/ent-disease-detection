@@ -285,3 +285,49 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `results/paper/v9c/oof_predictions.csv` (439 train+val photos), written on the PC by `src/mouth/predict_test.py` from the saved models (no retraining).
 - `results/paper/v9c/stats.*`, `cancer_calibration.*` rerun with it: threshold 0.58 for 90% target accuracy (58% of test photos answered, 88.9% correct), 0.81 for 95% (23%, all correct); temperature T = 0.74, Brier 0.370 -> 0.357, ECE 0.113 -> 0.119.
 - `scripts/paper_figures.py`: `fig_coverage` now takes the final model's predictions and reference curves; Figure 3 shows v9c with v9 (split v1) dashed, and the operating-point labels no longer overlap the curve.
+
+## 2026-12-11 — Figure 2 on split v1c
+
+- `scripts/leak_aug_v1c.py` (PC): augmented-MOD group split on v1c, 70.2% (62 photos, 95% CI 60-80). Results in `results/paper/leak_v1c/runs/aug_group_v1c_7cls` (the `.gitignore` rule `runs/` needs `git add -f`).
+- `scripts/figures_v1c.py`: `fig_splits_v1c` draws Figure 2 with the split-dependent rows on v1c (aug_group_v1c; rel_v1c and honest_v1c from the seed-42 sweep runs); the Kaggle folders, the random split and the release's own folders are unchanged. Photo-level intervals match prediction paths on their last three parts (the PC writes absolute paths).
+- `scripts/paper_figures.py`: panel (b) of Figure 2 names the split from the row label.
+
+## 2026-12-11 — nearest-neighbour test and supplement on split v1c
+
+- `scripts/nn_test.py`: split v1c protocols (`rel_v1c`, `honest_v1c`), the gap line uses `rel_v1c` when present, and split CSVs written on the PC (absolute `E:\...` paths) are mapped into this repository. Run on the Mac: `--splits rel_shipped,rel_v1c,honest_v1c --sweep results/paper/sweep_v1c/sweep.json --out results/paper/nn_test_v1c`. 1-NN: released folders 98.6%, regrouped by v1c 50.2% (40-60), split v1c 46.8% (34-60); gap 48.4 points against 36.8 for fine-tuned DINOv2-base (split v1: 41.6 and 30.0).
+- Supplement S3e/S3f, S4, S4b, S5a-d and S9 updated to split v1c as suggestions in the doc (not accepted yet).
+
+## 2026-12-11 — split v1c accepted in the manuscript and supplement; Word files and package rebuilt
+
+- All 44 open suggestions accepted on the user's word (35 in the manuscript: split v1c results, statistics audit, test-reuse disclosure; 9 in the supplement). Rebuilt `submission/manuscript.docx`, `highlights.docx`, `cover_letter.docx`, `supplement.docx` (25 tables) and `submission/CBM_package/`.
+- Abstract is now 273 words (the manuscript builder flags anything over 250).
+
+## 2026-12-11 — abstract to 249 words; Figure 2 at page width
+
+- Abstract shortened from 273 to 249 words (direct edit on the user's word, no result dropped): "kept apart", the split v1c clause folded into the DINOv2-base sentence, "On that split" and "95% CI of the" removed.
+- `scripts/paper_figures.py`: Figure 2 is now 190 mm wide (7.48 in, 2244 x 1290 px at 300 dpi; was 267 mm) with smaller fonts (6.5-8 pt); panel titles placed as figure text so (b) is not cut off. Package rebuilt.
+
+## 2026-12-11 — professor points 3 and 4 accepted; Word files rebuilt
+
+- Accepted on the user's word: novelty paragraph against ref 22 (Section 2.2), "Not a screening tool" limitation (replaces the screening sentence in "External set differs in task"), screening sentences in the abstract conclusion and Section 6. Abstract 250 words, main text 6,761 words. Word files and `submission/CBM_package/` rebuilt.
+
+## 2026-12-11 — professor review round 2: five fixes drafted as suggestions
+
+- Checked: v6's 628 external photos came from Mendeley mhjyrn35p4 (157 malignant, Karnataka, India) and Roboflow PANGIL (471 thrush crops), per `results/data/mouth/mod/split_v2/import_summary.txt`; none from the Sri Lankan set; v9 and all external-test models use split v1 without them. `paired_auroc_tests` in `scripts/external_eval.py`: same photos, patient resamples shared by both models, Holm over 8 comparisons, thresholds from MOD OOF.
+- `scripts/figures_v1c.py`: Figure 4 step 2 now shows 501 photographs -> 469 groups by hash -> 63 verified copy links -> 433 groups; step 3 says all 501 assigned, each group kept whole (`COPY_LINKS`, `groups_hash` from split_v1).
+- Manuscript suggestions (not yet accepted): v6 sources + refs 29-30; photo/group counts in 3.3; paired-bootstrap detail in 3.7; v9 = development model / v9c / 62-photo set not fresh / Sri Lankan set the only independent test (abstract stays 250 words); ref 8 cited as its code repository with full author names; Table 1 leak-risk wording for inferred and abstract-only entries.
+
+## 2026-12-11 — figures numbered in order of first citation; captions
+
+- Doc suggestions (not yet accepted): figures renumbered by first citation (old 4 pipeline -> 2, 2 splits -> 3, 5 sweep -> 4, 3 coverage -> 5; 1 and 6 unchanged); Figure 1 cited in the contributions and 4.1, Figure 2 in the contributions and 3.3 (2B), Figure 6 in 4.7; a "Figure captions" section with all six captions before the figure list; the inline Figure 2 caption in 4.2 removed (now Figure 3 in the captions section).
+- `scripts/submission_package.py`: FIGURES in the new order (rebuild the package after the suggestions are accepted). `scripts/paper_figures.py` / `external_eval.py`: v9 labelled "development", not "our best"; fig6 redrawn.
+
+## 2026-12-11 — review round 2 and figure renumbering accepted; Word files rebuilt
+
+- Accepted on the user's word: the five review-round-2 fixes (v6 sources + refs 29-30, photo/group counts, paired-bootstrap detail, v9/v9c wording, ref 8 + Table 1 wording) and the figure renumbering with the new "Figure captions" section. Figures are first cited in order 1-6; abstract 250 words, main text 7,058. Word files and `submission/CBM_package/` rebuilt with the new figure order.
+
+## 2026-12-11 — professor's remaining checks: model identity, copy-link audit, v6 vs Sri Lankan overlap
+
+- New `scripts/copy_links_table.py` -> `results/paper/split_v1c/copy_links.{csv,md}`: all 63 links (13 eye, 50 keypoints) = 52 distinct pairs (10 found both ways); 66 v1 groups merged into 30 (24 of 2, 6 of 3); 469 -> 433 groups checked against split_v1c/split.csv; 1 pair of v1 groups joined only through a chain; 34 links crossed v1 partitions; no cross-class links.
+- Figure 2 (fig4_pipeline): "52 verified copy pairs merged" instead of "63 links". Figure 6: models labelled with their training split ("development, split v1", "Our group split v1", "regrouped by split v1").
+- New `scripts/v6_external_overlap.py` (PC run pending): v6 source images vs the 2,986 Sri Lankan photos by MD5, invariant dHash, DINOv2-small cosine and SIFT+RANSAC; tested on fake data with a planted mirror and crop (both found).

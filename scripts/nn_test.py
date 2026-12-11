@@ -19,6 +19,7 @@ they are derived from MOD images). Runs on the GPU in a few minutes if one is fr
 Usage (repo root):
     python scripts/nn_test.py
     python scripts/nn_test.py --embed dinov2_small --splits rel_shipped,rel_v1
+    python scripts/nn_test.py --splits rel_shipped,rel_v1c,honest_v1c --sweep results/paper/sweep_v1c/sweep.json --out results/paper/nn_test_v1c
 """
 
 import argparse
@@ -36,11 +37,17 @@ sys.path.insert(0, HERE)
 
 SPLIT_TEXT = {"rel_shipped": "Released augmented MOD, its own folders (as published)",
               "rel_v1": "Released augmented MOD, regrouped by photo",
-              "honest": "Original photos, our group split v1"}
+              "honest": "Original photos, our group split v1",
+              "rel_v1c": "Released augmented MOD, regrouped by split v1c",
+              "honest_v1c": "Original photos, our group split v1c"}
 
 
 def resolve(root, p):
     p = p.replace("\\", os.sep).replace("/", os.sep)
+    if len(p) > 1 and p[1] == ":" and not os.path.exists(p):   # written on the Windows PC: map into this repo
+        parts = p.replace("\\", "/").split("/")
+        if "data" in parts:
+            return os.path.join(REPO, *parts[parts.index("data"):])
     if os.path.isabs(p) or (len(p) > 1 and p[1] == ":"):
         return p
     return os.path.join(root, p)
@@ -202,8 +209,9 @@ def main():
                  f"{r['with_copy_in_train']} of {r['n_test']} | {pct(r['share_nn_is_own_photo'])} | "
                  f"{pct(r['acc_when_nn_is_own_photo'])} / {pct(r['acc_when_nn_is_other_photo'])} | "
                  f"{r['median_best_cosine']:.3f} |")
-    if "rel_shipped" in res and "rel_v1" in res:
-        a, b = res["rel_shipped"], res["rel_v1"]
+    regrouped = next((k for k in ("rel_v1c", "rel_v1") if k in res), None)
+    if "rel_shipped" in res and regrouped:
+        a, b = res["rel_shipped"], res[regrouped]
         L += ["", f"Gap (released folders minus regrouped by photo): 1-NN {100 * (a['acc'] - b['acc']):.1f} points"
               + (f"; fine-tuned DINOv2-base {100 * (a['finetuned_dinov2_base'] - b['finetuned_dinov2_base']):.1f} points"
                  if a["finetuned_dinov2_base"] and b["finetuned_dinov2_base"] else "") + "."]
