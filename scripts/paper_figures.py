@@ -58,16 +58,22 @@ def style(ax):
     ax.set_axisbelow(True)
 
 
-def hbar(ax, y, val, lo, hi, color, text):
+def hbar(ax, y, val, lo, hi, color, text, fs=8.5):
     ax.barh(y, val, height=0.56, color=color, edgecolor="white", linewidth=2, zorder=2)
     ax.errorbar(val, y, xerr=[[val - lo], [hi - val]], fmt="none", ecolor=INK, elinewidth=1.2, capsize=3, zorder=3)
-    ax.text(min(hi, 1.0) + 0.015, y, text, va="center", ha="left", fontsize=8.5, color=INK)
+    ax.text(min(hi, 1.0) + 0.015, y, text, va="center", ha="left", fontsize=fs, color=INK)
 
 
 def fig_splits(leak, nc, out):
+    with plt.rc_context({"font.size": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 7, "axes.labelsize": 7}):
+        _fig_splits(leak, nc, out)
+
+
+def _fig_splits(leak, nc, out):
+    """Figure 2, 190 mm wide (one page width) at 300 dpi."""
     runs = {r["protocol"]: r for r in leak["runs"] if r["classes"] == nc}
     a = leak["audit"]["shipped"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 3.6 if len(runs) <= 4 else 5.6), gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.85})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.48, 2.9 if len(runs) <= 4 else 4.3), gridspec_kw={"width_ratios": [1.25, 1], "wspace": 0.95})
 
     # (a) four splits
     order = [p for p in ORDER if p in runs]
@@ -76,14 +82,15 @@ def fig_splits(leak, nc, out):
         r = runs[p]
         lo, hi = r["test_accuracy_ci95"]
         leaky = (r.get("test_with_copy_in_train") or 0) > 0
-        hbar(ax1, y, r["test_accuracy"], lo, hi, LEAKY if leaky else CLEAN, f"{100 * r['test_accuracy']:.1f}%")
-        ax1.text(-0.02, y - 0.38, f"{r['n_test']} images / {r['test_photo_groups']} photos", ha="right", va="center",
-                 fontsize=7, color=INK2, transform=ax1.get_yaxis_transform())
+        hbar(ax1, y, r["test_accuracy"], lo, hi, LEAKY if leaky else CLEAN, f"{100 * r['test_accuracy']:.1f}%", fs=6.5)
+        ax1.text(-0.02, y - 0.40, f"{r['n_test']} images / {r['test_photo_groups']} photos", ha="right", va="center",
+                 fontsize=5.5, color=INK2, transform=ax1.get_yaxis_transform())
     ax1.set_yticks(ys, [LABEL[p] for p in order])
     ax1.set_xlim(0, 1.12)
     ax1.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
     ax1.set_xlabel("Test accuracy (95% CI, resampling photos)")
-    ax1.set_title(f"(a) Same model, {len(order)} splits of MOD ({nc} classes)", loc="left", fontsize=10, color=INK)
+    fig.text(0.01, 0.975, f"(a) Same model, {len(order)} splits of MOD ({nc} classes)", ha="left", va="top", fontsize=8,
+             color=INK)
     style(ax1)
 
     # (b) shipped test folder: leaked vs rest, with the honest split for reference
@@ -96,19 +103,20 @@ def fig_splits(leak, nc, out):
             (f"{LABEL['honest'].splitlines()[0]}\n(n={ho['n_test']})", ho["test_accuracy"], *ho["test_accuracy_ci95"], CLEAN)]
     ys = list(range(len(rows)))[::-1]
     for y, (lab, v, lo, hi, c) in zip(ys, rows):
-        hbar(ax2, y, v, lo, hi, c, f"{100 * v:.1f}%")
+        hbar(ax2, y, v, lo, hi, c, f"{100 * v:.1f}%", fs=6.5)
     ax2.set_yticks(ys, [r[0] for r in rows])
     ax2.set_xlim(0, 1.12)
     ax2.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
     ax2.set_xlabel("Test accuracy (95% CI)")
-    ax2.set_title("(b) Shipped test folder: leaked vs not", loc="left", fontsize=10, color=INK)
+    fig.text(ax2.get_position().x0 - 0.17, 0.975, "(b) Shipped test folder: leaked vs not", ha="left", va="top",
+             fontsize=8, color=INK)
     style(ax2)
 
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(color=LEAKY, label="Copies of the test photos are in training"),
                         Patch(color=CLEAN, label="No copies in training")],
-               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.005), fontsize=8.5)
-    fig.subplots_adjust(left=0.19, right=0.95, top=0.88, bottom=0.25)
+               loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.005), fontsize=7)
+    fig.subplots_adjust(left=0.215, right=0.97, top=0.92, bottom=0.17)
     for ext in ("png", "pdf"):
         fig.savefig(f"{out}.{ext}", dpi=300)
     plt.close(fig)
@@ -198,10 +206,10 @@ def fig_sweep(sweep, out, regroup="rel_v1"):
     plt.close(fig)
 
 
-EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (our best, 10 networks)", False),
-              ("mouth_mod_v7_dinov2_base", "v7 (5 networks)", False),
-              ("honest_6cls", "Trained on our group split", False),
-              ("rel_v1_6cls", "Released files, regrouped by photo", False),
+EXT_MODELS = [("mouth_mod_v9_dinov2_base_x10", "v9 (development, split v1)", False),
+              ("mouth_mod_v7_dinov2_base", "v7 (development, split v1)", False),
+              ("honest_6cls", "Our group split v1", False),
+              ("rel_v1_6cls", "Released files, regrouped by split v1", False),
               ("rel_shipped_6cls", "Released folders (99.6% on its test)", True),
               ("aug_random_6cls", "Augmented, random split (99.9%)", True)]
 

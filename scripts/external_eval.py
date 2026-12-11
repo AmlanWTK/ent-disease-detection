@@ -61,7 +61,7 @@ GROUP_TEXT = {"cancer": "Oral cancer (OCA)", "OLP": "Oral lichen planus", "OT": 
 DEFAULT_MODELS = ["models/mouth_mod_v9_dinov2_base_x10", "models/mouth_mod_v7_dinov2_base",
                   "models/paper_leak/honest_6cls", "models/paper_leak/rel_v1_6cls",
                   "models/paper_leak/rel_shipped_6cls", "models/paper_leak/aug_random_6cls"]
-MODEL_TEXT = {"mouth_mod_v9_dinov2_base_x10": "v9 (our best, 10-model ensemble)",
+MODEL_TEXT = {"mouth_mod_v9_dinov2_base_x10": "v9 (development model, 10-model ensemble)",
               "mouth_mod_v7_dinov2_base": "v7 (DINOv2-base, 5-model ensemble)",
               "honest_6cls": "Leak exp.: our group split", "rel_v1_6cls": "Leak exp.: released MOD regrouped by photo",
               "rel_shipped_6cls": "Leak exp.: released MOD folders (as published, 99.6%)",

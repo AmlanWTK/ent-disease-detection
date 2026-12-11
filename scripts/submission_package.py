@@ -16,12 +16,12 @@ ROOT = os.path.dirname(HERE)
 SUB = os.path.join(ROOT, "submission")
 FIG = os.path.join(ROOT, "results", "paper", "figures")
 
-FIGURES = [  # (number, source stem, caption short name)
+FIGURES = [  # (number, source stem, caption short name); numbered in order of first citation in the text
     (1, os.path.join(SUB, "figures", "Figure1"), "leaked test images beside their training copies"),
-    (2, os.path.join(FIG, "fig2_splits"), "same model on six split protocols"),
-    (3, os.path.join(FIG, "fig3_coverage"), "coverage against accuracy"),
-    (4, os.path.join(FIG, "fig4_pipeline"), "pipeline"),
-    (5, os.path.join(FIG, "fig5_sweep"), "four networks x three seeds"),
+    (2, os.path.join(FIG, "fig4_pipeline"), "published protocol against ours (split v1c)"),
+    (3, os.path.join(FIG, "fig2_splits"), "same model on six split protocols"),
+    (4, os.path.join(FIG, "fig5_sweep"), "four networks x three seeds"),
+    (5, os.path.join(FIG, "fig3_coverage"), "coverage against accuracy"),
     (6, os.path.join(FIG, "fig6_external"), "external test on Sri Lankan photographs"),
 ]
 
@@ -82,7 +82,7 @@ Upload order in Editorial Manager (item types as Elsevier names them). Rebuild w
 | 03_highlights.docx | Highlights | Ready (5 bullets, each <= 85 characters) |
 | 04_graphical_abstract.tif | Graphical Abstract | Ready (PDF version also here) |
 | 05_figures/Figure1-6.tif | Figure | Ready, 300 dpi; PDF versions (vector for Figs 2-6) also here |
-| 06_supplementary_material.docx | Supplementary Material | Ready (S1-S11, 24 tables) |
+| 06_supplementary_material.docx | Supplementary Material | Ready (S1-S11, 25 tables) |
 | Declaration of interest | Declaration of Interest Statement | TO DO: make with Elsevier's declaration tool, save here as 07_declaration_of_interest.docx |
 
 Figures:
