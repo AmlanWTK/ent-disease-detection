@@ -321,3 +321,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Doc suggestions (not yet accepted): figures renumbered by first citation (old 4 pipeline -> 2, 2 splits -> 3, 5 sweep -> 4, 3 coverage -> 5; 1 and 6 unchanged); Figure 1 cited in the contributions and 4.1, Figure 2 in the contributions and 3.3 (2B), Figure 6 in 4.7; a "Figure captions" section with all six captions before the figure list; the inline Figure 2 caption in 4.2 removed (now Figure 3 in the captions section).
 - `scripts/submission_package.py`: FIGURES in the new order (rebuild the package after the suggestions are accepted). `scripts/paper_figures.py` / `external_eval.py`: v9 labelled "development", not "our best"; fig6 redrawn.
+
+## 2026-12-11 — review round 2 and figure renumbering accepted; Word files rebuilt
+
+- Accepted on the user's word: the five review-round-2 fixes (v6 sources + refs 29-30, photo/group counts, paired-bootstrap detail, v9/v9c wording, ref 8 + Table 1 wording) and the figure renumbering with the new "Figure captions" section. Figures are first cited in order 1-6; abstract 250 words, main text 7,058. Word files and `submission/CBM_package/` rebuilt with the new figure order.
