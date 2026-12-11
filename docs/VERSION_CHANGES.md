@@ -407,3 +407,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Accepted on the user's word: manuscript card (3.5 secondary-analysis wording, new limitation, data availability) and supplement card (S6d rebuilt). Manuscript doc rev 782, supplement rev 176. Abstract 250 words, main text 8,032; supplement 27 tables.
 - Re-frozen: `submission/frozen_2026-12-12b/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12b`. Release verified (all checks pass) at the same commit.
 - 02_manuscript.docx sha256 ad121e1e…; 06_supplementary_material.docx sha256 65481883….
+
+## 2026-12-12 — leak dose-response experiment (option 2), script ready
+
+- New `scripts/leak_dose.py`: on split v1c, adds 4 augmented copies of a share f (0, 10, 25, 50, 100%) of the 62 test photographs to training, with two copy types (dihedral: mirror/flip/90/180; distorted: ±20°, shear, zoom), seeds 42–44: 27 DINOv2-base runs, sweep recipe. Scores each run on all, leaked and non-leaked test photos, and fits a slope (points per 10% leaked). Dry run and CPU smoke test pass; the full run is for the PC. Manuscript stays frozen until results are in.
