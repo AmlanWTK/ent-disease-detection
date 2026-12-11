@@ -9,9 +9,12 @@
 | v6 images with any Sri Lankan photo at dHash <= 10 | 676 |
 | Smallest dHash distance | 0 |
 | Highest DINOv2-small cosine (best of 8 orientations) | 0.999 |
-| Candidate pairs (cosine >= 0.85 or dHash <= 10) | 58455 (keypoint-checked: the 5000 closest) |
+| Candidate pairs (cosine >= 0.85 or dHash <= 10) | 58455 (keypoint-checked: the 5000 closest, plus every pair at dHash <= 6: 5151) |
 | Keypoint cut-off (max of 500 random pairs + 1, at least 15) | 15 inliers |
-| Verified copies (SIFT + RANSAC) | **134** |
+| Verified copies (SIFT + RANSAC) | **139** |
+| v6 source files carrying a Sri Lankan file name | 156 (roboflow_pangil: 156 of 2605, mendeley_oral_images/Oral Images Dataset/original_data/malignant_lesions: 0 of 158) |
+| Sri Lankan photos found in the v6 sources (copies or names) | 71 photos, 53 patients |
+| v6 training photos (split_v2 'extra') from a Sri Lankan photo | 15 of 628 (7 photos, 4 patients) |
 
 ## Candidate pairs
 
