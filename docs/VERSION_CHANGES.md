@@ -372,3 +372,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Accepted on the user's word: four-patient exclusion text (Section 3.5, limitations; 0.013 corrected to 0.014) and the S6d four-patient table. Manuscript doc rev 734, supplement doc rev 156. Abstract 250 words, main text 7,691; supplement 28 tables.
 - Frozen: `submission/CBM_package/` rebuilt and copied, with both exports and SHA256 checksums, to `submission/frozen_2026-12-11/` (local, git-ignored). Git tag `manuscript-freeze-2026-12-11`. From here on, no scientific changes; only submission items (declarations, authors, title, repository URL and DOI, removing the Draft status and Submission materials sections).
 - 02_manuscript.docx sha256 fd57d5e3…; 06_supplementary_material.docx sha256 72aa3e86….
+
+## 2026-12-12 — professor's round 4: five fixes drafted (freeze reopened)
+
+- Copy-pair arithmetic: the 13 eye-check links cover 12 distinct pairs (the closest-pair list ranks by hash and by embedding, so Testing/CaS/_400–Training/CaS/_420 appears twice); 12 + 50 − 10 = 52 is correct. `scripts/copy_links_table.py` now states and asserts this; copy_links.csv unchanged.
+- Doc suggestions: Section 3.3 and Supplement S3e/S3g counts; Section 5.2 selective prediction (v1c: 36/62 at 88.9%, below target; 14/62 at 100%); abstract external sentence (significant vs our group split; same-files only on crops; word count unchanged); Section 4.7 "independent external evaluation, with one disclosed exception"; honest range 70–80% replaced by 48–59% single networks (v1c sweep, 7 classes) and ~70–75% strongest models (v9c 72.6% test; DINOv2-base 74.4% CV, 6 classes) in 5.2, conclusion and highlight.
