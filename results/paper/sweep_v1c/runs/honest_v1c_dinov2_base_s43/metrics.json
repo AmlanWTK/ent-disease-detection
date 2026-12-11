@@ -1,0 +1,80 @@
+{
+  "version": "honest_v1c_dinov2_base_s43",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-11 00:21",
+  "git_commit": "009388d",
+  "note": "paper architecture sweep: dinov2_base, seed 43, Our group split v1c (501 photos, verified copies kept together)",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.745,
+      "best_epoch": 5
+    }
+  ],
+  "val_macro_f1": 0.745,
+  "best_epoch": 5,
+  "n_train": 366,
+  "n_val": 73,
+  "n_test": 62,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\leak_experiment\\honest_v1c.csv",
+  "test_accuracy": 0.5161,
+  "test_macro_f1": 0.4894,
+  "test_accuracy_ci95": [
+    0.3871,
+    0.6452
+  ],
+  "test_macro_f1_ci95": [
+    0.3595,
+    0.5898
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.5714,
+    "CoS": 0.75,
+    "Gum": 0.375,
+    "MC": 0.6923,
+    "OC": 0.1667,
+    "OLP": 0.5714,
+    "OT": 0.1667
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.5161,
+      "macro_f1": 0.4894
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.5806,
+      "macro_f1": 0.5701
+    }
+  ],
+  "train_minutes": 6.7,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": 0.55
+}

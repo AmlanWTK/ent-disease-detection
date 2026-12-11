@@ -1,0 +1,80 @@
+{
+  "version": "rel_v1c_inception_resnet_v2_s42",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-10 23:53",
+  "git_commit": "009388d",
+  "note": "paper architecture sweep: inception_resnet_v2, seed 42, Released augmented MOD, regrouped by split v1c (copies corrected)",
+  "arch": "inception_resnet_v2",
+  "img": 299,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": false,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.6396,
+      "best_epoch": 4
+    }
+  ],
+  "val_macro_f1": 0.6396,
+  "best_epoch": 4,
+  "n_train": 3761,
+  "n_val": 759,
+  "n_test": 623,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\leak_experiment\\rel_v1c.csv",
+  "test_accuracy": 0.5682,
+  "test_macro_f1": 0.5498,
+  "test_accuracy_ci95": [
+    0.5297,
+    0.6067
+  ],
+  "test_macro_f1_ci95": [
+    0.5086,
+    0.5899
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.5833,
+    "CoS": 0.9222,
+    "Gum": 0.3714,
+    "MC": 0.4496,
+    "OC": 0.5323,
+    "OLP": 0.6905,
+    "OT": 0.2903
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.5682,
+      "macro_f1": 0.5498
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.5971,
+      "macro_f1": 0.5746
+    }
+  ],
+  "train_minutes": 7.5,
+  "gpu_peak_gb": 3.67,
+  "gpu_mem_fraction": 0.55
+}
