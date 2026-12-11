@@ -360,3 +360,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - `scripts/v6_training_sl_photos.py` (new): reads split_v2 (PC only) and writes the names of the Sri Lankan photos whose Roboflow re-uploads were v6 training rows, with their patients, to `results/paper/external/v6_overlap/v6_training_photos.json` (names only).
 - `scripts/external_exclusion.py` now also runs the exclusion for those patients when that file exists. The 53-patient rerun's largest AUROC change is 0.0135 (manuscript said 0.013; to correct to 0.014).
+
+## 2026-12-11 — four-patient exclusion run
+
+- PC list (`v6_overlap/v6_training_photos.json`): 15 of 628 v6 rows from 7 photos of patients N-232, N-235, N-277, R-79; matches the overlap run.
+- Without these 4 patients (26 photos, no cancer): AUROCs and paired differences move at most 0.002. The augmented-random-split vs group-split comparison on whole photos (-0.049) moves from Holm p 0.063 to 0.048 (bootstrap p at the threshold; estimate unchanged). Without all 53 PANGIL patients: max AUROC change 0.014 (0.0135), no significance change.
+- Doc suggestions: Section 3.5 and limitations reworded with both checks (0.013 corrected to 0.014); Supplement S6d gets the four-patient table.
