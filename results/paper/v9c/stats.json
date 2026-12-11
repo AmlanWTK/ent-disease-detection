@@ -124,11 +124,19 @@
       "abstention": [
         {
           "target": 0.9,
-          "threshold": null
+          "threshold": 0.5827,
+          "chosen_on": "out-of-fold (439 images)",
+          "test_coverage": 0.5806,
+          "test_accuracy_answered": 0.8889,
+          "test_accuracy_skipped": 0.5
         },
         {
           "target": 0.95,
-          "threshold": null
+          "threshold": 0.8129,
+          "chosen_on": "out-of-fold (439 images)",
+          "test_coverage": 0.2258,
+          "test_accuracy_answered": 1.0,
+          "test_accuracy_skipped": 0.6458
         }
       ]
     }

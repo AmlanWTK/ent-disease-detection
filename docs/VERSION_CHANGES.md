@@ -279,3 +279,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-11 — v9c test statistics
 
 - `results/paper/v9c/stats.*` and `cancer_calibration.*`: `paper_stats.py` and `mod_cancer_stats.py` run on the v9c test predictions (62 photos). Per-class recall, errors, coverage curve, cancer AUROC 0.919 (0.84-0.98), sensitivity 79%, specificity 84%, ECE 0.113. The out-of-fold threshold and temperature scaling need `oof_predictions.csv`, which is still on the PC.
+
+## 2026-12-11 — v9c out-of-fold predictions, selective prediction, Figure 3
+
+- `results/paper/v9c/oof_predictions.csv` (439 train+val photos), written on the PC by `src/mouth/predict_test.py` from the saved models (no retraining).
+- `results/paper/v9c/stats.*`, `cancer_calibration.*` rerun with it: threshold 0.58 for 90% target accuracy (58% of test photos answered, 88.9% correct), 0.81 for 95% (23%, all correct); temperature T = 0.74, Brier 0.370 -> 0.357, ECE 0.113 -> 0.119.
+- `scripts/paper_figures.py`: `fig_coverage` now takes the final model's predictions and reference curves; Figure 3 shows v9c with v9 (split v1) dashed, and the operating-point labels no longer overlap the curve.
