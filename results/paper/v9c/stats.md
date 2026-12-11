@@ -43,3 +43,5 @@ Threshold chosen WITHOUT test images (on out-of-fold predictions), then applied 
 
 | Model | Target accuracy | Threshold | Test coverage | Test accuracy (answered) | Test accuracy (skipped) |
 |---|---|---|---|---|---|
+| mouth_mod_v9c_dinov2_base_x10 | 90.0% | 0.58 | 58.1% | 88.9% | 50.0% |
+| mouth_mod_v9c_dinov2_base_x10 | 95.0% | 0.81 | 22.6% | 100.0% | 64.6% |
