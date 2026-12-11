@@ -1,0 +1,64 @@
+a,b,found_by,score,eye,class_a,class_b,v1_split_a,v1_split_b,v1_group_a,v1_group_b,crossed_v1_partitions,v1c_group,v1c_split
+Testing/CaS/_400.jpg,Training/CaS/_420.jpg,eye check,hash distance 7,A,CaS,CaS,test,train,0,72,True,0,train
+Validation/OT/_406.jpg,Training/OT/_428.jpg,eye check,hash distance 9,A,OT,OT,test,train,468,402,True,374,train
+Validation/CoS/_400.jpg,Training/CoS/_457.jpg,eye check,cosine 0.990 (tau 0.984),A,CoS,CoS,test,train,428,155,True,137,train
+Testing/CaS/_400.jpg,Training/CaS/_420.jpg,eye check,cosine 0.974 (tau 0.984),A,CaS,CaS,test,train,0,72,True,0,train
+Training/CaS/_421.jpg,Training/CaS/_460.jpg,eye check,cosine 0.967 (tau 0.984),A,CaS,CaS,test,train,73,99,True,70,train
+Training/CaS/_421.jpg,Training/CaS/_450.jpg,eye check,cosine 0.967 (tau 0.984),A,CaS,CaS,test,train,73,99,True,70,train
+Testing/CaS/_403.jpg,Training/CaS/_448.jpg,eye check,cosine 0.965 (tau 0.984),A,CaS,CaS,test,train,3,97,True,3,train
+Testing/OC/_403.jpg,Training/OC/_422.jpg,eye check,cosine 0.954 (tau 0.984),A,OC,OC,test,train,35,284,True,34,train
+Training/CoS/_400.jpg,Training/CoS/_421.jpg,eye check,cosine 0.953 (tau 0.984),A,CoS,CoS,test,val,110,126,True,101,val
+Training/CaS/_428.jpg,Training/CaS/_410.jpg,eye check,cosine 0.945 (tau 0.984),A,CaS,CaS,test,val,78,64,True,62,val
+Training/Gum/_426.jpg,Training/Gum/_424.jpg,eye check,cosine 0.943 (tau 0.984),A,Gum,Gum,test,val,183,181,True,18,val
+Testing/OT/_401.jpg,Training/OT/_407.jpg,eye check,cosine 0.926 (tau 0.984),A,OT,OT,test,train,49,382,True,48,train
+Training/CaS/_409.jpg,Testing/CaS/_406.jpg,eye check,cosine 0.926 (tau 0.984),A,CaS,CaS,test,train,63,6,True,6,train
+Testing/OT/_404.jpg,Training/OT/_436.jpg,keypoints,"369 inliers, cosine 0.8914",A,OT,OT,test,train,52,409,True,51,train
+Training/OC/_414.jpg,Training/OC/_430.jpg,keypoints,"260 inliers, cosine 0.9643",A,OC,OC,train,train,278,291,False,254,train
+Testing/OT/_401.jpg,Training/OT/_407.jpg,keypoints,"196 inliers, cosine 0.9265",same photograph (all 40 further pairs),OT,OT,test,train,49,382,True,48,train
+Training/CaS/_408.jpg,Training/CaS/_444.jpg,keypoints,"191 inliers, cosine 0.9529",A,CaS,CaS,train,train,62,94,False,61,train
+Training/OT/_407.jpg,Training/OT/_440.jpg,keypoints,"181 inliers, cosine 0.9436",A,OT,OT,train,train,382,413,False,48,train
+Testing/MC/_408.jpg,Training/MC/_450.jpg,keypoints,"169 inliers, cosine 0.9116",A,MC,MC,train,train,31,247,False,28,train
+Validation/OT/_406.jpg,Training/OT/_428.jpg,keypoints,"149 inliers, cosine 0.8593",same photograph (all 40 further pairs),OT,OT,test,train,468,402,True,374,train
+Testing/MC/_408.jpg,Training/MC/_422.jpg,keypoints,"143 inliers, cosine 0.9342",A,MC,MC,train,train,31,28,False,28,train
+Testing/CoS/_404.jpg,Training/CoS/_406.jpg,keypoints,"135 inliers, cosine 0.9339",A,CoS,CoS,val,val,12,114,False,12,val
+Training/OT/_448.jpg,Validation/OT/_404.jpg,keypoints,"133 inliers, cosine 0.9649",A,OT,OT,train,train,420,466,False,389,train
+Testing/OC/_403.jpg,Training/OC/_422.jpg,keypoints,"128 inliers, cosine 0.9539",same photograph (all 40 further pairs),OC,OC,test,train,35,284,True,34,train
+Testing/MC/_405.jpg,Testing/MC/_408.jpg,keypoints,"126 inliers, cosine 0.943",A,MC,MC,train,train,28,31,False,28,train
+Testing/OT/_401.jpg,Training/OT/_440.jpg,keypoints,"126 inliers, cosine 0.8772",A,OT,OT,test,train,49,413,True,48,train
+Validation/CoS/_400.jpg,Training/CoS/_457.jpg,keypoints,"124 inliers, cosine 0.9897",same photograph (all 40 further pairs),CoS,CoS,test,train,428,155,True,137,train
+Training/MC/_416.jpg,Training/MC/_430.jpg,keypoints,"121 inliers, cosine 0.9749",A,MC,MC,train,train,218,227,False,198,train
+Training/MC/_416.jpg,Validation/MC/_400.jpg,keypoints,"119 inliers, cosine 0.9733",A,MC,MC,train,train,218,227,False,198,train
+Training/MC/_463.jpg,Validation/MC/_400.jpg,keypoints,"89 inliers, cosine 0.9486",A,MC,MC,train,train,254,227,False,198,train
+Training/MC/_458.jpg,Validation/MC/_400.jpg,keypoints,"88 inliers, cosine 0.9433",A,MC,MC,train,train,254,227,False,198,train
+Training/MC/_422.jpg,Training/MC/_450.jpg,keypoints,"88 inliers, cosine 0.9277",A,MC,MC,train,train,28,247,False,28,train
+Training/MC/_416.jpg,Training/MC/_463.jpg,keypoints,"78 inliers, cosine 0.9363",A,MC,MC,train,train,218,254,False,198,train
+Training/MC/_430.jpg,Training/MC/_458.jpg,keypoints,"77 inliers, cosine 0.9476",A,MC,MC,train,train,227,254,False,198,train
+Training/MC/_416.jpg,Training/MC/_458.jpg,keypoints,"77 inliers, cosine 0.9361",A,MC,MC,train,train,218,254,False,198,train
+Testing/CaS/_400.jpg,Training/CaS/_420.jpg,keypoints,"76 inliers, cosine 0.9745",same photograph (all 40 further pairs),CaS,CaS,test,train,0,72,True,0,train
+Training/MC/_430.jpg,Training/MC/_463.jpg,keypoints,"74 inliers, cosine 0.9425",A,MC,MC,train,train,227,254,False,198,train
+Testing/MC/_405.jpg,Training/MC/_450.jpg,keypoints,"73 inliers, cosine 0.9022",A,MC,MC,train,train,28,247,False,28,train
+Testing/CaS/_404.jpg,Training/CaS/_451.jpg,keypoints,"71 inliers, cosine 0.9731",A,CaS,CaS,train,train,4,100,False,4,train
+Training/CaS/_415.jpg,Training/CaS/_451.jpg,keypoints,"71 inliers, cosine 0.9574",A,CaS,CaS,train,train,4,100,False,4,train
+Training/OT/_405.jpg,Training/OT/_447.jpg,keypoints,"69 inliers, cosine 0.9316",A,OT,OT,train,train,380,419,False,354,train
+Training/OT/_418.jpg,Training/OT/_423.jpg,keypoints,"69 inliers, cosine 0.9108",A,OT,OT,train,val,392,397,True,365,train
+Training/CaS/_426.jpg,Validation/CaS/_404.jpg,keypoints,"57 inliers, cosine 0.9724",A,CaS,CaS,train,val,77,424,True,74,train
+Training/CoS/_414.jpg,Training/CoS/_441.jpg,keypoints,"52 inliers, cosine 0.9157",A,CoS,CoS,train,val,121,142,True,110,train
+Testing/Gum/_402.jpg,Training/Gum/_424.jpg,keypoints,"49 inliers, cosine 0.897",A,Gum,Gum,val,val,18,181,False,18,val
+Training/CoS/_435.jpg,Training/CoS/_423.jpg,keypoints,"48 inliers, cosine 0.9615",A,CoS,CoS,train,val,137,128,True,116,train
+Training/CoS/_445.jpg,Training/CoS/_449.jpg,keypoints,"47 inliers, cosine 0.9837",A,CoS,CoS,train,train,145,137,False,116,train
+Testing/CaS/_403.jpg,Training/CaS/_448.jpg,keypoints,"47 inliers, cosine 0.9653",same photograph (all 40 further pairs),CaS,CaS,test,train,3,97,True,3,train
+Training/CoS/_435.jpg,Training/CoS/_445.jpg,keypoints,"46 inliers, cosine 0.9768",A,CoS,CoS,train,train,137,145,False,116,train
+Training/CoS/_449.jpg,Training/CoS/_423.jpg,keypoints,"45 inliers, cosine 0.9542",A,CoS,CoS,train,val,137,128,True,116,train
+Training/CoS/_445.jpg,Training/CoS/_423.jpg,keypoints,"43 inliers, cosine 0.9524",A,CoS,CoS,train,val,145,128,True,116,train
+Testing/CaS/_400.jpg,Training/CaS/_435.jpg,keypoints,"43 inliers, cosine 0.8864",A,CaS,CaS,test,train,0,85,True,0,train
+Training/OC/_440.jpg,Validation/OC/_404.jpg,keypoints,"43 inliers, cosine 0.8681",A,OC,OC,train,val,299,451,True,273,train
+Training/CaS/_420.jpg,Training/CaS/_435.jpg,keypoints,"41 inliers, cosine 0.9139",A,CaS,CaS,train,train,72,85,False,0,train
+Training/CoS/_422.jpg,Training/CoS/_424.jpg,keypoints,"37 inliers, cosine 0.9626",A,CoS,CoS,train,train,127,129,False,115,train
+Training/CaS/_421.jpg,Training/CaS/_450.jpg,keypoints,"31 inliers, cosine 0.9665",same photograph (all 40 further pairs),CaS,CaS,test,train,73,99,True,70,train
+Training/CaS/_428.jpg,Training/CaS/_410.jpg,keypoints,"31 inliers, cosine 0.9452",same photograph (all 40 further pairs),CaS,CaS,test,val,78,64,True,62,val
+Training/CoS/_440.jpg,Training/CoS/_442.jpg,keypoints,"30 inliers, cosine 0.9681",A,CoS,CoS,train,train,141,143,False,127,train
+Training/CaS/_421.jpg,Training/CaS/_460.jpg,keypoints,"26 inliers, cosine 0.9668",same photograph (all 40 further pairs),CaS,CaS,test,train,73,99,True,70,train
+Training/CoS/_409.jpg,Training/CoS/_412.jpg,keypoints,"24 inliers, cosine 0.8694",A,CoS,CoS,train,val,117,119,True,107,train
+Training/CoS/_400.jpg,Training/CoS/_421.jpg,keypoints,"18 inliers, cosine 0.9527",same photograph (all 40 further pairs),CoS,CoS,test,val,110,126,True,101,val
+Testing/CoS/_401.jpg,Training/CoS/_451.jpg,keypoints,"15 inliers, cosine 0.9328",A,CoS,CoS,train,train,9,150,False,9,train
+Training/MC/_421.jpg,Training/MC/_449.jpg,keypoints,"15 inliers, cosine 0.8832",A,MC,MC,train,train,222,246,False,202,train
