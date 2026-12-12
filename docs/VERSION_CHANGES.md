@@ -479,3 +479,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word: sg_gv7fjwyivg (manuscript rev 893) and sg_a7buqlqzt7 (supplement rev 252). Abstract 250 words; main text 9,788; supplement 14 sections, 44 tables.
 - Re-frozen: `submission/frozen_2026-12-12g/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12g`. sha256: 02_manuscript c23e7fb1…, 06_supplementary_material b72f9e4d….
+
+## 2026-12-12 — specialist review: sampling script, protocol and pre-specified analysis plan
+
+- `scripts/specialist_sample.py`: all 129 oral-cancer photographs + 150 each of healthy, benign and OPMD (one per patient where possible), seed 2026; neutral review IDs (file-name prefixes reveal the category), separate random order per reviewer; key and sheets in git-ignored data/specialist_review/; optional renamed copies of the photos (--copy-images); counts only to results/paper/specialist_review/sample_summary.md. Checked on stand-in categories (579 photos), real run on the PC.
+- `docs/specialist_review/PROTOCOL.md` (design, blinding, data access, weighted analysis plan fixed before any label exists) and `REVIEWER_INSTRUCTIONS.md`. Tag `specialist-review-protocol-v1` marks the plan's date.
