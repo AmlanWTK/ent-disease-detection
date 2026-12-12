@@ -415,5 +415,6 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-12 — leak dose-response results (PC run merged)
 
 - 27 of 27 runs finished (PC, TRAIN_WORKERS=1 after a Windows paging-file error with 4 loader workers). Results merged from pc-v1c-results (8a5c9d7).
-- New `scripts/leak_dose_figure.py`: within-photo effect against the same seed's no-leak run (the placebo), spill-over on non-leaked photos, figure `figures/paper/fig_leak_dose.{png,pdf,tif}`, `results/paper/leak_dose/effects.{md,json}`.
+- New `scripts/leak_dose_figure.py`: within-photo effect against the same seed's no-leak run (the placebo), spill-over on non-leaked photos, figure `results/paper/figures/fig7_leak_dose.{png,pdf,tif}` (Figure 7), `results/paper/leak_dose/effects.{md,json}`.
 - Headline: about +3 points per 10% of test photos leaked; 100% leaked turns a 70% model into 98.4% (simple copies) / 95.7% (distorted); leaked photos +27.3 points (22 of 24 runs; 2 at ceiling); other photos −2.1. Logged in MODEL_LOG.
+- Manuscript: one suggestion card (sg_zwix8x8mfc) adds a "Leak dose–response" paragraph to 3.4, a statistics bullet to 3.7, new Section 4.9, a paragraph in 5.1, the Figure 7 caption and a figures-table row. Figure 7 added to `submission_package.py`. Not accepted yet; the 2026-12-12b freeze still stands.

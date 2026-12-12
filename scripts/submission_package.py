@@ -23,6 +23,7 @@ FIGURES = [  # (number, source stem, caption short name); numbered in order of f
     (4, os.path.join(FIG, "fig5_sweep"), "four networks x three seeds"),
     (5, os.path.join(FIG, "fig3_coverage"), "coverage against accuracy"),
     (6, os.path.join(FIG, "fig6_external"), "external test on Sri Lankan photographs"),
+    (7, os.path.join(FIG, "fig7_leak_dose"), "leak dose-response"),
 ]
 
 
@@ -81,7 +82,7 @@ Upload order in Editorial Manager (item types as Elsevier names them). Rebuild w
 | 02_manuscript.docx | Manuscript | Delete the "Draft status" section and the "Submission materials" section; fill author block and declarations |
 | 03_highlights.docx | Highlights | Ready (5 bullets, each <= 85 characters) |
 | 04_graphical_abstract.tif | Graphical Abstract | Ready (PDF version also here) |
-| 05_figures/Figure1-6.tif | Figure | Ready, 300 dpi; PDF versions (vector for Figs 2-6) also here |
+| 05_figures/Figure1-7.tif | Figure | Ready, 300 dpi; PDF versions (vector for Figs 2-7) also here |
 | 06_supplementary_material.docx | Supplementary Material | Ready (S1-S11, 25 tables) |
 | Declaration of interest | Declaration of Interest Statement | TO DO: make with Elsevier's declaration tool, save here as 07_declaration_of_interest.docx |
 
