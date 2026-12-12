@@ -474,3 +474,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Findings: PPV 9.4–14.2%, NPV 97.7–98.8% at 4.3% prevalence; all models overestimate p(cancer) (mean 19–29%); cancer vs OPMD hardest (AUROC 0.73–0.83). Penalty of the release-folder model vs group split v1 consistent in every category and view (−0.033 to −0.071, ≥ 97% of resamples); vs the same files regrouped consistent on crops only (whole photos: only vs healthy); random-split model lower on whole photos in every category, not on crops.
 - Cards (not accepted): supplement sg_a7buqlqzt7 (S6e–S6h), manuscript sg_gv7fjwyivg (3.5 measures + statement of what was fixed before scoring and that the plan was not pre-registered; 4.7 paragraph "Where the leak penalty sits").
 - results_table.py: S6e–S6h rows; release rebuilt, verify 0 failed.
+
+## 2026-12-12 — external S6e–S6h accepted; re-frozen (12-12g)
+
+- Accepted on the user's word: sg_gv7fjwyivg (manuscript rev 893) and sg_a7buqlqzt7 (supplement rev 252). Abstract 250 words; main text 9,788; supplement 14 sections, 44 tables.
+- Re-frozen: `submission/frozen_2026-12-12g/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12g`. sha256: 02_manuscript c23e7fb1…, 06_supplementary_material b72f9e4d….
