@@ -1,0 +1,750 @@
+{
+ "n_originals": 501,
+ "n_queries": 13553,
+ "thresholds": {
+  "md5": 1.0,
+  "dhash": -11.0,
+  "dhash_inv": -7.0,
+  "phash_inv": -12.0,
+  "embed": 0.9424501061439514,
+  "embed_sift": 14.0
+ },
+ "fixed": {
+  "dhash": -6,
+  "dhash_inv": -6,
+  "phash_inv": -10,
+  "embed_sift": 15,
+  "md5": 1
+ },
+ "false_match_fixed": {
+  "dhash": 0.0,
+  "dhash_inv": 0.001996007984031936,
+  "phash_inv": 0.0,
+  "embed_sift": 0.003992015968063872
+ },
+ "sift_k": 10,
+ "summary": {
+  "release | mirror": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.023952095808383235,
+    "top1": 0.08183632734530938,
+    "found_fixed": 0.001996007984031936,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "release | vertical flip": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.021956087824351298,
+    "top1": 0.07784431137724551,
+    "found_fixed": 0.003992015968063872,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "release | rotate 90": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.0,
+    "top1": 0.003992015968063872,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "release | rotate 180": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.001996007984031936,
+    "top1": 0.013972055888223553,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 0.9940119760479041,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "release | rotate +-20": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.00998003992015968,
+    "top1": 0.14171656686626746,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.0,
+    "top1": 0.06387225548902195,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.00998003992015968,
+    "top1": 0.041916167664670656,
+    "found_fixed": 0.003992015968063872,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.031936127744510975,
+    "top1": 0.9181636726546906,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9840319361277445,
+    "top1": 0.9860279441117764,
+    "found_fixed": 0.9840319361277445,
+    "n": 501
+   }
+  },
+  "release | shear 0.2": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.4231536926147705,
+    "top1": 0.8962075848303394,
+    "found_fixed": 0.029940119760479042,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.059880239520958084,
+    "top1": 0.7365269461077845,
+    "found_fixed": 0.031936127744510975,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.47904191616766467,
+    "top1": 0.7604790419161677,
+    "found_fixed": 0.2754491017964072,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.31736526946107785,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9960079840319361,
+    "top1": 1.0,
+    "found_fixed": 0.9960079840319361,
+    "n": 501
+   }
+  },
+  "release | zoom 20%": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.06786427145708583,
+    "top1": 0.405189620758483,
+    "found_fixed": 0.005988023952095809,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.011976047904191617,
+    "top1": 0.20958083832335328,
+    "found_fixed": 0.003992015968063872,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.03592814371257485,
+    "top1": 0.1536926147704591,
+    "found_fixed": 0.013972055888223553,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.47305389221556887,
+    "top1": 0.9760479041916168,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9800399201596807,
+    "top1": 0.9920159680638723,
+    "found_fixed": 0.9780439121756487,
+    "n": 501
+   }
+  },
+  "release | shift 10%": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.001996007984031936,
+    "top1": 0.00998003992015968,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.0,
+    "top1": 0.007984031936127744,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.0,
+    "top1": 0.005988023952095809,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.5389221556886228,
+    "top1": 0.9900199600798403,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9960079840319361,
+    "top1": 1.0,
+    "found_fixed": 0.9960079840319361,
+    "n": 501
+   }
+  },
+  "compound | Keras recipe (random)": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.02594810379241517,
+    "top1": 0.11377245508982035,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.003992015968063872,
+    "top1": 0.0998003992015968,
+    "found_fixed": 0.001996007984031936,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.03792415169660679,
+    "top1": 0.08582834331337326,
+    "found_fixed": 0.015968063872255488,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.1596806387225549,
+    "top1": 0.9540918163672655,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9221556886227545,
+    "top1": 0.9760479041916168,
+    "found_fixed": 0.9181636726546906,
+    "n": 501
+   }
+  },
+  "compound | mirror + rotate 20 + shear + zoom": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.0,
+    "top1": 0.017964071856287425,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.003992015968063872,
+    "top1": 0.09181636726546906,
+    "found_fixed": 0.001996007984031936,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.003992015968063872,
+    "top1": 0.03792415169660679,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.09181636726546906,
+    "top1": 0.9540918163672655,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9880239520958084,
+    "top1": 0.9960079840319361,
+    "found_fixed": 0.9860279441117764,
+    "n": 501
+   }
+  },
+  "other | crop 30%": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.001996007984031936,
+    "top1": 0.00998003992015968,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.0,
+    "top1": 0.005988023952095809,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.001996007984031936,
+    "top1": 0.005988023952095809,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.14570858283433133,
+    "top1": 0.9221556886227545,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9481037924151696,
+    "top1": 0.9800399201596807,
+    "found_fixed": 0.9441117764471058,
+    "n": 501
+   }
+  },
+  "other | brightness +30%": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 0.9960079840319361,
+    "top1": 0.998003992015968,
+    "found_fixed": 0.9760479041916168,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 0.9880239520958084,
+    "top1": 0.998003992015968,
+    "found_fixed": 0.9760479041916168,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 0.998003992015968,
+    "top1": 0.998003992015968,
+    "found_fixed": 0.9920159680638723,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.9940119760479041,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "other | colour jitter": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "other | blur": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.8043912175648703,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.8223552894211577,
+    "top1": 0.998003992015968,
+    "found_fixed": 0.780439121756487,
+    "n": 501
+   }
+  },
+  "other | JPEG q30": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.9301397205588823,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "other | half size": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.9800399201596807,
+    "top1": 1.0,
+    "found_fixed": 0.9760479041916168,
+    "n": 501
+   }
+  },
+  "other | grayscale": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 501
+   },
+   "dhash": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "dhash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "phash_inv": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 501
+   },
+   "embed": {
+    "found": 0.3592814371257485,
+    "top1": 1.0,
+    "found_fixed": null,
+    "n": 501
+   },
+   "embed_sift": {
+    "found": 0.998003992015968,
+    "top1": 1.0,
+    "found_fixed": 0.998003992015968,
+    "n": 501
+   }
+  },
+  "released | released, matched by hash": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 536
+   },
+   "dhash": {
+    "found": 0.9757462686567164,
+    "top1": 0.9794776119402985,
+    "found_fixed": 0.9720149253731343,
+    "n": 536
+   },
+   "dhash_inv": {
+    "found": 0.9925373134328358,
+    "top1": 0.9981343283582089,
+    "found_fixed": 0.9925373134328358,
+    "n": 536
+   },
+   "phash_inv": {
+    "found": 0.9813432835820896,
+    "top1": 0.9888059701492538,
+    "found_fixed": 0.9776119402985075,
+    "n": 536
+   },
+   "embed": {
+    "found": 0.9776119402985075,
+    "top1": 0.9981343283582089,
+    "found_fixed": null,
+    "n": 536
+   },
+   "embed_sift": {
+    "found": 1.0,
+    "top1": 1.0,
+    "found_fixed": 1.0,
+    "n": 536
+   }
+  },
+  "released | released, name stem only": {
+   "md5": {
+    "found": 0.0,
+    "top1": 0.0,
+    "found_fixed": 0.0,
+    "n": 4500
+   },
+   "dhash": {
+    "found": 0.02022222222222222,
+    "top1": 0.09,
+    "found_fixed": 0.0,
+    "n": 4500
+   },
+   "dhash_inv": {
+    "found": 0.003777777777777778,
+    "top1": 0.08644444444444445,
+    "found_fixed": 0.0,
+    "n": 4500
+   },
+   "phash_inv": {
+    "found": 0.029333333333333333,
+    "top1": 0.074,
+    "found_fixed": 0.014222222222222223,
+    "n": 4500
+   },
+   "embed": {
+    "found": 0.07133333333333333,
+    "top1": 0.9257777777777778,
+    "found_fixed": null,
+    "n": 4500
+   },
+   "embed_sift": {
+    "found": 0.9824444444444445,
+    "top1": 0.9926666666666667,
+    "found_fixed": 0.9791111111111112,
+    "n": 4500
+   }
+  }
+ }
+}

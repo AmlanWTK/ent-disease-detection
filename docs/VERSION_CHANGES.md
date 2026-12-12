@@ -424,3 +424,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Accepted on the user's word: sg_zwix8x8mfc (leak dose-response: 3.4 paragraph, 3.7 bullet, Section 4.9, 5.1 paragraph, Figure 7 caption and table row). Manuscript doc rev 794. Abstract 250 words (unchanged), main text 8,605; supplement unchanged (27 tables).
 - Re-frozen: `submission/frozen_2026-12-12c/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12c`. Package now has Figures 1–7.
 - 02_manuscript.docx sha256 a032e547…; Figure7.tif sha256 f05d7201….
+
+## 2026-12-12 — copy-detection benchmark (option 3), option-1 candidates, literature re-run (option 4)
+
+- New `scripts/copy_benchmark.py` (ran on the Mac, CPU, 6 min): 501 originals × 17 edits (8,517 planted copies) and 5,036 released images whose source is known from the file name; 6 detectors; thresholds at a 0.5% false-match rate on originals of other copy groups. Results in `results/paper/copy_benchmark/`.
+- Headline: on the 4,500 released copies that only the file name links to their photo, the hashes find 0–3%, the DINOv2-small embedding at its threshold 7% (93% if only ranking), embedding top-10 + SIFT/RANSAC 98%. Identical-file checks find 0% of every kind. Flips and 90° turns: invariant hashes and embedding 100%. ±20° rotation, shift, crop and the Keras recipe defeat every hash (0–4%); SIFT 92–100%. SIFT's weak spot is blur (82%). The "matched by hash" released row is circular (selected by hash) and is shown for completeness only.
+- `docs/option1_dataset_candidates.md`: Kaggle "Oral Diseases" (12,653 images, 3,076 left after deduplication per QGLH-Net, Sci Rep 2026), Monkeypox Skin Lesion Dataset, Dental OPG X-ray (Mendeley), Kaggle brain-tumour MRI as a positive control. Nothing downloaded.
+- `lit_search.py` re-run: 133 records, one new (Array 2026, doi:10.1016/j.array.2026.100894), full text not accessible; abstract does not say whether it uses MOD. QGLH-Net and arXiv 2509.23100 use the Kaggle "Oral Diseases" dataset, not MOD.
