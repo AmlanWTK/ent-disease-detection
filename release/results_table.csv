@@ -224,3 +224,412 @@ section,analysis,condition,model,seed,view,metric,value,ci_low,ci_high,n,unit,so
 4.8,Sri Lankan photographs: split by photo vs by patient,patient,dinov2_base,44,,accuracy,0.5885,0.5112,0.6638,98,fraction,results/paper/zenodo_leak/zenodo_leak.json
 4.8,Sri Lankan photographs: split by photo vs by patient,patient,dinov2_base,44,,macro_f1,0.5569,0.4577,0.6403,98,fraction,results/paper/zenodo_leak/zenodo_leak.json
 4.8,Sri Lankan photographs: split by photo vs by patient,patient,dinov2_base,44,,balanced_accuracy,0.6034,0.5132,0.7042,98,fraction,results/paper/zenodo_leak/zenodo_leak.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,42,all,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,42,not leaked,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,42,all,accuracy,0.6935,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,42,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,42,not leaked,accuracy,0.6545,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,42,all,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,42,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,42,not leaked,accuracy,0.6727,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,42,all,accuracy,0.7581,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,42,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,42,not leaked,accuracy,0.6667,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,42,all,accuracy,0.8065,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,42,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,42,not leaked,accuracy,0.7333,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,42,all,accuracy,0.9194,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,42,leaked,accuracy,1.0,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,42,not leaked,accuracy,0.8387,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,42,all,accuracy,0.8548,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,42,leaked,accuracy,1.0,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,42,not leaked,accuracy,0.7097,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,42,all,accuracy,0.9839,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,42,leaked,accuracy,0.9839,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,42,all,accuracy,0.9839,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,42,leaked,accuracy,0.9839,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,43,all,accuracy,0.6774,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,43,not leaked,accuracy,0.6774,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,43,all,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,43,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,43,not leaked,accuracy,0.6727,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,43,all,accuracy,0.7419,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,43,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,43,not leaked,accuracy,0.7091,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,43,all,accuracy,0.7903,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,43,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,43,not leaked,accuracy,0.7111,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,43,all,accuracy,0.7419,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,43,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,43,not leaked,accuracy,0.6444,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,43,all,accuracy,0.8226,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,43,leaked,accuracy,1.0,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,43,not leaked,accuracy,0.6452,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,43,all,accuracy,0.8226,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,43,leaked,accuracy,1.0,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,43,not leaked,accuracy,0.6452,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,43,all,accuracy,0.9677,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,43,leaked,accuracy,0.9677,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,43,all,accuracy,0.8871,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,43,leaked,accuracy,0.8871,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,44,all,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 0%, none copies",dinov2_base,44,not leaked,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,44,all,accuracy,0.6935,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,44,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, dihedral copies",dinov2_base,44,not leaked,accuracy,0.6545,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,44,all,accuracy,0.7097,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,44,leaked,accuracy,1.0,,,7,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 10%, distorted copies",dinov2_base,44,not leaked,accuracy,0.6727,,,55,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,44,all,accuracy,0.7581,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,44,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, dihedral copies",dinov2_base,44,not leaked,accuracy,0.6667,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,44,all,accuracy,0.7258,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,44,leaked,accuracy,1.0,,,17,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 25%, distorted copies",dinov2_base,44,not leaked,accuracy,0.6222,,,45,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,44,all,accuracy,0.7742,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,44,leaked,accuracy,1.0,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, dihedral copies",dinov2_base,44,not leaked,accuracy,0.5484,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,44,all,accuracy,0.7419,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,44,leaked,accuracy,0.871,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 50%, distorted copies",dinov2_base,44,not leaked,accuracy,0.6129,,,31,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,44,all,accuracy,1.0,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, dihedral copies",dinov2_base,44,leaked,accuracy,1.0,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,44,all,accuracy,1.0,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13","leak dose-response, split v1c test photographs","leaked 100%, distorted copies",dinov2_base,44,leaked,accuracy,1.0,,,62,fraction,results/paper/leak_dose/leak_dose.json
+"4.9, S13",leak dose-response slope,dihedral copies,dinov2_base,,,points per 10% leaked,2.9671,,,,points,results/paper/leak_dose/leak_dose.json
+"4.9, S13",leak dose-response slope,distorted copies,dinov2_base,,,points per 10% leaked,2.5651,,,,points,results/paper/leak_dose/leak_dose.json
+S12,copy-detection benchmark,release | mirror,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash,,threshold at 0.5% false matches,share of copies found,0.024,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash,,top-ranked original,share of copies found,0.0818,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash,,paper operating point,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,embed,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | mirror,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash,,threshold at 0.5% false matches,share of copies found,0.022,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash,,top-ranked original,share of copies found,0.0778,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash,,paper operating point,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,embed,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | vertical flip,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash,,top-ranked original,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,embed,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 90,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash,,threshold at 0.5% false matches,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash,,top-ranked original,share of copies found,0.014,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,dhash_inv,,paper operating point,share of copies found,0.994,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,embed,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate 180,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash,,threshold at 0.5% false matches,share of copies found,0.01,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash,,top-ranked original,share of copies found,0.1417,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash_inv,,top-ranked original,share of copies found,0.0639,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,dhash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,phash_inv,,threshold at 0.5% false matches,share of copies found,0.01,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,phash_inv,,top-ranked original,share of copies found,0.0419,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,phash_inv,,paper operating point,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,embed,,threshold at 0.5% false matches,share of copies found,0.0319,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,embed,,top-ranked original,share of copies found,0.9182,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,embed_sift,,threshold at 0.5% false matches,share of copies found,0.984,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,embed_sift,,top-ranked original,share of copies found,0.986,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | rotate +-20,embed_sift,,paper operating point,share of copies found,0.984,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash,,threshold at 0.5% false matches,share of copies found,0.4232,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash,,top-ranked original,share of copies found,0.8962,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash,,paper operating point,share of copies found,0.0299,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.0599,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash_inv,,top-ranked original,share of copies found,0.7365,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,dhash_inv,,paper operating point,share of copies found,0.0319,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,phash_inv,,threshold at 0.5% false matches,share of copies found,0.479,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,phash_inv,,top-ranked original,share of copies found,0.7605,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,phash_inv,,paper operating point,share of copies found,0.2754,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,embed,,threshold at 0.5% false matches,share of copies found,0.3174,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,embed_sift,,threshold at 0.5% false matches,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shear 0.2,embed_sift,,paper operating point,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash,,threshold at 0.5% false matches,share of copies found,0.0679,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash,,top-ranked original,share of copies found,0.4052,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash,,paper operating point,share of copies found,0.006,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.012,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash_inv,,top-ranked original,share of copies found,0.2096,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,dhash_inv,,paper operating point,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,phash_inv,,threshold at 0.5% false matches,share of copies found,0.0359,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,phash_inv,,top-ranked original,share of copies found,0.1537,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,phash_inv,,paper operating point,share of copies found,0.014,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,embed,,threshold at 0.5% false matches,share of copies found,0.4731,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,embed,,top-ranked original,share of copies found,0.976,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,embed_sift,,threshold at 0.5% false matches,share of copies found,0.98,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,embed_sift,,top-ranked original,share of copies found,0.992,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | zoom 20%,embed_sift,,paper operating point,share of copies found,0.978,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash,,threshold at 0.5% false matches,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash,,top-ranked original,share of copies found,0.01,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash_inv,,top-ranked original,share of copies found,0.008,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,dhash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,phash_inv,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,phash_inv,,top-ranked original,share of copies found,0.006,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,phash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,embed,,threshold at 0.5% false matches,share of copies found,0.5389,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,embed,,top-ranked original,share of copies found,0.99,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,embed_sift,,threshold at 0.5% false matches,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,release | shift 10%,embed_sift,,paper operating point,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash,,threshold at 0.5% false matches,share of copies found,0.0259,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash,,top-ranked original,share of copies found,0.1138,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash_inv,,threshold at 0.5% false matches,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash_inv,,top-ranked original,share of copies found,0.0998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),dhash_inv,,paper operating point,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),phash_inv,,threshold at 0.5% false matches,share of copies found,0.0379,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),phash_inv,,top-ranked original,share of copies found,0.0858,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),phash_inv,,paper operating point,share of copies found,0.016,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),embed,,threshold at 0.5% false matches,share of copies found,0.1597,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),embed,,top-ranked original,share of copies found,0.9541,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),embed_sift,,threshold at 0.5% false matches,share of copies found,0.9222,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),embed_sift,,top-ranked original,share of copies found,0.976,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | Keras recipe (random),embed_sift,,paper operating point,share of copies found,0.9182,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash,,top-ranked original,share of copies found,0.018,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash_inv,,top-ranked original,share of copies found,0.0918,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,dhash_inv,,paper operating point,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,phash_inv,,threshold at 0.5% false matches,share of copies found,0.004,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,phash_inv,,top-ranked original,share of copies found,0.0379,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,phash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,embed,,threshold at 0.5% false matches,share of copies found,0.0918,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,embed,,top-ranked original,share of copies found,0.9541,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,embed_sift,,threshold at 0.5% false matches,share of copies found,0.988,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,embed_sift,,top-ranked original,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,compound | mirror + rotate 20 + shear + zoom,embed_sift,,paper operating point,share of copies found,0.986,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash,,threshold at 0.5% false matches,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash,,top-ranked original,share of copies found,0.01,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash_inv,,top-ranked original,share of copies found,0.006,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,dhash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,phash_inv,,threshold at 0.5% false matches,share of copies found,0.002,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,phash_inv,,top-ranked original,share of copies found,0.006,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,phash_inv,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,embed,,threshold at 0.5% false matches,share of copies found,0.1457,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,embed,,top-ranked original,share of copies found,0.9222,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,embed_sift,,threshold at 0.5% false matches,share of copies found,0.9481,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,embed_sift,,top-ranked original,share of copies found,0.98,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | crop 30%,embed_sift,,paper operating point,share of copies found,0.9441,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash,,threshold at 0.5% false matches,share of copies found,0.996,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash,,top-ranked original,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash,,paper operating point,share of copies found,0.976,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash_inv,,threshold at 0.5% false matches,share of copies found,0.988,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash_inv,,top-ranked original,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,dhash_inv,,paper operating point,share of copies found,0.976,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,phash_inv,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,phash_inv,,top-ranked original,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,phash_inv,,paper operating point,share of copies found,0.992,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,embed,,threshold at 0.5% false matches,share of copies found,0.994,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | brightness +30%,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,dhash_inv,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,embed,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | colour jitter,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,embed,,threshold at 0.5% false matches,share of copies found,0.8044,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,embed_sift,,threshold at 0.5% false matches,share of copies found,0.8224,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,embed_sift,,top-ranked original,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | blur,embed_sift,,paper operating point,share of copies found,0.7804,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,embed,,threshold at 0.5% false matches,share of copies found,0.9301,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | JPEG q30,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,embed,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,embed_sift,,threshold at 0.5% false matches,share of copies found,0.98,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | half size,embed_sift,,paper operating point,share of copies found,0.976,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,md5,,threshold at 0.5% false matches,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,md5,,top-ranked original,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,md5,,paper operating point,share of copies found,0.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,dhash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,phash_inv,,threshold at 0.5% false matches,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,phash_inv,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,phash_inv,,paper operating point,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,embed,,threshold at 0.5% false matches,share of copies found,0.3593,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,embed,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,embed_sift,,threshold at 0.5% false matches,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,embed_sift,,top-ranked original,share of copies found,1.0,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,other | grayscale,embed_sift,,paper operating point,share of copies found,0.998,,,501,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",md5,,threshold at 0.5% false matches,share of copies found,0.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",md5,,top-ranked original,share of copies found,0.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",md5,,paper operating point,share of copies found,0.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash,,threshold at 0.5% false matches,share of copies found,0.9757,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash,,top-ranked original,share of copies found,0.9795,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash,,paper operating point,share of copies found,0.972,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash_inv,,threshold at 0.5% false matches,share of copies found,0.9925,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash_inv,,top-ranked original,share of copies found,0.9981,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",dhash_inv,,paper operating point,share of copies found,0.9925,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",phash_inv,,threshold at 0.5% false matches,share of copies found,0.9813,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",phash_inv,,top-ranked original,share of copies found,0.9888,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",phash_inv,,paper operating point,share of copies found,0.9776,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",embed,,threshold at 0.5% false matches,share of copies found,0.9776,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",embed,,top-ranked original,share of copies found,0.9981,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",embed_sift,,threshold at 0.5% false matches,share of copies found,1.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",embed_sift,,top-ranked original,share of copies found,1.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, matched by hash",embed_sift,,paper operating point,share of copies found,1.0,,,536,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",md5,,threshold at 0.5% false matches,share of copies found,0.0,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",md5,,top-ranked original,share of copies found,0.0,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",md5,,paper operating point,share of copies found,0.0,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash,,threshold at 0.5% false matches,share of copies found,0.0202,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash,,top-ranked original,share of copies found,0.09,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash,,paper operating point,share of copies found,0.0,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash_inv,,threshold at 0.5% false matches,share of copies found,0.0038,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash_inv,,top-ranked original,share of copies found,0.0864,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",dhash_inv,,paper operating point,share of copies found,0.0,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",phash_inv,,threshold at 0.5% false matches,share of copies found,0.0293,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",phash_inv,,top-ranked original,share of copies found,0.074,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",phash_inv,,paper operating point,share of copies found,0.0142,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",embed,,threshold at 0.5% false matches,share of copies found,0.0713,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",embed,,top-ranked original,share of copies found,0.9258,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",embed_sift,,threshold at 0.5% false matches,share of copies found,0.9824,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",embed_sift,,top-ranked original,share of copies found,0.9927,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+S12,copy-detection benchmark,"released | released, name stem only",embed_sift,,paper operating point,share of copies found,0.9791,,,4500,fraction,results/paper/copy_benchmark/copy_benchmark.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,42,,accuracy,0.9382,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,42,,macro_f1,0.93,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,43,,accuracy,0.9376,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,43,,macro_f1,0.9306,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,44,,accuracy,0.9468,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,random,dinov2_base,44,,macro_f1,0.9408,,,1747,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,42,,accuracy,0.8964,,,1680,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,42,,macro_f1,0.877,,,1680,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,43,,accuracy,0.8341,,,1597,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,43,,macro_f1,0.7987,,,1597,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,44,,accuracy,0.8927,,,1640,fraction,results/paper/kaggle_oral/leak/leak.json
+"4.10, S14",Kaggle Oral Diseases: random vs copy-group split,group,dinov2_base,44,,macro_f1,0.8747,,,1640,fraction,results/paper/kaggle_oral/leak/leak.json
