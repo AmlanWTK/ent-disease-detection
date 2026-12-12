@@ -1,0 +1,102 @@
+{
+ "n": 11653,
+ "n_originals": 667,
+ "tracing": {
+  "Caries": {
+   "augmented": 2382,
+   "originals": 219,
+   "hash": 4,
+   "sift": 2246,
+   "either": 2246,
+   "originals_used": 218,
+   "median_per_original": 9.0
+  },
+  "Mouth Ulcer": {
+   "augmented": 2541,
+   "originals": 265,
+   "hash": 7,
+   "sift": 2170,
+   "either": 2171,
+   "originals_used": 257,
+   "median_per_original": 9.0
+  },
+  "Tooth Discoloration": {
+   "augmented": 1834,
+   "originals": 183,
+   "hash": 0,
+   "sift": 1702,
+   "either": 1702,
+   "originals_used": 183,
+   "median_per_original": 10.0
+  }
+ },
+ "groups": {
+  "Caries": {
+   "images": 2382,
+   "groups": 195,
+   "in_multi": 2365,
+   "largest": 84
+  },
+  "Mouth Ulcer": {
+   "images": 2541,
+   "groups": 351,
+   "in_multi": 2395,
+   "largest": 38
+  },
+  "Tooth Discoloration": {
+   "images": 1834,
+   "groups": 182,
+   "in_multi": 1813,
+   "largest": 40
+  },
+  "Gingivitis": {
+   "images": 2349,
+   "groups": 242,
+   "in_multi": 2300,
+   "largest": 439
+  },
+  "Calculus": {
+   "images": 1296,
+   "groups": 123,
+   "in_multi": 1279,
+   "largest": 86
+  },
+  "Hypodontia": {
+   "images": 1251,
+   "groups": 262,
+   "in_multi": 1133,
+   "largest": 21
+  }
+ },
+ "n_groups": 1294,
+ "links": {
+  "md5": 1604,
+  "hash": 21087,
+  "sift": 30311,
+  "trace": 6119
+ },
+ "random_split_test_leak": [
+  0.9643776824034335,
+  0.9665236051502146,
+  0.9690987124463519,
+  0.9695278969957082,
+  0.9660944206008584
+ ],
+ "sift_min": 15,
+ "hash_max": 6,
+ "cross_class_pairs": 1561,
+ "cross_class_images": 1981,
+ "cross_class_by_pair": {
+  "Caries / Gingivitis": 151,
+  "Calculus / Caries": 79,
+  "Caries / Hypodontia": 6,
+  "Caries / Tooth Discoloration": 1,
+  "Caries / Mouth Ulcer": 1,
+  "Gingivitis / Mouth Ulcer": 1,
+  "Calculus / Tooth Discoloration": 41,
+  "Gingivitis / Tooth Discoloration": 55,
+  "Calculus / Gingivitis": 1177,
+  "Gingivitis / Hypodontia": 22,
+  "Calculus / Hypodontia": 27
+ }
+}
