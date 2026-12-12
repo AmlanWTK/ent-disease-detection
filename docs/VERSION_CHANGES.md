@@ -418,3 +418,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - New `scripts/leak_dose_figure.py`: within-photo effect against the same seed's no-leak run (the placebo), spill-over on non-leaked photos, figure `results/paper/figures/fig7_leak_dose.{png,pdf,tif}` (Figure 7), `results/paper/leak_dose/effects.{md,json}`.
 - Headline: about +3 points per 10% of test photos leaked; 100% leaked turns a 70% model into 98.4% (simple copies) / 95.7% (distorted); leaked photos +27.3 points (22 of 24 runs; 2 at ceiling); other photos −2.1. Logged in MODEL_LOG.
 - Manuscript: one suggestion card (sg_zwix8x8mfc) adds a "Leak dose–response" paragraph to 3.4, a statistics bullet to 3.7, new Section 4.9, a paragraph in 5.1, the Figure 7 caption and a figures-table row. Figure 7 added to `submission_package.py`. Not accepted yet; the 2026-12-12b freeze still stands.
+
+## 2026-12-12 — Section 4.9 accepted; manuscript re-frozen (12-12c)
+
+- Accepted on the user's word: sg_zwix8x8mfc (leak dose-response: 3.4 paragraph, 3.7 bullet, Section 4.9, 5.1 paragraph, Figure 7 caption and table row). Manuscript doc rev 794. Abstract 250 words (unchanged), main text 8,605; supplement unchanged (27 tables).
+- Re-frozen: `submission/frozen_2026-12-12c/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12c`. Package now has Figures 1–7.
+- 02_manuscript.docx sha256 a032e547…; Figure7.tif sha256 f05d7201….
