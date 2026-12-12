@@ -446,3 +446,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Within the random split, test images with and without a copy in training score alike (94.1% vs 94.4%), but the second set is only 56–79 images, so this says little.
 - Manuscript: one suggestion card (sg_3bfc1svgye) adds the Kaggle dataset to 3.1, new Section 3.8 (methods), Section 4.10 with Table 3, a paragraph in 5.1, checklist item 9, a limitation (and renames "One source dataset" to "No patient identifiers in MOD"), the data-availability sentences and references 31–33. Not accepted yet; the 12-12c freeze stands.
 - Release: `release/kaggle_oral_diseases/` (groups.csv, cross_class_pairs.csv; file names only) via `make_release.py`; README row added; verify_release: 0 failed.
+
+## 2026-12-12 — second-dataset card accepted; manuscript re-frozen (12-12d)
+
+- Accepted on the user's word: sg_3bfc1svgye (Kaggle "Oral Diseases": 3.1 paragraph, Section 3.8, Section 4.10 with Table 3, 5.1 paragraph, checklist item 9, limitation, data availability, references 31–33). Manuscript doc rev 812. Abstract 250 words (unchanged; does not yet mention the second dataset), main text 9,402; supplement unchanged.
+- Re-frozen: `submission/frozen_2026-12-12d/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12d`. 02_manuscript.docx sha256 d995bd96….
