@@ -915,6 +915,15 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     42.4): the residual copies in split v1 had inflated the leak-free side. The ensemble lost 3 points on the same 62
     photos. Split v1c becomes the primary result in the paper.
 
+  - **Leak dose-response** (`scripts/leak_dose.py`, `scripts/leak_dose_figure.py`, PC, 2026-12-12; models in
+    `models/paper_leak_dose/`, results in `results/paper/leak_dose/`): 27 DINOv2-base runs on split v1c (sweep recipe,
+    seeds 42-44). 4 augmented copies of a share f of the 62 test photos added to training. No leak 69.9%; with simple
+    copies (mirror/flip/90/180) 69.9 / 76.9 / 83.9 / 98.4% at f = 10 / 25 / 50 / 100%; with distorted copies
+    (±20°/shear/zoom) 72.0 / 75.8 / 80.6 / 95.7%. Slope +3.0 and +2.6 points per 10% leaked. Leaked photos go from
+    70-75% (same photos, no-leak run of the same seed) to 96-100%: +27.3 points on average, positive in 22 of 24 runs
+    (the 2 exceptions were already 100% correct). Non-leaked photos: -2.1 points (no gain). **Verdict:** inflation
+    is proportional to the leaked share, and lightly distorted copies leak almost as much as exact flips.
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
