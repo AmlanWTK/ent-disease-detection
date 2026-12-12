@@ -924,6 +924,15 @@ From the next run on, `run_mouth.bat` picks the best of each automatically (`mod
     (the 2 exceptions were already 100% correct). Non-leaked photos: -2.1 points (no gain). **Verdict:** inflation
     is proportional to the leaked share, and lightly distorted copies leak almost as much as exact flips.
 
+  - **Kaggle "Oral Diseases" leak** (`scripts/kaggle_oral_leak.py`, PC, 2026-12-12; models in `models/paper_kaggle_oral/`,
+    results in `results/paper/kaggle_oral/leak/`): DINOv2-base, sweep recipe, 6 classes, labels as released, 70/15/15,
+    seeds 42-44. Random split (96.1% of test images have a copy in training) 94.1% accuracy (93.8-94.7), macro F1
+    0.934; copy-group split 87.4% (83.4-89.6), macro F1 0.850. Gap +4.2 / +10.4 / +5.4 points (mean +6.6). Per-class
+    recall drops most for the classes with augmented copies or many duplicates: hypodontia -16.1, tooth discoloration
+    -14.7, calculus -10.7, caries -8.0; mouth ulcer -1.2 (near ceiling), gingivitis -0.4. Images with a copy under
+    another label: about 65% in both splits (label conflict caps them). **Verdict:** the leak inflates a second public
+    oral dataset too, by less than on MOD because the honest task is easier.
+
 ## Ideas not tried yet (biggest expected gain first)
 
 1. **More disease photos:** MeMoSA (~30k oral photos, on request), SMART-OM, and caries/gingivitis sets for matching classes.
