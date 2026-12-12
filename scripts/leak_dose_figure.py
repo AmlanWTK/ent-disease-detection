@@ -5,7 +5,7 @@ Effect on the leaked photographs: accuracy of a leak run on its leaked test phot
 no-leak run of the same seed on the SAME photographs (a within-photo, within-seed comparison; the no-leak run is the
 placebo). Spill-over: the same difference on the photographs that were not leaked.
 
-Writes results/paper/leak_dose/effects.md, effects.json and figures/paper/fig_leak_dose.{png,pdf,tif}.
+Writes results/paper/leak_dose/effects.md, effects.json and results/paper/figures/fig7_leak_dose.{png,pdf,tif}.
 Usage (repo root):  python scripts/leak_dose_figure.py
 """
 import csv
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(REPO, "results", "paper", "leak_dose")
-FIG = os.path.join(REPO, "figures", "paper", "fig_leak_dose")
+FIG = os.path.join(REPO, "results", "paper", "figures", "fig7_leak_dose")
 SEEDS, FRACS, TYPES = (42, 43, 44), ("010", "025", "050", "100"), ("dihedral", "distorted")
 LABEL = {"dihedral": "Mirror, flip, 90°/180° copies", "distorted": "±20°, shear, zoom copies"}
 COLOR = {"dihedral": "#2a6fdb", "distorted": "#d9822b", "none": "#555555"}
