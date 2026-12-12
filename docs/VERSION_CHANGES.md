@@ -462,3 +462,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Supplement card sg_34k441gs7q (not accepted): S12 copy-detection benchmark (S12a–d), S13 dose-response, all runs (S13a–b), S14 Kaggle "Oral Diseases" audit and training (S14a–d, incl. per-class recall); header "S1–S14"; S10 notes the 12 December search run (133 records; one new record, Array 2026, doi:10.1016/j.array.2026.100894, unscreened: abstract does not name its dataset, publisher blocked automated full-text access).
 - Manuscript card sg_fwpfm5sfae (not accepted): 2.1 mentions the third search run; 4.9 and Table 3 point to S13 and S14; checklist item 2 adds keypoint verification of embedding neighbours (S12); the copy-detection limitation cites the benchmark; cover letter gets a paragraph on the dose-response, the second dataset and the benchmark. (An earlier draft card, sg_gy6r6lnzol, was withdrawn by me because its cover-letter paragraph went in as line breaks.)
 - `scripts/results_table.py`: adds 4.9/S13 (74 rows), S12 (323) and 4.10/S14 (12); results_table.csv now 634 rows; release rebuilt, verify_release 0 failed.
+
+## 2026-12-12 — supplement S12–S14 and manuscript pointers accepted; re-frozen (12-12f)
+
+- Accepted on the user's word: sg_fwpfm5sfae (manuscript rev 888) and sg_34k441gs7q (supplement rev 219). Abstract 250 words; main text 9,512; supplement 14 sections, 37 tables; cover letter includes the new paragraph.
+- Re-frozen: `submission/frozen_2026-12-12f/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12f`. sha256: 02_manuscript 5ad3eef2…, 06_supplementary_material 7a3f2af7…, 01_cover_letter 00e0a571….
