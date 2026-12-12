@@ -1,0 +1,80 @@
+{
+  "version": "f100_distorted_s43",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-12 06:58",
+  "git_commit": "ba85e7c",
+  "note": "paper leak dose-response: 100% of test photos leaked, distorted copies, seed 43",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "MC",
+    "OC",
+    "OLP",
+    "OT"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.7371,
+      "best_epoch": 3
+    }
+  ],
+  "val_macro_f1": 0.7371,
+  "best_epoch": 3,
+  "n_train": 3908,
+  "n_val": 730,
+  "n_test": 62,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "E:\\ent-disease-detection\\data\\mouth\\leak_dose\\f100_distorted_s43.csv",
+  "test_accuracy": 0.8871,
+  "test_macro_f1": 0.8864,
+  "test_accuracy_ci95": [
+    0.8065,
+    0.952
+  ],
+  "test_macro_f1_ci95": [
+    0.7789,
+    0.9593
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.8571,
+    "CoS": 1.0,
+    "Gum": 0.75,
+    "MC": 0.8462,
+    "OC": 1.0,
+    "OLP": 0.8571,
+    "OT": 1.0
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.8871,
+      "macro_f1": 0.8864
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.9194,
+      "macro_f1": 0.9171
+    }
+  ],
+  "train_minutes": 8.7,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": 0.5
+}
