@@ -22,7 +22,7 @@ Drawn by `scripts/specialist_sample.py` (seed 2026) from the 2,986 evaluated pho
 | Benign | 150, one per patient |
 | Potentially malignant (OPMD) | 150, one per patient where possible |
 
-About 580 photographs in total; counts as drawn are in `results/paper/specialist_review/sample_summary.md`.
+Drawn on 12 December 2026: 579 photographs (129 + 150 + 150 + 150; every non-cancer photograph from a different patient); counts in `results/paper/specialist_review/sample_summary.md`.
 Non-cancer photographs are under-sampled, so estimates for the whole test set are weighted (Section 6).
 
 ## 3. Reviewers and blinding
