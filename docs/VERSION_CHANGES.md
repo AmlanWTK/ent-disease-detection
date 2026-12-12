@@ -467,3 +467,20 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word: sg_fwpfm5sfae (manuscript rev 888) and sg_34k441gs7q (supplement rev 219). Abstract 250 words; main text 9,512; supplement 14 sections, 37 tables; cover letter includes the new paragraph.
 - Re-frozen: `submission/frozen_2026-12-12f/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12f`. sha256: 02_manuscript 5ad3eef2…, 06_supplementary_material 7a3f2af7…, 01_cover_letter 00e0a571….
+
+## 2026-12-12 — external test: added measures and leak-penalty robustness (S6e–S6h)
+
+- `scripts/external_extra.py`, run on the PC (needs the Sri Lankan Imagewise_Data.csv; saved predictions only, no images or GPU): AUPRC, PPV/NPV, calibration, per-category results and the leak comparisons within each category, patient bootstrap (2,000). Output results/paper/external/extra/ (from pc-v1c-results 7021690).
+- Findings: PPV 9.4–14.2%, NPV 97.7–98.8% at 4.3% prevalence; all models overestimate p(cancer) (mean 19–29%); cancer vs OPMD hardest (AUROC 0.73–0.83). Penalty of the release-folder model vs group split v1 consistent in every category and view (−0.033 to −0.071, ≥ 97% of resamples); vs the same files regrouped consistent on crops only (whole photos: only vs healthy); random-split model lower on whole photos in every category, not on crops.
+- Cards (not accepted): supplement sg_a7buqlqzt7 (S6e–S6h), manuscript sg_gv7fjwyivg (3.5 measures + statement of what was fixed before scoring and that the plan was not pre-registered; 4.7 paragraph "Where the leak penalty sits").
+- results_table.py: S6e–S6h rows; release rebuilt, verify 0 failed.
+
+## 2026-12-12 — external S6e–S6h accepted; re-frozen (12-12g)
+
+- Accepted on the user's word: sg_gv7fjwyivg (manuscript rev 893) and sg_a7buqlqzt7 (supplement rev 252). Abstract 250 words; main text 9,788; supplement 14 sections, 44 tables.
+- Re-frozen: `submission/frozen_2026-12-12g/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12g`. sha256: 02_manuscript c23e7fb1…, 06_supplementary_material b72f9e4d….
+
+## 2026-12-12 — specialist review: sampling script, protocol and pre-specified analysis plan
+
+- `scripts/specialist_sample.py`: all 129 oral-cancer photographs + 150 each of healthy, benign and OPMD (one per patient where possible), seed 2026; neutral review IDs (file-name prefixes reveal the category), separate random order per reviewer; key and sheets in git-ignored data/specialist_review/; optional renamed copies of the photos (--copy-images); counts only to results/paper/specialist_review/sample_summary.md. Checked on stand-in categories (579 photos), real run on the PC.
+- `docs/specialist_review/PROTOCOL.md` (design, blinding, data access, weighted analysis plan fixed before any label exists) and `REVIEWER_INSTRUCTIONS.md`. Tag `specialist-review-protocol-v1` marks the plan's date.
