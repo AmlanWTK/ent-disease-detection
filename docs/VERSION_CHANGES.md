@@ -411,3 +411,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 ## 2026-12-12 — leak dose-response experiment (option 2), script ready
 
 - New `scripts/leak_dose.py`: on split v1c, adds 4 augmented copies of a share f (0, 10, 25, 50, 100%) of the 62 test photographs to training, with two copy types (dihedral: mirror/flip/90/180; distorted: ±20°, shear, zoom), seeds 42–44: 27 DINOv2-base runs, sweep recipe. Scores each run on all, leaked and non-leaked test photos, and fits a slope (points per 10% leaked). Dry run and CPU smoke test pass; the full run is for the PC. Manuscript stays frozen until results are in.
+
+## 2026-12-12 — leak dose-response results (PC run merged)
+
+- 27 of 27 runs finished (PC, TRAIN_WORKERS=1 after a Windows paging-file error with 4 loader workers). Results merged from pc-v1c-results (8a5c9d7).
+- New `scripts/leak_dose_figure.py`: within-photo effect against the same seed's no-leak run (the placebo), spill-over on non-leaked photos, figure `figures/paper/fig_leak_dose.{png,pdf,tif}`, `results/paper/leak_dose/effects.{md,json}`.
+- Headline: about +3 points per 10% of test photos leaked; 100% leaked turns a 70% model into 98.4% (simple copies) / 95.7% (distorted); leaked photos +27.3 points (22 of 24 runs; 2 at ceiling); other photos −2.1. Logged in MODEL_LOG.
