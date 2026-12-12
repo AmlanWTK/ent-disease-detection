@@ -456,3 +456,9 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word: sg_7ezjqne6cw. Abstract adds the second-dataset audit (Methods) and result (97% of random-split test images with a training copy; 94.1% → 87.4%), with equal cuts elsewhere: 250 words. Highlights: old bullets 2 and 3 merged, new bullet 5 on the second dataset; all ≤ 85 characters. Manuscript doc rev 857; main text 9,402.
 - Re-frozen: `submission/frozen_2026-12-12e/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12e`. 02_manuscript.docx sha256 afa178b8…; 03_highlights.docx sha256 80dca749….
+
+## 2026-12-12 — filling the gaps: supplement S12–S14, pointers, cover letter, results table
+
+- Supplement card sg_34k441gs7q (not accepted): S12 copy-detection benchmark (S12a–d), S13 dose-response, all runs (S13a–b), S14 Kaggle "Oral Diseases" audit and training (S14a–d, incl. per-class recall); header "S1–S14"; S10 notes the 12 December search run (133 records; one new record, Array 2026, doi:10.1016/j.array.2026.100894, unscreened: abstract does not name its dataset, publisher blocked automated full-text access).
+- Manuscript card sg_fwpfm5sfae (not accepted): 2.1 mentions the third search run; 4.9 and Table 3 point to S13 and S14; checklist item 2 adds keypoint verification of embedding neighbours (S12); the copy-detection limitation cites the benchmark; cover letter gets a paragraph on the dose-response, the second dataset and the benchmark. (An earlier draft card, sg_gy6r6lnzol, was withdrawn by me because its cover-letter paragraph went in as line breaks.)
+- `scripts/results_table.py`: adds 4.9/S13 (74 rows), S12 (323) and 4.10/S14 (12); results_table.csv now 634 rows; release rebuilt, verify_release 0 failed.

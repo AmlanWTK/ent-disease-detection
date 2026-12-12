@@ -130,6 +130,40 @@ def main():
                         "results/paper/zenodo_leak/zenodo_leak.json", r["protocol"], "dinov2_base", r["seed"], "",
                         lo, hi, r.get("test_photo_groups", r.get("n_test")))
 
+    # 4.9 leak dose-response (S13)
+    ld = load("leak_dose/leak_dose.json")
+    if ld:
+        for r in ld["runs"]:
+            cond = f"leaked {int(round(r['fraction'] * 100))}%, {r['copy_type']} copies"
+            for k, nk in (("acc_all", "n_all"), ("acc_leaked", "n_leaked"), ("acc_not_leaked", "n_not_leaked")):
+                if r.get(k) is not None:
+                    add("4.9, S13", "leak dose-response, split v1c test photographs", "accuracy", r[k],
+                        "results/paper/leak_dose/leak_dose.json", cond, "dinov2_base", r["seed"],
+                        {"acc_all": "all", "acc_leaked": "leaked", "acc_not_leaked": "not leaked"}[k], n=r[nk])
+        for ct, v in ld.get("slope_points_per_10pct", {}).items():
+            add("4.9, S13", "leak dose-response slope", "points per 10% leaked", v,
+                "results/paper/leak_dose/leak_dose.json", f"{ct} copies", "dinov2_base", unit="points")
+
+    # S12 copy-detection benchmark (share of copies found at the 0.5% false-match threshold, and at fixed operating points)
+    cb = load("copy_benchmark/copy_benchmark.json")
+    if cb:
+        for kind, dets in cb["summary"].items():
+            for det, v in dets.items():
+                for k, view in (("found", "threshold at 0.5% false matches"), ("top1", "top-ranked original"),
+                                ("found_fixed", "paper operating point")):
+                    if v.get(k) is not None:
+                        add("S12", "copy-detection benchmark", "share of copies found", v[k],
+                            "results/paper/copy_benchmark/copy_benchmark.json", kind, det, "", view, n=v["n"])
+
+    # 4.10 Kaggle "Oral Diseases": random vs copy-group split (S14)
+    ko = load("kaggle_oral/leak/leak.json")
+    if ko:
+        for r in ko["runs"]:
+            add("4.10, S14", "Kaggle Oral Diseases: random vs copy-group split", "accuracy", r["acc_all"],
+                "results/paper/kaggle_oral/leak/leak.json", r["protocol"], "dinov2_base", r["seed"], "", n=r["n_all"])
+            add("4.10, S14", "Kaggle Oral Diseases: random vs copy-group split", "macro_f1", r["test_macro_f1"],
+                "results/paper/kaggle_oral/leak/leak.json", r["protocol"], "dinov2_base", r["seed"], "", n=r["n_all"])
+
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
