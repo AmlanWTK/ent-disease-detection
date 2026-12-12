@@ -176,6 +176,15 @@ def main():
                 w.writerow([k, "-".join(k.split("-")[:2]), 0, True])
         print(f"[release] Roboflow overlap: {len(set(hits) | in_v6)} Sri Lankan photos")
 
+    # Kaggle "Oral Diseases" audit: copy groups and cross-label pairs (file names only; licence "Unknown", no images)
+    ko = os.path.join("results", "paper", "kaggle_oral")
+    if os.path.exists(os.path.join(ko, "groups.csv")):
+        os.makedirs(os.path.join(tmp, "kaggle_oral_diseases"), exist_ok=True)
+        for fn in ("groups.csv", "cross_class_pairs.csv"):
+            if os.path.exists(os.path.join(ko, fn)):
+                n_k = copy_csv(os.path.join(ko, fn), os.path.join(tmp, "kaggle_oral_diseases", fn))
+                print(f"[release] Kaggle Oral Diseases {fn}: {n_k} rows")
+
     rt = os.path.join("results", "paper", "results_table.csv")
     if os.path.exists(rt):
         shutil.copy2(rt, os.path.join(tmp, "results_table.csv"))
