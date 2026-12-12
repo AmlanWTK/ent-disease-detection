@@ -451,3 +451,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word: sg_3bfc1svgye (Kaggle "Oral Diseases": 3.1 paragraph, Section 3.8, Section 4.10 with Table 3, 5.1 paragraph, checklist item 9, limitation, data availability, references 31–33). Manuscript doc rev 812. Abstract 250 words (unchanged; does not yet mention the second dataset), main text 9,402; supplement unchanged.
 - Re-frozen: `submission/frozen_2026-12-12d/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12d`. 02_manuscript.docx sha256 d995bd96….
+
+## 2026-12-12 — abstract and highlights mention the second dataset; re-frozen (12-12e)
+
+- Accepted on the user's word: sg_7ezjqne6cw. Abstract adds the second-dataset audit (Methods) and result (97% of random-split test images with a training copy; 94.1% → 87.4%), with equal cuts elsewhere: 250 words. Highlights: old bullets 2 and 3 merged, new bullet 5 on the second dataset; all ≤ 85 characters. Manuscript doc rev 857; main text 9,402.
+- Re-frozen: `submission/frozen_2026-12-12e/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12e`. 02_manuscript.docx sha256 afa178b8…; 03_highlights.docx sha256 80dca749….
