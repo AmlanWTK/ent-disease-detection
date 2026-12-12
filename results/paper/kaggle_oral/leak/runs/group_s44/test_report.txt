@@ -1,0 +1,26 @@
+TEST  (1640 images; one model; dinov2_base @ 224px)
+
+class          precision    recall      f1     n
+Calculus           0.723     0.675   0.699   151
+Caries             0.841     0.947   0.891   357
+Gingivitis         0.860     0.869   0.864   289
+Hypodontia         0.958     0.914   0.935   198
+Mouth Ulcer        0.979     0.976   0.977   376
+Tooth Discoloration     0.934     0.836   0.882   269
+
+accuracy  0.893   (95% interval 0.88-0.91)
+macro F1  0.875   (95% interval 0.86-0.89)
+
+what each part adds (same test images):
+  variant                                    accuracy  macro F1
+  one model                                     0.893     0.875
+  one model + flip TTA                          0.893     0.873
+
+confusion matrix (rows = true, cols = predicted):
+  Calculus Caries Gingivitis Hypodontia Mouth Ulcer Tooth Discoloration
+  Calculus   102 21 25 3 0 0
+  Caries     0 338 3 3 2 11
+  Gingivitis 28 10 251 0 0 0
+  Hypodontia 1 4 12 181 0 0
+  Mouth Ulcer 0 4 0 0 367 5
+  Tooth Discoloration 10 25 1 2 6 225

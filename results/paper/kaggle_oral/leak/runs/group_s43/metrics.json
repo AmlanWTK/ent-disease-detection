@@ -1,0 +1,78 @@
+{
+  "version": "group_s43",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-12 17:31",
+  "git_commit": "dc22cb6",
+  "note": "paper option 1: Kaggle Oral Diseases, group split, seed 43",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "Calculus",
+    "Caries",
+    "Gingivitis",
+    "Hypodontia",
+    "Mouth Ulcer",
+    "Tooth Discoloration"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.7911,
+      "best_epoch": 7
+    }
+  ],
+  "val_macro_f1": 0.7911,
+  "best_epoch": 7,
+  "n_train": 8254,
+  "n_val": 1802,
+  "n_test": 1597,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "E:\\ent-disease-detection\\data\\external\\kaggle_oral_splits\\group_s43.csv",
+  "test_accuracy": 0.8341,
+  "test_macro_f1": 0.7987,
+  "test_accuracy_ci95": [
+    0.8153,
+    0.8522
+  ],
+  "test_macro_f1_ci95": [
+    0.7777,
+    0.8202
+  ],
+  "test_recall_per_class": {
+    "Calculus": 0.6961,
+    "Caries": 0.9079,
+    "Gingivitis": 0.7473,
+    "Hypodontia": 0.6778,
+    "Mouth Ulcer": 0.9838,
+    "Tooth Discoloration": 0.8195
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.8341,
+      "macro_f1": 0.7987
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.8403,
+      "macro_f1": 0.8031
+    }
+  ],
+  "train_minutes": 32.8,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": 0.5
+}
