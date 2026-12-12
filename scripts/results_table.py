@@ -164,6 +164,24 @@ def main():
             add("4.10, S14", "Kaggle Oral Diseases: random vs copy-group split", "macro_f1", r["test_macro_f1"],
                 "results/paper/kaggle_oral/leak/leak.json", r["protocol"], "dinov2_base", r["seed"], "", n=r["n_all"])
 
+    # 4.7, S6e-S6h: added external measures and within-category leak comparisons
+    ex = load("external/extra/extra.json")
+    if ex:
+        src = "results/paper/external/extra/extra.json"
+        for key, r in ex["models"].items():
+            m, v = key.split("|")
+            for k in ("auroc", "auprc", "sens", "spec", "ppv", "npv"):
+                add("4.7, S6e", "external test, cancer vs rest (added measures)", k, r[k]["value"], src, "", m, "", v,
+                    r[k]["ci95"][0], r[k]["ci95"][1], ex["n_photos"])
+            for k in ("mean_pred", "ece", "brier", "slope"):
+                add("4.7, S6f", "external test, calibration of p(cancer)", k, r["calibration"][k], src, "", m, "", v)
+            for c, val in r["auroc_cancer_vs"].items():
+                add("4.7, S6g", "external test, AUROC of cancer against one category", "auroc", val, src, f"vs {c}", m, "", v)
+        for g in ex["gaps"]:
+            add("4.7, S6h", "external test, paired difference within subset", f"{g['metric'].lower()}_difference", g["diff"],
+                src, f"{g['subset']}; share of resamples first lower {g['share_first_lower']:.3f}",
+                f"{g['first']} - {g['second']}", "", g["view"], g["ci95"][0], g["ci95"][1], g["n_photos"])
+
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)

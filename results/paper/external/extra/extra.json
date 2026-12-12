@@ -1,0 +1,1936 @@
+{
+ "n_photos": 2986,
+ "n_patients": 714,
+ "categories": {
+  "Healthy": 722,
+  "Benign": 748,
+  "OPMD": 1387,
+  "OCA": 129
+ },
+ "boot": 2000,
+ "stand_in": false,
+ "models": {
+  "mouth_mod_v9_dinov2_base_x10|whole": {
+   "auroc": {
+    "value": 0.8559108187967538,
+    "ci95": [
+     0.8145876734807214,
+     0.8976486355584425
+    ]
+   },
+   "auprc": {
+    "value": 0.2526701910144716,
+    "ci95": [
+     0.17281577607961274,
+     0.3384568708562618
+    ]
+   },
+   "sens": {
+    "value": 0.8062015503875969,
+    "ci95": [
+     0.7303301854277245,
+     0.8907601222307105
+    ]
+   },
+   "spec": {
+    "value": 0.728036401820091,
+    "ci95": [
+     0.7024039740941935,
+     0.7518618972455037
+    ]
+   },
+   "ppv": {
+    "value": 0.11804767309875142,
+    "ci95": [
+     0.08306327965707129,
+     0.1553611088742671
+    ]
+   },
+   "npv": {
+    "value": 0.9881235154394299,
+    "ci95": [
+     0.9805238139037592,
+     0.9946868194563304
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.2665627294038848,
+    "observed": 0.04320160750167448,
+    "ece": 0.2233611219022103,
+    "brier": 0.10158698314423979,
+    "slope": 1.5494655259169554
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11357340720221606,
+    "Benign": 0.29545454545454547,
+    "OPMD": 0.3417447728911319,
+    "OCA": 0.8062015503875969
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.9255513324314458,
+    "Benign": 0.8429869833768603,
+    "OPMD": 0.8266293321708221
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 6,
+     "CoS": 4,
+     "Gum": 53,
+     "OLP": 429,
+     "OT": 148,
+     "cancer": 82
+    },
+    "Benign": {
+     "CaS": 36,
+     "CoS": 4,
+     "Gum": 59,
+     "OLP": 345,
+     "OT": 83,
+     "cancer": 221
+    },
+    "OPMD": {
+     "CaS": 21,
+     "CoS": 4,
+     "Gum": 75,
+     "OLP": 709,
+     "OT": 104,
+     "cancer": 474
+    },
+    "OCA": {
+     "CaS": 0,
+     "CoS": 0,
+     "Gum": 0,
+     "OLP": 21,
+     "OT": 4,
+     "cancer": 104
+    }
+   }
+  },
+  "mouth_mod_v9_dinov2_base_x10|crop": {
+   "auroc": {
+    "value": 0.8448269312690441,
+    "ci95": [
+     0.8052677588592977,
+     0.8880057752941586
+    ]
+   },
+   "auprc": {
+    "value": 0.20541857805180103,
+    "ci95": [
+     0.13924170593006246,
+     0.28309278269750127
+    ]
+   },
+   "sens": {
+    "value": 0.7751937984496124,
+    "ci95": [
+     0.6940288312535682,
+     0.8689734054541356
+    ]
+   },
+   "spec": {
+    "value": 0.7455372768638432,
+    "ci95": [
+     0.7210414408355328,
+     0.7702587984358336
+    ]
+   },
+   "ppv": {
+    "value": 0.12091898428053205,
+    "ci95": [
+     0.0833308561236623,
+     0.1600468834989863
+    ]
+   },
+   "npv": {
+    "value": 0.9865678554886521,
+    "ci95": [
+     0.9786568169410526,
+     0.9937867369083018
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.25185758874748826,
+    "observed": 0.04320160750167448,
+    "ece": 0.2086559812458138,
+    "brier": 0.0967774917229739,
+    "slope": 1.348795977733426
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11357340720221606,
+    "Benign": 0.24598930481283424,
+    "OPMD": 0.3323720259552992,
+    "OCA": 0.7751937984496124
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.9123988060727093,
+    "Benign": 0.856257513576255,
+    "OPMD": 0.8034880926432041
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 6,
+     "CoS": 4,
+     "Gum": 53,
+     "OLP": 429,
+     "OT": 148,
+     "cancer": 82
+    },
+    "Benign": {
+     "CaS": 124,
+     "CoS": 10,
+     "Gum": 55,
+     "OLP": 313,
+     "OT": 62,
+     "cancer": 184
+    },
+    "OPMD": {
+     "CaS": 30,
+     "CoS": 9,
+     "Gum": 67,
+     "OLP": 749,
+     "OT": 71,
+     "cancer": 461
+    },
+    "OCA": {
+     "CaS": 3,
+     "CoS": 1,
+     "Gum": 1,
+     "OLP": 23,
+     "OT": 1,
+     "cancer": 100
+    }
+   }
+  },
+  "mouth_mod_v7_dinov2_base|whole": {
+   "auroc": {
+    "value": 0.860847693547468,
+    "ci95": [
+     0.8169323284248272,
+     0.9047085652501066
+    ]
+   },
+   "auprc": {
+    "value": 0.2725722838034692,
+    "ci95": [
+     0.17705888648401602,
+     0.3745506579758234
+    ]
+   },
+   "sens": {
+    "value": 0.8062015503875969,
+    "ci95": [
+     0.7156787330316742,
+     0.8928639585605235
+    ]
+   },
+   "spec": {
+    "value": 0.7231361568078404,
+    "ci95": [
+     0.697176944550184,
+     0.7485410912142906
+    ]
+   },
+   "ppv": {
+    "value": 0.11620111731843576,
+    "ci95": [
+     0.07959325720903988,
+     0.1559126429285923
+    ]
+   },
+   "npv": {
+    "value": 0.9880439980870397,
+    "ci95": [
+     0.9803550446703735,
+     0.9946580533036319
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.2903010582719357,
+    "observed": 0.04320160750167448,
+    "ece": 0.24709945077026124,
+    "brier": 0.10863373881882116,
+    "slope": 1.862528454433846
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11080332409972299,
+    "Benign": 0.3088235294117647,
+    "OPMD": 0.3460706560922855,
+    "OCA": 0.8062015503875969
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.9350963087032146,
+    "Benign": 0.8500341997264022,
+    "OPMD": 0.8280293757649939
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 5,
+     "CoS": 2,
+     "Gum": 61,
+     "OLP": 395,
+     "OT": 179,
+     "cancer": 80
+    },
+    "Benign": {
+     "CaS": 27,
+     "CoS": 3,
+     "Gum": 81,
+     "OLP": 305,
+     "OT": 101,
+     "cancer": 231
+    },
+    "OPMD": {
+     "CaS": 7,
+     "CoS": 5,
+     "Gum": 127,
+     "OLP": 624,
+     "OT": 144,
+     "cancer": 480
+    },
+    "OCA": {
+     "CaS": 0,
+     "CoS": 0,
+     "Gum": 2,
+     "OLP": 17,
+     "OT": 6,
+     "cancer": 104
+    }
+   }
+  },
+  "mouth_mod_v7_dinov2_base|crop": {
+   "auroc": {
+    "value": 0.846853776797367,
+    "ci95": [
+     0.804782071802907,
+     0.8928607587905947
+    ]
+   },
+   "auprc": {
+    "value": 0.2524956950235501,
+    "ci95": [
+     0.17040527943418976,
+     0.3441238016043972
+    ]
+   },
+   "sens": {
+    "value": 0.7596899224806202,
+    "ci95": [
+     0.6695599579242637,
+     0.852284927495817
+    ]
+   },
+   "spec": {
+    "value": 0.7514875743787189,
+    "ci95": [
+     0.7266348288533891,
+     0.7760787576628344
+    ]
+   },
+   "ppv": {
+    "value": 0.12128712871287128,
+    "ci95": [
+     0.08224408955971244,
+     0.16370558375634517
+    ]
+   },
+   "npv": {
+    "value": 0.9857667584940312,
+    "ci95": [
+     0.9779145738151314,
+     0.9929548882103495
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.2733242632283992,
+    "observed": 0.04320160750167448,
+    "ece": 0.2301226557267247,
+    "brier": 0.10224748988000669,
+    "slope": 1.5858472033834865
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11080332409972299,
+    "Benign": 0.24732620320855614,
+    "OPMD": 0.32083633741888967,
+    "OCA": 0.7596899224806202
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.9117653374562478,
+    "Benign": 0.8554284292998383,
+    "OPMD": 0.8084399434393565
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 5,
+     "CoS": 2,
+     "Gum": 61,
+     "OLP": 395,
+     "OT": 179,
+     "cancer": 80
+    },
+    "Benign": {
+     "CaS": 97,
+     "CoS": 10,
+     "Gum": 76,
+     "OLP": 299,
+     "OT": 81,
+     "cancer": 185
+    },
+    "OPMD": {
+     "CaS": 7,
+     "CoS": 9,
+     "Gum": 135,
+     "OLP": 688,
+     "OT": 103,
+     "cancer": 445
+    },
+    "OCA": {
+     "CaS": 2,
+     "CoS": 0,
+     "Gum": 1,
+     "OLP": 25,
+     "OT": 3,
+     "cancer": 98
+    }
+   }
+  },
+  "honest_6cls|whole": {
+   "auroc": {
+    "value": 0.8529180334985742,
+    "ci95": [
+     0.8207730199786394,
+     0.8863760683760683
+    ]
+   },
+   "auprc": {
+    "value": 0.2355140351422785,
+    "ci95": [
+     0.1470643156580828,
+     0.3397496927002679
+    ]
+   },
+   "sens": {
+    "value": 0.7131782945736435,
+    "ci95": [
+     0.6283185840707964,
+     0.7943754925137901
+    ]
+   },
+   "spec": {
+    "value": 0.8046902345117256,
+    "ci95": [
+     0.7846467742656021,
+     0.8240200733792218
+    ]
+   },
+   "ppv": {
+    "value": 0.14153846153846153,
+    "ci95": [
+     0.09445523728838316,
+     0.18969256757500805
+    ]
+   },
+   "npv": {
+    "value": 0.9841609589041096,
+    "ci95": [
+     0.9768659412768641,
+     0.9905866237780613
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.222606259209645,
+    "observed": 0.04320160750167448,
+    "ece": 0.17940465170797057,
+    "brier": 0.09348129695060281,
+    "slope": 0.9792799059627755
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.0817174515235457,
+    "Benign": 0.22459893048128343,
+    "OPMD": 0.23864455659697187,
+    "OCA": 0.7131782945736435
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.9218042045137324,
+    "Benign": 0.83217261534635,
+    "OPMD": 0.8282473466239667
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 5,
+     "Gum": 59,
+     "OLP": 497,
+     "OT": 99,
+     "cancer": 59
+    },
+    "Benign": {
+     "CaS": 29,
+     "CoS": 5,
+     "Gum": 80,
+     "OLP": 425,
+     "OT": 41,
+     "cancer": 168
+    },
+    "OPMD": {
+     "CaS": 24,
+     "CoS": 7,
+     "Gum": 83,
+     "OLP": 860,
+     "OT": 82,
+     "cancer": 331
+    },
+    "OCA": {
+     "CaS": 1,
+     "CoS": 0,
+     "Gum": 2,
+     "OLP": 31,
+     "OT": 3,
+     "cancer": 92
+    }
+   }
+  },
+  "honest_6cls|crop": {
+   "auroc": {
+    "value": 0.8169272804725508,
+    "ci95": [
+     0.7735764501992504,
+     0.8618142906746813
+    ]
+   },
+   "auprc": {
+    "value": 0.1705106602928914,
+    "ci95": [
+     0.11121477763265747,
+     0.24283770268818836
+    ]
+   },
+   "sens": {
+    "value": 0.5658914728682171,
+    "ci95": [
+     0.45261386639676116,
+     0.6714311783107403
+    ]
+   },
+   "spec": {
+    "value": 0.8309415470773539,
+    "ci95": [
+     0.8137872885240022,
+     0.848359739722638
+    ]
+   },
+   "ppv": {
+    "value": 0.13129496402877697,
+    "ci95": [
+     0.08317562743148468,
+     0.182447105149923
+    ]
+   },
+   "npv": {
+    "value": 0.9769547325102881,
+    "ci95": [
+     0.9675779880412643,
+     0.9855138495198769
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.20043314132618886,
+    "observed": 0.04320160750167448,
+    "ece": 0.15723153382451444,
+    "brier": 0.08816219706939046,
+    "slope": 0.7565412725741849
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.0817174515235457,
+    "Benign": 0.15106951871657753,
+    "OPMD": 0.22422494592645997,
+    "OCA": 0.5658914728682171
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8802207477077025,
+    "Benign": 0.8306750818720723,
+    "OPMD": 0.7765658970618646
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 5,
+     "Gum": 59,
+     "OLP": 497,
+     "OT": 99,
+     "cancer": 59
+    },
+    "Benign": {
+     "CaS": 100,
+     "CoS": 19,
+     "Gum": 61,
+     "OLP": 430,
+     "OT": 25,
+     "cancer": 113
+    },
+    "OPMD": {
+     "CaS": 24,
+     "CoS": 8,
+     "Gum": 74,
+     "OLP": 922,
+     "OT": 48,
+     "cancer": 311
+    },
+    "OCA": {
+     "CaS": 4,
+     "CoS": 0,
+     "Gum": 1,
+     "OLP": 50,
+     "OT": 1,
+     "cancer": 73
+    }
+   }
+  },
+  "rel_v1_6cls|whole": {
+   "auroc": {
+    "value": 0.811995832349757,
+    "ci95": [
+     0.7757240458302648,
+     0.8507025841121455
+    ]
+   },
+   "auprc": {
+    "value": 0.156534547477862,
+    "ci95": [
+     0.10278156232700336,
+     0.2210909346731832
+    ]
+   },
+   "sens": {
+    "value": 0.8217054263565892,
+    "ci95": [
+     0.7543822479928636,
+     0.8919086441813714
+    ]
+   },
+   "spec": {
+    "value": 0.648582429121456,
+    "ci95": [
+     0.623361423148734,
+     0.6743960865321621
+    ]
+   },
+   "ppv": {
+    "value": 0.09549549549549549,
+    "ci95": [
+     0.06503070494647988,
+     0.12859747849437134
+    ]
+   },
+   "npv": {
+    "value": 0.9877398720682303,
+    "ci95": [
+     0.980977346948723,
+     0.9937734565149068
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.29180189216342933,
+    "observed": 0.04320160750167448,
+    "ece": 0.24860028466175485,
+    "brier": 0.14274052040311455,
+    "slope": 0.8235761078112226
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.19529085872576177,
+    "Benign": 0.3783422459893048,
+    "OPMD": 0.41816870944484497,
+    "OCA": 0.8217054263565892
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8907857158195366,
+    "Benign": 0.811518053310119,
+    "OPMD": 0.7712395835079895
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 12,
+     "CoS": 1,
+     "Gum": 111,
+     "OLP": 231,
+     "OT": 226,
+     "cancer": 141
+    },
+    "Benign": {
+     "CaS": 56,
+     "CoS": 1,
+     "Gum": 83,
+     "OLP": 171,
+     "OT": 154,
+     "cancer": 283
+    },
+    "OPMD": {
+     "CaS": 31,
+     "CoS": 1,
+     "Gum": 162,
+     "OLP": 401,
+     "OT": 212,
+     "cancer": 580
+    },
+    "OCA": {
+     "CaS": 2,
+     "CoS": 0,
+     "Gum": 6,
+     "OLP": 5,
+     "OT": 10,
+     "cancer": 106
+    }
+   }
+  },
+  "rel_v1_6cls|crop": {
+   "auroc": {
+    "value": 0.8253819667727572,
+    "ci95": [
+     0.7812250942212705,
+     0.8749562646441144
+    ]
+   },
+   "auprc": {
+    "value": 0.18146252305932975,
+    "ci95": [
+     0.1273358028106069,
+     0.2510787763411018
+    ]
+   },
+   "sens": {
+    "value": 0.8217054263565892,
+    "ci95": [
+     0.75177304964539,
+     0.9029910929224844
+    ]
+   },
+   "spec": {
+    "value": 0.6863843192159608,
+    "ci95": [
+     0.6613022620035592,
+     0.7129298448151705
+    ]
+   },
+   "ppv": {
+    "value": 0.10578842315369262,
+    "ci95": [
+     0.07377864185222112,
+     0.1403833367941514
+    ]
+   },
+   "npv": {
+    "value": 0.9884072580645161,
+    "ci95": [
+     0.9807689873417721,
+     0.9951716828035562
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.2710753181513731,
+    "observed": 0.04320160750167448,
+    "ece": 0.2278737106496986,
+    "brier": 0.1316507356210315,
+    "slope": 0.843181247489473
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.19529085872576177,
+    "Benign": 0.25668449197860965,
+    "OPMD": 0.40591204037490985,
+    "OCA": 0.8217054263565892
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8845100818140823,
+    "Benign": 0.8508062844588152,
+    "OPMD": 0.7808917802630182
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 12,
+     "CoS": 1,
+     "Gum": 111,
+     "OLP": 231,
+     "OT": 226,
+     "cancer": 141
+    },
+    "Benign": {
+     "CaS": 156,
+     "CoS": 8,
+     "Gum": 54,
+     "OLP": 227,
+     "OT": 111,
+     "cancer": 192
+    },
+    "OPMD": {
+     "CaS": 44,
+     "CoS": 7,
+     "Gum": 142,
+     "OLP": 479,
+     "OT": 152,
+     "cancer": 563
+    },
+    "OCA": {
+     "CaS": 6,
+     "CoS": 0,
+     "Gum": 2,
+     "OLP": 7,
+     "OT": 8,
+     "cancer": 106
+    }
+   }
+  },
+  "rel_shipped_6cls|whole": {
+   "auroc": {
+    "value": 0.7873318084508877,
+    "ci95": [
+     0.7328802286413248,
+     0.8381482544938728
+    ]
+   },
+   "auprc": {
+    "value": 0.1624289321974148,
+    "ci95": [
+     0.11033445352159306,
+     0.23045987996458955
+    ]
+   },
+   "sens": {
+    "value": 0.7674418604651163,
+    "ci95": [
+     0.6693517369727047,
+     0.8613861386138614
+    ]
+   },
+   "spec": {
+    "value": 0.6783339166958348,
+    "ci95": [
+     0.6557911363456623,
+     0.7003971034893198
+    ]
+   },
+   "ppv": {
+    "value": 0.09724950884086445,
+    "ci95": [
+     0.0649912986849522,
+     0.13117704295471505
+    ]
+   },
+   "npv": {
+    "value": 0.9847560975609756,
+    "ci95": [
+     0.9756350309068375,
+     0.9922767038240776
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.2747931111855325,
+    "observed": 0.04320160750167448,
+    "ece": 0.231591503683858,
+    "brier": 0.13243492425428666,
+    "slope": 0.752005001028798
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.203601108033241,
+    "Benign": 0.34358288770053474,
+    "OPMD": 0.3713049747656813,
+    "OCA": 0.7674418604651163
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8564817797247096,
+    "Benign": 0.7758622476474734,
+    "OPMD": 0.7575213918836594
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 3,
+     "Gum": 172,
+     "OLP": 211,
+     "OT": 186,
+     "cancer": 147
+    },
+    "Benign": {
+     "CaS": 22,
+     "CoS": 5,
+     "Gum": 137,
+     "OLP": 170,
+     "OT": 157,
+     "cancer": 257
+    },
+    "OPMD": {
+     "CaS": 0,
+     "CoS": 1,
+     "Gum": 227,
+     "OLP": 459,
+     "OT": 185,
+     "cancer": 515
+    },
+    "OCA": {
+     "CaS": 0,
+     "CoS": 0,
+     "Gum": 8,
+     "OLP": 11,
+     "OT": 11,
+     "cancer": 99
+    }
+   }
+  },
+  "rel_shipped_6cls|crop": {
+   "auroc": {
+    "value": 0.7674323638662554,
+    "ci95": [
+     0.715773732331434,
+     0.820899537416333
+    ]
+   },
+   "auprc": {
+    "value": 0.12696666388959074,
+    "ci95": [
+     0.07879078214981668,
+     0.1881029475052543
+    ]
+   },
+   "sens": {
+    "value": 0.6124031007751938,
+    "ci95": [
+     0.4941023682200153,
+     0.7297473560517038
+    ]
+   },
+   "spec": {
+    "value": 0.7336366818340917,
+    "ci95": [
+     0.7107433924912805,
+     0.7561368237341166
+    ]
+   },
+   "ppv": {
+    "value": 0.09404761904761905,
+    "ci95": [
+     0.061555883141249,
+     0.12890142256723983
+    ]
+   },
+   "npv": {
+    "value": 0.9767008387698043,
+    "ci95": [
+     0.9648155156041185,
+     0.9866802870482012
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.23764853650368384,
+    "observed": 0.04320160750167448,
+    "ece": 0.19444692900200936,
+    "brier": 0.11400527070947757,
+    "slope": 0.6360782924393017
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.203601108033241,
+    "Benign": 0.2192513368983957,
+    "OPMD": 0.32444124008651765,
+    "OCA": 0.6124031007751938
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8126006570894801,
+    "Benign": 0.7977448907681466,
+    "OPMD": 0.7275727547604277
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 3,
+     "Gum": 172,
+     "OLP": 211,
+     "OT": 186,
+     "cancer": 147
+    },
+    "Benign": {
+     "CaS": 39,
+     "CoS": 7,
+     "Gum": 158,
+     "OLP": 230,
+     "OT": 150,
+     "cancer": 164
+    },
+    "OPMD": {
+     "CaS": 0,
+     "CoS": 4,
+     "Gum": 188,
+     "OLP": 558,
+     "OT": 187,
+     "cancer": 450
+    },
+    "OCA": {
+     "CaS": 1,
+     "CoS": 0,
+     "Gum": 11,
+     "OLP": 25,
+     "OT": 13,
+     "cancer": 79
+    }
+   }
+  },
+  "aug_random_6cls|whole": {
+   "auroc": {
+    "value": 0.803714798143008,
+    "ci95": [
+     0.7507884925776609,
+     0.8537452275030706
+    ]
+   },
+   "auprc": {
+    "value": 0.1828652872590267,
+    "ci95": [
+     0.1156835709975989,
+     0.26096278674768586
+    ]
+   },
+   "sens": {
+    "value": 0.627906976744186,
+    "ci95": [
+     0.5273906233407667,
+     0.7286894153444903
+    ]
+   },
+   "spec": {
+    "value": 0.7952397619880994,
+    "ci95": [
+     0.7770196408719833,
+     0.8134528820856255
+    ]
+   },
+   "ppv": {
+    "value": 0.12162162162162163,
+    "ci95": [
+     0.08166331247445048,
+     0.16536661466458658
+    ]
+   },
+   "npv": {
+    "value": 0.9793103448275862,
+    "ci95": [
+     0.9695254055066449,
+     0.98828137710141
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.19712206965840592,
+    "observed": 0.04320160750167448,
+    "ece": 0.1539204621567314,
+    "brier": 0.09555755593503015,
+    "slope": 0.6708452656127817
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11911357340720222,
+    "Benign": 0.24064171122994651,
+    "OPMD": 0.22999279019466473,
+    "OCA": 0.627906976744186
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8570508278039038,
+    "Benign": 0.7806864817808731,
+    "OPMD": 0.7883698574247022
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 8,
+     "Gum": 76,
+     "OLP": 451,
+     "OT": 98,
+     "cancer": 86
+    },
+    "Benign": {
+     "CaS": 36,
+     "CoS": 5,
+     "Gum": 104,
+     "OLP": 358,
+     "OT": 65,
+     "cancer": 180
+    },
+    "OPMD": {
+     "CaS": 7,
+     "CoS": 6,
+     "Gum": 140,
+     "OLP": 837,
+     "OT": 78,
+     "cancer": 319
+    },
+    "OCA": {
+     "CaS": 0,
+     "CoS": 0,
+     "Gum": 7,
+     "OLP": 36,
+     "OT": 5,
+     "cancer": 81
+    }
+   }
+  },
+  "aug_random_6cls|crop": {
+   "auroc": {
+    "value": 0.8143062191869284,
+    "ci95": [
+     0.7590898991503171,
+     0.8701737354658267
+    ]
+   },
+   "auprc": {
+    "value": 0.16728061783975395,
+    "ci95": [
+     0.10419823110634369,
+     0.24805582516902247
+    ]
+   },
+   "sens": {
+    "value": 0.6976744186046512,
+    "ci95": [
+     0.595212215320911,
+     0.8057795780182575
+    ]
+   },
+   "spec": {
+    "value": 0.8029401470073504,
+    "ci95": [
+     0.7857857534516167,
+     0.8199435344892949
+    ]
+   },
+   "ppv": {
+    "value": 0.13782542113323124,
+    "ci95": [
+     0.09250263563376855,
+     0.18678321993711663
+    ]
+   },
+   "npv": {
+    "value": 0.9832833261894557,
+    "ci95": [
+     0.9745902213505183,
+     0.9912129475469239
+    ]
+   },
+   "calibration": {
+    "mean_pred": 0.1943365003348962,
+    "observed": 0.04320160750167448,
+    "ece": 0.1511348928332217,
+    "brier": 0.094373792862927,
+    "slope": 0.6827920486572434
+   },
+   "called_cancer_by_category": {
+    "Healthy": 0.11911357340720222,
+    "Benign": 0.20989304812834225,
+    "OPMD": 0.23071377072819033,
+    "OCA": 0.6976744186046512
+   },
+   "auroc_cancer_vs": {
+    "Healthy": 0.8647598187635551,
+    "Benign": 0.8047765617875057,
+    "OPMD": 0.7931819833112568
+   },
+   "confusion": {
+    "Healthy": {
+     "CaS": 3,
+     "CoS": 8,
+     "Gum": 76,
+     "OLP": 451,
+     "OT": 98,
+     "cancer": 86
+    },
+    "Benign": {
+     "CaS": 97,
+     "CoS": 13,
+     "Gum": 88,
+     "OLP": 315,
+     "OT": 78,
+     "cancer": 157
+    },
+    "OPMD": {
+     "CaS": 13,
+     "CoS": 10,
+     "Gum": 131,
+     "OLP": 865,
+     "OT": 48,
+     "cancer": 320
+    },
+    "OCA": {
+     "CaS": 3,
+     "CoS": 0,
+     "Gum": 10,
+     "OLP": 20,
+     "OT": 6,
+     "cancer": 90
+    }
+   }
+  }
+ },
+ "gaps": [
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.024664023898869347,
+   "ci95": [
+    -0.06501897065650356,
+    0.014291709438768568
+   ],
+   "share_first_lower": 0.892
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": 0.005894384719552809,
+   "ci95": [
+    -0.04233691042406934,
+    0.058341393985682964
+   ],
+   "share_first_lower": 0.405
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": -0.021404062959533787,
+   "ci95": [
+    -0.06486534563176181,
+    0.021350720023038332
+   ],
+   "share_first_lower": 0.8445
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": -0.013718191624330078,
+   "ci95": [
+    -0.05949189551767676,
+    0.03117297301887971
+   ],
+   "share_first_lower": 0.7165
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.03565580566264559,
+   "ci95": [
+    -0.07847001449038865,
+    0.00640841428575993
+   ],
+   "share_first_lower": 0.9505
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "whole",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.03430393609482696,
+   "ci95": [
+    -0.0665398998195539,
+    -0.004399124367159693
+   ],
+   "share_first_lower": 0.9895
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.05794960290650186,
+   "ci95": [
+    -0.08855797802052678,
+    -0.030855931975218468
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.05449585916973901,
+   "ci95": [
+    -0.10702682696337003,
+    -0.002748794822519037
+   ],
+   "share_first_lower": 0.9785
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": -0.0532287638654394,
+   "ci95": [
+    -0.08639447021271351,
+    -0.02268661003267536
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": -0.05331902550259049,
+   "ci95": [
+    -0.08916911424787805,
+    -0.019602999191399278
+   ],
+   "share_first_lower": 0.999
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.053061393690668646,
+   "ci95": [
+    -0.08360683483042047,
+    -0.02397807206923347
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "rel_v1_6cls",
+   "what": "same released files: its folders (leaky) vs regrouped by photo",
+   "view": "crop",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.07190942472460216,
+   "ci95": [
+    -0.1003106972599174,
+    -0.04558819903438032
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.06558622504768652,
+   "ci95": [
+    -0.10497884480936873,
+    -0.02660763895458362
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.0730851029448637,
+   "ci95": [
+    -0.1570534649008403,
+    -0.0021599991922221598
+   ],
+   "share_first_lower": 0.9805
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": -0.06567543525225572,
+   "ci95": [
+    -0.10839840538575342,
+    -0.02339251839148942
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": -0.0707259547403073,
+   "ci95": [
+    -0.11326833859540629,
+    -0.02810936489277006
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.05631036769887665,
+   "ci95": [
+    -0.09973134730854155,
+    -0.013893288713280445
+   ],
+   "share_first_lower": 0.997
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.06532242478902273,
+   "ci95": [
+    -0.10269468399851515,
+    -0.031005237032608365
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.04949491660629546,
+   "ci95": [
+    -0.08293198971703113,
+    -0.01808245252318316
+   ],
+   "share_first_lower": 0.9985
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.043543996403300644,
+   "ci95": [
+    -0.08779496842261643,
+    -0.006182823173360031
+   ],
+   "share_first_lower": 0.9885
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": -0.04336546665940488,
+   "ci95": [
+    -0.0776838145009784,
+    -0.011083795643981344
+   ],
+   "share_first_lower": 0.994
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": -0.04899314230143692,
+   "ci95": [
+    -0.08642267557247003,
+    -0.013646098280204017
+   ],
+   "share_first_lower": 0.9965
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.0329301911039257,
+   "ci95": [
+    -0.06816214883447151,
+    0.0013769826614183122
+   ],
+   "share_first_lower": 0.9705
+  },
+  {
+   "first": "rel_shipped_6cls",
+   "second": "honest_6cls",
+   "what": "released folders (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.06762009061822238,
+   "ci95": [
+    -0.10363902117181296,
+    -0.03306015462939957
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.049203235355566255,
+   "ci95": [
+    -0.09928693648374874,
+    -0.007744101481423809
+   ],
+   "share_first_lower": 0.992
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.0526487478832518,
+   "ci95": [
+    -0.14814781310136868,
+    0.03078821653427381
+   ],
+   "share_first_lower": 0.8965
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": -0.04394459270555351,
+   "ci95": [
+    -0.09677805153111033,
+    -0.00041071577018129046
+   ],
+   "share_first_lower": 0.976
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": -0.03987748919926448,
+   "ci95": [
+    -0.09226694705572096,
+    0.004830642637882706
+   ],
+   "share_first_lower": 0.957
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.05148613356547693,
+   "ci95": [
+    -0.10561071241018682,
+    -0.004633468369972529
+   ],
+   "share_first_lower": 0.9875
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "whole",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.0647533767098285,
+   "ci95": [
+    -0.11115634430567216,
+    -0.028339406044443564
+   ],
+   "share_first_lower": 1.0
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.0026210612856224502,
+   "ci95": [
+    -0.04541811334132842,
+    0.03700006975255584
+   ],
+   "share_first_lower": 0.551
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": -0.0032300424531374328,
+   "ci95": [
+    -0.06813708710214372,
+    0.059056475627394564
+   ],
+   "share_first_lower": 0.5785
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": 0.0017210391590871676,
+   "ci95": [
+    -0.04355760024467423,
+    0.04290966023589076
+   ],
+   "share_first_lower": 0.4665
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": 0.016616086249392148,
+   "ci95": [
+    -0.029798964013919387,
+    0.0606377962072362
+   ],
+   "share_first_lower": 0.24
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": -0.025898520084566612,
+   "ci95": [
+    -0.0747926386068645,
+    0.020471106319166887
+   ],
+   "share_first_lower": 0.8545
+  },
+  {
+   "first": "aug_random_6cls",
+   "second": "honest_6cls",
+   "what": "augmented MOD random split (leaky) vs our group split",
+   "view": "crop",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": -0.015460928944147412,
+   "ci95": [
+    -0.0552069488326518,
+    0.022504357858254817
+   ],
+   "share_first_lower": 0.7775
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": 0.06857901034586611,
+   "ci95": [
+    0.035253054626933074,
+    0.10534428276465486
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": 0.09024125881705677,
+   "ci95": [
+    0.029042547109691466,
+    0.15215602604891312
+   ],
+   "share_first_lower": 0.0015
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": 0.06841312201586702,
+   "ci95": [
+    0.03335357743799428,
+    0.10765988005997217
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": 0.06910794028716272,
+   "ci95": [
+    0.033325079444615754,
+    0.10907602690690668
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": 0.06712473572938693,
+   "ci95": [
+    0.030044628219736854,
+    0.1087631529544148
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "whole",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": 0.0690695527067362,
+   "ci95": [
+    0.03812810442515151,
+    0.1030524170089322
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUROC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": 0.07739456740278872,
+   "ci95": [
+    0.0459236167672923,
+    0.11155017675414526
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "all photos",
+   "metric": "AUPRC",
+   "n_photos": 2986,
+   "n_cancer": 129,
+   "diff": 0.07845191416221028,
+   "ci95": [
+    0.0305960455237153,
+    0.1335414084781182
+   ],
+   "share_first_lower": 0.0015
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "without healthy photos",
+   "metric": "AUROC",
+   "n_photos": 2264,
+   "n_cancer": 129,
+   "diff": 0.06981827424069131,
+   "ci95": [
+    0.037833471220154846,
+    0.10477993507648962
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "cancer vs OPMD",
+   "metric": "AUROC",
+   "n_photos": 1516,
+   "n_cancer": 129,
+   "diff": 0.07591533788277638,
+   "ci95": [
+    0.040498477684518905,
+    0.11397710466358309
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "cancer vs benign",
+   "metric": "AUROC",
+   "n_photos": 877,
+   "n_cancer": 129,
+   "diff": 0.05851262280810843,
+   "ci95": [
+    0.02655698670957051,
+    0.09358970324050883
+   ],
+   "share_first_lower": 0.0
+  },
+  {
+   "first": "mouth_mod_v9_dinov2_base_x10",
+   "second": "rel_shipped_6cls",
+   "what": "v9 vs released folders (leaky)",
+   "view": "crop",
+   "subset": "cancer vs healthy",
+   "metric": "AUROC",
+   "n_photos": 851,
+   "n_cancer": 129,
+   "diff": 0.09979814898322914,
+   "ci95": [
+    0.06488503898178735,
+    0.13834218754521457
+   ],
+   "share_first_lower": 0.0
+  }
+ ]
+}

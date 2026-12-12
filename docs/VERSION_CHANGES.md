@@ -467,3 +467,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word: sg_fwpfm5sfae (manuscript rev 888) and sg_34k441gs7q (supplement rev 219). Abstract 250 words; main text 9,512; supplement 14 sections, 37 tables; cover letter includes the new paragraph.
 - Re-frozen: `submission/frozen_2026-12-12f/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-12f`. sha256: 02_manuscript 5ad3eef2…, 06_supplementary_material 7a3f2af7…, 01_cover_letter 00e0a571….
+
+## 2026-12-12 — external test: added measures and leak-penalty robustness (S6e–S6h)
+
+- `scripts/external_extra.py`, run on the PC (needs the Sri Lankan Imagewise_Data.csv; saved predictions only, no images or GPU): AUPRC, PPV/NPV, calibration, per-category results and the leak comparisons within each category, patient bootstrap (2,000). Output results/paper/external/extra/ (from pc-v1c-results 7021690).
+- Findings: PPV 9.4–14.2%, NPV 97.7–98.8% at 4.3% prevalence; all models overestimate p(cancer) (mean 19–29%); cancer vs OPMD hardest (AUROC 0.73–0.83). Penalty of the release-folder model vs group split v1 consistent in every category and view (−0.033 to −0.071, ≥ 97% of resamples); vs the same files regrouped consistent on crops only (whole photos: only vs healthy); random-split model lower on whole photos in every category, not on crops.
+- Cards (not accepted): supplement sg_a7buqlqzt7 (S6e–S6h), manuscript sg_gv7fjwyivg (3.5 measures + statement of what was fixed before scoring and that the plan was not pre-registered; 4.7 paragraph "Where the leak penalty sits").
+- results_table.py: S6e–S6h rows; release rebuilt, verify 0 failed.
