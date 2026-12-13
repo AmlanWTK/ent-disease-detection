@@ -12,6 +12,7 @@ healthy). The key linking IDs to file names and categories stays with the coordi
 Run on the computer that holds the dataset (the PC):
   python scripts/specialist_sample.py                      # writes the list, key and sheets
   python scripts/specialist_sample.py --copy-images        # also copies the sampled photos, renamed to their IDs
+  python scripts/specialist_sample.py --make-tool          # one folder + zip per reviewer: browser tool and photos
   python scripts/specialist_sample.py --stand-in           # code check without the label file (not for use)
 
 Writes (git-ignored, under data/specialist_review/):
@@ -19,6 +20,9 @@ Writes (git-ignored, under data/specialist_review/):
   sheet_reviewer_A.csv     review_id + empty answer columns (also .xlsx with drop-down lists if openpyxl is present)
   sheet_reviewer_B.csv     the same IDs in a different order
   images/SR-0001.jpg ...   (--copy-images) only for reviewers whose own access to the dataset has been approved
+  reviewer_A/, reviewer_A.zip, reviewer_B/ ...  (--make-tool) open_me.html (scripts/specialist_tool_template.html with
+                           that reviewer's IDs and order), images/ and a short read-me; the reviewer opens open_me.html
+                           in a browser, answers are saved in the browser and downloaded as review_answers_<A|B>.csv
 and the counts only to results/paper/specialist_review/sample_summary.md (safe to commit).
 """
 import argparse
@@ -104,7 +108,11 @@ def main():
     ap.add_argument("--per-category", type=int, default=150)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--copy-images", action="store_true")
+    ap.add_argument("--make-tool", action="store_true", help="build a browser labelling tool per reviewer")
+    ap.add_argument("--reviewers", default="A,B", help="reviewer letters for --make-tool")
+    ap.add_argument("--no-zip", action="store_true")
     ap.add_argument("--stand-in", action="store_true", help="code check: categories guessed from saved targets")
+    ap.add_argument("--dummy-images", action="store_true", help="with --stand-in: grey placeholder photos for testing")
     args = ap.parse_args()
 
     rows = list(csv.DictReader(open(PRED, newline="", encoding="utf-8")))
@@ -133,21 +141,63 @@ def main():
     random.Random(args.seed + 1).shuffle(ids_b)
     write_sheet(out / "sheet_reviewer_B.csv", ids_b)
 
-    if args.copy_images:
+    files = {}
+    if (args.copy_images or args.make_tool) and not args.dummy_images:
         root = Path(args.images) if args.images else ROOT / "data/external"
-        files = {}
         for ext in ("jpg", "jpeg", "png", "JPG", "JPEG", "PNG"):
             for p in root.rglob(f"*.{ext}"):
-                files.setdefault(p.stem, p)
-        (out / "images").mkdir(exist_ok=True)
-        miss = 0
+                if "specialist_review" not in p.parts:
+                    files.setdefault(p.stem, p)
+        miss = [n for _, n, _ in s if n not in files]
+        if miss:
+            sys.exit(f"{len(miss)} sampled photos not found under {root}, e.g. {miss[:3]}; pass --images")
+
+    def put_images(folder):
+        folder.mkdir(parents=True, exist_ok=True)
+        ext = {}
         for rid, n, _ in s:
-            p = files.get(n)
-            if p is None:
-                miss += 1
-                continue
-            shutil.copyfile(p, out / "images" / f"{rid}{p.suffix.lower()}")   # bytes only, no file dates or names
-        print(f"[sample] copied {len(s) - miss} photos to {out / 'images'}" + (f"; {miss} NOT FOUND" if miss else ""))
+            if args.dummy_images:
+                from PIL import Image, ImageDraw
+                im = Image.new("RGB", (1200, 900), (120 + int(rid[-2:]) % 60, 90, 90))
+                ImageDraw.Draw(im).text((40, 40), f"{rid} (dummy)", fill=(255, 255, 255))
+                im.save(folder / f"{rid}.jpg"); ext[rid] = ".jpg"
+            else:
+                suf = files[n].suffix.lower()
+                shutil.copyfile(files[n], folder / f"{rid}{suf}")   # bytes only: no file name or dates
+                ext[rid] = suf
+        return ext
+
+    if args.copy_images:
+        put_images(out / "images")
+        print(f"[sample] copied {len(s)} photos to {out / 'images'}")
+
+    if args.make_tool:
+        import json
+        tpl = (Path(__file__).parent / "specialist_tool_template.html").read_text(encoding="utf-8")
+        a, b = tpl.index("/*CONFIG*/") + len("/*CONFIG*/"), tpl.index("/*END*/")
+        orders = {"A": ids, "B": ids_b}
+        for k, letter in enumerate([x.strip() for x in args.reviewers.split(",") if x.strip()]):
+            order = orders.get(letter)
+            if order is None:
+                order = ids[:]
+                random.Random(args.seed + 1 + k).shuffle(order)
+            d = out / f"reviewer_{letter}"
+            if d.exists():
+                shutil.rmtree(d)
+            ext = put_images(d / "images")
+            cfg = json.dumps({"reviewer": letter, "ids": order, "ext": {i: e for i, e in ext.items() if e != ".jpg"}})
+            (d / "open_me.html").write_text(tpl[:a] + cfg + tpl[b:], encoding="utf-8")
+            (d / "READ_ME_FIRST.txt").write_text(
+                "1. Unzip this folder (do not open the files inside the zip directly).\r\n"
+                "2. Double-click open_me.html. It opens in your web browser (Chrome, Edge, Firefox or Safari).\r\n"
+                "3. Read the first page, click Start, and label each photograph.\r\n"
+                "   Your answers are saved in that browser: close it any time and reopen open_me.html to continue.\r\n"
+                "4. At the end click 'Download my answers' and email the file review_answers_" + letter + ".csv\r\n"
+                "   to the coordinator. Then please delete this folder.\r\n"
+                "No internet connection is needed; nothing is sent anywhere.\r\n", encoding="utf-8")
+            if not args.no_zip:
+                shutil.make_archive(str(d), "zip", root_dir=out, base_dir=d.name)
+            print(f"[sample] reviewer {letter}: {d}" + ("" if args.no_zip else f" and {d}.zip"))
 
     n_pat = len({patient(n) for _, n, _ in s})
     counts = defaultdict(int)

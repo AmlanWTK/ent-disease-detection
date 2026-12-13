@@ -22,7 +22,7 @@ Drawn by `scripts/specialist_sample.py` (seed 2026) from the 2,986 evaluated pho
 | Benign | 150, one per patient |
 | Potentially malignant (OPMD) | 150, one per patient where possible |
 
-About 580 photographs in total; counts as drawn are in `results/paper/specialist_review/sample_summary.md`.
+Drawn on 12 December 2026: 579 photographs (129 + 150 + 150 + 150; every non-cancer photograph from a different patient); counts in `results/paper/specialist_review/sample_summary.md`.
 Non-cancer photographs are under-sampled, so estimates for the whole test set are weighted (Section 6).
 
 ## 3. Reviewers and blinding
@@ -32,8 +32,10 @@ Non-cancer photographs are under-sampled, so estimates for the whole test set ar
 - Reviewers do not take part in model development and do not see: the original file names (their prefixes give the
   category away), the dataset's labels, the patients' other photographs, the models' predictions, or each other's
   answers.
-- Each reviewer gets the photographs renamed to neutral IDs (SR-0001 ...) and a labelling sheet listing the IDs in
-  their own random order. The key linking IDs to photographs (`key_PRIVATE.csv`) stays with the coordinator until
+- Each reviewer gets the photographs renamed to neutral IDs (SR-0001 ...) in their own random order, inside an
+  offline browser tool (`scripts/specialist_sample.py --make-tool`: open_me.html shows one photograph at a time,
+  saves answers in the browser and exports `review_answers_<A|B>.csv`; it also records seconds per photograph), or
+  as a spreadsheet sheet if they prefer. The key linking IDs to photographs (`key_PRIVATE.csv`) stays with the coordinator until
   every sheet is returned.
 - Reviewers label from the whole photograph as it is, with no lesion outline.
 

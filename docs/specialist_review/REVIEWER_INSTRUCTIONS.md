@@ -7,7 +7,10 @@ sittings.
 
 **Before you start.** Please request access to the dataset yourself at Zenodo (record 10664056); the dataset is shared
 on request under a non-commercial, no-derivatives licence. After access is granted, the coordinator will send you a
-folder of photographs named SR-0001, SR-0002, ... and your labelling sheet. Use the photographs only for this review
+zip file. Unzip it and double-click `open_me.html`: it opens in your web browser, shows one photograph at a time
+(named SR-0001, SR-0002, ...) and saves your answers as you go, so you can stop and continue later. Nothing is sent
+over the internet. At the end, click "Download my answers" and email the file to the coordinator. (A spreadsheet
+version of the same sheet is available if you prefer.) Use the photographs only for this review
 and delete them when you have finished.
 
 **Please work independently.** Do not discuss the photographs with the other reviewer, and do not look up the
