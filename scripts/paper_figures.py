@@ -240,7 +240,7 @@ def fig_external(ext, out):
     style(ax)
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    handles = [Patch(color=CLEAN, label="trained without leakage"), Patch(color=LEAKY, label="trained on a leaky split"),
+    handles = [Patch(color=CLEAN, label="leakage-controlled split"), Patch(color=LEAKY, label="leaky split"),
                Line2D([], [], marker="o", ls="", color=INK2, label="whole photo"),
                Line2D([], [], marker="D", ls="", color=INK2, label="lesion crop")]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.005), fontsize=8)
