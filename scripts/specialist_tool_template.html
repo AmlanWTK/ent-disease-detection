@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oral photograph review</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dde5; --bg:#f6f7f9; --card:#fff; --accent:#2557a7; --accent-ink:#fff; --sel:#e7eefb; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:16px; padding:10px 18px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .progress { flex:1; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; }
+  .count { color:var(--muted); font-size:14px; white-space:nowrap; }
+  main { max-width:1180px; margin:0 auto; padding:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; }
+  .intro h2 { margin-top:0; }
+  .intro table { border-collapse:collapse; width:100%; margin:10px 0 16px; }
+  .intro td { border-top:1px solid var(--line); padding:8px 10px; vertical-align:top; }
+  .intro td:first-child { font-weight:600; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns: minmax(0,1.6fr) minmax(300px,1fr); gap:18px; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .photo { background:#111; border-radius:10px; display:flex; align-items:center; justify-content:center; min-height:300px; overflow:auto; cursor:zoom-in; }
+  .photo img { max-width:100%; max-height:78vh; display:block; }
+  .photo.zoom { cursor:zoom-out; align-items:flex-start; justify-content:flex-start; max-height:82vh; }
+  .photo.zoom img { max-width:none; max-height:none; }
+  .hint { color:var(--muted); font-size:13px; margin:6px 2px 0; }
+  .q { margin-bottom:16px; }
+  .q > label, .q > .lab { display:block; font-weight:600; margin-bottom:6px; }
+  .opts { display:flex; flex-wrap:wrap; gap:6px; }
+  .opt { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:8px 12px; font:inherit; cursor:pointer; }
+  .opt:hover { border-color:var(--accent); }
+  .opt.on { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .opt kbd { font:12px ui-monospace, monospace; opacity:.7; margin-right:4px; }
+  input[type=text], textarea { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  textarea { min-height:60px; resize:vertical; }
+  .nav { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink); border-radius:8px; padding:10px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  .btn.ghost { background:var(--card); color:var(--accent); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .need { color:var(--warn); font-size:14px; }
+  .id { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .small { font-size:14px; color:var(--muted); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oral photograph review · Reviewer <span id="rv"></span></h1>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="count" id="count"></div>
+</header>
+<main>
+
+<section id="intro" class="card intro">
+  <h2>Thank you for helping</h2>
+  <p>You will see <b id="ntot"></b> clinical photographs of the oral cavity, taken with mobile phones, one at a time. For each, choose a category, give your most likely diagnosis and say how confident you are. Judge from the photograph only: there is no history or biopsy result, and you will not see the original diagnosis or any computer output. Please work on your own and do not discuss the photographs with the other reviewer.</p>
+  <p>It takes about 20–30 seconds per photograph. <b>Your answers are saved automatically in this browser</b>, so you can close the page and continue later from where you stopped (open this same file in the same browser). When you finish, click <b>Download my answers</b> and email the file to the coordinator.</p>
+  <table>
+    <tr><td>Healthy</td><td>Normal mucosa or a normal variant.</td></tr>
+    <tr><td>Benign</td><td>A lesion without recognised malignant potential, e.g. aphthous ulcer, candidiasis, frictional keratosis, fibroma, mucocele.</td></tr>
+    <tr><td>OPMD</td><td>Oral potentially malignant disorder (WHO 2020), e.g. leukoplakia, erythroplakia, oral lichen planus, oral submucous fibrosis, lichenoid lesion.</td></tr>
+    <tr><td>Oral cancer</td><td>A clinically malignant lesion.</td></tr>
+    <tr><td>Cannot assess</td><td>The photograph does not allow a judgement.</td></tr>
+  </table>
+  <p>If a photograph shows more than one lesion, label the most severe. Click the photograph to see it at full size.</p>
+  <p class="small">Keyboard: <kbd>1</kbd>–<kbd>5</kbd> category, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> confidence 1–5, <kbd>Enter</kbd> next, <kbd>Backspace</kbd> on an empty page goes back. The photographs are for this review only; please delete them when you have finished.</p>
+  <div class="nav"><button class="btn" id="start">Start</button><span class="small" id="resume"></span></div>
+</section>
+
+<section id="work" class="hidden">
+  <div class="grid">
+    <div>
+      <div class="photo" id="photo"><img id="img" alt="Oral photograph"></div>
+      <div class="hint">Click the photograph to zoom; click again to fit.</div>
+    </div>
+    <div class="card">
+      <div class="id" id="pid"></div>
+      <div class="q"><span class="lab">Category</span><div class="opts" id="cat"></div></div>
+      <div class="q"><label for="dx">Most likely diagnosis</label><input type="text" id="dx" placeholder="e.g. leukoplakia"></div>
+      <div class="q"><span class="lab">Confidence</span><div class="opts" id="conf"></div><div class="small">1 = guess · 3 = probable · 5 = certain</div></div>
+      <div class="q"><span class="lab">Is the image good enough to judge?</span><div class="opts" id="adq"></div></div>
+      <div class="q"><label for="cm">Comments (optional)</label><textarea id="cm"></textarea></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev">Back</button>
+        <button class="btn" id="next">Save and next</button>
+        <span class="need" id="need"></span>
+      </div>
+      <div class="tools">
+        <button class="btn ghost" id="dl">Download my answers</button>
+        <button class="btn ghost" id="jump">First unanswered</button>
+        <label class="btn ghost">Restore from a file<input type="file" id="imp" accept=".csv" class="hidden"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="done" class="card hidden">
+  <h2>All done, thank you</h2>
+  <p id="donetext"></p>
+  <div class="nav"><button class="btn" id="dl2">Download my answers</button><button class="btn ghost" id="back2">Review my answers</button></div>
+  <p class="small">The file is saved to your Downloads folder as <b id="fname"></b>. Please email it to the coordinator, then delete the photographs.</p>
+</section>
+
+</main>
+<script>
+const CFG = /*CONFIG*/{"reviewer":"A","ids":["SR-0001","SR-0002"],"ext":{}}/*END*/;
+const CATS = ["Healthy","Benign","OPMD","Oral cancer","Cannot assess"];
+const CONF = ["1","2","3","4","5"], ADQ = ["Yes","No"], CONFKEYS = "qwert";
+const KEY = "oral-review-" + CFG.reviewer + "-" + CFG.ids.length;
+const $ = id => document.getElementById(id);
+let STORE = null;
+try { STORE = window.localStorage; STORE.setItem(KEY + "-test", "1"); STORE.removeItem(KEY + "-test"); } catch (e) { STORE = null; }
+let st = (STORE && JSON.parse(STORE.getItem(KEY) || "null")) || {pos:0, ans:{}};
+let shownAt = 0;
+
+function save() { if (STORE) STORE.setItem(KEY, JSON.stringify(st)); }
+function answered(id) { const a = st.ans[id]; return a && a.category && a.confidence; }
+function nDone() { return CFG.ids.filter(answered).length; }
+function progress() {
+  const d = nDone(), n = CFG.ids.length;
+  $("bar").style.width = (100 * d / n) + "%";
+  $("count").textContent = d + " of " + n + " done";
+}
+function opts(el, list, field, keys) {
+  el.innerHTML = "";
+  list.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button"; b.dataset.v = v;
+    b.innerHTML = (keys ? "<kbd>" + keys[i] + "</kbd>" : "") + v;
+    b.onclick = () => { setField(field, v); };
+    el.appendChild(b);
+  });
+}
+function cur() { const id = CFG.ids[st.pos]; st.ans[id] = st.ans[id] || {adequate:"Yes"}; return st.ans[id]; }
+function setField(f, v) {
+  cur()[f] = v; save(); paintOpts(); $("need").textContent = "";
+}
+function paintOpts() {
+  const a = cur();
+  for (const [el, f] of [["cat","category"],["conf","confidence"],["adq","adequate"]])
+    [...$(el).children].forEach(b => b.classList.toggle("on", b.dataset.v === a[f]));
+}
+function show() {
+  const id = CFG.ids[st.pos], a = cur();
+  $("img").src = "images/" + id + (CFG.ext[id] || ".jpg");
+  $("photo").classList.remove("zoom");
+  $("pid").textContent = "Photograph " + (st.pos + 1) + " of " + CFG.ids.length + " · " + id;
+  $("dx").value = a.diagnosis || ""; $("cm").value = a.comments || "";
+  $("prev").disabled = st.pos === 0;
+  paintOpts(); progress(); shownAt = Date.now(); $("need").textContent = "";
+  window.scrollTo(0, 0);
+}
+function keepText() { const a = cur(); a.diagnosis = $("dx").value.trim(); a.comments = $("cm").value.trim(); }
+function addTime() { const a = cur(); a.seconds = Math.round((a.seconds || 0) + (Date.now() - shownAt) / 1000); }
+function next() {
+  keepText();
+  const a = cur();
+  if (!a.category || !a.confidence) { $("need").textContent = "Please choose a category and a confidence."; return; }
+  addTime(); save();
+  if (st.pos < CFG.ids.length - 1) { st.pos++; save(); show(); }
+  else finish();
+}
+function prev() { keepText(); addTime(); save(); if (st.pos > 0) { st.pos--; save(); show(); } }
+function firstOpen() { const i = CFG.ids.findIndex(id => !answered(id)); return i < 0 ? CFG.ids.length - 1 : i; }
+function finish() {
+  const d = nDone(), n = CFG.ids.length;
+  if (d < n) { st.pos = firstOpen(); save(); show(); $("need").textContent = (n - d) + " photograph(s) still need an answer; this is the first."; return; }
+  $("work").classList.add("hidden"); $("done").classList.remove("hidden");
+  $("donetext").textContent = "You have answered all " + n + " photographs. Please download your answers and send the file to the coordinator.";
+  progress();
+}
+function csvCell(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function fileName() { return "review_answers_" + CFG.reviewer + ".csv"; }
+function download() {
+  if ($("work").classList.contains("hidden") === false) { keepText(); save(); }
+  const rows = [["review_id","category","specific_diagnosis","confidence_1to5","image_adequate","comments","seconds","reviewer"]];
+  for (const id of CFG.ids) {
+    const a = st.ans[id] || {};
+    rows.push([id, a.category || "", a.diagnosis || "", a.confidence || "", a.category ? (a.adequate || "") : "", a.comments || "", a.seconds || "", CFG.reviewer]);
+  }
+  const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n")], {type:"text/csv"});
+  const u = URL.createObjectURL(blob), l = document.createElement("a");
+  l.href = u; l.download = fileName(); document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+function parseCSV(t) {
+  const out = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); out.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); out.push(row); }
+  return out;
+}
+function restore(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    const rows = parseCSV(String(r.result).replace(/^﻿/, "")), h = rows.shift() || [];
+    const ix = k => h.indexOf(k); let n = 0;
+    for (const x of rows) {
+      const id = x[ix("review_id")]; if (!CFG.ids.includes(id) || !x[ix("category")]) continue;
+      st.ans[id] = {category:x[ix("category")], diagnosis:x[ix("specific_diagnosis")], confidence:x[ix("confidence_1to5")],
+                    adequate:x[ix("image_adequate")] || "Yes", comments:x[ix("comments")], seconds:+x[ix("seconds")] || 0};
+      n++;
+    }
+    st.pos = firstOpen(); save(); show(); alert("Restored " + n + " answers.");
+  };
+  r.readAsText(file);
+}
+
+if (!STORE) $("resume").textContent = "This browser is not saving answers automatically: please click 'Download my answers' every so often, and use 'Restore from a file' to continue later.";
+$("rv").textContent = CFG.reviewer; $("ntot").textContent = CFG.ids.length;
+opts($("cat"), CATS, "category", "12345"); opts($("conf"), CONF, "confidence", CONFKEYS.toUpperCase()); opts($("adq"), ADQ, "adequate");
+$("fname").textContent = fileName();
+progress();
+if (nDone() > 0) { $("resume").textContent = nDone() + " already answered; you will continue where you stopped."; $("start").textContent = "Continue"; }
+$("start").onclick = () => { $("intro").classList.add("hidden"); $("work").classList.remove("hidden"); show(); };
+$("next").onclick = next; $("prev").onclick = prev;
+$("dl").onclick = download; $("dl2").onclick = download;
+$("jump").onclick = () => { keepText(); save(); st.pos = firstOpen(); save(); show(); };
+$("back2").onclick = () => { $("done").classList.add("hidden"); $("work").classList.remove("hidden"); st.pos = 0; show(); };
+$("imp").onchange = e => { if (e.target.files[0]) restore(e.target.files[0]); };
+$("photo").onclick = () => $("photo").classList.toggle("zoom");
+$("dx").oninput = $("cm").oninput = () => { keepText(); save(); };
+document.addEventListener("keydown", e => {
+  if ($("work").classList.contains("hidden")) return;
+  const typing = ["INPUT","TEXTAREA"].includes(document.activeElement.tagName);
+  if (e.key === "Enter" && !(typing && document.activeElement.tagName === "TEXTAREA")) { e.preventDefault(); next(); return; }
+  if (typing) return;
+  if ("12345".includes(e.key)) setField("category", CATS[+e.key - 1]);
+  else if (CONFKEYS.includes(e.key.toLowerCase())) setField("confidence", CONF[CONFKEYS.indexOf(e.key.toLowerCase())]);
+  else if (e.key === "Backspace") { e.preventDefault(); prev(); }
+});
+window.addEventListener("beforeunload", () => { if (!$("work").classList.contains("hidden")) { keepText(); save(); } });
+</script>
+</body>
+</html>
