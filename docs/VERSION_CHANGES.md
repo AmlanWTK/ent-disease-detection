@@ -502,3 +502,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Figures redrawn, numbers unchanged: Figure 2 "visually inspected" (was "checked by eye"), Figure 3 "leakage-controlled" (was "leakage-free"), Figure 6 legend "leakage-controlled split" / "leaky split" (scripts/figures_v1c.py, scripts/paper_figures.py).
 - References: nine method citations added (Lowe, Fischler & Bolles, Zauner, Pakdaman Naeini, Brier, Guo, Wilson, Efron & Tibshirani, Geifman & El-Yaniv; DOIs checked on Crossref where they exist), dHash reference now cited, and all 42 renumbered in order of first citation (62 citations re-mapped and checked against the previous export; supplement S8 cross-reference updated to [38]). Manuscript rev 1662.
 - Re-frozen: `submission/frozen_2026-12-13b/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-13b`. sha256: 02_manuscript cabe3b15…, 06_supplementary_material a4960c69…, 01_cover_letter 99681c88….
+
+## 2026-12-13 — new title; re-frozen (12-13c)
+
+- Title changed after a check of how leakage-audit papers in CBM and comparable journals are titled (Rangaiah et al. 2026, Del Pup et al. 2025, Cassidy et al. 2022): "Image-copy leakage inflates oral disease classification accuracy: an audit of two public datasets" (was "Augmentation-copy leakage inflates oral disease classification benchmarks: evidence from two public datasets"). Accepted on the user's word in the manuscript heading, cover letter (manuscript rev 1675) and supplement title (rev 535).
+- Re-frozen: `submission/frozen_2026-12-13c/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-13c`. sha256: 02_manuscript 7da35029…, 06_supplementary_material f06717d8…, 01_cover_letter c0d5c346….
