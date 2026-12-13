@@ -514,3 +514,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Accepted on the user's word (manuscript rev 1688–1700): ethics statement (approval not required; published de-identified datasets; Zenodo access request); AI declaration under CBM's required heading; Figure 1 caption credits "Photographs from the MOD dataset [2]"; reference-list note corrected to the renumbered references (11, 24, 6).
 - Figure 1 keeps the MOD photographs: the user reports their legal team cleared it (not identifiable). Figure 1 stays out of the repository as before.
 - Re-frozen: `submission/frozen_2026-12-13d/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-13d`. sha256: 02_manuscript 85f4fabe…, 06_supplementary_material 4b6bbb39…, 01_cover_letter c45199c6….
+
+## 2026-12-13 — CBM compliance fixes, Sri Lankan demographics, S6i subgroups (not yet frozen)
+
+- Full re-check against CBM's Guide for Authors. Accepted on the user's word: ethics statement privacy sentence; sex-and-age limitation; citations of Supplementary S1, S2 and the CLAIM checklist (S11); [software]/[dataset]/preprint labels on refs 11, 15, 16, 32; funding and competing-interests sentences (CBM wording); Data availability citation fixed from a stale "[31]" to [15].
+- Sri Lankan cohort demographics from Patientwise_Data.csv (run on the PC; aggregates only): 714 patients, 420 male / 294 female; median age 51 (IQR 35–63, range 3–95). Added to Section 3.1; CLAIM item 36 now Partly, item 44 Reported (S11 summary 38/2/4).
+- New `scripts/external_subgroups.py` and Supplementary S6i: cancer-vs-rest AUROC by sex and age band, descriptive only (2,000 patient resamples; cells need ≥ 10 cancer patients; 1 cancer patient under 40). Released-folder model below our group split in every subgroup (−0.024 to −0.083); all models lower at age ≥ 60. One sentence in Section 4.7; limitation reworded.
+- Not yet re-frozen: waiting for author details, CRediT, repository URL.
