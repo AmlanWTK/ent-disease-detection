@@ -101,7 +101,7 @@ def fig_pipeline(sp, out):
     for w in wb[:-1]:
         xb.append(xb[-1] + w + 0.02)
     step(ax, xb[0], yb, wb[0], hb, "1  Find copies",
-         "identical files (MD5)\n\nflip- and rotation-\ninvariant hash\n\nkeypoint matching,\nchecked by eye", CLEAN_BG,
+         "identical files (MD5)\n\nflip- and rotation-\ninvariant hash\n\nkeypoint matching,\nvisually inspected", CLEAN_BG,
          CLEAN)
     step(ax, xb[1], yb, wb[1], hb, "2  Group copies",
          (f"a photograph and all\nits copies = 1 group\n\n{sp['photos']} photographs\n↓ hash links\n"
@@ -306,7 +306,7 @@ def fig_splits_v1c(leak_path, sweep_path, aug_dir, out):
     runs.append({"protocol": "aug_group", "classes": 7, "test_accuracy": acc, "test_accuracy_ci95": ci, "n_test": n,
                  "test_photo_groups": g, "test_with_copy_in_train": 0})
     label = dict(pf.LABEL)
-    pf.LABEL.update({"honest": "Our group split v1c\n(leakage-free)", "aug_group": "Augmented MOD,\ngroup split v1c",
+    pf.LABEL.update({"honest": "Our group split v1c\n(leakage-controlled)", "aug_group": "Augmented MOD,\ngroup split v1c",
                      "rel_v1": "Released augmented MOD,\nregrouped by split v1c"})
     try:
         pf.fig_splits({"runs": runs, "audit": leak["audit"]}, 7, out)
