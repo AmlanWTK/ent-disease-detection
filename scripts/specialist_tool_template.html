@@ -18,7 +18,7 @@
   .intro h2 { margin-top:0; }
   .intro table { border-collapse:collapse; width:100%; margin:10px 0 16px; }
   .intro td { border-top:1px solid var(--line); padding:8px 10px; vertical-align:top; }
-  .intro td:first-child { font-weight:600; white-space:nowrap; }
+  .intro td:first-child { font-weight:600; width:30%; }
   .grid { display:grid; grid-template-columns: minmax(0,1.6fr) minmax(300px,1fr); gap:18px; align-items:start; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   .photo { background:#111; border-radius:10px; display:flex; align-items:center; justify-content:center; min-height:300px; overflow:auto; cursor:zoom-in; }
@@ -56,12 +56,12 @@
 
 <section id="intro" class="card intro">
   <h2>Thank you for helping</h2>
-  <p>You will see <b id="ntot"></b> clinical photographs of the oral cavity, taken with mobile phones, one at a time. For each, choose a category, give your most likely diagnosis and say how confident you are. Judge from the photograph only: there is no history or biopsy result, and you will not see the original diagnosis or any computer output. Please work on your own and do not discuss the photographs with the other reviewer.</p>
-  <p>It takes about 20–30 seconds per photograph. <b>Your answers are saved automatically in this browser</b>, so you can close the page and continue later from where you stopped (open this same file in the same browser). When you finish, click <b>Download my answers</b> and email the file to the coordinator.</p>
+  <p>You will see <b id="ntot"></b> clinical photographs of the oral cavity, taken with mobile phones, one at a time. For each, click a category, then (if you can) the most likely diagnosis, and how confident you are. Everything is a click; typing is only needed for "Other". Judge from the photograph only: there is no history or biopsy result, and you will not see the original diagnosis or any computer output. Please work on your own and do not discuss the photographs with the other reviewers.</p>
+  <p>It takes about 20–30 seconds per photograph, about an hour in total, and can be done in several sittings. <b>Your answers are saved automatically in this browser</b>, so you can close the page and continue later from where you stopped (open this same file in the same browser). When you finish, click <b>Download my answers</b> and email the file to the coordinator.</p>
   <table>
     <tr><td>Healthy</td><td>Normal mucosa or a normal variant.</td></tr>
     <tr><td>Benign</td><td>A lesion without recognised malignant potential, e.g. aphthous ulcer, candidiasis, frictional keratosis, fibroma, mucocele.</td></tr>
-    <tr><td>OPMD</td><td>Oral potentially malignant disorder (WHO 2020), e.g. leukoplakia, erythroplakia, oral lichen planus, oral submucous fibrosis, lichenoid lesion.</td></tr>
+    <tr><td>Potentially malignant (OPMD)</td><td>Oral potentially malignant disorder (WHO 2020): not cancer, but with an increased risk of becoming cancer, e.g. leukoplakia, erythroplakia, oral lichen planus, oral submucous fibrosis, lichenoid lesion.</td></tr>
     <tr><td>Oral cancer</td><td>A clinically malignant lesion.</td></tr>
     <tr><td>Cannot assess</td><td>The photograph does not allow a judgement.</td></tr>
   </table>
@@ -79,7 +79,8 @@
     <div class="card">
       <div class="id" id="pid"></div>
       <div class="q"><span class="lab">Category</span><div class="opts" id="cat"></div></div>
-      <div class="q"><label for="dx">Most likely diagnosis</label><input type="text" id="dx" placeholder="e.g. leukoplakia"></div>
+      <div class="q" id="dxq"><span class="lab">Most likely diagnosis <span class="small">(optional)</span></span><div class="opts" id="dxo"></div>
+        <input type="text" id="dx" class="hidden" placeholder="Please specify (optional)" style="margin-top:6px"></div>
       <div class="q"><span class="lab">Confidence</span><div class="opts" id="conf"></div><div class="small">1 = guess · 3 = probable · 5 = certain</div></div>
       <div class="q"><span class="lab">Is the image good enough to judge?</span><div class="opts" id="adq"></div></div>
       <div class="q"><label for="cm">Comments (optional)</label><textarea id="cm"></textarea></div>
@@ -107,7 +108,8 @@
 </main>
 <script>
 const CFG = /*CONFIG*/{"reviewer":"A","ids":["SR-0001","SR-0002"],"ext":{}}/*END*/;
-const CATS = ["Healthy","Benign","OPMD","Oral cancer","Cannot assess"];
+const CATS = CFG.categories || ["Healthy","Benign","Potentially malignant (OPMD)","Oral cancer","Cannot assess"];
+const DX = CFG.diagnoses || {};
 const CONF = ["1","2","3","4","5"], ADQ = ["Yes","No"], CONFKEYS = "qwert";
 const KEY = "oral-review-" + CFG.reviewer + "-" + CFG.ids.length;
 const $ = id => document.getElementById(id);
@@ -136,24 +138,35 @@ function opts(el, list, field, keys) {
 }
 function cur() { const id = CFG.ids[st.pos]; st.ans[id] = st.ans[id] || {adequate:"Yes"}; return st.ans[id]; }
 function setField(f, v) {
-  cur()[f] = v; save(); paintOpts(); $("need").textContent = "";
+  const a = cur();
+  if (f === "category" && a.category !== v && !(DX[v] || []).includes(a.diagnosis)) { a.diagnosis = ""; a.other = ""; }
+  a[f] = v; save(); paintDx(); paintOpts(); $("need").textContent = "";
+}
+function isOther(d) { return /^Other/.test(d || ""); }
+function paintDx() {
+  const a = cur(), list = DX[a.category] || [];
+  $("dxq").classList.toggle("hidden", !list.length);
+  opts($("dxo"), list, "diagnosis");
+  $("dx").classList.toggle("hidden", !isOther(a.diagnosis));
+  $("dx").value = a.other || "";
 }
 function paintOpts() {
   const a = cur();
   for (const [el, f] of [["cat","category"],["conf","confidence"],["adq","adequate"]])
     [...$(el).children].forEach(b => b.classList.toggle("on", b.dataset.v === a[f]));
+  [...$("dxo").children].forEach(b => b.classList.toggle("on", b.dataset.v === a.diagnosis));
 }
 function show() {
   const id = CFG.ids[st.pos], a = cur();
   $("img").src = "images/" + id + (CFG.ext[id] || ".jpg");
   $("photo").classList.remove("zoom");
   $("pid").textContent = "Photograph " + (st.pos + 1) + " of " + CFG.ids.length + " · " + id;
-  $("dx").value = a.diagnosis || ""; $("cm").value = a.comments || "";
+  $("cm").value = a.comments || ""; paintDx();
   $("prev").disabled = st.pos === 0;
   paintOpts(); progress(); shownAt = Date.now(); $("need").textContent = "";
   window.scrollTo(0, 0);
 }
-function keepText() { const a = cur(); a.diagnosis = $("dx").value.trim(); a.comments = $("cm").value.trim(); }
+function keepText() { const a = cur(); a.other = isOther(a.diagnosis) ? $("dx").value.trim() : ""; a.comments = $("cm").value.trim(); }
 function addTime() { const a = cur(); a.seconds = Math.round((a.seconds || 0) + (Date.now() - shownAt) / 1000); }
 function next() {
   keepText();
@@ -176,10 +189,10 @@ function csvCell(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? 
 function fileName() { return "review_answers_" + CFG.reviewer + ".csv"; }
 function download() {
   if ($("work").classList.contains("hidden") === false) { keepText(); save(); }
-  const rows = [["review_id","category","specific_diagnosis","confidence_1to5","image_adequate","comments","seconds","reviewer"]];
+  const rows = [["review_id","category","specific_diagnosis","diagnosis_other_text","confidence_1to5","image_adequate","comments","seconds","reviewer"]];
   for (const id of CFG.ids) {
     const a = st.ans[id] || {};
-    rows.push([id, a.category || "", a.diagnosis || "", a.confidence || "", a.category ? (a.adequate || "") : "", a.comments || "", a.seconds || "", CFG.reviewer]);
+    rows.push([id, a.category || "", a.diagnosis || "", a.other || "", a.confidence || "", a.category ? (a.adequate || "") : "", a.comments || "", a.seconds || "", CFG.reviewer]);
   }
   const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n")], {type:"text/csv"});
   const u = URL.createObjectURL(blob), l = document.createElement("a");
@@ -206,7 +219,7 @@ function restore(file) {
     const ix = k => h.indexOf(k); let n = 0;
     for (const x of rows) {
       const id = x[ix("review_id")]; if (!CFG.ids.includes(id) || !x[ix("category")]) continue;
-      st.ans[id] = {category:x[ix("category")], diagnosis:x[ix("specific_diagnosis")], confidence:x[ix("confidence_1to5")],
+      st.ans[id] = {category:x[ix("category")], diagnosis:x[ix("specific_diagnosis")], other:ix("diagnosis_other_text") >= 0 ? x[ix("diagnosis_other_text")] : "", confidence:x[ix("confidence_1to5")],
                     adequate:x[ix("image_adequate")] || "Yes", comments:x[ix("comments")], seconds:+x[ix("seconds")] || 0};
       n++;
     }
