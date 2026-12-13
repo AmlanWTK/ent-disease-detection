@@ -507,3 +507,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Title changed after a check of how leakage-audit papers in CBM and comparable journals are titled (Rangaiah et al. 2026, Del Pup et al. 2025, Cassidy et al. 2022): "Image-copy leakage inflates oral disease classification accuracy: an audit of two public datasets" (was "Augmentation-copy leakage inflates oral disease classification benchmarks: evidence from two public datasets"). Accepted on the user's word in the manuscript heading, cover letter (manuscript rev 1675) and supplement title (rev 535).
 - Re-frozen: `submission/frozen_2026-12-13c/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-13c`. sha256: 02_manuscript 7da35029…, 06_supplementary_material f06717d8…, 01_cover_letter c0d5c346….
+
+## 2026-12-13 — CBM guide check, declarations, Figure 1 credit; re-frozen (12-13d)
+
+- Checked the package against CBM's Guide for Authors (copy supplied by the user): figures as separate files with captions in the manuscript, abstract ≤ 250 words, 1–7 keywords, 3–5 highlights ≤ 85 characters, Word single-column, ≥ 300 dpi photographs, Full Length Article with no word limit — all met.
+- Accepted on the user's word (manuscript rev 1688–1700): ethics statement (approval not required; published de-identified datasets; Zenodo access request); AI declaration under CBM's required heading; Figure 1 caption credits "Photographs from the MOD dataset [2]"; reference-list note corrected to the renumbered references (11, 24, 6).
+- Figure 1 keeps the MOD photographs: the user reports their legal team cleared it (not identifiable). Figure 1 stays out of the repository as before.
+- Re-frozen: `submission/frozen_2026-12-13d/` (local) with SHA256SUMS.txt; tag `manuscript-freeze-2026-12-13d`. sha256: 02_manuscript 85f4fabe…, 06_supplementary_material 4b6bbb39…, 01_cover_letter c45199c6….
