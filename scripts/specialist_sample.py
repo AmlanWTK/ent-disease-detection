@@ -1,10 +1,9 @@
 """Sampling list and labelling sheets for an independent specialist review of the Sri Lankan photographs.
 
-Design (docs/specialist_review/PROTOCOL.md):
-  - every oral-cancer photograph (category OCA) among the 2,986 evaluated photographs, and
-  - a random sample of the other three categories (healthy, benign, OPMD), --per-category each, at most one photograph
-    per patient where the category has enough patients,
-  - drawn with a fixed seed, so the list can be re-created exactly.
+Design (docs/specialist_review/PROTOCOL.md, version 2):
+  - 150 photographs from the 2,986 evaluated: 50 oral cancer, 34 healthy, 33 benign, 33 OPMD (--counts),
+    one photograph per patient, drawn at random with a fixed seed so the list can be re-created exactly;
+  - three reviewers (A, B, C) label all of them, each in their own random order.
 Each photograph gets a neutral review ID (SR-0001 ...) in random order. Reviewers see only the ID and the image:
 the original file name is hidden because its prefix gives the category away (e.g. "C-" photographs are almost all
 healthy). The key linking IDs to file names and categories stays with the coordinator until all labels are in.
@@ -17,12 +16,12 @@ Run on the computer that holds the dataset (the PC):
 
 Writes (git-ignored, under data/specialist_review/):
   key_PRIVATE.csv          review_id, image name, patient, category, stratum   -- do NOT give to reviewers
-  sheet_reviewer_A.csv     review_id + empty answer columns (also .xlsx with drop-down lists if openpyxl is present)
-  sheet_reviewer_B.csv     the same IDs in a different order
+  sheet_reviewer_<X>.csv   review_id + empty answer columns, that reviewer's order (also .xlsx with drop-down lists
+                           if openpyxl is present); spreadsheet alternative to the browser tool
   images/SR-0001.jpg ...   (--copy-images) only for reviewers whose own access to the dataset has been approved
   reviewer_A/, reviewer_A.zip, reviewer_B/ ...  (--make-tool) open_me.html (scripts/specialist_tool_template.html with
                            that reviewer's IDs and order), images/ and a short read-me; the reviewer opens open_me.html
-                           in a browser, answers are saved in the browser and downloaded as review_answers_<A|B>.csv
+                           in a browser, answers are saved in the browser and downloaded as review_answers_<A|B|C>.csv
 and the counts only to results/paper/specialist_review/sample_summary.md (safe to commit).
 """
 import argparse
@@ -43,30 +42,37 @@ PRED = ROOT / "results/paper/external/zenodo/predictions_mouth_mod_v9_dinov2_bas
 OUT = ROOT / "data/specialist_review"
 SUMMARY = ROOT / "results/paper/specialist_review/sample_summary.md"
 ANSWER_COLS = ["category", "specific_diagnosis", "confidence_1to5", "image_adequate", "comments"]
-CHOICES = {"category": ["Healthy", "Benign", "OPMD", "Oral cancer", "Cannot assess"],
+CATEGORIES = ["Healthy", "Benign", "Potentially malignant (OPMD)", "Oral cancer", "Cannot assess"]
+# Pick-list of diagnoses per category (shown after the category is chosen; "Other" opens a text box).
+DIAGNOSES = {
+    "Healthy": ["Normal mucosa", "Normal variant (e.g. Fordyce spots, leukoedema, linea alba)"],
+    "Benign": ["Aphthous ulcer", "Traumatic ulcer", "Candidiasis", "Frictional keratosis", "Fibroma / fibroepithelial polyp",
+               "Mucocele", "Herpetic lesion", "Geographic tongue", "Pigmentation", "Other benign lesion"],
+    "Potentially malignant (OPMD)": ["Leukoplakia", "Erythroplakia", "Erythroleukoplakia", "Oral lichen planus",
+                                     "Oral lichenoid lesion", "Oral submucous fibrosis", "Actinic cheilitis", "Other OPMD"],
+    "Oral cancer": ["Squamous cell carcinoma", "Verrucous carcinoma", "Other malignancy"],
+    "Cannot assess": [],
+}
+CHOICES = {"category": CATEGORIES, "specific_diagnosis": sorted({d for v in DIAGNOSES.values() for d in v}),
            "confidence_1to5": ["1", "2", "3", "4", "5"], "image_adequate": ["Yes", "No"]}
+COUNTS = "OCA=50,Healthy=34,Benign=33,OPMD=33"
 
 
-def sample(names, cat_of, per_cat, seed):
+def sample(names, cat_of, counts, seed):
+    """counts: {category: n}. One photograph per patient, patients drawn at random."""
     rng = random.Random(seed)
-    chosen = [(n, "all oral cancer") for n in sorted(names) if cat_of[n] == "OCA"]
-    for c in ("Healthy", "Benign", "OPMD"):
+    chosen = []
+    for c in ("OCA", "Healthy", "Benign", "OPMD"):
         by_pat = defaultdict(list)
         for n in sorted(names):
             if cat_of[n] == c:
                 by_pat[patient(n)].append(n)
         pats = sorted(by_pat)
+        if len(pats) < counts[c]:
+            sys.exit(f"{c}: only {len(pats)} patients for {counts[c]} photographs")
         rng.shuffle(pats)
-        if len(pats) >= per_cat:                       # one photo per patient
-            picked = [rng.choice(sorted(by_pat[p])) for p in pats[:per_cat]]
-            stratum = f"{c}: random, one photo per patient"
-        else:                                          # not enough patients: one each, then fill at random
-            picked = [rng.choice(sorted(by_pat[p])) for p in pats]
-            rest = sorted(set(n for p in pats for n in by_pat[p]) - set(picked))
-            rng.shuffle(rest)
-            picked += rest[:per_cat - len(picked)]
-            stratum = f"{c}: random, all {len(pats)} patients then extra photos"
-        chosen += [(n, stratum) for n in picked]
+        label = "Oral cancer" if c == "OCA" else c
+        chosen += [(rng.choice(sorted(by_pat[p])), f"{label}: random, one photo per patient") for p in pats[:counts[c]]]
     order = list(range(len(chosen)))
     rng.shuffle(order)
     return [(f"SR-{i + 1:04d}", *chosen[j]) for i, j in enumerate(order)]
@@ -95,7 +101,7 @@ def write_sheet(path, ids):
         ws.add_data_validation(dv)
         dv.add(f"{col}2:{col}{len(ids) + 1}")
     ws.freeze_panes = "B2"
-    for col, wdt in zip("ABCDEF", (11, 16, 30, 16, 16, 40)):
+    for col, wdt in zip("ABCDEF", (11, 30, 40, 16, 16, 40)):
         ws.column_dimensions[col].width = wdt
     wb.save(str(path).replace(".csv", ".xlsx"))
     return True
@@ -105,11 +111,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--labels", help="Imagewise_Data.csv (searched under data/external if omitted)")
     ap.add_argument("--images", help="folder holding the Sri Lankan photographs (searched under data/external)")
-    ap.add_argument("--per-category", type=int, default=150)
+    ap.add_argument("--counts", default=COUNTS, help="photographs per dataset category, e.g. " + COUNTS)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--copy-images", action="store_true")
     ap.add_argument("--make-tool", action="store_true", help="build a browser labelling tool per reviewer")
-    ap.add_argument("--reviewers", default="A,B", help="reviewer letters for --make-tool")
+    ap.add_argument("--reviewers", default="A,B,C", help="reviewer letters")
     ap.add_argument("--no-zip", action="store_true")
     ap.add_argument("--stand-in", action="store_true", help="code check: categories guessed from saved targets")
     ap.add_argument("--dummy-images", action="store_true", help="with --stand-in: grey placeholder photos for testing")
@@ -128,7 +134,8 @@ def main():
     if missing:
         sys.exit(f"{len(missing)} photos without a category, e.g. {missing[:3]}")
 
-    s = sample(names, cat_of, args.per_category, args.seed)
+    counts = {k.strip(): int(v) for k, v in (x.split("=") for x in args.counts.split(","))}
+    s = sample(names, cat_of, counts, args.seed)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "key_PRIVATE.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -136,10 +143,15 @@ def main():
         for rid, n, st in s:
             w.writerow([rid, n, patient(n), cat_of[n], st])
     ids = [rid for rid, _, _ in s]
-    xa = write_sheet(out / "sheet_reviewer_A.csv", ids)
-    ids_b = ids[:]
-    random.Random(args.seed + 1).shuffle(ids_b)
-    write_sheet(out / "sheet_reviewer_B.csv", ids_b)
+    letters = [x.strip() for x in args.reviewers.split(",") if x.strip()]
+    orders = {}
+    for k, letter in enumerate(letters):                # each reviewer: own random order, fixed by the seed
+        orders[letter] = ids[:]
+        random.Random(args.seed + 1 + k).shuffle(orders[letter])
+    for old in out.glob("sheet_reviewer_*"):
+        old.unlink()
+    for letter in letters:
+        xa = write_sheet(out / f"sheet_reviewer_{letter}.csv", orders[letter])
 
     files = {}
     if (args.copy_images or args.make_tool) and not args.dummy_images:
@@ -175,17 +187,14 @@ def main():
         import json
         tpl = (Path(__file__).parent / "specialist_tool_template.html").read_text(encoding="utf-8")
         a, b = tpl.index("/*CONFIG*/") + len("/*CONFIG*/"), tpl.index("/*END*/")
-        orders = {"A": ids, "B": ids_b}
-        for k, letter in enumerate([x.strip() for x in args.reviewers.split(",") if x.strip()]):
-            order = orders.get(letter)
-            if order is None:
-                order = ids[:]
-                random.Random(args.seed + 1 + k).shuffle(order)
+        for letter in letters:
+            order = orders[letter]
             d = out / f"reviewer_{letter}"
             if d.exists():
                 shutil.rmtree(d)
             ext = put_images(d / "images")
-            cfg = json.dumps({"reviewer": letter, "ids": order, "ext": {i: e for i, e in ext.items() if e != ".jpg"}})
+            cfg = json.dumps({"reviewer": letter, "ids": order, "ext": {i: e for i, e in ext.items() if e != ".jpg"},
+                              "categories": CATEGORIES, "diagnoses": DIAGNOSES})
             (d / "open_me.html").write_text(tpl[:a] + cfg + tpl[b:], encoding="utf-8")
             (d / "READ_ME_FIRST.txt").write_text(
                 "1. Unzip this folder (do not open the files inside the zip directly).\r\n"
@@ -205,7 +214,7 @@ def main():
         counts[st] += 1
     L = ["# Specialist review: sample", "",
          f"{len(s)} photographs of {n_pat} patients, drawn from the 2,986 evaluated photographs with seed {args.seed} "
-         f"(scripts/specialist_sample.py; {args.per_category} per non-cancer category)."
+         f"(scripts/specialist_sample.py; counts {args.counts}; one photograph per patient; reviewers {', '.join(letters)})."
          + (" **STAND-IN categories: code check only.**" if args.stand_in else ""), "",
          "| Stratum | Photographs |", "|---|---|"] + [f"| {k} | {v} |" for k, v in sorted(counts.items())] + [
          "", "Reviewers see neutral IDs (SR-0001 ...) in random order, a different order for each reviewer; the key "
@@ -214,7 +223,7 @@ def main():
     summ.parent.mkdir(parents=True, exist_ok=True)
     summ.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[4:-2]))
-    print(f"[sample] wrote {out}/key_PRIVATE.csv, sheet_reviewer_A/B.csv" + (" and .xlsx" if xa else
+    print(f"[sample] wrote {out}/key_PRIVATE.csv, sheet_reviewer_{'/'.join(letters)}.csv" + (" and .xlsx" if xa else
           " (install openpyxl for .xlsx sheets with drop-down lists)") + f"; summary {summ}")
 
 
