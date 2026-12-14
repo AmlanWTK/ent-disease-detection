@@ -32,21 +32,30 @@ ALL_PAPER = [P + "leak/*", P + "detector/*.md", P + "detector/*.json", P + "exte
              P + "cv_benchmark/*", P + "nn_test/*", "release/README.md", "release/MANIFEST.json",
              P + "rashid_repro/*.md", P + "rashid_repro/*.json", P + "rashid_repro/*.txt",
              P + "software_versions.md"]
-SOURCES = {  # section-number prefix -> globs
+NEW = [P + "leak_v1c/**/*.json", P + "leak_v1c/**/*.md", P + "sweep_v1c/*", P + "split_v1c/*", P + "v9c/*.md",
+       P + "v9c/*.json", P + "v9c/*.txt", P + "leak_dose/*", P + "kaggle_oral/**/*.md", P + "kaggle_oral/**/*.json",
+       P + "copy_benchmark/*.md", P + "copy_benchmark/*.json", P + "rashid_repro_v1c/*", P + "nn_test_v1c/*",
+       P + "detector/*.md", P + "detector/*.json"]
+MODELS = ["results/models/mouth_mod_*/**/*.md", "results/models/mouth_mod_*/**/*.json",
+          "results/models/mouth_mod_*/**/*.txt", "results/model_results.md", "docs/MODEL_LOG.md"]
+SOURCES = {  # section-number prefix -> globs (sections of the 2026-12 manuscript)
     "2": ["docs/mod_literature.md", P + "literature/search_log.md"],
-    "3": ALL_PAPER + ["docs/MODEL_LOG.md"],
-    "4.1": [P + "leak/*", "release/README.md", "release/MANIFEST.json", P + "detector/*.md"],
-    "4.2": [P + "leak/*", P + "nn_test/*", P + "stats/*.md", P + "stats/*.json", P + "sweep/*"],
-    "4.3": [P + "sweep/*", P + "rashid_repro/*.md", P + "rashid_repro/*.json"],
-    "4.4": ["results/models/mouth_mod_*/**/*.md", "results/models/mouth_mod_*/**/*.json",
-            "results/models/mouth_mod_*/**/*.txt", "results/model_results.md", "docs/MODEL_LOG.md",
-            P + "stats/*.md", P + "stats/*.json", P + "cv_benchmark/*",
-            P + "detector/sensitivity.md", P + "detector/residual_copies.md"],
-    "4.5": [P + "stats/*.md", P + "stats/*.json"],
-    "4.6": [P + "stats/*.md", P + "stats/*.json", "results/models/mouth_mod_*/**/*.md",
-            "results/models/mouth_mod_*/**/*.json"],
+    "3": ALL_PAPER + NEW + MODELS,
+    "4.1": [P + "leak/*", "release/README.md", "release/MANIFEST.json", P + "detector/*.md", P + "detector/*.json",
+            P + "copy_benchmark/*.md", P + "copy_benchmark/*.json", P + "split_v1c/*"],
+    "4.2": [P + "leak/*", P + "leak_v1c/**/*.json", P + "leak_v1c/**/*.md", P + "nn_test/*", P + "nn_test_v1c/*",
+            P + "stats/*.md", P + "stats/*.json", P + "sweep/*", P + "sweep_v1c/*"],
+    "4.3": [P + "sweep/*", P + "sweep_v1c/*", P + "rashid_repro/*.md", P + "rashid_repro/*.json",
+            P + "rashid_repro_v1c/*"],
+    "4.4": MODELS + [P + "stats/*.md", P + "stats/*.json", P + "cv_benchmark/*", P + "v9c/*.md", P + "v9c/*.json",
+                     P + "v9c/*.txt", P + "split_v1c/*", P + "detector/sensitivity.md", P + "detector/residual_copies.md"],
+    "4.5": [P + "stats/*.md", P + "stats/*.json", P + "cv_benchmark/*", P + "sweep_v1c/*", P + "v9c/*.md",
+            P + "v9c/*.json"],
+    "4.6": [P + "stats/*.md", P + "stats/*.json", P + "v9c/*.md", P + "v9c/*.json"] + MODELS,
     "4.7": [P + "external/**/*.md", P + "external/**/*.json"],
     "4.8": [P + "zenodo_leak/*"],
+    "4.9": [P + "leak_dose/*"],
+    "4.10": [P + "kaggle_oral/**/*.md", P + "kaggle_oral/**/*.json"],
 }
 NUM = re.compile(r"(?<![\w.])[−\-+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![\w.])[−\-+]?\d+(?:\.\d+)?")
 

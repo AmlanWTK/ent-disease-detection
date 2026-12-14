@@ -165,7 +165,7 @@ def main():
     ap.add_argument("markdown")
     ap.add_argument("--out", default="submission")
     args = ap.parse_args()
-    md = open(args.markdown, encoding="utf-8").read()
+    md = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), open(args.markdown, encoding="utf-8").read())  # numeric entities from the export
     secs = parse_sections(md)
     os.makedirs(args.out, exist_ok=True)
     title = next(h for lvl, h, _ in secs if lvl == 1)
