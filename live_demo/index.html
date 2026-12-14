@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouth classifier - live research demo</title>
+<style>
+  :root { --bg:#111418; --panel:#1b2027; --line:#2c333d; --text:#e8ebef; --mute:#9aa4b1; --accent:#38bdf8;
+          --warn:#f59e0b; --bad:#ef4444; --ok:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .notice { background:#7f1d1d; color:#fff; padding:8px 16px; font-weight:600; text-align:center; }
+  .notice span { font-weight:400; opacity:.9; }
+  main { display:flex; gap:16px; padding:16px; align-items:flex-start; flex-wrap:wrap; }
+  .stage-wrap { flex:1 1 640px; min-width:320px; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  select, button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px;
+                   padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.on { border-color:var(--accent); color:var(--accent); }
+  .stage { position:relative; background:#000; border-radius:8px; overflow:hidden; line-height:0; user-select:none;
+           touch-action:none; }
+  video { width:100%; height:auto; display:block; }
+  #overlay { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+  .hint { color:var(--mute); font-size:13px; margin-top:6px; }
+  aside { flex:0 1 380px; min-width:300px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .label { font-size:26px; font-weight:700; line-height:1.2; min-height:32px; }
+  .label.uncertain { color:var(--warn); }
+  .label.idle { color:var(--mute); font-size:18px; font-weight:500; }
+  .sub { color:var(--mute); margin:4px 0 14px; min-height:20px; }
+  .bar { display:grid; grid-template-columns:150px 1fr 48px; gap:8px; align-items:center; margin:5px 0; font-size:13px; }
+  .bar .track { height:12px; background:#0d1014; border-radius:6px; overflow:hidden; }
+  .bar .fill { height:100%; width:0; background:var(--accent); transition:width .15s; }
+  .bar.top .fill { background:var(--ok); }
+  .bar.cancer .fill { background:var(--bad); }
+  .bar .pct { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); margin:18px 0 6px; }
+  .q { font-size:13px; }
+  .q.bad { color:var(--bad); } .q.ok { color:var(--ok); }
+  .meta { font-size:12px; color:var(--mute); margin-top:14px; border-top:1px solid var(--line); padding-top:10px; }
+  .caveat { font-size:12px; color:var(--warn); margin-top:10px; }
+  .err { color:var(--bad); margin:8px 0; }
+</style>
+</head>
+<body>
+<div class="notice">RESEARCH DEMO &mdash; NOT A DIAGNOSIS. <span>The model was trained on a small set of public web/clinic
+photographs; on an outside set of phone photos it told cancer from other photos only moderately well (AUROC about 0.85).
+Do not use it to decide anything about a patient.</span></div>
+<main>
+  <div class="stage-wrap">
+    <div class="controls">
+      <select id="cam" title="Camera"><option>camera…</option></select>
+      <button id="whole" title="Classify the whole frame (largest centred square)">Whole frame</button>
+      <button id="reset" title="Put the box back in the middle">Reset box</button>
+      <button id="pause" title="Freeze / resume (space)">Pause</button>
+      <label class="hint">smooth
+        <select id="smooth" title="Average over the last N good frames">
+          <option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option>
+        </select></label>
+    </div>
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="hint">Drag the box over the region; drag its corner to resize. The dashed square is what the model actually
+      sees (the paper's centre crop). Space = pause. Frames are not saved.</div>
+    <div id="err" class="err"></div>
+  </div>
+  <aside>
+    <div id="label" class="label idle">starting…</div>
+    <div id="sub" class="sub"></div>
+    <div id="bars"></div>
+    <h3>Cancer vs everything else</h3>
+    <div id="cancerbar"></div>
+    <h3>Frame quality</h3>
+    <div id="quality" class="q">–</div>
+    <div class="caveat">The model only knows the six MOD categories above. It has no "healthy" class, so a
+      healthy mouth will still get one of these labels.</div>
+    <div id="meta" class="meta"></div>
+  </aside>
+</main>
+<canvas id="grab" style="display:none"></canvas>
+<script>
+const $ = id => document.getElementById(id);
+const video = $("video"), overlay = $("overlay"), ctx = overlay.getContext("2d"), grab = $("grab");
+let info = null, stream = null, paused = false, hist = [], busy = false;
+let box = null;                 // ROI in VIDEO pixels: {x, y, s} (square)
+let drag = null;                // {mode: "move"|"resize", dx, dy}
+let lastMs = null, fps = 0, tLast = performance.now();
+
+// ---------------------------------------------------------------- model info
+async function loadInfo() {
+  info = await (await fetch("/info")).json();
+  const cl = info.classes || [];
+  $("bars").innerHTML = cl.map((c, i) => `<div class="bar" id="b${i}"><div class="name" title="${info.class_text[c]}">${info.class_text[c]}</div>
+    <div class="track"><div class="fill"></div></div><div class="pct">–</div></div>`).join("");
+  $("cancerbar").innerHTML = cl.includes("cancer") ? `<div class="bar cancer" id="bc"><div class="name">p(cancer)</div>
+    <div class="track"><div class="fill"></div></div><div class="pct">–</div></div>` : `<div class="hint">no cancer class</div>`;
+  if (!info.model) { $("label").textContent = "camera check only (no model loaded)"; }
+}
+
+function showMeta() {
+  if (!info) return;
+  const m = info.model ? `${info.model} · ${info.arch} ${info.img}px · ${info.members}/${info.members_total} network(s) · ` +
+    `flip TTA ${info.tta ? "on" : "off"} · ${info.device}` : "no model";
+  const t = info.tau != null ? `uncertain below ${(100 * info.tau).toFixed(1)}% (${info.tau_source})` : "";
+  const v = video.videoWidth ? `camera ${video.videoWidth}×${video.videoHeight}` : "";
+  const b = box ? `box ${Math.round(box.s)} px` : "";
+  $("meta").innerHTML = [m, t, [v, b, lastMs != null ? `${lastMs} ms/prediction` : "", fps ? `${fps.toFixed(1)} predictions/s` : ""]
+    .filter(Boolean).join(" · ")].filter(Boolean).join("<br>");
+}
+
+// ---------------------------------------------------------------- camera
+async function listCams(selected) {
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+  $("cam").innerHTML = devs.map((d, i) => `<option value="${d.deviceId}">${d.label || "camera " + (i + 1)}</option>`).join("");
+  if (selected) $("cam").value = selected;
+  return devs;
+}
+
+async function startCam(deviceId) {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $("err").textContent = "";
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
+      deviceId: deviceId ? { exact: deviceId } : undefined, width: { ideal: 1280 }, height: { ideal: 720 } } });
+  } catch (e) {
+    if (deviceId) return startCam(undefined);       // a remembered camera that is no longer plugged in
+    $("err").textContent = "Cannot open the camera: " + e.message + ". Allow camera access for this page (camera icon in the address bar), check the " +
+      "endoscope is plugged in, and close other programs using it (Camera app, OBS, src/mouth/live_demo.py).";
+    return;
+  }
+  video.srcObject = stream;
+  await video.play().catch(() => {});
+  const id = stream.getVideoTracks()[0].getSettings().deviceId;
+  await listCams(id);
+  localStorage.setItem("liveCam", id || "");
+  await new Promise(r => video.videoWidth ? r() : video.addEventListener("loadedmetadata", r, { once: true }));
+  resetBox(); hist = [];
+}
+$("cam").onchange = e => startCam(e.target.value);
+
+// ---------------------------------------------------------------- region box
+function resetBox() {
+  const W = video.videoWidth, H = video.videoHeight, s = Math.round(Math.min(W, H) * 0.5);
+  box = { x: (W - s) / 2, y: (H - s) / 2, s }; hist = [];
+}
+$("reset").onclick = resetBox;
+$("whole").onclick = () => { const W = video.videoWidth, H = video.videoHeight, s = Math.min(W, H); box = { x: (W - s) / 2, y: (H - s) / 2, s }; hist = []; };
+
+function scale() { return video.videoWidth / overlay.clientWidth; }   // video px per screen px
+function toVideo(ev) { const r = overlay.getBoundingClientRect(), k = scale(); return { x: (ev.clientX - r.left) * k, y: (ev.clientY - r.top) * k }; }
+function clampBox() {
+  const W = video.videoWidth, H = video.videoHeight;
+  box.s = Math.max(48, Math.min(box.s, W, H));
+  box.x = Math.max(0, Math.min(box.x, W - box.s)); box.y = Math.max(0, Math.min(box.y, H - box.s));
+}
+overlay.addEventListener("pointerdown", ev => {
+  if (!box) return;
+  const p = toVideo(ev), h = 22 * scale();
+  const nearCorner = Math.abs(p.x - (box.x + box.s)) < h && Math.abs(p.y - (box.y + box.s)) < h;
+  const inside = p.x > box.x && p.x < box.x + box.s && p.y > box.y && p.y < box.y + box.s;
+  if (nearCorner) drag = { mode: "resize" };
+  else if (inside) drag = { mode: "move", dx: p.x - box.x, dy: p.y - box.y };
+  else { box.x = p.x - box.s / 2; box.y = p.y - box.s / 2; clampBox(); drag = { mode: "move", dx: box.s / 2, dy: box.s / 2 }; }
+  overlay.setPointerCapture(ev.pointerId);
+});
+overlay.addEventListener("pointermove", ev => {
+  if (!box) return;
+  const p = toVideo(ev), h = 22 * scale();
+  if (!drag) {
+    overlay.style.cursor = Math.abs(p.x - (box.x + box.s)) < h && Math.abs(p.y - (box.y + box.s)) < h ? "nwse-resize" :
+      (p.x > box.x && p.x < box.x + box.s && p.y > box.y && p.y < box.y + box.s ? "move" : "crosshair");
+    return;
+  }
+  if (drag.mode === "move") { box.x = p.x - drag.dx; box.y = p.y - drag.dy; }
+  else { box.s = Math.max(p.x - box.x, p.y - box.y); }
+  clampBox();
+});
+overlay.addEventListener("pointerup", () => { if (drag) hist = []; drag = null; });
+
+function draw() {
+  const w = overlay.clientWidth, h = overlay.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (overlay.width !== Math.round(w * dpr) || overlay.height !== Math.round(h * dpr)) { overlay.width = Math.round(w * dpr); overlay.height = Math.round(h * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  if (box && video.videoWidth) {
+    const k = 1 / scale(), x = box.x * k, y = box.y * k, s = box.s * k;
+    ctx.fillStyle = "rgba(0,0,0,.45)";                       // dim outside the box
+    ctx.fillRect(0, 0, w, y); ctx.fillRect(0, y + s, w, h - y - s); ctx.fillRect(0, y, x, s); ctx.fillRect(x + s, y, w - x - s, s);
+    ctx.strokeStyle = paused ? "#f59e0b" : "#38bdf8"; ctx.lineWidth = 2; ctx.setLineDash([]); ctx.strokeRect(x, y, s, s);
+    const c = info && info.img ? info.img / Math.floor(info.img * 1.14) : 224 / 255, m = s * (1 - c) / 2;
+    ctx.setLineDash([5, 4]); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.strokeRect(x + m, y + m, s - 2 * m, s - 2 * m);
+    ctx.setLineDash([]); ctx.fillStyle = paused ? "#f59e0b" : "#38bdf8"; ctx.fillRect(x + s - 10, y + s - 10, 10, 10);
+  }
+  showMeta();
+  requestAnimationFrame(draw);
+}
+
+// ---------------------------------------------------------------- prediction loop
+function render(res) {
+  const q = res.quality;
+  $("quality").className = "q " + (q.ok ? "ok" : "bad");
+  $("quality").textContent = (q.ok ? "OK" : "skipped: " + q.reason) +
+    ` · sharpness ${q.sharp.toFixed(0)} · brightness ${q.bright.toFixed(0)} · glare ${(100 * q.glare).toFixed(1)}% · ${res.size[0]}×${res.size[1]} px`;
+  if (!info.model) return;
+  if (res.probs) { hist.push(res.probs); lastMs = res.ms; }
+  const n = +$("smooth").value; while (hist.length > n) hist.shift();
+  if (!hist.length) { $("label").className = "label idle"; $("label").textContent = q.ok ? "waiting…" : "frame not usable"; $("sub").textContent = q.ok ? "" : q.reason; return; }
+  const cl = info.classes, avg = cl.map((_, i) => hist.reduce((a, p) => a + p[i], 0) / hist.length);
+  const top = avg.indexOf(Math.max(...avg)), conf = avg[top], unc = info.tau != null && conf < info.tau;
+  $("label").className = "label" + (unc ? " uncertain" : "");
+  $("label").textContent = unc ? "Uncertain" : info.class_text[cl[top]];
+  $("sub").textContent = (unc ? `best guess ${info.class_text[cl[top]]} ` : "") + `${(100 * conf).toFixed(0)}% confidence` +
+    (hist.length > 1 ? ` · average of ${hist.length} frames` : "") + (!q.ok ? " · last frame skipped: " + q.reason : "");
+  cl.forEach((c, i) => {
+    const el = $("b" + i); el.className = "bar" + (i === top ? " top" : "");
+    el.querySelector(".fill").style.width = (100 * avg[i]).toFixed(1) + "%";
+    el.querySelector(".pct").textContent = (100 * avg[i]).toFixed(0) + "%";
+  });
+  const ci = cl.indexOf("cancer");
+  if (ci >= 0) { $("bc").querySelector(".fill").style.width = (100 * avg[ci]).toFixed(1) + "%"; $("bc").querySelector(".pct").textContent = (100 * avg[ci]).toFixed(0) + "%"; }
+}
+
+async function tick() {
+  if (!paused && !busy && box && video.videoWidth && video.readyState >= 2) {
+    busy = true;
+    try {
+      const s = Math.round(box.s);
+      grab.width = s; grab.height = s;
+      grab.getContext("2d").drawImage(video, Math.round(box.x), Math.round(box.y), s, s, 0, 0, s, s);  // native-resolution crop
+      const blob = await new Promise(r => grab.toBlob(r, "image/jpeg", 0.95));
+      const res = await (await fetch("/predict", { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } })).json();
+      if (res.error) throw new Error(res.error);
+      if (!paused) render(res);
+      const now = performance.now(); fps = 0.8 * fps + 0.2 * 1000 / Math.max(now - tLast, 1); tLast = now;
+      $("err").textContent = "";
+    } catch (e) {
+      $("err").textContent = "Server not reachable (" + e.message + "). Is server.py still running?";
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    busy = false;
+  }
+  setTimeout(tick, 0);
+}
+
+function togglePause() {
+  paused = !paused; $("pause").classList.toggle("on", paused); $("pause").textContent = paused ? "Resume" : "Pause";
+  paused ? video.pause() : video.play();
+}
+$("pause").onclick = togglePause;
+document.addEventListener("keydown", e => { if (e.code === "Space" && e.target.tagName !== "SELECT") { e.preventDefault(); togglePause(); } });
+
+(async () => {
+  try { await loadInfo(); } catch (e) { $("err").textContent = "Cannot reach the server: " + e.message; return; }
+  if (!navigator.mediaDevices) { $("err").textContent = "This browser blocks the camera on this address. Open http://localhost:" + location.port; return; }
+  await startCam(localStorage.getItem("liveCam") || undefined);
+  if (info.model) { $("label").className = "label idle"; $("label").textContent = "waiting…"; }
+  draw(); tick();
+})();
+</script>
+</body>
+</html>
