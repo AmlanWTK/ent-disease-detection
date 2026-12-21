@@ -521,3 +521,23 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Sri Lankan cohort demographics from Patientwise_Data.csv (run on the PC; aggregates only): 714 patients, 420 male / 294 female; median age 51 (IQR 35–63, range 3–95). Added to Section 3.1; CLAIM item 36 now Partly, item 44 Reported (S11 summary 38/2/4).
 - New `scripts/external_subgroups.py` and Supplementary S6i: cancer-vs-rest AUROC by sex and age band, descriptive only (2,000 patient resamples; cells need ≥ 10 cancer patients; 1 cancer patient under 40). Released-folder model below our group split in every subgroup (−0.024 to −0.083); all models lower at age ≥ 60. One sentence in Section 4.7; limitation reworded.
 - Not yet re-frozen: waiting for author details, CRediT, repository URL.
+
+## 2026-12-21 — Specialist review: files A and B are one reviewer
+
+- The same specialist completed packages A and B. File A is that reviewer's label set; file B is used only for intra-rater agreement. Recorded in `docs/specialist_review/PROTOCOL.md`, Section 7, before any comparison with the key, the dataset's labels or the models.
+- 40 photographs in package B probably did not display (cause not confirmed).
+- Only one further specialist is available, so the plan is amended before their labels exist: two independent readers (files A and C), agreement from the independent answers, disagreements settled by a joint discussion blinded to the dataset's labels and the models. This replaces the three-reviewer majority (`PROTOCOL.md`, Section 7).
+
+## 2026-12-21 — Main text shortened, supplement numbering corrected (not frozen)
+
+- Accepted on the user's word: 20 cuts of repeated text (Sections 2.1, 2.2, 3.3–3.5, 3.8, 4.1, 4.3, 4.5, 4.7, 4.8, 5.1, 5.2, 5.4); main text 12,516 → 11,605 words including tables. No result, table, figure or reference removed. The settings of the dataset authors' recipe moved from Section 3.5 to Supplementary Table S4b.
+- Supplement: 14 out-of-date reference numbers (S10, S11) and 2 table numbers (S11, S14) corrected. The supplement PDF of 2026-12-14 still has the old numbers.
+- Number check: 869 checked, 26 not matched automatically.
+- New `scripts/figures_inline_docx.py`: review copy of the manuscript with the figures in the text.
+- Rebuilt CBM_package, the upload zip and `submission/for_review_2026-12-21/` (all local). Not re-frozen: waiting for author details, CRediT, repository URL.
+
+## 2026-12-21 — SMART-OM patient-level leakage: plan and script (no data downloaded, no result)
+
+- `docs/smart_om_plan.md`: analysis plan written before any result. SMART-OM (2,469 photos, 331 subjects, Figshare 31341790) as a third dataset for patient-level leakage; not a cancer test (20 cancer images). The authors' public code splits by image without using the patient ID.
+- `scripts/smart_om_leak.py`: part A overlap count (no training); part B 5-fold cross-validation by photo and by patient on the same photos, 3 repeats, 30 models, paired patient bootstrap of the AUROC gap. Tested on made-up images only.
+- Open: the dataset licence field is empty; authors to be asked.

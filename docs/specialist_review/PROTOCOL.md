@@ -5,6 +5,9 @@ Version 2, 13 December 2026, before any specialist label exists. Version 1 (12 D
 changed before any photograph was sent, to reduce the reviewers' workload (Section 8). Changes after labels arrive
 are listed at the end with a date and reason; the analysis below is otherwise fixed.
 
+**Amended 21 December 2026 (Section 7): two specialists with a joint discussion of disagreements, instead of three
+with a majority vote. Where Sections 1, 3 and 6 say three reviewers or majority, Section 7 applies.**
+
 ## 1. Purpose
 
 The external test (manuscript Sections 3.5 and 4.7) uses the dataset's own clinical diagnosis per photograph. This
@@ -103,7 +106,47 @@ plan is listed below and in the paper.
 
 ## 7. Changes after labels arrive
 
-(none yet)
+**2026-12-21: files A and B were completed by the same specialist.** Written after both files were returned and
+compared with each other, and before either was compared with the key, the dataset's labels or any model prediction.
+
+- The coordinator confirmed that one specialist completed both reviewer A's and reviewer B's packages. They are
+  therefore one reviewer, not two, and never contribute two votes to the majority or to the agreement between
+  reviewers.
+- File A is this specialist's label set. Reason: it is complete (150 answered, 2 "Cannot assess"), whereas file B has
+  44 "Cannot assess", 40 of them in four consecutive ID blocks (SR-0083–0088, 0094–0098, 0100–0120, 0139–0146). In
+  file A all 40 were judged adequate and given a category. The likely cause is that these photographs did not display
+  in package B; this has not been confirmed.
+- File B is kept unchanged and used only to describe how consistent this specialist is with themself (intra-rater
+  agreement), on the 104 photographs given a category in both files: 72 of 104 agree on the four categories
+  (Cohen's kappa 0.57, 95% interval 0.43–0.69) and 91 of 104 on cancer vs not cancer (0.72, 0.57–0.85). The order of
+  the two readings and the time between them are still to be recorded here.
+- sha256 of the files as received: A 1a4e1d67f5f5ac6e0b888f1bcfb78086baf33c15c9c097da39011b328da751e7;
+  B fb03efa0cc4a74ebf42e01b1f08aeb74f477c8fd9954e501cca10dcba976ee02.
+
+**2026-12-21: two specialists and a consensus discussion replace the three-reviewer majority.** Written after the
+first specialist's files (A, B) were returned and before the second specialist's labels exist; no file had been
+compared with the key, the dataset's labels or any model prediction. Reason: only one further specialist is available,
+and two reviewers cannot give a two-of-three majority.
+
+- **Reviewers.** Specialist 1 (file A, above) and specialist 2 (package C), who labels all 150 photographs alone,
+  without seeing specialist 1's answers. The two do not discuss the photographs until file C is returned.
+- **Agreement** is computed from the independent files A and C only, never from labels changed in the discussion:
+  Cohen's kappa for the four categories and for cancer vs not cancer, with 95% intervals from a bootstrap over
+  photographs. It replaces Fleiss' kappa. "Cannot assess" answers are counted per reviewer and left out of kappa.
+- **Consensus discussion.** Every photograph on which the category differs between A and C, including those where only
+  one answered "Cannot assess", is discussed by both specialists together. They see the photograph and both original
+  answers, but not the dataset's label, the model predictions or how the sample was drawn. They record one agreed
+  category, or "No agreement". The independent files are kept unchanged.
+- **Reference standard.** The category given by both, or the agreed category after discussion. Photographs with "No
+  agreement" or an agreed "Cannot assess" are excluded from the model analyses and counted. Cancer versus not cancer
+  is derived from this category. It replaces "specialist majority" throughout Section 6.
+- **Sensitivity analyses.** (1) Only photographs given the same category independently; these are likely to be the
+  easier ones, so this may favour the models. (2) Only photographs judged adequate by both. (3) Unweighted. (4) Each
+  specialist's own labels as the reference.
+- The models, sample, weights, model measures, leak comparisons and intervals of Section 6 are unchanged.
+- **Key.** `key_PRIVATE.csv` stays closed until file C is returned and the discussion is recorded.
+- **Limitations to report.** One pair of specialists, no independent adjudicator, and one specialist may influence the
+  other in the discussion.
 
 ## 8. Changes before any label (version 1 → 2, 13 December 2026)
 
