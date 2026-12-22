@@ -24,12 +24,15 @@ import hashlib
 import json
 import os
 import random
+import re
 import shlex
 import subprocess
 import sys
 import time
+import zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote
 
 import numpy as np
 
@@ -46,6 +49,8 @@ PUBLISHED_PATIENTS = 331
 EXTS = (".jpg", ".jpeg", ".png", ".heic", ".tif", ".tiff", ".bmp")
 FOLDS, PROTOCOLS = 5, ("photo", "patient")
 TAG = "[smart_om]"
+SMITA = re.compile(r"^SMITA\s*(\d+)(?:-(\d+))?[\s_-]+([RW])(?=[\s_-]|$)", re.I)   # SMITA00024-1_R_VT, SMITA00127-R_UL
+PLAIN = re.compile(r"^(\d{1,2})\s*-\s*[A-Z]{2}\d*$", re.I)                       # "5 - DT"
 
 
 # ---------------------------------------------------------------- data
@@ -58,9 +63,20 @@ def find_root(base):
     return None
 
 
+def person_of(stem):
+    """(person, group) of a file name, or None. person = number + suffix + location. group = the number alone, so two
+    people who share a number are kept together: that can only make the split by patient stricter."""
+    m = SMITA.match(stem)
+    if m:
+        n = int(m.group(1))
+        return f"{n}{'-' + m.group(2) if m.group(2) else ''}_{m.group(3).upper()}", f"G{n:04d}"
+    m = PLAIN.match(stem)
+    return (f"{int(m.group(1))}_plain", f"G{int(m.group(1)):04d}") if m else None
+
+
 def load_rows(root):
-    """One row per unannotated photo: <category>/01. Unannotated/<region>/<ID>_<location>_<site>.JPG"""
-    rows, bad = [], []
+    """One row per unannotated photo: <category>/01. Unannotated/<region>/<name>. person is None without an ID."""
+    rows = []
     for nat_dir in sorted(os.listdir(root)):
         nature = NATURES.get(nat_dir.lower())
         base = os.path.join(root, nat_dir, "01. Unannotated")
@@ -73,27 +89,27 @@ def load_rows(root):
             for fn in sorted(files):
                 if fn.startswith("._") or not fn.lower().endswith(EXTS):
                     continue
-                stem = os.path.splitext(fn)[0]
-                part = [p.strip() for p in stem.split("_")]
-                if len(part) < 3 or not part[0]:
-                    bad.append(os.path.join(d, fn))
-                    continue
+                stem, ext = os.path.splitext(fn)
+                who = person_of(stem) or (None, None)
                 region = os.path.relpath(d, base).replace("\\", "/").split("/")[0]
+                copy = stem if who[0] else f"{stem}_{ext[1:].lower()}"      # "Ca 2.jpg" and "Ca 2.png" both exist
                 rows.append({"abs": os.path.join(d, fn), "name": fn, "nature": nature, "region": region,
-                             "id": part[0].upper(), "loc": part[1].upper(),
+                             "person": who[0], "patient": who[1],
                              "class": "normal" if nature == "normal" else "abnormal",
-                             "path": f"{nature}/{region}/{stem}.jpg"})
-    return rows, bad
+                             "path": f"{nature}/{region}/{copy}.jpg"})
+    return rows
 
 
-def set_patient(rows, choice):
-    n = {"id": len({r["id"] for r in rows}), "id_loc": len({(r["id"], r["loc"]) for r in rows})}
-    print(f"{TAG} patients: {n['id']} by ID, {n['id_loc']} by ID + location (published {PUBLISHED_PATIENTS})")
-    if choice == "auto":
-        choice = next((k for k in ("id", "id_loc") if n[k] == PUBLISHED_PATIENTS), None)
-    for r in rows:
-        r["patient"] = r["id"] if choice != "id_loc" else f"{r['id']}_{r['loc']}"
-    return choice, n
+def metadata_ids(base):
+    """Number of subjects in the dataset's own metadata sheet. Reads the SMITA IDs only, nothing else."""
+    for d, _, files in os.walk(base):
+        for fn in files:
+            if "metadata" in fn.lower() and fn.lower().endswith(".xlsx") and not fn.startswith(("~", ".")):
+                with zipfile.ZipFile(os.path.join(d, fn)) as z:
+                    text = "".join(z.read(n).decode("utf-8", "ignore") for n in z.namelist()
+                                   if n == "xl/sharedStrings.xml" or n.startswith("xl/worksheets/sheet"))
+                return sorted({t.strip() for t in re.findall(r">\s*(SMITA[^<]*\d[^<]*)<", text, re.I)})
+    return []
 
 
 class Joiner:
@@ -155,38 +171,64 @@ def make_small_copies(rows, cache, short=512):
     return have
 
 
-def join_copies(rows, info, work, thr=6):
-    """Joins IDs that share a byte-identical file or a pair confirmed in <work>/same_photo_pairs.csv (columns a, b).
-    Lists near-identical photos under two IDs for a person to look at; the hash alone joins nobody."""
-    J = Joiner({r["patient"] for r in rows})
-    by_sha = defaultdict(list)
+def one_per_photo(rows, info):
+    """Byte-identical files are kept once, under their most serious category."""
+    best = {}
     for r in rows:
+        k = info[r["path"]]["sha"]
+        if k not in best or SEVERITY[r["nature"]] > SEVERITY[best[k]["nature"]]:
+            best[k] = r
+    keep = {id(r) for r in best.values()}
+    return [r for r in rows if id(r) in keep]
+
+
+def join_copies(files, rows, info, cache, work, thr=6):
+    """files = every file with an ID, rows = one per photo. Joins groups that share a byte-identical file or a pair
+    confirmed in <work>/same_photo_pairs.csv (columns a, b). Near-identical photos of two groups go to a page for a
+    person to look at; the hash alone joins nobody."""
+    from PIL import Image
+    J = Joiner({r["patient"] for r in files})
+    by_sha = defaultdict(list)
+    for r in files:
         by_sha[info[r["path"]]["sha"]].append(r)
     same = [g for g in by_sha.values() if len(g) > 1]
     joined = sum(J.join(g[0]["patient"], r["patient"]) for g in same for r in g[1:])
+
+    def gray(path):
+        with Image.open(os.path.join(cache, *path.split("/"))) as im:
+            return np.asarray(im.convert("L").resize((48, 48)), float).ravel()
     H = np.array([int(info[r["path"]]["dhash"]) for r in rows], dtype=np.uint64)
     pairs = []
     for i in range(len(rows) - 1):
         d = np.asarray(mgs.popcount64(H[i] ^ H[i + 1:]))
         for j in np.flatnonzero(d <= thr):
             a, b = rows[i], rows[i + 1 + int(j)]
-            if a["patient"] != b["patient"] and info[a["path"]]["sha"] != info[b["path"]]["sha"]:
-                pairs.append((int(d[j]), a["path"], b["path"]))
-    with open(os.path.join(work, "near_pairs_two_ids.csv"), "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([("distance", "a", "b")] + sorted(pairs))
+            if J.find(a["patient"]) != J.find(b["patient"]):
+                c = float(np.corrcoef(gray(a["path"]), gray(b["path"]))[0, 1])
+                pairs.append((round(c, 3), int(d[j]), a["path"], b["path"]))
+    pairs.sort(reverse=True)
+    with open(os.path.join(work, "near_pairs.csv"), "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([("pixel_correlation", "hash_distance", "a", "b")] + pairs)
+    with open(os.path.join(work, "near_pairs.html"), "w", encoding="utf-8") as f:
+        f.write("<meta charset=utf-8><title>Same photo?</title><style>body{font:15px sans-serif;margin:20px}"
+                "img{height:300px;margin-right:8px}</style><h1>Is it the same photo?</h1><p>Local use only. Two mouths "
+                "that only look alike do not count.</p>")
+        for n, (c, h, a, b) in enumerate(pairs, 1):
+            f.write(f"<h3>Pair {n}</h3><p>{a}<br>{b}<br>pixel correlation {c}, hash distance {h}</p>"
+                    + "".join(f'<img loading=lazy src="img512/{quote(p)}">' for p in (a, b)))
     confirmed = os.path.join(work, "same_photo_pairs.csv")
     n_conf = 0
     if os.path.exists(confirmed):
-        pat = {r["path"]: r["patient"] for r in rows}
+        pat = {r["path"]: r["patient"] for r in files}
         with open(confirmed, newline="", encoding="utf-8-sig") as f:
             for p in csv.DictReader(f):
                 n_conf += 1
                 joined += J.join(pat[p["a"]], pat[p["b"]])
-    for r in rows:
+    for r in files:
         r["patient"] = J.find(r["patient"])
-    return {"identical_file_groups": len(same),
-            "identical_files_with_two_labels": sum(len({r["nature"] for r in g}) > 1 for g in same),
-            "near_pairs_two_ids": len(pairs), "confirmed_pairs": n_conf, "ids_joined": joined}
+    kinds = Counter(" + ".join(sorted({r["nature"] for r in g}, key=SEVERITY.get)) for g in same)
+    return {"identical_file_groups": len(same), "identical_files_by_labels": dict(kinds),
+            "near_pairs_two_groups": len(pairs), "confirmed_pairs": n_conf, "groups_joined": joined}
 
 
 # ---------------------------------------------------------------- folds
@@ -226,14 +268,17 @@ def make_folds(rows, protocol, seed):
     return out
 
 
-def overlap(rows, n_seeds=1000):
+def overlap(rows, info, n_seeds=1000):
     """The authors' procedure: 80:20 by image, stratified by category and region (single-image strata go to
-    training), repeated with many seeds."""
+    training), repeated with many seeds. All files are used, as in their code; shares are of photos with a patient ID."""
     by = defaultdict(list)
     for i, r in enumerate(rows):
         by[(r["nature"], r["region"])].append(i)
-    ids = {p: i for i, p in enumerate(sorted({r["patient"] for r in rows}))}
-    pat = np.array([ids[r["patient"]] for r in rows])
+    ids = {p: i for i, p in enumerate(sorted({r["person"] for r in rows if r["person"]}))}
+    pat = np.array([ids.get(r["person"], len(ids)) for r in rows])           # last number = no ID
+    known = pat < len(ids)
+    shas = {}
+    sha = np.array([shas.setdefault(info[r["path"]]["sha"], len(shas)) for r in rows])
     abn = np.array([r["class"] == "abnormal" for r in rows])
     res = defaultdict(list)
     for s in range(n_seeds):
@@ -244,11 +289,12 @@ def overlap(rows, n_seeds=1000):
                 x = 0.2 * len(g)
                 n = int(x) + (rng.random() < x - int(x))
                 test[rng.permutation(g)[:n]] = True
-        any_tr = np.bincount(pat[~test], minlength=len(ids)) > 0
-        abn_tr = np.bincount(pat[~test & abn], minlength=len(ids)) > 0
-        ta = test & abn
+        any_tr = np.bincount(pat[~test], minlength=len(ids) + 1) > 0
+        abn_tr = np.bincount(pat[~test & abn], minlength=len(ids) + 1) > 0
+        ta = test & abn & known
         res["test_photos"].append(int(test.sum()))
-        res["test_photos_patient_in_training_pct"].append(100 * float(any_tr[pat[test]].mean()))
+        res["test_photos_patient_in_training_pct"].append(100 * float(any_tr[pat[test & known]].mean()))
+        res["identical_file_in_training_and_test"].append(int(np.isin(sha[test], sha[~test]).sum()))
         if ta.any():
             res["abnormal_test_photos"].append(int(ta.sum()))
             res["abnormal_test_photos_with_abnormal_photo_of_same_patient_in_training_pct"].append(
@@ -356,11 +402,11 @@ def summarize(rows, plan, seeds, boot=2000):
     ex = {"with": [], "without": []}
     for s in full:
         for x in (x for x in plan if x["seed"] == s and x["protocol"] == "photo"):
-            tr = {pat[idx[p]] for p, k in x["where"].items() if k == "train" and y[idx[p]]}
+            tr = {rows[idx[p]]["person"] for p, k in x["where"].items() if k == "train" and y[idx[p]]}
             for p, k in x["where"].items():
                 i = idx[p]
                 if k == "test" and y[i]:
-                    ex["with" if pat[i] in tr else "without"].append((pred["photo", s][i], pred["patient", s][i]))
+                    ex["with" if rows[i]["person"] in tr else "without"].append((pred["photo", s][i], pred["patient", s][i]))
     out["exploratory_sensitivity"] = {
         k: {"photo_scores": len(v), "photo": round(float(np.mean([a for a, _ in v])), 4),
             "patient": round(float(np.mean([b for _, b in v])), 4)} for k, v in ex.items() if v}
@@ -384,17 +430,19 @@ def audit_report(a):
          "| Category | Photos found | Published |", "|---|---|---|"]
     L += [f"| {k} | {a['photos'].get(k, 0)} | {v} |" for k, v in PUBLISHED.items()]
     L += [f"| all | {sum(a['photos'].values())} | {sum(PUBLISHED.values())} |", "",
-          f"- Patients: {a['patients_by_key']['id']} by ID, {a['patients_by_key']['id_loc']} by ID + location; "
-          f"published {PUBLISHED_PATIENTS}. Key used: {a['patient_key']}. Groups after joining copies: {a['patient_groups']}.",
-          f"- Photos per patient: median {a['photos_per_patient']['median']:g}, max {a['photos_per_patient']['max']}. "
-          f"Patients with an abnormal photo: {a['patients_with_abnormal']}; with two or more: {a['patients_with_2_abnormal']}.",
-          f"- Patients whose worst photo is cancer: {a['patients_worst']['cancer']}; OPMD: {a['patients_worst']['opmd']}; "
-          f"variation: {a['patients_worst']['variation']}.",
-          f"- File names that could not be read: {a['unreadable_names']}.",
-          f"- Groups of byte-identical files: {a['copies']['identical_file_groups']} (with two different labels: "
-          f"{a['copies']['identical_files_with_two_labels']}).",
-          f"- Near-identical photos under two IDs, to look at: {a['copies']['near_pairs_two_ids']}; confirmed: "
-          f"{a['copies']['confirmed_pairs']}; IDs joined: {a['copies']['ids_joined']}.", "",
+          f"- Files without a patient ID: {a['files_without_id']} ({a['files_without_id_by_category']}). Left out of the "
+          "patient shares below and of part B.",
+          f"- Patients found from the file names: {a['persons']} (number + suffix + location); IDs in the dataset's "
+          f"metadata sheet: {a['metadata_ids']}; published {PUBLISHED_PATIENTS}.",
+          f"- Groups used for the split by patient: {a['patient_groups']} (people who share a number are kept together).",
+          f"- Byte-identical files filed twice: {a['copies']['identical_file_groups']} photos "
+          f"({a['copies']['identical_files_by_labels']}).",
+          f"- Near-identical photos of two groups, to look at: {a['copies']['near_pairs_two_groups']}; confirmed: "
+          f"{a['copies']['confirmed_pairs']}; groups joined: {a['copies']['groups_joined']}.", "",
+          f"Part B uses {a['part_b']['photos']} different photos: {a['part_b']['normal']} normal, "
+          f"{a['part_b']['abnormal']} abnormal ({a['part_b']['variation']} variation, {a['part_b']['opmd']} OPMD). Photos per "
+          f"person: median {a['photos_per_person']['median']:g}, max {a['photos_per_person']['max']}. People with an "
+          f"abnormal photo: {a['persons_with_abnormal']}; with two or more: {a['persons_with_2_abnormal']}.", "",
           "## The dataset authors' split procedure, repeated with 1,000 seeds", "",
           "80:20 by image, stratified by category and region. Not the authors' exact split, which cannot be rebuilt.", "",
           "| In the test part | Median | Range |", "|---|---|---|"]
@@ -431,8 +479,7 @@ def main():
     ap.add_argument("--models", default=os.path.join("models", "smart_om_leak"))
     ap.add_argument("--results", default=os.path.join("results", "paper", "smart_om"))
     ap.add_argument("--seeds", default="42,43,44")
-    ap.add_argument("--patient-key", default="auto", choices=("auto", "id", "id_loc"))
-    ap.add_argument("--pairs-checked", action="store_true", help="near-identical pairs under two IDs were looked at")
+    ap.add_argument("--pairs-checked", action="store_true", help="the pairs in near_pairs.html were looked at")
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--summary-only", action="store_true")
     ap.add_argument("--keep-models", action="store_true")
@@ -443,39 +490,44 @@ def main():
     root = find_root(args.data)
     if root is None:
         sys.exit(f"{TAG} no folder with the four categories (01. Normal ... 04. Oral Cancer) under {args.data}")
-    rows, bad = load_rows(root)
-    if bad:
-        print(f"{TAG} {len(bad)} file names could not be read, e.g. {os.path.basename(bad[0])}")
-    if not rows:
-        sys.exit(f"{TAG} no usable photos under {root}")
-    key, n_key = set_patient(rows, args.patient_key)
+    files = load_rows(root)
+    lost = [r["name"] for r in files if not r["person"] and r["nature"] != "cancer"]
+    if lost:
+        sys.exit(f"{TAG} STOP: {len(lost)} non-cancer file names could not be read: {lost[:20]}")
     os.makedirs(args.work, exist_ok=True)
     cache = os.path.abspath(os.path.join(args.work, "img512"))
-    print(f"{TAG} {len(rows)} photos; making small copies (first time only)...", flush=True)
-    info = make_small_copies(rows, cache)
-    copies = join_copies(rows, info, args.work)
+    print(f"{TAG} {len(files)} files; making small copies (first time only)...", flush=True)
+    info = make_small_copies(files, cache)
+    with_id = [r for r in files if r["person"]]
+    rows = one_per_photo(with_id, info)
+    copies = join_copies(with_id, rows, info, cache, args.work)
+    meta = metadata_ids(args.data)
+    if meta:
+        got = {r["person"].split("_")[0].split("-")[0] for r in with_id}
+        num = {str(int(re.search(r"\d+", t).group())) for t in meta}
+        print(f"{TAG} metadata sheet: {len(meta)} IDs, first {meta[:3]}, last {meta[-3:]}")
+        print(f"{TAG}   with an unusual form: {[t for t in meta if not re.fullmatch(r'SMITA[0-9]{5}', t)][:40]}")
+        print(f"{TAG}   numbers in the sheet but not in the photos: {sorted(num - got, key=int)}")
+        print(f"{TAG}   numbers in the photos but not in the sheet: {sorted(got - num, key=int)}")
 
-    n_pp = Counter(r["patient"] for r in rows)
-    n_ab = Counter(r["patient"] for r in rows if r["class"] == "abnormal")
-    worst = defaultdict(int)
-    for r in rows:
-        worst[r["patient"]] = max(worst[r["patient"]], SEVERITY[r["nature"]])
-    back = {v: k for k, v in SEVERITY.items()}
-    audit = {"photos": dict(Counter(r["nature"] for r in rows)), "patients_by_key": n_key,
-             "patient_key": key or "not settled (ID used for this report)", "patient_groups": len(n_pp),
-             "photos_per_patient": {"median": float(np.median(list(n_pp.values()))), "max": max(n_pp.values())},
-             "patients_with_abnormal": len(n_ab), "patients_with_2_abnormal": sum(v > 1 for v in n_ab.values()),
-             "patients_worst": {k: sum(back[w] == k for w in worst.values()) for k in SEVERITY},
-             "unreadable_names": len(bad), "copies": copies, "overlap_1000_seeds": overlap(rows)}
+    n_pp = Counter(r["person"] for r in rows)
+    n_ab = Counter(r["person"] for r in rows if r["class"] == "abnormal")
+    no_id = [r for r in files if not r["person"]]
+    audit = {"photos": dict(Counter(r["nature"] for r in files)), "files_without_id": len(no_id),
+             "files_without_id_by_category": dict(Counter(r["nature"] for r in no_id)),
+             "persons": len({r["person"] for r in with_id}), "metadata_ids": len(meta),
+             "patient_groups": len({r["patient"] for r in rows}),
+             "photos_per_person": {"median": float(np.median(list(n_pp.values()))), "max": max(n_pp.values())},
+             "persons_with_abnormal": len(n_ab), "persons_with_2_abnormal": sum(v > 1 for v in n_ab.values()),
+             "part_b": {"photos": len(rows), **{k: sum(k in (r["class"], r["nature"]) for r in rows)
+                                                for k in ("normal", "abnormal", "variation", "opmd")}},
+             "copies": copies, "overlap_1000_seeds": overlap(files, info)}
     save(args.results, "smart_om_audit", audit, audit_report(audit))
     if args.audit_only:
         return
-    if key is None:
-        sys.exit(f"{TAG} STOP: neither key gives {PUBLISHED_PATIENTS} patients. Settle it in docs/smart_om_plan.md, then "
-                 "pass --patient-key.")
-    if copies["near_pairs_two_ids"] and not args.pairs_checked:
-        sys.exit(f"{TAG} STOP: look at the pairs in {os.path.join(args.work, 'near_pairs_two_ids.csv')}; list real copies "
-                 "in same_photo_pairs.csv (columns a,b) next to it, then pass --pairs-checked.")
+    if copies["near_pairs_two_groups"] and not args.pairs_checked:
+        sys.exit(f"{TAG} STOP: open {os.path.join(args.work, 'near_pairs.html')} and look at the pairs. List real copies in "
+                 "same_photo_pairs.csv (columns a,b) in the same folder, then pass --pairs-checked.")
 
     seeds = [int(s) for s in args.seeds.split(",")]
     split_dir = os.path.join(args.work, "folds")

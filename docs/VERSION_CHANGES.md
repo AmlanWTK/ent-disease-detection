@@ -541,3 +541,8 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - `docs/smart_om_plan.md`: analysis plan written before any result. SMART-OM (2,469 photos, 331 subjects, Figshare 31341790) as a third dataset for patient-level leakage; not a cancer test (20 cancer images). The authors' public code splits by image without using the patient ID.
 - `scripts/smart_om_leak.py`: part A overlap count (no training); part B 5-fold cross-validation by photo and by patient on the same photos, 3 repeats, 30 models, paired patient bootstrap of the AUROC gap. Tested on made-up images only.
 - Open: the dataset licence field is empty; authors to be asked.
+
+## 2026-12-22 — SMART-OM: plan amended after the file check, before any training
+
+- First part A run on the PC: all 2,469 files present; 68 names off the published pattern, including all 20 cancer photographs (no patient ID); 27 photographs filed under two categories; numbers 6 to 21 used at both locations.
+- `docs/smart_om_plan.md`, Section 7: cancer photographs left out of part B, separate keys for counting and for splitting, duplicate files kept once under the more serious category. `scripts/smart_om_leak.py` changed to match; the look-alike pairs get a local page (`near_pairs.html`).

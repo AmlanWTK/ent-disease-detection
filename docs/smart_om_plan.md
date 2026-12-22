@@ -87,4 +87,27 @@ All three repeats are run before the primary result is interpreted. Repeats are 
 
 ## 7. Changes to this plan
 
-None.
+### 2026-12-22: patient ID, cancer photographs and duplicate files
+
+Made after the file names, file hashes and first overlap count (part A) were seen, and **before any model was trained**.
+The first count covered 2,401 of the 2,469 files, because 68 names did not follow the published pattern: 99.8% of test
+photographs shared a patient with training. Items 1 to 5 replace Section 3 and part of Section 5.
+
+1. **Names.** 48 of the 68 are spelling variants (`SMITA00061_R-DT`, `SMITA00127-R_UL`, `5 - DT`) and are now read.
+2. **Cancer photographs are left out of part B and of the patient shares.** None of the 20 carries a patient ID
+   (`Ca 2.png`, `6026.jpg`), so they cannot be split by patient. The task becomes normal vs variation from normal or
+   OPMD. They still count as files in part A.
+3. **Patient key.** Numbers 6 to 21 are used at both locations, and some numbers have a suffix (`SMITA00024-1`).
+   - To *count* overlap, a person is number + suffix + location. If that wrongly separates one person, the overlap is
+     understated.
+   - To *split* by patient, everyone with the same number is kept together. If that wrongly joins two people, the split
+     is only stricter.
+   Both possible errors work against finding leakage in part A and against leakage in the split by patient, so matching
+   331 subjects exactly is no longer a condition. The number found is reported.
+4. **Files stored twice.** At least 27 photographs are byte-identical under two categories, 26 of them as normal and as a
+   lesion or variation. Part A keeps every file, as the authors' code does, and also counts how often the same file is in
+   training and test. Part B keeps each photograph once, under its more serious category.
+5. **Look-alike pairs** from two groups are checked by eye on a local page before training. As planned, only confirmed
+   same-photo pairs are joined.
+
+Unchanged: the primary measure, folds, repeats, recipe, bootstrap and how the result is read.
