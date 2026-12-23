@@ -148,6 +148,22 @@ and two reviewers cannot give a two-of-three majority.
 - **Limitations to report.** One pair of specialists, no independent adjudicator, and one specialist may influence the
   other in the discussion.
 
+**2026-12-23: specialist 2's labels returned on a copy of package A.** Written when the file arrived, before it was
+compared with the key, the dataset's labels or any model prediction; it was compared only with files A and B, to
+identify who completed it.
+
+- The coordinator confirmed that the second specialist completed the file received on 23 December
+  (`review_answers_A.xlsx`; spreadsheet created 16:48 and last saved 16:50 UTC on 23 December). It is labelled
+  reviewer "A" and lists the photographs in package A's order, not package C's, so it was completed on a copy of
+  package A. Photograph IDs are the same in every package, so the file is used as **file C (specialist 2)** without
+  change. Its answers differ from specialist 1's (4 categories: 71 of 142 agree), consistent with an independent reader.
+- Consequence: both specialists saw the photographs in the same order, so order effects are not balanced between them.
+  This is reported as a deviation. It does not affect blinding, because package A contains no answers.
+- Still to record here: whether specialist 2 worked alone without seeing specialist 1's answers, and the date(s) of
+  labelling.
+- The file has one column more than the browser tool's export (`diagnosis_other_text`) and is kept unchanged.
+- sha256 of the file as received: 461e88a272c2430c7009a83bd5306442dadffbcae1b6c0540f26ea742767a703.
+
 ## 8. Changes before any label (version 1 → 2, 13 December 2026)
 
 - Sample reduced from 579 photographs (all 129 cancer + 150 per other category) to 150 (50 + 34 + 33 + 33), one per

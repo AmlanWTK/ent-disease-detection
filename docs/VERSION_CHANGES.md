@@ -559,3 +559,15 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - Accepted on the user's word, 5 suggestions: abstract 274 → 245 words (as the Word builder counts). Removed the sentence on the final model's 72.6% (still reported in Section 4.4) and shortened four phrases. No other text changed.
 - Rebuilt CBM_package, the upload zip and `submission/for_review_2026-12-23/`. Number check: 906 checked, 39 untraced (the 13 SMART-OM numbers, verified by hand against `results/paper/smart_om/`, and the 26 known before).
+
+## 2026-12-23 — References checked, highlights and cover letter updated (not frozen)
+
+- Accepted on the user's word, 6 suggestions: removed the "Still to add if used" note; cited Flannery et al. 2026 (CBM 206:111603) as new reference [44] in Section 4.8 and the cover letter; removed the unconfirmed page numbers from Geifman [39]; replaced the hash highlight with one on patient-level leakage across two datasets; added the SMART-OM result to the cover letter.
+- Checked against their sources: Guo [42] and Zauner [28] correct as written; Yadav [11] still "submitted" (to IEEE JBHI, per their repository).
+- Rebuilt the package, upload zip and the manuscript PDF in `submission/for_review_2026-12-23/`. 44 references, all cited in order; abstract 245 words.
+
+## 2026-12-23 — Specialist review: file C received
+
+- Specialist 2's labels arrived on a copy of package A (same IDs, package A's order). Recorded as file C in `docs/specialist_review/PROTOCOL.md` Section 7 before any comparison with the key, the dataset's labels or model predictions; still to record there: whether specialist 2 worked alone, and the labelling dates.
+- Planned agreement, files A vs C (8 "Cannot assess" left out, n = 142): four categories 71/142, Cohen's kappa 0.31 (95% CI 0.20–0.42); cancer vs not cancer 112/142, kappa 0.51 (0.36–0.64). Every photograph specialist 2 called cancer, specialist 1 did too; specialist 1 called 30 more cancer.
+- 79 disagreements prepared for the joint discussion (local, git-ignored: `data/specialist_review/open_discussion.html`, `discussion_list.csv`). `key_PRIVATE.csv` stays closed until the discussion is recorded.
