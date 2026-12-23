@@ -574,7 +574,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 ## 2026-12-24 — Manuscript shortened to about 9,000 words (not frozen)
 
-- Based on the journal length study (`submission/length_assessment_2026-12-23.md`, local): main text cut from 11,827 to 9,262 words (builder count; abstract 245), in three rounds of suggestion cards, each accepted on the user's word. No result, analysis, figure or reference removed; 7 figures and 44 references unchanged.
+- Based on the journal length study (`submission/length_assessment_2026-12-23.md`, local): main text cut from 11,827 to 9,055 words (builder count; abstract 245), in four rounds of suggestion cards (the last trimmed the Section 5.3 checklist from nine items to eight), each accepted on the user's word. No result, analysis, figure or reference removed; 7 figures and 44 references unchanged.
 - Main text reports split v1c only; split v1 results point to the supplement. Table 4 (development models v1–v9) moved to Supplementary Table S1a, so the Oral Diseases table is now Table 4. Section 4.6 is now "Cancer versus everything else on MOD", with selective prediction in one sentence (Figure 5 kept). Limitations cut from 864 to about 490 words.
 - Supplement: new S16 (software and hardware, moved from Section 3.5), new Table S1a, intro now says S1–S16.
-- Rebuilt the package, upload zip and review PDFs in `submission/for_review_2026-12-24/` (manuscript with figures 54 pages double-spaced, supplement 35). Number check: 690 numbers, 38 untraced, all carried over unchanged from earlier versions.
+- Rebuilt the package, upload zip and review PDFs in `submission/for_review_2026-12-24/` (manuscript with figures 54 pages double-spaced, supplement 35). Number check: 680 numbers, 37 untraced, all carried over unchanged from earlier versions.
