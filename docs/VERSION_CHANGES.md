@@ -546,3 +546,16 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - First part A run on the PC: all 2,469 files present; 68 names off the published pattern, including all 20 cancer photographs (no patient ID); 27 photographs filed under two categories; numbers 6 to 21 used at both locations.
 - `docs/smart_om_plan.md`, Section 7: cancer photographs left out of part B, separate keys for counting and for splitting, duplicate files kept once under the more serious category. `scripts/smart_om_leak.py` changed to match; the look-alike pairs get a local page (`near_pairs.html`).
+
+## 2026-12-22 — SMART-OM results (part B finished)
+
+- Look-alike pairs: all 47 checked by eye on the PC (`review_pairs.html`); none was the same photograph, so no groups were joined. Answers kept on the PC (`data/external/smart_om_work/pair_answers.csv`).
+- Part A: all 2,469 files read; counts match the paper. Repeating the authors' 80:20 split by image, 99.6% of test photos (range 97.9–100) share a patient with training; about 9 test photos (1–17) have a byte-identical copy in training filed under another category.
+- Part B (30 models, about 6 h on the PC): AUROC 0.917 by photo vs 0.913 by patient, gap +0.004 (95% interval −0.008 to +0.015); per repeat −0.025, −0.002, +0.038. Under the plan (Section 6) this is "no inflation detected". Results in `results/paper/smart_om/` on branch `pc-v1c-results` (commit 50c27a0).
+- Manuscript and supplement (accepted on the user's word, 10 suggestions): new Section 3.9 and reference [43] (SMART-OM, Sci Data 2026;13:676); SMART-OM paragraph in Section 4.8 (heading now "…Sri Lankan and SMART-OM photographs"); one clause each in the Abstract, Introduction, contribution 4, Discussion, Conclusion and Data availability; new Limitations item; new Supplementary Section S15 (tables S15a–c). Abstract 264 → 288 words; main text about 12,200 words.
+- Rebuilt CBM_package, upload zip and `submission/for_review_2026-12-22/` (manuscript 62 pages, supplement 34). Checks: 43 references cited in order; all section and supplement references resolve; every SMART-OM number matches `results/paper/smart_om/` (the number checker cannot trace them because those files are on branch `pc-v1c-results`). Not re-frozen.
+
+## 2026-12-23 — Abstract under 250 words (not frozen)
+
+- Accepted on the user's word, 5 suggestions: abstract 274 → 245 words (as the Word builder counts). Removed the sentence on the final model's 72.6% (still reported in Section 4.4) and shortened four phrases. No other text changed.
+- Rebuilt CBM_package, the upload zip and `submission/for_review_2026-12-23/`. Number check: 906 checked, 39 untraced (the 13 SMART-OM numbers, verified by hand against `results/paper/smart_om/`, and the 26 known before).
