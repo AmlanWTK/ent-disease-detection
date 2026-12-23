@@ -571,3 +571,10 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Specialist 2's labels arrived on a copy of package A (same IDs, package A's order). Recorded as file C in `docs/specialist_review/PROTOCOL.md` Section 7 before any comparison with the key, the dataset's labels or model predictions; still to record there: whether specialist 2 worked alone, and the labelling dates.
 - Planned agreement, files A vs C (8 "Cannot assess" left out, n = 142): four categories 71/142, Cohen's kappa 0.31 (95% CI 0.20–0.42); cancer vs not cancer 112/142, kappa 0.51 (0.36–0.64). Every photograph specialist 2 called cancer, specialist 1 did too; specialist 1 called 30 more cancer.
 - 79 disagreements prepared for the joint discussion (local, git-ignored: `data/specialist_review/open_discussion.html`, `discussion_list.csv`). `key_PRIVATE.csv` stays closed until the discussion is recorded.
+
+## 2026-12-24 — Manuscript shortened to about 9,000 words (not frozen)
+
+- Based on the journal length study (`submission/length_assessment_2026-12-23.md`, local): main text cut from 11,827 to 9,262 words (builder count; abstract 245), in three rounds of suggestion cards, each accepted on the user's word. No result, analysis, figure or reference removed; 7 figures and 44 references unchanged.
+- Main text reports split v1c only; split v1 results point to the supplement. Table 4 (development models v1–v9) moved to Supplementary Table S1a, so the Oral Diseases table is now Table 4. Section 4.6 is now "Cancer versus everything else on MOD", with selective prediction in one sentence (Figure 5 kept). Limitations cut from 864 to about 490 words.
+- Supplement: new S16 (software and hardware, moved from Section 3.5), new Table S1a, intro now says S1–S16.
+- Rebuilt the package, upload zip and review PDFs in `submission/for_review_2026-12-24/` (manuscript with figures 54 pages double-spaced, supplement 35). Number check: 690 numbers, 38 untraced, all carried over unchanged from earlier versions.
