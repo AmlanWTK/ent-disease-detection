@@ -28,7 +28,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
 SKIP_SECTIONS = ("Draft status", "Figures and supplementary material", "Submission materials")
-INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))")
+INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(<[^>]+>\)|\[[^\]]+\]\([^)]+\))")
 PLACEHOLDER = re.compile(r"\[(PENDING|To add|to add|confirm|Confirm|Authors to confirm|Add one|Check|Corresponding|repository URL)[^\]]*\]")
 
 
@@ -50,6 +50,8 @@ def add_runs(par, text, bold=False, italic=False):
             piece, mono = piece[1:-1], True
         elif piece.startswith("[") and "](" in piece:
             label, url = piece[1:].split("](", 1)
+            if url.startswith("<"):                      # [text](<url with brackets>)
+                url = url[1:-2] + ")"
             piece = label if label == url[:-1] else f"{label} ({url[:-1]})"
         pos = 0
         for m in list(PLACEHOLDER.finditer(piece)) + [None]:
