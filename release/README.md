@@ -1,7 +1,7 @@
 # Data release: leakage audit of the MOD dataset
 
-This folder accompanies the paper "Leakage inflates oral disease classification on the MOD dataset: an audit and an
-honest benchmark". It contains **no images**: only file names, hashes and model outputs, so that anyone with their own
+This folder accompanies the paper "Image-copy leakage inflates oral disease classification accuracy: an audit of two
+public datasets". It contains **no images**: only file names, hashes and model outputs, so that anyone with their own
 copy of the datasets can rebuild every split and check every number.
 
 ## Files
@@ -14,7 +14,7 @@ copy of the datasets can rebuild every split and check every number.
 | `mod_split_v1c_moves.csv` | The 18 photographs whose partition changed from split v1 to split v1c (`from`, `to`). |
 | `mod_hashes.csv` | For each of the 501 photographs: MD5 and the difference hash (dHash, 64 bit, hex) of the central 80% in all eight orientations (4 rotations x mirror). Two images are treated as copies when the minimum Hamming distance over orientations is <= 6. |
 | `released_mod_to_photo.csv` | Every image of the authors' augmented release (5,143 images) with its folder split, Keras name stem, release photo group, matched original photograph, match method (`md5`, `hash`, `embedding`, `name`, `unmatched`), hash distance, embedding cosine, and its side when the release is regrouped by split v1 (`rel_v1_split`) and by split v1c (`rel_v1c_split`, the primary comparison). |
-| `predictions/*.csv` | Per-image test predictions of every model in the paper: `path` (or `name`), `true`, `pred` and one probability column per class. Names: `mouth_mod_v1`...`v9`, `mouth_mod_v9c` (honest benchmark), `paper_leak_*` (leak experiment, split v1), `leak_v1c_*` (our augmentation on split v1c), `sweep_*` and `sweep_v1c_*` (network x seed sweep on split v1 and v1c), `authors_recipe_v1c_*` (the dataset authors' recipe on split v1c), `cv_*` (cross-validation benchmark), `external_<model>_<view>` (Sri Lankan photographs, identified by photo ID only). |
+| `predictions/*.csv` | Per-image test predictions of every model in the paper: `path` (or `name`), `true`, `pred` and one probability column per class. Names: `mouth_mod_v1`...`v9`, `mouth_mod_v9c` (leakage-controlled benchmark), `paper_leak_*` (leak experiment, split v1), `leak_v1c_*` (our augmentation on split v1c), `sweep_*` and `sweep_v1c_*` (network x seed sweep on split v1 and v1c), `authors_recipe_v1c_*` (the dataset authors' recipe on split v1c), `cv_*` (cross-validation benchmark), `external_<model>_<view>` (Sri Lankan photographs, identified by photo ID only). |
 | `sri_lanka_roboflow_overlap.csv` | The 71 Sri Lankan photographs (53 patients) found re-uploaded in the Roboflow PANGIL collection, with the number of verified copies and whether a copy was among v6's training rows (7 photographs, 4 patients). Photo IDs only. These are the exclusion lists of the sensitivity analysis (Supplementary Table S6d). |
 | `kaggle_oral_diseases/groups.csv`, `cross_class_pairs.csv` | Copy audit of the Kaggle "Oral Diseases" dataset (version 3; Section 3.8): every image of the six-class set (11,653) with its copy group and traced original, and the 1,561 verified pairs of the same photograph under two labels, with SIFT inliers. File names only; the images are on Kaggle (licence listed as unknown) and are not redistributed. |
 | `sri_lanka_splits/*.csv` | The Sri Lankan splits of the patient-leak experiment (Section 4.8): `photo`, `class`, `patient_group` (patient IDs joined when two patients share a near-identical photograph), `split`, for the split by photograph and by patient at each seed. |
