@@ -33,7 +33,7 @@ PLACEHOLDER = re.compile(r"\[(PENDING|To add|to add|confirm|Confirm|Authors to c
 
 
 def unescape(t):
-    return re.sub(r"\\([\[\]\*_`#\-|.()])", r"\1", t)
+    return re.sub(r"\\([\[\]\*_`#\-|.()~+!<>{}])", r"\1", t)
 
 
 def add_runs(par, text, bold=False, italic=False):
