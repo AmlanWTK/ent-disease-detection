@@ -1,0 +1,175 @@
+{
+ "seeds": {
+  "42": {
+   "clean": {
+    "accuracy": 0.6727272727272727,
+    "balanced_accuracy": 0.6407584433612544,
+    "macro_f1": 0.6260986547085202,
+    "cancer_auroc": 0.9317094388864724
+   },
+   "leaky": {
+    "accuracy": 0.6636363636363637,
+    "balanced_accuracy": 0.6806314051498851,
+    "macro_f1": 0.6142703565201856,
+    "cancer_auroc": 0.9195302305350153
+   },
+   "paired": {
+    "photos": 220,
+    "patients": 78,
+    "diff": {
+     "accuracy": -0.009090909090909038,
+     "balanced_accuracy": 0.039872961788630645,
+     "macro_f1": -0.01182829818833464,
+     "cancer_auroc": -0.012179208351457138
+    },
+    "ci95": {
+     "accuracy": [
+      -0.0752212389380531,
+      0.0539215686274509
+     ],
+     "balanced_accuracy": [
+      -0.029374872554385756,
+      0.1418517432989307
+     ],
+     "macro_f1": [
+      -0.08073446404223272,
+      0.061224311588194635
+     ],
+     "cancer_auroc": [
+      -0.07892659826361492,
+      0.024880382775119614
+     ]
+    },
+    "clean_only_correct": 21,
+    "leaky_only_correct": 19,
+    "both_correct": 127,
+    "both_wrong": 53
+   }
+  },
+  "43": {
+   "clean": {
+    "accuracy": 0.6916167664670658,
+    "balanced_accuracy": 0.7613471314451706,
+    "macro_f1": 0.5704733746835849,
+    "cancer_auroc": 0.9894578313253012
+   },
+   "leaky": {
+    "accuracy": 0.6586826347305389,
+    "balanced_accuracy": 0.640159767610748,
+    "macro_f1": 0.5281917920267436,
+    "cancer_auroc": 0.9578313253012049
+   },
+   "paired": {
+    "photos": 334,
+    "patients": 67,
+    "diff": {
+     "accuracy": -0.03293413173652693,
+     "balanced_accuracy": -0.12118736383442263,
+     "macro_f1": -0.04228158265684134,
+     "cancer_auroc": -0.031626506024096335
+    },
+    "ci95": {
+     "accuracy": [
+      -0.11004784688995217,
+      0.008620689655172376
+     ],
+     "balanced_accuracy": [
+      -0.14299605348727407,
+      -0.0007804468461874992
+     ],
+     "macro_f1": [
+      -0.10800069661733136,
+      -0.008261301797694687
+     ],
+     "cancer_auroc": [
+      -0.043543543543543506,
+      -0.01981981981981984
+     ]
+    },
+    "clean_only_correct": 43,
+    "leaky_only_correct": 32,
+    "both_correct": 188,
+    "both_wrong": 71
+   }
+  },
+  "44": {
+   "clean": {
+    "accuracy": 0.7429906542056075,
+    "balanced_accuracy": 0.6932418411620449,
+    "macro_f1": 0.6722293420341798,
+    "cancer_auroc": 0.9799679487179487
+   },
+   "leaky": {
+    "accuracy": 0.780373831775701,
+    "balanced_accuracy": 0.8022818021756901,
+    "macro_f1": 0.7527433140336366,
+    "cancer_auroc": 0.8725961538461539
+   },
+   "paired": {
+    "photos": 214,
+    "patients": 75,
+    "diff": {
+     "accuracy": 0.03738317757009346,
+     "balanced_accuracy": 0.10903996101364521,
+     "macro_f1": 0.08051397199945676,
+     "cancer_auroc": -0.10737179487179482
+    },
+    "ci95": {
+     "accuracy": [
+      -0.015151515151515138,
+      0.09677419354838712
+     ],
+     "balanced_accuracy": [
+      0.032558139534883734,
+      0.1953972413433458
+     ],
+     "macro_f1": [
+      0.002544401287686182,
+      0.15927597630309454
+     ],
+     "cancer_auroc": [
+      -0.7010309278350516,
+      0.028037383177570097
+     ]
+    },
+    "clean_only_correct": 13,
+    "leaky_only_correct": 21,
+    "both_correct": 146,
+    "both_wrong": 34
+   }
+  }
+ },
+ "failed": [],
+ "splits": {
+  "42": {
+   "test_photos": 220,
+   "test_patients": 78,
+   "single_photo_test_patients_dropped": 20,
+   "companions_added": 184,
+   "train_photos": 2140,
+   "val_photos": 436
+  },
+  "43": {
+   "test_photos": 334,
+   "test_patients": 67,
+   "single_photo_test_patients_dropped": 31,
+   "companions_added": 304,
+   "train_photos": 1929,
+   "val_photos": 402
+  },
+  "44": {
+   "test_photos": 214,
+   "test_patients": 75,
+   "single_photo_test_patients_dropped": 23,
+   "companions_added": 181,
+   "train_photos": 2137,
+   "val_photos": 445
+  }
+ },
+ "mean_gain": {
+  "accuracy": -0.0015472877524475015,
+  "balanced_accuracy": 0.009241852989284408,
+  "macro_f1": 0.008801363718093591,
+  "cancer_auroc": -0.050392503082449434
+ }
+}
