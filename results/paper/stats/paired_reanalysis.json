@@ -1,0 +1,319 @@
+{
+ "resamples": 10000,
+ "leak_gaps": {
+  "dinov2_base": {
+   "network": "DINOv2-base",
+   "gap": 0.3685006027068721,
+   "ci95_paired": [
+    0.26086871896431385,
+    0.47961550234313455
+   ],
+   "p_null_centred": 0.0,
+   "ci95_independent": [
+    0.2639128853174591,
+    0.4772930814236539
+   ],
+   "images": [
+    1028,
+    623
+   ],
+   "groups_union": 455,
+   "groups_shared": 58,
+   "groups": [
+    452,
+    61
+   ],
+   "p_holm": 0.0
+  },
+  "vit_b_16": {
+   "network": "ViT-B/16",
+   "gap": 0.4035866784085207,
+   "ci95_paired": [
+    0.2972119638867213,
+    0.5106849412180168
+   ],
+   "p_null_centred": 0.0,
+   "ci95_independent": [
+    0.2987002010715658,
+    0.5128704228232811
+   ],
+   "images": [
+    1028,
+    623
+   ],
+   "groups_union": 455,
+   "groups_shared": 58,
+   "groups": [
+    452,
+    61
+   ],
+   "p_holm": 0.0
+  },
+  "resnet50": {
+   "network": "ResNet-50",
+   "gap": 0.4787366264653896,
+   "ci95_paired": [
+    0.3740739642387241,
+    0.5833548733842571
+   ],
+   "p_null_centred": 0.0,
+   "ci95_independent": [
+    0.37612372969025987,
+    0.5833170260195144
+   ],
+   "images": [
+    1028,
+    623
+   ],
+   "groups_union": 455,
+   "groups_shared": 58,
+   "groups": [
+    452,
+    61
+   ],
+   "p_holm": 0.0
+  },
+  "inception_resnet_v2": {
+   "network": "InceptionResNetV2",
+   "gap": 0.42633495928866005,
+   "ci95_paired": [
+    0.33493303454082357,
+    0.5180517416998297
+   ],
+   "p_null_centred": 0.0,
+   "ci95_independent": [
+    0.33760803719906474,
+    0.5197255503553834
+   ],
+   "images": [
+    1028,
+    623
+   ],
+   "groups_union": 455,
+   "groups_shared": 58,
+   "groups": [
+    452,
+    61
+   ],
+   "p_holm": 0.0
+  }
+ },
+ "external": [
+  {
+   "a": "rel_shipped_6cls",
+   "b": "rel_v1_6cls",
+   "view": "whole",
+   "what": "released folders vs the same files regrouped by split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.024664023898869347,
+   "ci95_paired_bootstrap": [
+    -0.06477623157970781,
+    0.01381995357567328
+   ],
+   "p_null_centred_bootstrap": 0.2067,
+   "p_permutation": 0.23607639236076391,
+   "reported": {
+    "diff": -0.024664023898869347,
+    "ci95": [
+     -0.065638116197267,
+     0.013647632625311688
+    ],
+    "p": 0.199,
+    "p_holm": 0.398
+   },
+   "p_null_centred_bootstrap_holm": 0.4134,
+   "p_permutation_holm": 0.47215278472152783
+  },
+  {
+   "a": "rel_shipped_6cls",
+   "b": "honest_6cls",
+   "view": "whole",
+   "what": "released folders vs group split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.06558622504768652,
+   "ci95_paired_bootstrap": [
+    -0.1059050339548735,
+    -0.025210938361125427
+   ],
+   "p_null_centred_bootstrap": 0.0015,
+   "p_permutation": 0.0005999400059994001,
+   "reported": {
+    "diff": -0.06558622504768652,
+    "ci95": [
+     -0.10648260684874024,
+     -0.027158595550717472
+    ],
+    "p": 0.002,
+    "p_holm": 0.008
+   },
+   "p_null_centred_bootstrap_holm": 0.0075,
+   "p_permutation_holm": 0.0035996400359964006
+  },
+  {
+   "a": "aug_random_6cls",
+   "b": "honest_6cls",
+   "view": "whole",
+   "what": "random split of augmented images vs group split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.049203235355566255,
+   "ci95_paired_bootstrap": [
+    -0.09980409600207739,
+    -0.007734996411963036
+   ],
+   "p_null_centred_bootstrap": 0.037,
+   "p_permutation": 0.0710928907109289,
+   "reported": {
+    "diff": -0.049203235355566255,
+    "ci95": [
+     -0.09718156133628002,
+     -0.007369287753942397
+    ],
+    "p": 0.021,
+    "p_holm": 0.063
+   },
+   "p_null_centred_bootstrap_holm": 0.11099999999999999,
+   "p_permutation_holm": 0.21327867213278673
+  },
+  {
+   "a": "mouth_mod_v9_dinov2_base_x10",
+   "b": "rel_shipped_6cls",
+   "view": "whole",
+   "what": "v9 vs released folders",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": 0.06857901034586611,
+   "ci95_paired_bootstrap": [
+    0.03453107894679907,
+    0.10634232243209635
+   ],
+   "p_null_centred_bootstrap": 0.0006,
+   "p_permutation": 0.00019998000199980003,
+   "reported": {
+    "diff": 0.06857901034586611,
+    "ci95": [
+     0.0361404648443158,
+     0.10633484735859022
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "p_null_centred_bootstrap_holm": 0.0036,
+   "p_permutation_holm": 0.0015998400159984002
+  },
+  {
+   "a": "rel_shipped_6cls",
+   "b": "rel_v1_6cls",
+   "view": "crop",
+   "what": "released folders vs the same files regrouped by split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.05794960290650186,
+   "ci95_paired_bootstrap": [
+    -0.08986479910673818,
+    -0.029285048149808226
+   ],
+   "p_null_centred_bootstrap": 0.0001,
+   "p_permutation": 0.000999900009999,
+   "reported": {
+    "diff": -0.05794960290650186,
+    "ci95": [
+     -0.09247998477200438,
+     -0.028365657703375114
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "p_null_centred_bootstrap_holm": 0.0008,
+   "p_permutation_holm": 0.004999500049995
+  },
+  {
+   "a": "rel_shipped_6cls",
+   "b": "honest_6cls",
+   "view": "crop",
+   "what": "released folders vs group split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.04949491660629546,
+   "ci95_paired_bootstrap": [
+    -0.0827823746254687,
+    -0.016443573991139566
+   ],
+   "p_null_centred_bootstrap": 0.0047,
+   "p_permutation": 0.0014998500149985001,
+   "reported": {
+    "diff": -0.04949491660629546,
+    "ci95": [
+     -0.08305906438658865,
+     -0.018056489339404402
+    ],
+    "p": 0.001,
+    "p_holm": 0.005
+   },
+   "p_null_centred_bootstrap_holm": 0.0188,
+   "p_permutation_holm": 0.0059994000599940004
+  },
+  {
+   "a": "aug_random_6cls",
+   "b": "honest_6cls",
+   "view": "crop",
+   "what": "random split of augmented images vs group split v1",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": -0.0026210612856224502,
+   "ci95_paired_bootstrap": [
+    -0.04645405760585531,
+    0.0373665667699734
+   ],
+   "p_null_centred_bootstrap": 0.896,
+   "p_permutation": 0.9041095890410958,
+   "reported": {
+    "diff": -0.0026210612856224502,
+    "ci95": [
+     -0.045606415286504935,
+     0.03619041945941035
+    ],
+    "p": 0.923,
+    "p_holm": 0.923
+   },
+   "p_null_centred_bootstrap_holm": 0.896,
+   "p_permutation_holm": 0.9041095890410958
+  },
+  {
+   "a": "mouth_mod_v9_dinov2_base_x10",
+   "b": "rel_shipped_6cls",
+   "view": "crop",
+   "what": "v9 vs released folders",
+   "photos": 2986,
+   "patients": 651,
+   "cancer_photos": 129,
+   "diff": 0.07739456740278872,
+   "ci95_paired_bootstrap": [
+    0.045422098215245316,
+    0.11182524608598729
+   ],
+   "p_null_centred_bootstrap": 0.0001,
+   "p_permutation": 0.00029997000299970003,
+   "reported": {
+    "diff": 0.07739456740278872,
+    "ci95": [
+     0.04626919732493501,
+     0.11159292475742365
+    ],
+    "p": 0.0,
+    "p_holm": 0.0
+   },
+   "p_null_centred_bootstrap_holm": 0.0008,
+   "p_permutation_holm": 0.0020997900209979003
+  }
+ ]
+}
