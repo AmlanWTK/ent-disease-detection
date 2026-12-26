@@ -1,0 +1,81 @@
+{
+  "version": "honest_v1c_6cls",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-26 20:11",
+  "git_commit": "db8c5e0",
+  "note": "v1c external check (docs/v1c_external_protocol.md): honest_v1c, 6 classes",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": false,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.808,
+      "best_epoch": 9
+    }
+  ],
+  "val_macro_f1": 0.808,
+  "best_epoch": 9,
+  "n_train": 366,
+  "n_val": 73,
+  "n_test": 62,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\leak_experiment\\honest_v1c.csv",
+  "test_accuracy": 0.6935,
+  "test_macro_f1": 0.6977,
+  "test_accuracy_ci95": [
+    0.5806,
+    0.8065
+  ],
+  "test_macro_f1_ci95": [
+    0.5536,
+    0.8066
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.5714,
+    "CoS": 1.0,
+    "Gum": 0.625,
+    "OLP": 0.6429,
+    "OT": 0.5,
+    "cancer": 0.7368
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6935,
+      "macro_f1": 0.6977
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.7258,
+      "macro_f1": 0.737
+    }
+  ],
+  "train_minutes": 3.1,
+  "gpu_peak_gb": 4.47,
+  "gpu_mem_fraction": 0.55
+}

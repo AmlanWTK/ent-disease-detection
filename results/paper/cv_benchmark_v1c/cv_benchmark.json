@@ -1,0 +1,32 @@
+{
+ "networks": {
+  "dinov2_base": {
+   "folds_done": 15,
+   "folds_planned": 15,
+   "fold_macro_f1_mean": 0.7152401410272697,
+   "fold_macro_f1_sd": 0.04233242449572818,
+   "fold_accuracy_mean": 0.7145107313228218,
+   "pooled": [
+    {
+     "accuracy": 0.7225548902195609,
+     "macro_f1": 0.7295395591748505,
+     "n": 501
+    },
+    {
+     "accuracy": 0.7065868263473054,
+     "macro_f1": 0.7142094241378053,
+     "n": 501
+    },
+    {
+     "accuracy": 0.7145708582834331,
+     "macro_f1": 0.7115586851219035,
+     "n": 501
+    }
+   ]
+  }
+ },
+ "pairs": [],
+ "k": 5,
+ "repeats": 3,
+ "test_train_ratio": 0.3333333333333333
+}
