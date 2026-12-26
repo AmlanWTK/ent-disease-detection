@@ -29,7 +29,7 @@ SUMMARY = ("Abstract", "1 Introduction", "5", "6 Conclusion", "Highlights", "Lea
 P = "results/paper/"
 ALL_PAPER = [P + "leak/*", P + "detector/*.md", P + "detector/*.json", P + "external/**/*.md",
              P + "external/**/*.json", P + "zenodo_leak/*", P + "zenodo_leak_paired/*", P + "sweep/*", P + "stats/*.md", P + "stats/*.json",
-             P + "cv_benchmark/*", P + "nn_test/*", "release/README.md", "release/MANIFEST.json",
+             P + "cv_benchmark/*", P + "cv_benchmark_v1c/*", P + "leak_v1c_6cls/**/*.txt", P + "nn_test/*", "release/README.md", "release/MANIFEST.json",
              P + "rashid_repro/*.md", P + "rashid_repro/*.json", P + "rashid_repro/*.txt",
              P + "software_versions.md"]
 NEW = [P + "leak_v1c/**/*.json", P + "leak_v1c/**/*.md", P + "sweep_v1c/*", P + "split_v1c/*", P + "v9c/*.md",
@@ -52,7 +52,7 @@ SOURCES = {  # section-number prefix -> globs (sections of the 2026-12 manuscrip
     "4.5": [P + "stats/*.md", P + "stats/*.json", P + "cv_benchmark/*", P + "sweep_v1c/*", P + "v9c/*.md",
             P + "v9c/*.json"],
     "4.6": [P + "stats/*.md", P + "stats/*.json", P + "v9c/*.md", P + "v9c/*.json"] + MODELS,
-    "4.7": [P + "external/**/*.md", P + "external/**/*.json"],
+    "4.7": [P + "external/**/*.md", P + "external/**/*.json", P + "stats/paired_*"],
     "4.8": [P + "zenodo_leak/*", P + "zenodo_leak_paired/*", P + "smart_om/*"],
     "4.9": [P + "leak_dose/*"],
     "4.10": [P + "kaggle_oral/**/*.md", P + "kaggle_oral/**/*.json"],
