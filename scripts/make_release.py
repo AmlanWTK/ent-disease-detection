@@ -46,6 +46,9 @@ PRED_SOURCES = [
     ("results/paper/rashid_repro_v1c/runs/*/test_predictions.csv", "authors_recipe_v1c_{}"),
     ("results/paper/v9c/test_predictions.csv", "mouth_mod_v9c"),             # final model on split v1c
     ("results/paper/external/zenodo/predictions_*.csv", "external_{}"),      # Sri Lankan photos (IDs only)
+    ("results/paper/external/zenodo_v1c/predictions_*.csv", "external_{}"),  # split-v1c models, Sri Lankan photos
+    ("results/paper/leak_v1c_6cls/runs/*/test_predictions.csv", "leak_v1c_{}"),  # 6-class split-v1c checks (S18)
+    ("results/paper/cv_benchmark_v1c/runs/*/test_predictions.csv", "cv_v1c_{}"),  # CV with split-v1c groups
 ]
 FORBIDDEN_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp", ".pt", ".pth", ".onnx", ".zip"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")

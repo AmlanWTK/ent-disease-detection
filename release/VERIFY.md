@@ -4,7 +4,7 @@ Release: `release/`. 0 check(s) failed.
 
 | Result | Check | Detail |
 |---|---|---|
-| pass | every file matches MANIFEST.json (SHA-256) | 225 files, commit 70337f657f |
+| pass | every file matches MANIFEST.json (SHA-256) | 248 files, commit 47e35e4110 |
 | pass | split v1: each photograph listed once | 501 rows |
 | pass | split v1: every photo group in one partition | 0 of 469 groups cross |
 | pass | split v1c: each photograph listed once | 501 rows |
@@ -42,7 +42,7 @@ Release: `release/`. 0 check(s) failed.
 | pass | Sri Lankan patient_s42.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
 | pass | Sri Lankan patient_s43.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
 | pass | Sri Lankan patient_s44.csv: no patient group in more than one partition | 3000 photos, 651 patient groups |
-| pass | every external prediction file covers the same photographs | 12 files |
+| pass | every external prediction file covers the same photographs | 18 files |
 | pass | external photographs: paper says 2986 | files give 2986 |
 | pass | external patients: paper says 714 | files give 714 |
 | pass | Roboflow overlap photos: paper says 71 | files give 71 |

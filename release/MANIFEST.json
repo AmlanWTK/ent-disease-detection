@@ -1,13 +1,13 @@
 {
- "commit": "70337f657f6448c8dcb6f0b62fbc2532a99ee251",
+ "commit": "47e35e411082450e6ea1a8553b391f94ae344cb2",
  "files": {
   "README.md": {
-   "bytes": 6268,
-   "sha256": "8df4509c8e139f9c8924ad89934ceb2d8ce61d2583fe188d580430108fa7c5dd"
+   "bytes": 6462,
+   "sha256": "9f9e8702fc2b9d21c399c8a9a32e262d993095bd6f86ed64d61f89f2fab30321"
   },
   "REPRODUCE.md": {
-   "bytes": 6888,
-   "sha256": "4ae976eb4e5c4f1c93f2e7f643e5811d91afd37e96ab58e6c961fdb38e949dc2"
+   "bytes": 7644,
+   "sha256": "ddd42466fd4b9642fb6371b80371b50e65e28d80dccb07ddd76bae4d5013a321"
   },
   "mod_copy_links.csv": {
    "bytes": 8190,
@@ -409,6 +409,66 @@
    "bytes": 7522,
    "sha256": "dc2d2f4652a686e0bf034a31f339a88ab58a2061351d55844794f9c3c8db19a3"
   },
+  "predictions/cv_v1c_dinov2_base_r0_f0.csv": {
+   "bytes": 7589,
+   "sha256": "1b0d635c83d87785e7df87a0a47dbd2cb6b49dfdb6422bb47e76ade0b2b86373"
+  },
+  "predictions/cv_v1c_dinov2_base_r0_f1.csv": {
+   "bytes": 8122,
+   "sha256": "10caa044e5844e829b3c963ebc3e47a0dd4cdc21b05c6dbcf5f9d17689f64572"
+  },
+  "predictions/cv_v1c_dinov2_base_r0_f2.csv": {
+   "bytes": 8081,
+   "sha256": "19b40bf8ac8a2d5624abcfda5745ba36042336986c0c175d4cf7856efdcad2d5"
+  },
+  "predictions/cv_v1c_dinov2_base_r0_f3.csv": {
+   "bytes": 8069,
+   "sha256": "6097fe84500b49597acc4a0f141d48bf8abd12370a14699a32b86f94da24a3e8"
+  },
+  "predictions/cv_v1c_dinov2_base_r0_f4.csv": {
+   "bytes": 7691,
+   "sha256": "d3b0a16a72f450cf7efd408c6cc15b60ff6851aee745316ec6812c5508ea19aa"
+  },
+  "predictions/cv_v1c_dinov2_base_r1_f0.csv": {
+   "bytes": 7652,
+   "sha256": "7a675cd1615b98cd924686343acac06e0b4d5a43437fd5a8cb8c35c6825cec4c"
+  },
+  "predictions/cv_v1c_dinov2_base_r1_f1.csv": {
+   "bytes": 7818,
+   "sha256": "0dc698ac7aa6ab0cf8bfa109b3e224e6c2d16c232afce0e693577edc09222919"
+  },
+  "predictions/cv_v1c_dinov2_base_r1_f2.csv": {
+   "bytes": 7740,
+   "sha256": "f48a720a6e65ad165eecdaa00c2bbaacffc59bdfeec1b23d30deb244530d2a4b"
+  },
+  "predictions/cv_v1c_dinov2_base_r1_f3.csv": {
+   "bytes": 8187,
+   "sha256": "6a181ddb7ae49e492eba4c84e69d2b9a803253fa30125230fde622d04956a199"
+  },
+  "predictions/cv_v1c_dinov2_base_r1_f4.csv": {
+   "bytes": 8011,
+   "sha256": "603378a081ed01e2a29c767012d4dbd147a4f367331d3e0b811caf88756e83b7"
+  },
+  "predictions/cv_v1c_dinov2_base_r2_f0.csv": {
+   "bytes": 7491,
+   "sha256": "b6786403fb910041c43c977ef9e2c94ce6dd9c764fa528facc5495091c91d948"
+  },
+  "predictions/cv_v1c_dinov2_base_r2_f1.csv": {
+   "bytes": 8414,
+   "sha256": "22bf8b66aa2db1007fec5274327c82b8a89a1fe33bfb72991b457405ef0bae7e"
+  },
+  "predictions/cv_v1c_dinov2_base_r2_f2.csv": {
+   "bytes": 8006,
+   "sha256": "5bf6dd04f0f2699a8417eb24f1857eee183c748b83be847b66404e83368110b1"
+  },
+  "predictions/cv_v1c_dinov2_base_r2_f3.csv": {
+   "bytes": 8095,
+   "sha256": "38c7b64b774f02285f828b726f532de11023aba20fd0ed36050e19623fbc0ffa"
+  },
+  "predictions/cv_v1c_dinov2_base_r2_f4.csv": {
+   "bytes": 7596,
+   "sha256": "385f4fb72d391b40a1986ef3bc00478429f6ba0fdef9d7b961066f11fc7a0bb8"
+  },
   "predictions/cv_vit_b_16_r0_f0.csv": {
    "bytes": 7805,
    "sha256": "1986c73e1b053dfa8fe7efde65fa7f24917f5bf1f5a4dccd289581931cdf3927"
@@ -485,6 +545,14 @@
    "bytes": 186108,
    "sha256": "1ba5fffdd43813035b6d3bf3afcb1081fe1b5aa5fcf64ff9c0097b54be4d5dc6"
   },
+  "predictions/external_honest_v1c_6cls_crop.csv": {
+   "bytes": 186095,
+   "sha256": "7dcef547eb9218f0234472b2aaca9cb1c380823cac181b18670d22d5c0da163b"
+  },
+  "predictions/external_honest_v1c_6cls_whole.csv": {
+   "bytes": 186061,
+   "sha256": "b90de4e56d2c9707aeb809f6705f78d6f66eff9a5e6809bb5f046db82ccf5f2b"
+  },
   "predictions/external_mouth_mod_v7_dinov2_base_crop.csv": {
    "bytes": 186047,
    "sha256": "bd97d483eccf5c36d21c401d39e189d4b07b5b73e2a908f3f6dfd271946a876d"
@@ -500,6 +568,14 @@
   "predictions/external_mouth_mod_v9_dinov2_base_x10_whole.csv": {
    "bytes": 186115,
    "sha256": "1eef17d2089c09f7e03f6ff44fce38f9bf4fe101dda6c620bb02f7a2c17d1d52"
+  },
+  "predictions/external_mouth_mod_v9c_dinov2_base_x10_crop.csv": {
+   "bytes": 186070,
+   "sha256": "0d85142b9e303b57b996b2f243a22cb2a6cf66801bbe9c9c39b50532d0a8c5eb"
+  },
+  "predictions/external_mouth_mod_v9c_dinov2_base_x10_whole.csv": {
+   "bytes": 186160,
+   "sha256": "c72eb15ed36669643e9228b8a524188199fde17cc25fc08f95688d4444bef0d6"
   },
   "predictions/external_rel_shipped_6cls_crop.csv": {
    "bytes": 186145,
@@ -517,9 +593,25 @@
    "bytes": 186111,
    "sha256": "50da914b21eaafbb186aee9c08b088f14ec453d155c3367a10afaab325819273"
   },
+  "predictions/external_rel_v1c_6cls_crop.csv": {
+   "bytes": 186123,
+   "sha256": "25b7228adab94d5202901d733d531dc4cec8134f6c5e23f9661cbe341ecd0b47"
+  },
+  "predictions/external_rel_v1c_6cls_whole.csv": {
+   "bytes": 186107,
+   "sha256": "1da49c7c9c5cb8a40cae2f4916362012e78b2b90b07467765ebae232e70612e9"
+  },
   "predictions/leak_v1c_aug_group_v1c_7cls.csv": {
    "bytes": 54489,
    "sha256": "22fe7eef01031d7736c4b9d98367d1aa553ed9bfa0a495d9bfc10a3f0cf254c1"
+  },
+  "predictions/leak_v1c_honest_v1c_6cls.csv": {
+   "bytes": 4944,
+   "sha256": "2a6f07ef8ea63d66f6f0a19643a799f2635705142837df77131a7aad1040a6f0"
+  },
+  "predictions/leak_v1c_rel_v1c_6cls.csv": {
+   "bytes": 46469,
+   "sha256": "8d0e16c9aa7fc4045dcd4d3d370fc90099fb4825eb84907b07d5075b9e63fec9"
   },
   "predictions/mouth_mod_v1.csv": {
    "bytes": 6589,
