@@ -7,6 +7,11 @@
 #
 # Usage, in PowerShell at the repo root, after "git pull --no-edit origin mouth-pipeline":
 #   powershell -ExecutionPolicy Bypass -NoExit -File scripts\run_v1c_checks.ps1
+# To run next to another project's GPU job (as v9c was trained), add:  -Share   (optionally -GpuMemFraction 0.45)
+#   training is capped at that share of GPU memory (default 0.55, about 5.5 GB on the 3080); cross-validation waits
+#   for free GPU memory by itself. The other job is never touched.
+
+param([switch]$Share, [double]$GpuMemFraction = 0.55)
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
 $env:PYTHONUNBUFFERED = "1"   # show Python output as it comes
@@ -22,8 +27,12 @@ function Done($dir) { (Test-Path "$dir\metrics.json") -and (Test-Path "$dir\test
 
 function Main {
     $py = Get-Process -Name python, py -ErrorAction SilentlyContinue
-    if ($py) {
-        Write-Host "Python is running (PID: $($py.Id -join ', ')). Finish or stop that run first." -ForegroundColor Red
+    if ($Share) {
+        $env:GPU_MEM_FRACTION = "$GpuMemFraction"
+        Write-Host "Sharing the GPU: training capped at $GpuMemFraction of GPU memory; $(@($py).Count) other Python processes left running." -ForegroundColor Yellow
+        nvidia-smi --query-gpu=memory.used,memory.total --format=csv | Out-Host
+    } elseif ($py) {
+        Write-Host "Python is running (PID: $($py.Id -join ', ')). Wait for it, or rerun with -Share to run next to it." -ForegroundColor Red
         return
     }
     git merge-base --is-ancestor bc02204 HEAD 2>$null
