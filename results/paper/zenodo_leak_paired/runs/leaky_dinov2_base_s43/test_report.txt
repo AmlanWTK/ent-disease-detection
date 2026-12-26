@@ -1,0 +1,22 @@
+TEST  (334 images; one model; dinov2_base @ 224px)
+
+class          precision    recall      f1     n
+Benign             0.515     0.765   0.615    68
+Healthy            0.702     0.716   0.709   102
+OCA                0.056     0.500   0.100     2
+OPMD               0.847     0.580   0.689   162
+
+accuracy  0.659   (95% interval 0.61-0.71)
+macro F1  0.528   (95% interval 0.47-0.59)
+
+what each part adds (same test images):
+  variant                                    accuracy  macro F1
+  one model                                     0.659     0.528
+  one model + flip TTA                          0.671     0.536
+
+confusion matrix (rows = true, cols = predicted):
+  Benign Healthy OCA OPMD
+  Benign     52 4 5 7
+  Healthy    17 73 3 9
+  OCA        0 0 1 1
+  OPMD       32 27 9 94

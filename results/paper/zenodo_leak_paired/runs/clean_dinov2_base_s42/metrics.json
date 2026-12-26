@@ -1,0 +1,74 @@
+{
+  "version": "clean_dinov2_base_s42",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-26 13:56",
+  "git_commit": "14fd9d8",
+  "note": "Zenodo paired patient-leak test: Test patients' other photos kept out of training, seed 42",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "Benign",
+    "Healthy",
+    "OCA",
+    "OPMD"
+  ],
+  "merges": {},
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.6203,
+      "best_epoch": 15
+    }
+  ],
+  "val_macro_f1": 0.6203,
+  "best_epoch": 15,
+  "n_train": 2140,
+  "n_val": 436,
+  "n_test": 220,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\external\\zenodo_leak_paired\\clean_s42.csv",
+  "test_accuracy": 0.6727,
+  "test_macro_f1": 0.6261,
+  "test_accuracy_ci95": [
+    0.6091,
+    0.7364
+  ],
+  "test_macro_f1_ci95": [
+    0.5349,
+    0.7057
+  ],
+  "test_recall_per_class": {
+    "Benign": 0.7255,
+    "Healthy": 0.4667,
+    "OCA": 0.6364,
+    "OPMD": 0.7345
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6727,
+      "macro_f1": 0.6261
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.65,
+      "macro_f1": 0.6094
+    }
+  ],
+  "train_minutes": 54.2,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": null
+}
