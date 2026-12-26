@@ -1,0 +1,26 @@
+TEST  (102 images; one model; dinov2_base @ 224px)
+
+class          precision    recall      f1     n
+CaS                0.857     0.667   0.750    18
+CoS                0.824     1.000   0.903    14
+Gum                0.875     0.636   0.737    11
+OLP                0.778     0.737   0.757    19
+OT                 0.615     0.667   0.640    12
+cancer             0.656     0.750   0.700    28
+
+accuracy  0.745   (95% interval 0.66-0.82)
+macro F1  0.748   (95% interval 0.65-0.82)
+
+what each part adds (same test images):
+  variant                                    accuracy  macro F1
+  one model                                     0.745     0.748
+  one model + flip TTA                          0.745     0.748
+
+confusion matrix (rows = true, cols = predicted):
+  CaS CoS Gum OLP OT cancer
+  CaS        12 0 1 0 0 5
+  CoS        0 14 0 0 0 0
+  Gum        0 1 7 0 1 2
+  OLP        0 0 0 14 2 3
+  OT         0 0 0 3 8 1
+  cancer     2 2 0 1 2 21

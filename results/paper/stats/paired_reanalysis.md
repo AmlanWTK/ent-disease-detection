@@ -15,15 +15,15 @@ Each image's correctness is averaged over seeds 42-44. Paired: one draw of photo
 
 ## 2. External cancer-vs-rest AUROC, paired comparisons (Sri Lankan photographs)
 
-Paired bootstrap over merged patient groups (both models on each resample); null-centred bootstrap p; permutation p (both models' scores swapped for all photographs of a random half of the patients). Holm over the 8 comparisons. 'Reported' = the paper's earlier values (uncentred tail-area p).
+Paired bootstrap over merged patient groups (both models on each resample); null-centred bootstrap p; permutation p (the two models' within-model score ranks swapped for all photographs of a random half of the patient groups; Venkatraman and Begg 1996). Holm over the 8 comparisons. 'Reported' = the paper's earlier values (uncentred tail-area p).
 
 | View | Comparison | Difference | Paired 95% CI | p, null-centred (Holm) | p, permutation (Holm) | Reported: CI; p (Holm) | Photos / patient groups / cancer photos |
 |---|---|---|---|---|---|---|---|
-| whole | released folders vs the same files regrouped by split v1 | -0.025 | -0.065 to +0.014 | 0.2067 (0.4134) | 0.2361 (0.4722) | -0.066 to +0.014; 0.199 (0.398) | 2986 / 651 / 129 |
-| whole | released folders vs group split v1 | -0.066 | -0.106 to -0.025 | 0.0015 (0.0075) | 0.0006 (0.0036) | -0.106 to -0.027; 0.002 (0.008) | 2986 / 651 / 129 |
-| whole | random split of augmented images vs group split v1 | -0.049 | -0.100 to -0.008 | 0.0370 (0.1110) | 0.0711 (0.2133) | -0.097 to -0.007; 0.021 (0.063) | 2986 / 651 / 129 |
-| whole | v9 vs released folders | +0.069 | +0.035 to +0.106 | 0.0006 (0.0036) | 0.0002 (0.0016) | +0.036 to +0.106; 0.000 (0.000) | 2986 / 651 / 129 |
-| crop | released folders vs the same files regrouped by split v1 | -0.058 | -0.090 to -0.029 | 0.0001 (0.0008) | 0.0010 (0.0050) | -0.092 to -0.028; 0.000 (0.000) | 2986 / 651 / 129 |
-| crop | released folders vs group split v1 | -0.049 | -0.083 to -0.016 | 0.0047 (0.0188) | 0.0015 (0.0060) | -0.083 to -0.018; 0.001 (0.005) | 2986 / 651 / 129 |
-| crop | random split of augmented images vs group split v1 | -0.003 | -0.046 to +0.037 | 0.8960 (0.8960) | 0.9041 (0.9041) | -0.046 to +0.036; 0.923 (0.923) | 2986 / 651 / 129 |
-| crop | v9 vs released folders | +0.077 | +0.045 to +0.112 | 0.0001 (0.0008) | 0.0003 (0.0021) | +0.046 to +0.112; 0.000 (0.000) | 2986 / 651 / 129 |
+| whole | released folders vs the same files regrouped by split v1 | -0.025 | -0.065 to +0.014 | 0.2067 (0.4134) | 0.2157 (0.4314) | -0.066 to +0.014; 0.199 (0.398) | 2986 / 651 / 129 |
+| whole | released folders vs group split v1 | -0.066 | -0.106 to -0.025 | 0.0015 (0.0075) | 0.0034 (0.0170) | -0.106 to -0.027; 0.002 (0.008) | 2986 / 651 / 129 |
+| whole | random split of augmented images vs group split v1 | -0.049 | -0.100 to -0.008 | 0.0370 (0.1110) | 0.0269 (0.0807) | -0.097 to -0.007; 0.021 (0.063) | 2986 / 651 / 129 |
+| whole | v9 vs released folders | +0.069 | +0.035 to +0.106 | 0.0006 (0.0036) | 0.0002 (0.0014) | +0.036 to +0.106; 0.000 (0.000) | 2986 / 651 / 129 |
+| crop | released folders vs the same files regrouped by split v1 | -0.058 | -0.090 to -0.029 | 0.0001 (0.0008) | 0.0003 (0.0018) | -0.092 to -0.028; 0.000 (0.000) | 2986 / 651 / 129 |
+| crop | released folders vs group split v1 | -0.049 | -0.083 to -0.016 | 0.0047 (0.0188) | 0.0073 (0.0292) | -0.083 to -0.018; 0.001 (0.005) | 2986 / 651 / 129 |
+| crop | random split of augmented images vs group split v1 | -0.003 | -0.046 to +0.037 | 0.8960 (0.8960) | 0.8966 (0.8966) | -0.046 to +0.036; 0.923 (0.923) | 2986 / 651 / 129 |
+| crop | v9 vs released folders | +0.077 | +0.045 to +0.112 | 0.0001 (0.0008) | 0.0001 (0.0008) | +0.046 to +0.112; 0.000 (0.000) | 2986 / 651 / 129 |

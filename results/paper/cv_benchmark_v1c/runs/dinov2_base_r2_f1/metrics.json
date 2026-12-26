@@ -1,0 +1,81 @@
+{
+  "version": "dinov2_base_r2_f1",
+  "kind": "disease_classifier",
+  "trained_at": "2026-12-26 21:27",
+  "git_commit": "db8c5e0",
+  "note": "cv benchmark: dinov2_base, repeat 2, fold 1",
+  "arch": "dinov2_base",
+  "img": 224,
+  "classes": [
+    "CaS",
+    "CoS",
+    "Gum",
+    "OLP",
+    "OT",
+    "cancer"
+  ],
+  "merges": {
+    "MC": "cancer",
+    "OC": "cancer"
+  },
+  "folds": 1,
+  "repeats": 1,
+  "n_members": 1,
+  "freeze_epochs": 0,
+  "mix": 0.0,
+  "tta": false,
+  "endoscope_aug": true,
+  "epochs": 30,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.1,
+  "grad_checkpoint": true,
+  "device": "cuda",
+  "folds_detail": [
+    {
+      "fold": 1,
+      "val_macro_f1": 0.776,
+      "best_epoch": 17
+    }
+  ],
+  "val_macro_f1": 0.776,
+  "best_epoch": 17,
+  "n_train": 293,
+  "n_val": 101,
+  "n_test": 107,
+  "n_extra": 0,
+  "extra_per_class": {},
+  "split": "data\\mouth\\cv_benchmark_v1c\\r2_f1.csv",
+  "test_accuracy": 0.6916,
+  "test_macro_f1": 0.69,
+  "test_accuracy_ci95": [
+    0.5981,
+    0.785
+  ],
+  "test_macro_f1_ci95": [
+    0.5916,
+    0.7751
+  ],
+  "test_recall_per_class": {
+    "CaS": 0.5294,
+    "CoS": 0.8333,
+    "Gum": 0.7333,
+    "OLP": 0.6111,
+    "OT": 0.7333,
+    "cancer": 0.7083
+  },
+  "ablation": [
+    {
+      "variant": "one model",
+      "accuracy": 0.6916,
+      "macro_f1": 0.69
+    },
+    {
+      "variant": "one model + flip TTA",
+      "accuracy": 0.6449,
+      "macro_f1": 0.6389
+    }
+  ],
+  "train_minutes": 1.6,
+  "gpu_peak_gb": 1.68,
+  "gpu_mem_fraction": 0.285
+}

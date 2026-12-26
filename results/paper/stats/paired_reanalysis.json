@@ -113,7 +113,7 @@
     0.01381995357567328
    ],
    "p_null_centred_bootstrap": 0.2067,
-   "p_permutation": 0.23607639236076391,
+   "p_permutation": 0.2156784321567843,
    "reported": {
     "diff": -0.024664023898869347,
     "ci95": [
@@ -124,7 +124,7 @@
     "p_holm": 0.398
    },
    "p_null_centred_bootstrap_holm": 0.4134,
-   "p_permutation_holm": 0.47215278472152783
+   "p_permutation_holm": 0.4313568643135686
   },
   {
    "a": "rel_shipped_6cls",
@@ -140,7 +140,7 @@
     -0.025210938361125427
    ],
    "p_null_centred_bootstrap": 0.0015,
-   "p_permutation": 0.0005999400059994001,
+   "p_permutation": 0.0033996600339966003,
    "reported": {
     "diff": -0.06558622504768652,
     "ci95": [
@@ -151,7 +151,7 @@
     "p_holm": 0.008
    },
    "p_null_centred_bootstrap_holm": 0.0075,
-   "p_permutation_holm": 0.0035996400359964006
+   "p_permutation_holm": 0.016998300169983
   },
   {
    "a": "aug_random_6cls",
@@ -167,7 +167,7 @@
     -0.007734996411963036
    ],
    "p_null_centred_bootstrap": 0.037,
-   "p_permutation": 0.0710928907109289,
+   "p_permutation": 0.0268973102689731,
    "reported": {
     "diff": -0.049203235355566255,
     "ci95": [
@@ -178,7 +178,7 @@
     "p_holm": 0.063
    },
    "p_null_centred_bootstrap_holm": 0.11099999999999999,
-   "p_permutation_holm": 0.21327867213278673
+   "p_permutation_holm": 0.0806919308069193
   },
   {
    "a": "mouth_mod_v9_dinov2_base_x10",
@@ -205,7 +205,7 @@
     "p_holm": 0.0
    },
    "p_null_centred_bootstrap_holm": 0.0036,
-   "p_permutation_holm": 0.0015998400159984002
+   "p_permutation_holm": 0.0013998600139986002
   },
   {
    "a": "rel_shipped_6cls",
@@ -221,7 +221,7 @@
     -0.029285048149808226
    ],
    "p_null_centred_bootstrap": 0.0001,
-   "p_permutation": 0.000999900009999,
+   "p_permutation": 0.00029997000299970003,
    "reported": {
     "diff": -0.05794960290650186,
     "ci95": [
@@ -232,7 +232,7 @@
     "p_holm": 0.0
    },
    "p_null_centred_bootstrap_holm": 0.0008,
-   "p_permutation_holm": 0.004999500049995
+   "p_permutation_holm": 0.0017998200179982003
   },
   {
    "a": "rel_shipped_6cls",
@@ -248,7 +248,7 @@
     -0.016443573991139566
    ],
    "p_null_centred_bootstrap": 0.0047,
-   "p_permutation": 0.0014998500149985001,
+   "p_permutation": 0.0072992700729927005,
    "reported": {
     "diff": -0.04949491660629546,
     "ci95": [
@@ -259,7 +259,7 @@
     "p_holm": 0.005
    },
    "p_null_centred_bootstrap_holm": 0.0188,
-   "p_permutation_holm": 0.0059994000599940004
+   "p_permutation_holm": 0.029197080291970802
   },
   {
    "a": "aug_random_6cls",
@@ -275,7 +275,7 @@
     0.0373665667699734
    ],
    "p_null_centred_bootstrap": 0.896,
-   "p_permutation": 0.9041095890410958,
+   "p_permutation": 0.8966103389661034,
    "reported": {
     "diff": -0.0026210612856224502,
     "ci95": [
@@ -286,7 +286,7 @@
     "p_holm": 0.923
    },
    "p_null_centred_bootstrap_holm": 0.896,
-   "p_permutation_holm": 0.9041095890410958
+   "p_permutation_holm": 0.8966103389661034
   },
   {
    "a": "mouth_mod_v9_dinov2_base_x10",
@@ -302,7 +302,7 @@
     0.11182524608598729
    ],
    "p_null_centred_bootstrap": 0.0001,
-   "p_permutation": 0.00029997000299970003,
+   "p_permutation": 9.999000099990002e-05,
    "reported": {
     "diff": 0.07739456740278872,
     "ci95": [
@@ -313,7 +313,7 @@
     "p_holm": 0.0
    },
    "p_null_centred_bootstrap_holm": 0.0008,
-   "p_permutation_holm": 0.0020997900209979003
+   "p_permutation_holm": 0.0007999200079992001
   }
  ]
 }

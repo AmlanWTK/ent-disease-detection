@@ -58,4 +58,15 @@ DINOv2-base values (v1 groups), descriptively. Output: `results/paper/cv_benchma
 ## 6. Reporting and changes
 
 All results are reported whatever their direction, including a worse external result for v9c or the v1c models. A
-model that fails to train is reported as failed, not replaced. Changes after the first result: none so far.
+model that fails to train is reported as failed, not replaced.
+
+Changes after the first result:
+
+1. 2026-12-26, after the first run of `scripts/paired_external_v1c.py`: the permutation test swapped the two models'
+   raw cancer probabilities between them. The two models' probability scales differ, so the swapped scores were not
+   exchangeable under the null, and the permutation p-values were several times larger than the bootstrap ones (for
+   example 0.054 against 0.0005). The test now swaps each model's within-model ranks (Venkatraman and Begg 1996),
+   which AUROC depends on alone; the observed differences, the bootstrap intervals and the bootstrap p-values are
+   unchanged, and the same correction was applied to `scripts/paired_reanalysis.py`. The first version was not saved; its
+   raw-score permutation p-values (Holm) for the 8 primary comparisons, in table order, were 0.92, 0.92, 1.00,
+   0.005 (whole) and 0.33, 0.62, 1.00, 0.0008 (crop). No model, comparison or measure was changed.

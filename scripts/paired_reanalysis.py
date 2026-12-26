@@ -13,8 +13,8 @@ Two families, from saved per-image predictions only (no images, no training):
      folder model, whole photographs and crops): paired bootstrap over patient groups (the 651 groups of
      release/sri_lanka_splits, in which patient IDs sharing a near-identical photograph are joined; stricter than the
      714 recorded IDs used before), plus a permutation test
-     that swaps the two models' scores for all photographs of a randomly chosen half of the patients (exchangeable
-     under the null of no difference). Holm correction over the 8 comparisons.
+     that swaps the two models' within-model score ranks for all photographs of a randomly chosen half of the patient
+     groups (Venkatraman and Begg 1996; ranks, because AUROC depends only on ranks and the models' scales differ). Holm correction over the 8 comparisons.
 
 Writes results/paper/stats/paired_reanalysis.md and .json.
 
@@ -113,6 +113,19 @@ def leak_gaps(B, rng):
 
 
 # ---------------------------------------------------------------- 2. external AUROC pairs
+def rankdata(x):
+    """Average ranks (1..n), ties sharing the mean rank, as scipy.stats.rankdata."""
+    order = np.argsort(x, kind="mergesort")
+    xs = x[order]
+    first = np.r_[True, xs[1:] != xs[:-1]]
+    ids = np.cumsum(first) - 1
+    starts = np.flatnonzero(first)
+    ends = np.r_[starts[1:], len(x)]
+    r = np.empty(len(x))
+    r[order] = ((starts + ends + 1) / 2)[ids]
+    return r
+
+
 def auroc(s, y):
     pos, neg = s[y], s[~y]
     if len(pos) == 0 or len(neg) == 0:
@@ -153,6 +166,7 @@ def external(B, rng):
                 pat[pgroup[n]].append(i)
             plist = [np.array(v) for v in pat.values()]
             d0 = auroc(sa, y) - auroc(sb, y)
+            ra, rb = rankdata(sa) / len(sa), rankdata(sb) / len(sb)   # permute ranks, not raw scores
             bb, pp = np.empty(B), np.empty(B)
             for k in range(B):
                 idx = np.concatenate([plist[j] for j in rng.integers(0, len(plist), len(plist))])
@@ -160,7 +174,7 @@ def external(B, rng):
                 swap = np.zeros(len(names), bool)
                 for j in np.flatnonzero(rng.random(len(plist)) < 0.5):
                     swap[plist[j]] = True
-                xa, xb = np.where(swap, sb, sa), np.where(swap, sa, sb)
+                xa, xb = np.where(swap, rb, ra), np.where(swap, ra, rb)
                 pp[k] = auroc(xa, y) - auroc(xb, y)
             bb = bb[~np.isnan(bb)]
             o = old.get((a, b, view), {})
@@ -200,7 +214,7 @@ def main():
                  f"{v['images'][0]} / {v['images'][1]} | {v['groups'][0]} / {v['groups'][1]} / {v['groups_union']} |")
     L += ["", "## 2. External cancer-vs-rest AUROC, paired comparisons (Sri Lankan photographs)", "",
           "Paired bootstrap over merged patient groups (both models on each resample); null-centred bootstrap p; permutation p "
-          "(both models' scores swapped for all photographs of a random half of the patients). Holm over the 8 "
+          "(the two models' within-model score ranks swapped for all photographs of a random half of the patient groups; Venkatraman and Begg 1996). Holm over the 8 "
           "comparisons. 'Reported' = the paper's earlier values (uncentred tail-area p).", "",
           "| View | Comparison | Difference | Paired 95% CI | p, null-centred (Holm) | p, permutation (Holm) | "
           "Reported: CI; p (Holm) | Photos / patient groups / cancer photos |",
