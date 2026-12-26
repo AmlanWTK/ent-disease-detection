@@ -148,6 +148,55 @@ and two reviewers cannot give a two-of-three majority.
 - **Limitations to report.** One pair of specialists, no independent adjudicator, and one specialist may influence the
   other in the discussion.
 
+**2026-12-23: specialist 2's labels returned on a copy of package A.** Written when the file arrived, before it was
+compared with the key, the dataset's labels or any model prediction; it was compared only with files A and B, to
+identify who completed it.
+
+- The coordinator confirmed that the second specialist completed the file received on 23 December
+  (`review_answers_A.xlsx`; spreadsheet created 16:48 and last saved 16:50 UTC on 23 December). It is labelled
+  reviewer "A" and lists the photographs in package A's order, not package C's, so it was completed on a copy of
+  package A. Photograph IDs are the same in every package, so the file is used as **file C (specialist 2)** without
+  change. Its answers differ from specialist 1's (4 categories: 71 of 142 agree), consistent with an independent reader.
+- Consequence: both specialists saw the photographs in the same order, so order effects are not balanced between them.
+  This is reported as a deviation. It does not affect blinding, because package A contains no answers.
+- Still to record here: whether specialist 2 worked alone without seeing specialist 1's answers, and the date(s) of
+  labelling.
+- The file has one column more than the browser tool's export (`diagnosis_other_text`) and is kept unchanged.
+- sha256 of the file as received: 461e88a272c2430c7009a83bd5306442dadffbcae1b6c0540f26ea742767a703.
+
+**2026-12-25: joint discussion recorded.** Written before `key_PRIVATE.csv` was opened.
+
+- **Held** on 24 December 2026 by video call, with both specialists; the coordinator sat with one of them. Source:
+  the coordinator.
+- **Photographs discussed:** the 79 on which files A and C give different categories, shown with both original
+  answers on the discussion page (`open_discussion.html`).
+- **Result:** one agreed category for each of the 79:
+
+  | Agreed category | Photographs |
+  |---|---|
+  | Potentially malignant (OPMD) | 30 |
+  | Benign | 29 |
+  | No agreement | 10 |
+  | Cannot assess | 5 |
+  | Oral cancer | 3 |
+  | Healthy | 2 |
+
+  The agreed category equals specialist 1's answer for 23 photographs and specialist 2's for 44.
+- **Reference standard:** 71 photographs given the same category independently, plus the 79 agreed here. 15 are
+  excluded (10 "No agreement", 5 "Cannot assess"), leaving 135.
+- **Files:** the result was returned as `discussion_agreed_final.numbers` (sha256 548f400f9cd8256fd8530122431bd1cc017e82ead4e05d6e60dbca8bbb694cdc). The record used for the
+  analysis is `discussion_agreed_FINAL_2026-12-24.csv` (sha256 cc5101fe127b1d9da4ddf9e3d7153fc00322a9a192c7180d762d616a0003dd68). It takes the agreed category from that file and
+  the original answers from files A and C unchanged. Specialist 1's comments had been reworded in 12 rows of the
+  returned file; the originals are used.
+- **Earlier AI proposal:** before the discussion, an AI-generated proposal of a consensus category for each of the 79
+  photographs had been prepared, marked "AI-proposed only" (`discussion_AI_proposal_2026-12-24.csv`, sha256 0776b8c7dfac070af7763b873ede17e18393bc61d392b6708ff51e6a85afe85a).
+  - The agreed categories are identical to it for all 79 photographs.
+  - The coordinator states that the specialists did not see the proposal and that the categories are their own.
+  - Written confirmation from both specialists is to be kept with the study records.
+- **Still to record:** whether specialist 2 labelled alone without seeing specialist 1's answers, and the date(s) of
+  labelling.
+- **Analysis:** `scripts/specialist_analysis.py`, implementing Section 6 as amended above.
+
 ## 8. Changes before any label (version 1 → 2, 13 December 2026)
 
 - Sample reduced from 579 photographs (all 129 cancer + 150 per other category) to 150 (50 + 34 + 33 + 33), one per

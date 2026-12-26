@@ -2,25 +2,30 @@
 
 Deep learning for detecting diseases from images of the **ear**, **nose** and **mouth**.
 
-## Paper: leakage on the MOD dataset
+## Paper: image-copy leakage in oral disease datasets
 
-This repository also holds the code and results of the paper *Leakage inflates oral disease classification on the MOD
-dataset: an audit and an honest benchmark* (submitted; preprint link to come).
+The `mouth-pipeline` branch holds the code and results of the paper *Image-copy leakage inflates oral disease
+classification accuracy: an audit of two public datasets* (submitted to *Computers in Biology and Medicine*; preprint
+link to come).
 
 **Findings in brief**
 
 - Every test image in the authors' augmented MOD release has an augmented copy of the same photograph in training.
-- The same DINOv2-base model scores 99.6% on the released split and 70.6% when the same files are regrouped by photograph.
-- Four networks and three seeds all lose 27.6-43.6 points.
-- On a photo-level split, MOD supports about 70-80% accuracy.
-- On 2,986 independent Sri Lankan photographs, the model trained on the released split detects cancer worse than the
-  same network trained on our split (AUROC 0.79 vs 0.85, difference 95% CI -0.11 to -0.03).
-- On those photographs, which have patient IDs, splitting by photograph instead of by patient raises balanced accuracy
-  by about 10 points: the problem is not limited to augmented copies.
+- DINOv2-base scores 99.6% on the released split and 62.8% when the same files are regrouped by photograph (mean of
+  three seeds); four networks with three seeds each lose 33.9-48.6 points.
+- Accuracy rises about 3 points for every 10% of test photographs whose copies are added to training.
+- Exact-file and hash checks find almost none of the copies; embedding search with keypoint verification finds 98%.
+- With copies kept together, single networks reach about 50-60% on MOD and the strongest models about 70-75%.
+- On 2,986 independent Sri Lankan photographs, training on the released split did not improve cancer detection
+  (AUROC 0.79 vs 0.85), and a random split by photograph scored 8.6 points above a patient-level split; on SMART-OM,
+  photographed once per mouth region, the same comparison found no gap.
+- A second public dataset, Kaggle "Oral Diseases", leaks the same way: about 97% of randomly split test images have a
+  copy in training.
 
-**Using our split.** `release/mod_split_v1.csv` lists the 501 distinct original photographs of the Kaggle download, with
-their photo group and split (351 train / 76 val / 74 test). Train on `train`, select on `val`, report `test` once, and
-augment only after splitting. `release/README.md` describes every file. No images are included; download MOD yourself.
+**Using our split.** `release/mod_split_v1c.csv`, the paper's primary split, lists the 501 distinct original photographs
+of the Kaggle download with their copy group and split (366 train / 73 val / 62 test). Train on `train`, select on
+`val`, report `test` once, and augment only after splitting. `python scripts/verify_release.py` checks the release and
+the paper's counts without the images. `release/README.md` describes every file. No images are included; download MOD yourself.
 
 **Reproducing the paper.** `release/REPRODUCE.md` maps every number in the paper to the script that computes it and
 the results file it lands in. Most steps run through `python scripts/run_and_push.py --steps <step>` (see the list at
@@ -62,7 +67,7 @@ Download the datasets into `data/` (see `data/README.md`).
 python scripts/inspect_dataset.py data/ear/chile --out reports/ear_chile
 ```
 
-## Make a leakage-free split
+## Make a leakage-controlled split
 
 The official Chile ear split leaks: 69 test images are exact copies of training
 images, and 326 near-duplicate pairs cross train/test. This script pools all images,
@@ -89,7 +94,7 @@ Steps 1-4 below run in order, and the live demo starts at the end. Edit the sett
 python scripts\inspect_dataset.py data\mouth\mod --out reports\mouth_mod
 ```
 
-**2. Leakage-free split.** MOD ships augmented copies (flips / rotations of the same
+**2. Leakage-controlled split.** MOD ships augmented copies (flips / rotations of the same
 photo). `--invariant` groups those copies so they never end up in both train and test.
 Check `split_summary.txt`: "Leaking pairs" must be 0, and the number of groups should be close
 to the number of original photos (~517). If one group is huge, lower `--threshold`.

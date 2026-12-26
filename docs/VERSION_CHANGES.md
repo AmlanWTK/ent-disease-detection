@@ -546,3 +546,44 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 
 - First part A run on the PC: all 2,469 files present; 68 names off the published pattern, including all 20 cancer photographs (no patient ID); 27 photographs filed under two categories; numbers 6 to 21 used at both locations.
 - `docs/smart_om_plan.md`, Section 7: cancer photographs left out of part B, separate keys for counting and for splitting, duplicate files kept once under the more serious category. `scripts/smart_om_leak.py` changed to match; the look-alike pairs get a local page (`near_pairs.html`).
+
+## 2026-12-22 — SMART-OM results (part B finished)
+
+- Look-alike pairs: all 47 checked by eye on the PC (`review_pairs.html`); none was the same photograph, so no groups were joined. Answers kept on the PC (`data/external/smart_om_work/pair_answers.csv`).
+- Part A: all 2,469 files read; counts match the paper. Repeating the authors' 80:20 split by image, 99.6% of test photos (range 97.9–100) share a patient with training; about 9 test photos (1–17) have a byte-identical copy in training filed under another category.
+- Part B (30 models, about 6 h on the PC): AUROC 0.917 by photo vs 0.913 by patient, gap +0.004 (95% interval −0.008 to +0.015); per repeat −0.025, −0.002, +0.038. Under the plan (Section 6) this is "no inflation detected". Results in `results/paper/smart_om/` on branch `pc-v1c-results` (commit 50c27a0).
+- Manuscript and supplement (accepted on the user's word, 10 suggestions): new Section 3.9 and reference [43] (SMART-OM, Sci Data 2026;13:676); SMART-OM paragraph in Section 4.8 (heading now "…Sri Lankan and SMART-OM photographs"); one clause each in the Abstract, Introduction, contribution 4, Discussion, Conclusion and Data availability; new Limitations item; new Supplementary Section S15 (tables S15a–c). Abstract 264 → 288 words; main text about 12,200 words.
+- Rebuilt CBM_package, upload zip and `submission/for_review_2026-12-22/` (manuscript 62 pages, supplement 34). Checks: 43 references cited in order; all section and supplement references resolve; every SMART-OM number matches `results/paper/smart_om/` (the number checker cannot trace them because those files are on branch `pc-v1c-results`). Not re-frozen.
+
+## 2026-12-23 — Abstract under 250 words (not frozen)
+
+- Accepted on the user's word, 5 suggestions: abstract 274 → 245 words (as the Word builder counts). Removed the sentence on the final model's 72.6% (still reported in Section 4.4) and shortened four phrases. No other text changed.
+- Rebuilt CBM_package, the upload zip and `submission/for_review_2026-12-23/`. Number check: 906 checked, 39 untraced (the 13 SMART-OM numbers, verified by hand against `results/paper/smart_om/`, and the 26 known before).
+
+## 2026-12-23 — References checked, highlights and cover letter updated (not frozen)
+
+- Accepted on the user's word, 6 suggestions: removed the "Still to add if used" note; cited Flannery et al. 2026 (CBM 206:111603) as new reference [44] in Section 4.8 and the cover letter; removed the unconfirmed page numbers from Geifman [39]; replaced the hash highlight with one on patient-level leakage across two datasets; added the SMART-OM result to the cover letter.
+- Checked against their sources: Guo [42] and Zauner [28] correct as written; Yadav [11] still "submitted" (to IEEE JBHI, per their repository).
+- Rebuilt the package, upload zip and the manuscript PDF in `submission/for_review_2026-12-23/`. 44 references, all cited in order; abstract 245 words.
+
+## 2026-12-23 — Specialist review: file C received
+
+- Specialist 2's labels arrived on a copy of package A (same IDs, package A's order). Recorded as file C in `docs/specialist_review/PROTOCOL.md` Section 7 before any comparison with the key, the dataset's labels or model predictions; still to record there: whether specialist 2 worked alone, and the labelling dates.
+- Planned agreement, files A vs C (8 "Cannot assess" left out, n = 142): four categories 71/142, Cohen's kappa 0.31 (95% CI 0.20–0.42); cancer vs not cancer 112/142, kappa 0.51 (0.36–0.64). Every photograph specialist 2 called cancer, specialist 1 did too; specialist 1 called 30 more cancer.
+- 79 disagreements prepared for the joint discussion (local, git-ignored: `data/specialist_review/open_discussion.html`, `discussion_list.csv`). `key_PRIVATE.csv` stays closed until the discussion is recorded.
+
+## 2026-12-24 — Manuscript shortened to about 9,000 words (not frozen)
+
+- Based on the journal length study (`submission/length_assessment_2026-12-23.md`, local): main text cut from 11,827 to 9,055 words (builder count; abstract 245), in four rounds of suggestion cards (the last trimmed the Section 5.3 checklist from nine items to eight), each accepted on the user's word. No result, analysis, figure or reference removed; 7 figures and 44 references unchanged.
+- Main text reports split v1c only; split v1 results point to the supplement. Table 4 (development models v1–v9) moved to Supplementary Table S1a, so the Oral Diseases table is now Table 4. Section 4.6 is now "Cancer versus everything else on MOD", with selective prediction in one sentence (Figure 5 kept). Limitations cut from 864 to about 490 words.
+- Supplement: new S16 (software and hardware, moved from Section 3.5), new Table S1a, intro now says S1–S16.
+- Rebuilt the package, upload zip and review PDFs in `submission/for_review_2026-12-24/` (manuscript with figures 54 pages double-spaced, supplement 35). Number check: 680 numbers, 37 untraced, all carried over unchanged from earlier versions.
+
+## 2026-12-25 — Specialist review recorded and added to the paper (not frozen)
+
+- Joint discussion of the 79 disagreements (files A vs C) held on 24 December 2026 by video call with both specialists; recorded in `docs/specialist_review/PROTOCOL.md` Section 7 before the key was opened, including the earlier AI-generated proposal, the coordinator's statement that the specialists did not see it, and file hashes. Specialist 1's original comments are used where the returned file had reworded them.
+- `scripts/specialist_analysis.py` implements Section 6 as amended; run on the PC. Results (aggregate only): `results/paper/specialist_review/specialist_results.md` and `.json`.
+- Results: independent agreement 71/142 (kappa 0.31, 95% CI 0.21–0.42), cancer vs not cancer 112/142 (0.51, 0.37–0.64); reference standard 135 photographs (10 "No agreement" and 5 "Cannot assess" excluded); reference vs dataset category 67/135 (kappa 0.33), cancer 110/135. Weighted cancer AUROC against the specialist reference 0.85–0.94 for all six models (v9 whole 0.921), against 0.82–0.90 versus the dataset's labels on the same photographs. Leakage comparisons descriptive: only v9 vs released folders keeps a clear direction (+0.070, 0.007 to 0.142).
+- Manuscript: new "Specialist review" paragraph (Section 3.7), "Against specialist labels" paragraph (Section 4.7), two Limitations updates. Supplement: new Section S17 (S17a–S17e, deviations from the protocol). Main text 9,389 words (abstract 245); number check 723 numbers, 37 untraced, all carried over unchanged.
+- Rebuilt the package, upload zip and review PDFs in `submission/for_review_2026-12-25/` (manuscript with figures 55 pages, supplement 37).
+- Still to record: whether specialist 2 labelled alone, and the labelling date(s); written confirmation of the discussion result from both specialists.
