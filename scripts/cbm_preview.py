@@ -70,11 +70,26 @@ def table(rows, caption):
     return "\n".join(lines)
 
 
+def authors_tex(path):
+    if not Path(path).exists():
+        return r"\author{[Authors and affiliations to be added]}"
+    import json
+    au = json.loads(Path(path).read_text(encoding="utf-8"))
+    out = []
+    for x in au["authors"]:
+        refs = ",".join(f"a{n}" for n in x["aff"])
+        out.append(rf"\author[{refs}]{{{plain(x['name'])}" + (r"\corref{cor1}" if x.get("corresponding") else "") + "}")
+    out += [rf"\affiliation[a{k}]{{organization={{{plain(t)}}}}}" for k, t in enumerate(au["affiliations"], 1)]
+    out.append(rf"\cortext[cor1]{{Corresponding author. E-mail: {plain(au['corresponding_email'])}}}")
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("md")
     ap.add_argument("--figures", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--authors", default=str(Path("submission") / "authors.json"))
     a = ap.parse_args()
     text = Path(a.md).read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -192,7 +207,7 @@ def main():
 \begin{document}
 \begin{frontmatter}
 \title{""" + esc(title) + r"""}
-\author{[Authors and affiliations to be added]}
+""" + authors_tex(a.authors) + r"""
 \begin{abstract}
 """ + "\n\n".join(esc(p) for p in abstract) + r"""
 \end{abstract}

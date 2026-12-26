@@ -17,6 +17,7 @@ Needs:  pip install python-docx
 """
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -29,7 +30,7 @@ from docx.shared import Pt, RGBColor
 
 SKIP_SECTIONS = ("Draft status", "Figures and supplementary material", "Submission materials")
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(<[^>]+>\)|\[[^\]]+\]\([^)]+\))")
-PLACEHOLDER = re.compile(r"\[(PENDING|To add|to add|confirm|Confirm|Authors to confirm|Add one|Check|Corresponding|repository URL)[^\]]*\]")
+PLACEHOLDER = re.compile(r"\[(PENDING|To add|to add|confirm|Confirm|Authors to confirm|Add one|Check|Corresponding|repository URL|email)[^\]]*\]")
 
 
 def unescape(t):
@@ -166,6 +167,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     ap.add_argument("markdown")
     ap.add_argument("--out", default="submission")
+    ap.add_argument("--authors", default=os.path.join("submission", "authors.json"),
+                    help="author list (kept out of git); placeholders are used if the file is missing")
     args = ap.parse_args()
     md = re.sub(r"&#(\d+);", lambda m: chr(int(m.group(1))), open(args.markdown, encoding="utf-8").read())  # numeric entities from the export
     secs = parse_sections(md)
@@ -182,9 +185,26 @@ def main():
     doc = Document()
     setup(doc)
     doc.add_paragraph(title, style="Title")
-    for t in ("[Author names, with superscript affiliation letters]", "[Affiliations]",
-              "Corresponding author: [name, postal address, e-mail]"):
-        add_runs(doc.add_paragraph(), t)
+    au = json.load(open(args.authors, encoding="utf-8")) if os.path.exists(args.authors) else None
+    if au:
+        p = doc.add_paragraph()
+        for k, a in enumerate(au["authors"]):
+            p.add_run(a["name"])
+            sup = p.add_run(",".join("abcdefghijklmnopqrstuvwxyz"[x - 1] for x in a["aff"]) + ("*" if a.get("corresponding") else ""))
+            sup.font.superscript = True
+            if k < len(au["authors"]) - 1:
+                p.add_run(", ")
+        for k, aff in enumerate(au["affiliations"], 1):
+            p = doc.add_paragraph()
+            p.add_run("abcdefghijklmnopqrstuvwxyz"[k - 1]).font.superscript = True   # CBM: lowercase superscript letters
+            p.add_run(" " + aff)
+        ca = next(a for a in au["authors"] if a.get("corresponding"))
+        add_runs(doc.add_paragraph(), f"*Corresponding author: {ca['name']}, {au['affiliations'][ca['aff'][0] - 1]}. "
+                                      f"E-mail: {au['corresponding_email']}")
+    else:
+        for t in ("[Author names, with superscript affiliation letters]", "[Affiliations]",
+                  "Corresponding author: [name, postal address, e-mail]"):
+            add_runs(doc.add_paragraph(), t)
     skip, main_words, in_main = False, 0, False
     abstract_words = words([l for l in body("Abstract") if not l.lstrip("*_ ").startswith("Keywords")])
     stats_par = doc.add_paragraph()
@@ -223,6 +243,10 @@ def main():
 
     # ---- cover letter
     cl = body("Cover letter")
+    if au:
+        ca = next(a for a in au["authors"] if a.get("corresponding"))
+        sig = f"{ca['name']}, on behalf of all authors\n{au['affiliations'][ca['aff'][0] - 1]}\n{au['corresponding_email']}"
+        cl = [sig if "Corresponding author, affiliation, email" in l else l for l in cl]
     d = Document()
     setup(d, line_numbers=False)
     d.styles["Normal"].paragraph_format.line_spacing = 1.15
