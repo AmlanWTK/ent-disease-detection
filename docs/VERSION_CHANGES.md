@@ -615,3 +615,7 @@ live demo switched. The numbers come from `results/INDEX.md` / `results/models/<
 - Deviation, logged in the protocol: the permutation test first swapped raw probabilities between models with different scales, giving p-values several times the bootstrap ones; it now swaps within-model ranks (Venkatraman and Begg 1996), also in `paired_reanalysis.py`. Estimates, intervals and bootstrap p unchanged; first-run values recorded in the protocol.
 - Accepted on the user's word: seven framing and clinical-wording cards (introduction and 5.1 state the general lesson; conclusion in three parts; abstract "No model here is clinically validated"; 4.7 and 5.4 say the Sri Lankan test measures transfer, not diagnostic accuracy, and the specialist review is not a reference standard; cover letter), then 12 result cards (3.7, 3.8, 4.7 "Split v1c" paragraph, 5.1, 5.2, 5.4, Conclusion) and new Supplementary Section S18 (S18a–d).
 - `scripts/number_check.py` traces the new result folders. Rebuilt package, upload zip and `submission/for_review_2026-12-26/`: abstract 249 words, main text 10,851; manuscript 54 pages (59 with figures), supplement 41, CBM layout 18. Number check: 804 numbers, 23 untraced.
+
+## 2026-12-27 — submission freeze
+
+- Paper submitted. `release/MANIFEST.json` rebuilt at the submission commit dfde189 (`make_release.py --update --no-hashes`): same 248 files and 82 prediction models; only the recorded commit changed. `verify_release.py`: 46 pass, 0 fail.

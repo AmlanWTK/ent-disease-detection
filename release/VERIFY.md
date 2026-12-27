@@ -4,7 +4,7 @@ Release: `release/`. 0 check(s) failed.
 
 | Result | Check | Detail |
 |---|---|---|
-| pass | every file matches MANIFEST.json (SHA-256) | 248 files, commit 47e35e4110 |
+| pass | every file matches MANIFEST.json (SHA-256) | 248 files, commit dfde189d65 |
 | pass | split v1: each photograph listed once | 501 rows |
 | pass | split v1: every photo group in one partition | 0 of 469 groups cross |
 | pass | split v1c: each photograph listed once | 501 rows |
