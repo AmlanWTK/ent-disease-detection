@@ -207,7 +207,6 @@ def main():
             add_runs(doc.add_paragraph(), t)
     skip, main_words, in_main = False, 0, False
     abstract_words = words([l for l in body("Abstract") if not l.lstrip("*_ ").startswith("Keywords")])
-    stats_par = doc.add_paragraph()
     doc.add_page_break()
     for lvl, h, lines in secs:
         if lvl <= 1:
@@ -224,9 +223,8 @@ def main():
         if in_main:
             main_words += words(lines)
         write_blocks(doc, lines)
-    add_runs(stats_par, f"Word count: abstract {abstract_words}; main text (Sections 1-6, including tables) {main_words}.")
-    if abstract_words > 250:
-        add_runs(stats_par, " [Check: the abstract is over 250 words; see the journal's guide for its limit.]")
+    if abstract_words > 250:                       # counts go to the build log only, not into the manuscript
+        print(f"[docx] WARNING: the abstract has {abstract_words} words (CBM limit 250)")
     doc.save(os.path.join(args.out, "manuscript.docx"))
     print(f"[docx] manuscript.docx: abstract {abstract_words} words, main text {main_words} words")
 
@@ -249,9 +247,18 @@ def main():
         cl = [sig if "Corresponding author, affiliation, email" in l else l for l in cl]
     d = Document()
     setup(d, line_numbers=False)
-    d.styles["Normal"].paragraph_format.line_spacing = 1.15
-    d.styles["Normal"].paragraph_format.space_after = Pt(8)
+    # one page: 11 pt, single spacing, 2.2 cm margins, no page number
+    d.styles["Normal"].font.size = Pt(11)
+    d.styles["Normal"].paragraph_format.line_spacing = 1.0
+    d.styles["Normal"].paragraph_format.space_after = Pt(6)
+    for sec in d.sections:
+        sec.top_margin = sec.bottom_margin = sec.left_margin = sec.right_margin = Pt(62)
+        for fp in sec.footer.paragraphs:
+            fp._p.getparent().remove(fp._p)
     write_blocks(d, cl)
+    for para in d.paragraphs:                      # body text justified; greeting, sign-off and signature stay left
+        if len(para.text) > 120 and "@" not in para.text:
+            para.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     d.save(os.path.join(args.out, "cover_letter.docx"))
     print(f"[docx] wrote {args.out}/manuscript.docx, highlights.docx, cover_letter.docx")
 
